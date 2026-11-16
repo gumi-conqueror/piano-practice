@@ -2,7 +2,7 @@
 
 ## Project scope
 
-- This repository is `piano-practice`, a Tauri 2 starter application with Vue 3, TypeScript and Rust.
+- This repository is `piano-practice`, a Tauri 2 piano training prototype with Vue 3, TypeScript and Rust.
 - Put UI code in `src/`, static assets in `public/`, native commands in `src-tauri/src/`, and Tauri configuration and capabilities in `src-tauri/`.
 - Validate data at IPC and file boundaries. Grant only the Tauri capabilities required by a feature. Do not add broad shell, filesystem or remote access as a shortcut.
 
@@ -15,7 +15,7 @@
 - Use the Rust version and components in `rust-toolchain.toml`. Local frontend and native builds default to debug; select `--release` explicitly when needed. Use `npm run tauri -- build` or `npm run package` to keep the frontend hook and native profile aligned. Cargo tests and Clippy default to debug.
 - For frontend changes, run `npm run check:quality` and `npm run build`. For native changes, build the frontend first, then run Cargo format checks, tests and Clippy as described in [CI](docs/CI.md).
 - Use `npm run fmt` and `npm run lint:fix` explicitly when needed. The pre-commit hook only checks staged files; it does not fix or stage changes. Tool configuration changes trigger the full quality check.
-- Test observable behavior when adding features or fixing bugs. The starter has no frontend test suite; report typechecking, compilation and behavior tests separately.
+- Test observable behavior when adding features or fixing bugs. Run `npm test` for the training core and `npm run test:ui` against a fresh frontend build for browser flows. Report typechecking, compilation, simulated MIDI and physical-device validation separately.
 - Report the checks actually run, their platform, failures and skipped coverage. A browser build does not validate Tauri IPC or a native window.
 
 ## CI and artifacts

@@ -1,0 +1,115 @@
+export type PracticeMode = 'read' | 'listen';
+export type Pattern = 'single' | 'four' | 'eight';
+export type NoteRange = 'five' | 'octave';
+
+export interface Settings {
+  mode: PracticeMode;
+  pattern: Pattern;
+  range: NoteRange;
+  tempo: number;
+  autoNext: boolean;
+  feedbackMs: number;
+  showNames: boolean;
+  monitor: boolean;
+  referenceTone: boolean;
+}
+
+export const defaultSettings: Settings = {
+  mode: 'read',
+  pattern: 'four',
+  range: 'five',
+  tempo: 80,
+  autoNext: true,
+  feedbackMs: 1000,
+  showNames: false,
+  monitor: false,
+  referenceTone: true,
+};
+
+export interface ScoreNote {
+  midi: number;
+  key: string;
+  startBeat: number;
+  beats: number;
+  duration: 'w' | 'q' | '8';
+}
+
+export interface Question {
+  id: string;
+  seed: number;
+  generatorVersion: 1;
+  tempo: number;
+  notes: ScoreNote[];
+}
+
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+export function parseSettings(value: unknown): Settings | null {
+  if (!isRecord(value)) return null;
+  const { mode, pattern, range, tempo, autoNext, feedbackMs, showNames, monitor, referenceTone } =
+    value;
+  if (
+    (mode !== 'read' && mode !== 'listen') ||
+    (pattern !== 'single' && pattern !== 'four' && pattern !== 'eight') ||
+    (range !== 'five' && range !== 'octave') ||
+    typeof tempo !== 'number' ||
+    !Number.isInteger(tempo) ||
+    tempo < 40 ||
+    tempo > 160 ||
+    typeof feedbackMs !== 'number' ||
+    !Number.isInteger(feedbackMs) ||
+    feedbackMs < 500 ||
+    feedbackMs > 3000 ||
+    typeof autoNext !== 'boolean' ||
+    typeof showNames !== 'boolean' ||
+    typeof monitor !== 'boolean' ||
+    typeof referenceTone !== 'boolean'
+  )
+    return null;
+  return { mode, pattern, range, tempo, autoNext, feedbackMs, showNames, monitor, referenceTone };
+}
+
+export function noteName(midi: number): string {
+  const names = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+  return `${names[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
+}
+
+// The prototype uses one complete 4/4 bar and the C-major white keys.
+export function generateQuestion(settings: Settings, seed: number): Question {
+  if (!parseSettings(settings)) throw new Error('Invalid practice settings');
+  if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('Invalid seed');
+  const pitches =
+    settings.range === 'five' ? [60, 62, 64, 65, 67] : [60, 62, 64, 65, 67, 69, 71, 72];
+  const count = settings.pattern === 'single' ? 1 : settings.pattern === 'four' ? 4 : 8;
+  const duration = count === 1 ? 'w' : count === 4 ? 'q' : '8';
+  let state = seed;
+  const random = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 0x100000000;
+  };
+  let position = Math.floor(random() * pitches.length);
+  const notes: ScoreNote[] = [];
+  for (let index = 0; index < count; index += 1) {
+    if (index > 0)
+      position = Math.max(0, Math.min(pitches.length - 1, position + Math.floor(random() * 5) - 2));
+    const midi = pitches[position];
+    if (midi === undefined) throw new Error('Pitch range is empty');
+    const name = noteName(midi);
+    notes.push({
+      midi,
+      key: `${name.slice(0, -1).toLowerCase()}/${name.slice(-1)}`,
+      startBeat: (index * 4) / count,
+      beats: 4 / count,
+      duration,
+    });
+  }
+  return {
+    id: `v1-${seed}-${settings.pattern}-${settings.range}`,
+    seed,
+    generatorVersion: 1,
+    tempo: settings.tempo,
+    notes,
+  };
+}

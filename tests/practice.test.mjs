@@ -1,0 +1,158 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { defaultSettings, generateQuestion, parseSettings } from '../src/practice/music.ts';
+import {
+  applyNote,
+  createAttempt,
+  endAttempt,
+  heldKeys,
+  mayAdvance,
+  wrongCount,
+} from '../src/practice/attempt.ts';
+import { decodeMidi, parseNativeMidi, parsePorts } from '../src/practice/midi.ts';
+import { parseHistory, saveSession } from '../src/practice/storage.ts';
+
+const question = {
+  id: 'fixture',
+  seed: 1,
+  generatorVersion: 1,
+  tempo: 80,
+  notes: [60, 60, 64, 67].map((midi, index) => ({
+    midi,
+    key: 'c/4',
+    startBeat: index,
+    beats: 1,
+    duration: 'q',
+  })),
+};
+const input = (midi, kind, at, source = 'keyboard') => ({
+  midi,
+  kind,
+  at,
+  key: `${source}:${midi}`,
+  velocity: kind === 'on' ? 100 : 0,
+});
+
+test('seeded questions reproduce and obey pitch and bar constraints', () => {
+  for (const pattern of ['single', 'four', 'eight']) {
+    for (const range of ['five', 'octave']) {
+      const settings = { ...defaultSettings, pattern, range };
+      for (let seed = 0; seed < 200; seed += 1) {
+        const result = generateQuestion(settings, seed * 1234567);
+        assert.deepEqual(result, generateQuestion(settings, seed * 1234567));
+        assert.equal(
+          result.notes.reduce((beats, note) => beats + note.beats, 0),
+          4,
+        );
+        for (const note of result.notes) {
+          assert.ok(
+            [60, 62, 64, 65, 67, ...(range === 'octave' ? [69, 71, 72] : [])].includes(note.midi),
+          );
+          assert.ok(note.startBeat >= 0 && note.startBeat + note.beats <= 4);
+        }
+      }
+    }
+  }
+});
+
+test('settings and seed validation reject corrupt persistence and impossible choices', () => {
+  assert.deepEqual(parseSettings(defaultSettings), defaultSettings);
+  for (const value of [
+    null,
+    [],
+    { ...defaultSettings, tempo: NaN },
+    { ...defaultSettings, range: 'all' },
+    { ...defaultSettings, feedbackMs: -1 },
+    { ...defaultSettings, autoNext: 'true' },
+  ])
+    assert.equal(parseSettings(value), null);
+  assert.throws(() => generateQuestion(defaultSettings, -1), /seed/);
+});
+
+test('wrong octave and wrong notes retain the target; duplicate presses cannot consume repeated notes', () => {
+  let attempt = createAttempt(question, 0);
+  attempt = applyNote(attempt, input(72, 'on', 10), true);
+  assert.equal(attempt.cursor, 0);
+  attempt = applyNote(attempt, input(72, 'off', 20), true);
+  attempt = applyNote(attempt, input(60, 'on', 30), true);
+  attempt = applyNote(attempt, input(60, 'on', 31), true);
+  assert.equal(attempt.cursor, 1);
+  attempt = applyNote(attempt, input(60, 'off', 40), true);
+  attempt = applyNote(attempt, input(60, 'on', 50), true);
+  assert.equal(attempt.cursor, 2);
+  assert.equal(wrongCount(attempt), 1);
+});
+
+test('completion waits for release and counts extra chord notes', () => {
+  const single = { ...question, notes: [question.notes[0]] };
+  let attempt = createAttempt(single, 0);
+  attempt = applyNote(attempt, input(60, 'on', 1), true);
+  assert.equal(attempt.status, 'active');
+  assert.equal(mayAdvance(attempt, 9999, 500), false);
+  attempt = applyNote(attempt, input(61, 'on', 2), true);
+  attempt = applyNote(attempt, input(60, 'off', 100), true);
+  assert.equal(attempt.status, 'active');
+  attempt = applyNote(attempt, input(61, 'off', 200), true);
+  assert.equal(attempt.status, 'complete');
+  assert.equal(wrongCount(attempt), 1);
+  assert.equal(mayAdvance(attempt, 699, 500), false);
+  assert.equal(mayAdvance(attempt, 700, 500), true);
+  attempt = applyNote(attempt, input(64, 'on', 701), false);
+  assert.equal(mayAdvance(attempt, 900, 500), false);
+  attempt = applyNote(attempt, input(64, 'off', 950), false);
+  assert.equal(mayAdvance(attempt, 950, 500), true);
+});
+
+test('demonstration input stays ungraded and source-specific releases do not cancel other keys', () => {
+  let attempt = createAttempt(question, 0);
+  attempt = applyNote(attempt, input(60, 'on', 10, 'midi:a'), false);
+  attempt = applyNote(attempt, input(60, 'on', 11, 'midi:b'), false);
+  attempt = applyNote(attempt, input(60, 'off', 20, 'midi:a'), true);
+  assert.equal(heldKeys(attempt).length, 1);
+  assert.equal(attempt.cursor, 0);
+  assert.equal(wrongCount(attempt), 0);
+  assert.equal(endAttempt(attempt, 'interrupted', 30).status, 'interrupted');
+});
+
+test('MIDI normalizes zero velocity and rejects malformed and non-note messages', () => {
+  assert.equal(decodeMidi([0x93, 60, 90], 'device', 10)?.key, 'device:3:60');
+  assert.equal(decodeMidi([0x90, 60, 0], 'device', 10)?.kind, 'off');
+  for (const packet of [
+    [0x90],
+    [0x90, 60],
+    [0x90, 60, 128],
+    [0xb0, 64, 127],
+    [0xf0, 1, 2],
+    [0x90, -1, 60],
+  ])
+    assert.equal(decodeMidi(packet, 'device', 0), null);
+  assert.equal(parseNativeMidi({ port: 'x', data: [144, '60', 1] }), null);
+  assert.throws(() => parsePorts([{ id: 1, name: 'broken' }]), /Invalid/);
+});
+
+test('history validation drops invalid entries and write failure is propagated', () => {
+  const summary = {
+    id: 'session',
+    date: '2026-11-16T00:00:00Z',
+    mode: 'read',
+    completed: 2,
+    firstTry: 1,
+    skipped: 0,
+    wrong: 1,
+    seconds: 12,
+  };
+  assert.deepEqual(parseHistory([null, { ...summary, firstTry: 4 }, summary]), [summary]);
+  assert.throws(
+    () =>
+      saveSession(
+        {
+          setItem() {
+            throw new Error('quota');
+          },
+        },
+        { version: 1, summary, settings: defaultSettings, attempts: [] },
+        [],
+      ),
+    /quota/,
+  );
+});

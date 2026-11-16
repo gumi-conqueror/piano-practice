@@ -18,6 +18,9 @@ export default tseslint.config(
       'release-assets/**',
       'src-tauri/target/**',
       'src-tauri/gen/**',
+      'test-results/**',
+      'playwright-report/**',
+      '.smell-check/**',
     ],
   },
   js.configs.recommended,
@@ -51,8 +54,13 @@ export default tseslint.config(
   },
   {
     name: 'piano-practice/node-globals',
-    files: ['scripts/**/*.{js,mjs,cjs}', '*.{js,mjs,cjs,ts,mts,cts}'],
+    files: ['scripts/**/*.{js,mjs,cjs}', 'tests/**/*.mjs', '*.{js,mjs,cjs,ts,mts,cts}'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    name: 'piano-practice/browser-tests',
+    files: ['tests/browser/**/*.mjs'],
+    languageOptions: { globals: globals.browser },
   },
   {
     name: 'piano-practice/rules',

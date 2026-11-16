@@ -17,6 +17,9 @@
     "check:quality": "npm run lint && npm run fmt:check && npm run typecheck",
     "typecheck": "vue-tsc --noEmit",
     "test:tooling": "node --test scripts/*.test.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:ui": "playwright test",
+    "test:desktop": "node scripts/test-desktop.mjs",
     "build": "node scripts/build-frontend.mjs",
     "package": "node scripts/tauri.mjs build",
     "preview": "vite preview",
@@ -24,7 +27,7 @@
   },
   "dependencies": {
     "@tauri-apps/api": "^2",
-    "@tauri-apps/plugin-opener": "^2",
+    "vexflow": "^5.1.0",
     "vue": "^3.5.13"
   },
   "overrides": {
@@ -34,6 +37,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
     "@tauri-apps/cli": "^2",
     "@types/node": "^26.6.6",
     "@vitejs/plugin-vue": "^6.0.7",

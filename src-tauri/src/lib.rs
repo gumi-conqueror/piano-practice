@@ -1,14 +1,17 @@
-// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-#[tauri::command]
-fn greet(name: &str) -> String {
-    format!("Hello, {}! You've been greeted from Rust!", name)
-}
+//! Desktop entry point for the shared practice interface and native MIDI input.
 
+mod midi;
+
+/// Starts the desktop runtime and its MIDI input commands.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![greet])
+        .manage(midi::MidiState::default())
+        .invoke_handler(tauri::generate_handler![
+            midi::midi_inputs,
+            midi::midi_connect,
+            midi::midi_disconnect
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

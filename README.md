@@ -1,10 +1,10 @@
-# Tauri + Vue + TypeScript
+# Piano Practice
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A local-first piano practice prototype for Web and desktop, built with Vue 3, TypeScript and Tauri 2. Read a short score or repeat a melody by ear, using MIDI, a computer keyboard or the on-screen piano.
 
-## Recommended IDE Setup
+## Start practicing
 
-- [VS Code](https://code.visualstudio.com/) + [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+Run `npm ci`, then `npm run dev` for Web or `npm run tauri -- dev` for desktop. Choose a mode, select a MIDI device if available, and start a session. The on-screen keyboard works without a device. See [Prototype](docs/PROTOTYPE.md) for controls, scope, storage and device validation.
 
 ## Development and CI
 
@@ -19,5 +19,5 @@ See [Releasing](docs/RELEASING.md) for Web and desktop releases.
 ## Design
 
 The [initial design draft](docs/INITIAL_DESIGN.md) records proposed training flows,
-scope, architecture and open questions. It is pending review; application features
-are not implemented yet.
+scope, architecture and open questions. The [prototype guide](docs/PROTOTYPE.md)
+records the implemented subset and current validation limits.

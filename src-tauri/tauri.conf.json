@@ -12,9 +12,11 @@
   "app": {
     "windows": [
       {
-        "title": "piano-practice",
-        "width": 800,
-        "height": 600
+        "title": "Piano Practice",
+        "width": 1360,
+        "height": 900,
+        "minWidth": 780,
+        "minHeight": 640
       }
     ],
     "security": {

@@ -13,6 +13,9 @@ dist-ssr
 release/
 release-assets/
 release-notes.md
+test-results/
+playwright-report/
+.smell-check/
 *.local
 
 # Editor directories and files
