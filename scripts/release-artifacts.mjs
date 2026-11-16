@@ -172,9 +172,10 @@ if (import.meta.main) {
       throw new Error('Tag does not match package version');
     resolveRun(commit);
   } else if (command === 'record') {
-    const dirty = execFileSync('git', ['status', '--porcelain', '--untracked-files=no'], {
-      encoding: 'utf8',
-    }).trim() !== '';
+    const dirty =
+      execFileSync('git', ['status', '--porcelain', '--untracked-files=no'], {
+        encoding: 'utf8',
+      }).trim() !== '';
     if (dirty) throw new Error('Artifacts require a clean tracked source tree');
     if (!['debug', 'release'].includes(process.env.PIANO_BUILD_PROFILE))
       throw new Error('Expected debug or release build profile');

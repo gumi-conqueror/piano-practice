@@ -9,7 +9,15 @@ This template should help get you started developing with Vue 3 and TypeScript i
 ## Development and CI
 
 Use Node.js 26.x, npm, and the Rust toolchain pinned in `rust-toolchain.toml`.
-Run `npm ci`, then `npm run tauri dev` for the desktop application.
-See [CI](docs/CI.md) for checks, platform builds, artifacts and branch protection.
+Run `npm ci`, then `npm run tauri -- dev` for the desktop application.
+`npm run build` builds the Web frontend; `npm run package` creates desktop bundles.
+Both default to debug. Append `-- --release` for a release build.
+See [CI](docs/CI.md) for build profiles, checks, artifacts and branch protection.
 Repository contribution instructions are in [AGENTS.md](AGENTS.md).
 See [Releasing](docs/RELEASING.md) for Web and desktop releases.
+
+## Design
+
+The [initial design draft](docs/INITIAL_DESIGN.md) records proposed training flows,
+scope, architecture and open questions. It is pending review; application features
+are not implemented yet.

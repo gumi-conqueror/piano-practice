@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "singleAttributePerLine": true,
+  "endOfLine": "lf",
+  "htmlWhitespaceSensitivity": "css",
+  "sortImports": false,
+  "sortPackageJson": false,
+  "sortTailwindcss": false,
+  "ignorePatterns": [
+    ".git/",
+    ".husky/_/",
+    ".vscode/",
+    "node_modules/",
+    "dist/",
+    "dist-ssr/",
+    "release/",
+    "release-assets/",
+    "src-tauri/target/",
+    "src-tauri/gen/",
+    "**/*.md",
+    "**/*.toml",
+    "package-lock.json"
+  ]
+}

@@ -52,9 +52,9 @@ runs:
         env-vars: CARGO CC CFLAGS CXX CMAKE RUST MACOSX_DEPLOYMENT_TARGET
         # Default-branch caches are readable by PRs and dev.
         save-if: ${{ github.ref == 'refs/heads/main' }}
-    - name: Build frontend before Cargo
+    - name: Build release frontend before Cargo
       shell: bash
-      run: npm run build
+      run: npm run build -- --release
     - name: Rust format, tests and Clippy
       shell: bash
       env:
@@ -71,10 +71,8 @@ runs:
       env:
         RUST_TARGET: ${{ inputs.target }}
       run: |
-        profile_args=()
-        if [[ "$PIANO_BUILD_PROFILE" == debug ]]; then profile_args+=(--debug); fi
         npm run tauri -- build --ci --config '{"build":{"beforeBuildCommand":""}}' \
-          --target "$RUST_TARGET" "${profile_args[@]}" --no-bundle -- --locked
+          --target "$RUST_TARGET" --no-bundle -- --locked
     - name: Build Linux and macOS bundles
       if: runner.os != 'Windows'
       shell: bash
@@ -82,10 +80,8 @@ runs:
         RUST_TARGET: ${{ inputs.target }}
         TAURI_BUNDLES: ${{ inputs.bundles }}
       run: |
-        profile_args=()
-        if [[ "$PIANO_BUILD_PROFILE" == debug ]]; then profile_args+=(--debug); fi
         npm run tauri -- build --ci --config '{"build":{"beforeBuildCommand":""}}' \
-          --target "$RUST_TARGET" "${profile_args[@]}" --bundles "$TAURI_BUNDLES" -- --locked
+          --target "$RUST_TARGET" --bundles "$TAURI_BUNDLES" -- --locked
     - name: Package the Windows portable ZIP
       if: runner.os == 'Windows'
       shell: pwsh

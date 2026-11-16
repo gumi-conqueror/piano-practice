@@ -33,8 +33,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:tooling
-      - run: npm run typecheck
-      - run: npm run build
+      - run: npm run check:quality
+      - run: npm run build -- --release
       - name: Archive and validate the web output
         env:
           PIANO_BUILD_PROFILE: release

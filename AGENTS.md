@@ -12,8 +12,9 @@
 - Use Vue Composition API with `<script setup lang="ts">`. Keep state ownership explicit and clean up event listeners and timers with their owning component or composable.
 - Keep TypeScript strict checks enabled. Avoid `any`, unchecked assertions and compiler suppressions. Use Rust `Result` for recoverable errors.
 - Use Node.js 26.x and npm. Run `npm ci` for clean installs. Commit `package-lock.json` and `src-tauri/Cargo.lock` when dependencies change.
-- Use the Rust version and components in `rust-toolchain.toml`. Default to debug for local native builds, tests and Clippy.
-- For frontend changes, run `npm run typecheck` and `npm run build`. For native changes, build the frontend first, then run Cargo format checks, tests and Clippy as described in [CI](docs/CI.md).
+- Use the Rust version and components in `rust-toolchain.toml`. Local frontend and native builds default to debug; select `--release` explicitly when needed. Use `npm run tauri -- build` or `npm run package` to keep the frontend hook and native profile aligned. Cargo tests and Clippy default to debug.
+- For frontend changes, run `npm run check:quality` and `npm run build`. For native changes, build the frontend first, then run Cargo format checks, tests and Clippy as described in [CI](docs/CI.md).
+- Use `npm run fmt` and `npm run lint:fix` explicitly when needed. The pre-commit hook only checks staged files; it does not fix or stage changes. Tool configuration changes trigger the full quality check.
 - Test observable behavior when adding features or fixing bugs. The starter has no frontend test suite; report typechecking, compilation and behavior tests separately.
 - Report the checks actually run, their platform, failures and skipped coverage. A browser build does not validate Tauri IPC or a native window.
 
@@ -23,7 +24,7 @@
 - Preserve the check names `Web (required)`, `Windows x64 (required)` and `Required release checks`.
 - Build production frontend assets on every branch. Use debug native builds outside `main`. Main builds release packages for all configured desktop targets and also warms the Windows x64 debug cache.
 - Keep external Actions pinned to full commit hashes. Use read-only workflow permissions and disable persisted checkout credentials.
-- Run `npm run test:tooling` when changing release scripts. See [CI](docs/CI.md) for build checks and [Releasing](docs/RELEASING.md) for publication.
+- Run `npm run test:tooling` when changing build or release scripts. See [CI](docs/CI.md) for build profiles and checks and [Releasing](docs/RELEASING.md) for publication.
 - Tags publish the verified Web and desktop release artifacts from a successful main build at the exact tag commit. Do not rebuild packages during publication. Cloudflare Pages deployment is disabled.
 
 ## Branch strategy
