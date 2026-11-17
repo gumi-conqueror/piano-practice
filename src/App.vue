@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref } from 'vue';
+import { computed, ref } from 'vue';
 import UiIcon from './components/UiIcon.vue';
 import PianoKeyboard from './components/PianoKeyboard.vue';
 import PracticeSettings from './components/PracticeSettings.vue';
 import PracticeHistory from './components/PracticeHistory.vue';
 import PerformanceTimeline from './components/PerformanceTimeline.vue';
 import { usePractice } from './composables/usePractice.ts';
-import { useMidi } from './composables/useMidi.ts';
+import { useMidi } from './platform/input/useMidi.ts';
 import { generateQuestion, noteName } from './practice/music.ts';
 import './style.css';
 
-const ScoreView = defineAsyncComponent(() => import('./components/ScoreView.vue'));
+import ScoreView from './components/ScoreView.vue';
+import AboutPage from './components/AboutPage.vue';
+import { useWindowInput } from './platform/input/useWindowInput.ts';
 
 const {
   settings,
@@ -31,19 +33,11 @@ const {
   wrong,
   elapsed,
   questionNumber,
-  start,
-  receive,
-  next,
-  retry,
-  reveal,
-  skip,
-  pause,
-  resume,
-  finish,
-  exportSession,
+  dispatch,
 } = usePractice();
-const { ports, selected, busy, error, refresh, connect, native } = useMidi(receive, pause);
-const page = ref<'practice' | 'history'>('practice');
+const { ports, selected, busy, error, refresh, connect, native } = useMidi(dispatch);
+useWindowInput(dispatch);
+const page = ref<'practice' | 'history' | 'about'>('practice');
 const preview = computed(() => generateQuestion(settings.value, 88));
 const question = computed(() => attempt.value?.question ?? preview.value);
 const progress = computed(() => `${attempt.value?.cursor ?? 0} / ${question.value.notes.length}`);
@@ -78,8 +72,8 @@ const controlsDisabled = computed(
     phase.value === 'feedback' ||
     phase.value === 'paused',
 );
-function navigate(destination: 'practice' | 'history') {
-  if (destination === 'history') pause();
+function navigate(destination: 'practice' | 'history' | 'about') {
+  if (destination !== 'practice') dispatch({ kind: 'pause' });
   page.value = destination;
 }
 </script>
@@ -104,13 +98,28 @@ function navigate(destination: 'practice' | 'history') {
           :class="['nav-item', { active: page === 'practice' }]"
           @click="navigate('practice')"
         >
-          <UiIcon name="music" />练习室<span class="nav-indicator" />
+          <UiIcon name="music" />练习室<span
+            v-if="page === 'practice'"
+            class="nav-indicator"
+          />
         </button>
         <button
           :class="['nav-item', { active: page === 'history' }]"
           @click="navigate('history')"
         >
-          <UiIcon name="history" />练习记录
+          <UiIcon name="history" />练习记录<span
+            v-if="page === 'history'"
+            class="nav-indicator"
+          />
+        </button>
+        <button
+          :class="['nav-item', { active: page === 'about' }]"
+          @click="navigate('about')"
+        >
+          <UiIcon name="info" />关于<span
+            v-if="page === 'about'"
+            class="nav-indicator"
+          />
         </button>
       </nav>
       <div class="sidebar-bottom">
@@ -125,7 +134,7 @@ function navigate(destination: 'practice' | 'history') {
       <header class="topbar">
         <span
           >我的练习空间 <span class="crumb-slash">/</span> <strong>{{
-            page === 'practice' ? '练习室' : '练习记录'
+            page === 'practice' ? '练习室' : page === 'history' ? '练习记录' : '关于'
           }}</strong></span
         >
         <div class="device-pill">
@@ -261,7 +270,7 @@ function navigate(destination: 'practice' | 'history') {
                 <button
                   v-if="phase === 'idle' || phase === 'finished'"
                   class="button primary start-button"
-                  @click="start"
+                  @click="dispatch({ kind: 'start' })"
                 >
                   <UiIcon
                     name="play"
@@ -272,7 +281,7 @@ function navigate(destination: 'practice' | 'history') {
                 <button
                   v-else-if="phase === 'paused'"
                   class="button primary"
-                  @click="resume"
+                  @click="dispatch({ kind: 'resume' })"
                 >
                   <UiIcon
                     name="play"
@@ -283,7 +292,7 @@ function navigate(destination: 'practice' | 'history') {
                   v-else-if="phase === 'feedback'"
                   class="button primary"
                   :disabled="pressed.length > 0"
-                  @click="next"
+                  @click="dispatch({ kind: 'next' })"
                 >
                   {{
                     pressed.length
@@ -299,7 +308,7 @@ function navigate(destination: 'practice' | 'history') {
                 <button
                   v-else
                   class="button primary"
-                  @click="pause()"
+                  @click="dispatch({ kind: 'pause' })"
                 >
                   <UiIcon
                     name="pause"
@@ -310,7 +319,7 @@ function navigate(destination: 'practice' | 'history') {
                   <button
                     class="text-button"
                     :disabled="controlsDisabled"
-                    @click="retry(true)"
+                    @click="dispatch({ kind: 'replay' })"
                   >
                     <UiIcon
                       name="volume"
@@ -319,7 +328,7 @@ function navigate(destination: 'practice' | 'history') {
                   ><button
                     class="text-button"
                     :disabled="controlsDisabled"
-                    @click="retry()"
+                    @click="dispatch({ kind: 'retry' })"
                   >
                     <UiIcon
                       name="refresh"
@@ -329,13 +338,13 @@ function navigate(destination: 'practice' | 'history') {
                     v-if="settings.mode === 'listen'"
                     class="text-button"
                     :disabled="!running || phase === 'demonstrating' || phase === 'feedback'"
-                    @click="reveal"
+                    @click="dispatch({ kind: 'reveal' })"
                   >
                     看答案</button
                   ><button
                     class="text-button"
                     :disabled="!running || pressed.length > 0"
-                    @click="skip"
+                    @click="dispatch({ kind: 'skip' })"
                   >
                     跳过<UiIcon
                       name="arrow"
@@ -371,7 +380,7 @@ function navigate(destination: 'practice' | 'history') {
               </div>
               <PianoKeyboard
                 :pressed="pressed"
-                @note="receive"
+                @command="dispatch"
               />
               <div class="keyboard-caption">
                 <span><kbd>A</kbd>–<kbd>K</kbd> 电脑键盘，或直接点击琴键</span
@@ -403,13 +412,13 @@ function navigate(destination: 'practice' | 'history') {
                 <div>
                   <button
                     class="text-button"
-                    @click="exportSession"
+                    @click="dispatch({ kind: 'export' })"
                   >
                     导出记录</button
                   ><button
                     v-if="running"
                     class="text-button"
-                    @click="finish"
+                    @click="dispatch({ kind: 'finish' })"
                   >
                     结束本次练习</button
                   ><span
@@ -448,11 +457,12 @@ function navigate(destination: 'practice' | 'history') {
       </div>
 
       <PracticeHistory
-        v-else
+        v-else-if="page === 'history'"
         :history="history"
         :storage-error="storageError"
         @back="navigate('practice')"
       />
+      <AboutPage v-else />
     </main>
   </div>
 </template>

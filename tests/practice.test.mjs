@@ -9,7 +9,7 @@ import {
   mayAdvance,
   wrongCount,
 } from '../src/practice/attempt.ts';
-import { decodeMidi, parseNativeMidi, parsePorts } from '../src/practice/midi.ts';
+import { decodeMidi, parseNativeMidi, parsePorts } from '../src/platform/input/midi.ts';
 import { parseHistory, saveSession } from '../src/practice/storage.ts';
 
 const question = {
@@ -126,7 +126,15 @@ test('MIDI normalizes zero velocity and rejects malformed and non-note messages'
     [0x90, -1, 60],
   ])
     assert.equal(decodeMidi(packet, 'device', 0), null);
-  assert.equal(parseNativeMidi({ port: 'x', data: [144, '60', 1] }), null);
+  assert.equal(parseNativeMidi({ port: 'x', connection: 'active', data: [144, '60', 1] }), null);
+  assert.equal(parseNativeMidi({ port: 'x', data: [144, 60, 1] }), null);
+  const native = parseNativeMidi({ port: 'x', connection: 'active', data: [0x93, 60, 90] });
+  assert.ok(native);
+  assert.equal(native.connection, 'active');
+  assert.deepEqual(
+    decodeMidi(native.data, 'device', 10),
+    decodeMidi(new Uint8Array([0x93, 60, 90]), 'device', 10),
+  );
   assert.throws(() => parsePorts([{ id: 1, name: 'broken' }]), /Invalid/);
 });
 

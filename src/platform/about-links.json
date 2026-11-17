@@ -1,0 +1,10 @@
+{
+  "project": {
+    "label": "Piano Practice · 源码与问题反馈",
+    "url": "https://github.com/gumi-conqueror/piano-practice"
+  },
+  "tauri": { "label": "Tauri · 桌面框架", "url": "https://tauri.app/" },
+  "vue": { "label": "Vue · 界面框架", "url": "https://vuejs.org/" },
+  "vexflow": { "label": "VexFlow · 乐谱排版", "url": "https://www.vexflow.com/" },
+  "midir": { "label": "midir · MIDI 输入", "url": "https://github.com/Boddlnagg/midir" }
+}

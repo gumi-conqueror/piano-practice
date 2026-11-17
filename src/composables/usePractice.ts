@@ -18,6 +18,11 @@ import {
   type SessionSummary,
 } from '../practice/storage.ts';
 import { useSound } from './useSound.ts';
+import {
+  interruptionMessages,
+  type PracticeCommand,
+  type NoteCommand,
+} from '../practice/commands.ts';
 
 type Phase = 'idle' | 'demonstrating' | 'ready' | 'answering' | 'feedback' | 'paused' | 'finished';
 
@@ -198,12 +203,12 @@ export function usePractice() {
     prepare(true);
   }
 
-  function receive(note: NoteInput) {
+  function receive(note: NoteInput, playback: NoteCommand['playback']) {
     if (note.kind === 'on') {
       if (live.has(note.key)) return;
       live.set(note.key, note.midi);
       lastInput.value = note.midi;
-      if (settings.value.monitor || !note.key.startsWith('midi:')) {
+      if (settings.value.monitor || playback === 'audition') {
         const inputEpoch = epoch;
         void sound
           .activate()
@@ -357,24 +362,60 @@ export function usePractice() {
     )
       next();
   }, 100);
-  const hide = () => {
-    if (document.hidden) pause('窗口已切到后台。松开琴键后，点击继续。');
-  };
-  const blur = () => {
-    pause('窗口已失去焦点。松开琴键后，点击继续。');
-    sound.stop();
-  };
-  document.addEventListener('visibilitychange', hide);
-  window.addEventListener('blur', blur);
-  window.addEventListener('pagehide', finish);
+  function dispatch(command: PracticeCommand) {
+    if (disposed) return;
+    switch (command.kind) {
+      case 'note':
+        receive(command.note, command.playback);
+        break;
+      case 'interrupt':
+        pause(interruptionMessages[command.reason]);
+        // Also silence audition notes when no session is running.
+        cancel();
+        live.clear();
+        pressed.value = [];
+        break;
+      case 'start':
+        void start();
+        break;
+      case 'next':
+        next();
+        break;
+      case 'retry':
+        retry();
+        break;
+      case 'replay':
+        retry(true);
+        break;
+      case 'reveal':
+        reveal();
+        break;
+      case 'skip':
+        skip();
+        break;
+      case 'pause':
+        pause();
+        break;
+      case 'resume':
+        resume();
+        break;
+      case 'finish':
+        finish();
+        break;
+      case 'export':
+        exportSession();
+        break;
+      default: {
+        const exhaustive: never = command;
+        return exhaustive;
+      }
+    }
+  }
   onScopeDispose(() => {
     disposed = true;
     finish();
     cancel();
     window.clearInterval(timer);
-    document.removeEventListener('visibilitychange', hide);
-    window.removeEventListener('blur', blur);
-    window.removeEventListener('pagehide', finish);
   });
   return {
     settings,
@@ -395,15 +436,6 @@ export function usePractice() {
     wrong: readonly(wrong),
     elapsed: readonly(elapsed),
     questionNumber: readonly(questionNumber),
-    start,
-    receive,
-    next,
-    retry,
-    reveal,
-    skip,
-    pause,
-    resume,
-    finish,
-    exportSession,
+    dispatch,
   };
 }

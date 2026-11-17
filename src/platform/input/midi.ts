@@ -1,5 +1,5 @@
-import type { NoteInput } from './attempt.ts';
-import { isRecord } from './music.ts';
+import type { NoteInput } from '../../practice/attempt.ts';
+import { isRecord } from '../../practice/music.ts';
 
 export interface MidiPort {
   id: string;
@@ -48,13 +48,20 @@ export function decodeMidi(data: ArrayLike<number>, source: string, at: number):
   };
 }
 
-export function parseNativeMidi(payload: unknown): { port: string; data: number[] } | null {
-  if (!isRecord(payload) || typeof payload.port !== 'string' || !Array.isArray(payload.data))
+export function parseNativeMidi(
+  payload: unknown,
+): { port: string; connection: string; data: number[] } | null {
+  if (
+    !isRecord(payload) ||
+    typeof payload.port !== 'string' ||
+    typeof payload.connection !== 'string' ||
+    !Array.isArray(payload.data)
+  )
     return null;
   const data: number[] = [];
   for (const value of payload.data) {
     if (typeof value !== 'number') return null;
     data.push(value);
   }
-  return data.length === 3 ? { port: payload.port, data } : null;
+  return data.length === 3 ? { port: payload.port, connection: payload.connection, data } : null;
 }

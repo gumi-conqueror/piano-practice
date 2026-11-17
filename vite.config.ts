@@ -1,11 +1,25 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import process from 'node:process';
-const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/
-export default defineConfig(() => ({
-  plugins: [vue()],
+export default defineConfig(({ command, mode }) => ({
+  plugins: [
+    vue(),
+    {
+      name: 'application-content-policy',
+      transformIndexHtml(html) {
+        const connections = [
+          ...(mode === 'desktop' ? ['ipc:', 'http://ipc.localhost'] : []),
+          ...(command === 'serve' ? ['http://127.0.0.1:1420', 'ws://127.0.0.1:1420'] : []),
+        ];
+        return html.replace(
+          "connect-src 'none'",
+          `connect-src ${connections.join(' ') || "'none'"}`,
+        );
+      },
+    },
+  ],
+  build: { outDir: mode === 'desktop' ? 'dist-desktop' : 'dist' },
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //
@@ -15,14 +29,7 @@ export default defineConfig(() => ({
   server: {
     port: 1420,
     strictPort: true,
-    host: host || false,
-    hmr: host
-      ? {
-          protocol: 'ws',
-          host,
-          port: 1421,
-        }
-      : undefined,
+    host: '127.0.0.1',
     watch: {
       // 3. tell Vite to ignore watching `src-tauri`
       ignored: ['**/src-tauri/**'],

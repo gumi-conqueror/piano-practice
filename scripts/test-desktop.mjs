@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { createServer as createHttpServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -69,13 +70,70 @@ if (process.platform !== 'win32') {
     assert.ok(Array.isArray(ports));
     const invalid = await page.evaluate(async () => {
       try {
-        await globalThis.__TAURI_INTERNALS__.invoke('midi_connect', { portId: '' });
+        await globalThis.__TAURI_INTERNALS__.invoke('midi_connect', {
+          portId: '',
+          connectionId: crypto.randomUUID(),
+        });
         return false;
       } catch {
         return true;
       }
     });
     assert.equal(invalid, true, 'Invalid port IDs must fail at the native boundary');
+    const offlineBoundary = await page.evaluate(async () => {
+      const results = [];
+      try {
+        await fetch('https://offline.invalid/native-probe');
+        results.push(false);
+      } catch {
+        results.push(true);
+      }
+      for (const link of [
+        'https://example.com',
+        'file:///C:/Windows',
+        { url: 'https://example.com' },
+      ]) {
+        try {
+          await globalThis.__TAURI_INTERNALS__.invoke('open_about_link', { link });
+          results.push(false);
+        } catch {
+          results.push(true);
+        }
+      }
+      return results;
+    });
+    assert.ok(
+      offlineBoundary.every(Boolean),
+      'External fetch and arbitrary About URLs must be denied',
+    );
+    const applicationUrl = page.url();
+    const escaped = [];
+    const canary = createHttpServer((request, response) => {
+      escaped.push(request.url);
+      response.end('Unexpected navigation');
+    });
+    await new Promise((resolve) => canary.listen(0, '127.0.0.1', resolve));
+    try {
+      const address = canary.address();
+      assert.ok(address && typeof address !== 'string');
+      const destination = `http://127.0.0.1:${address.port}/navigation`;
+      const navigation = page.waitForEvent('framenavigated', { timeout: 750 }).then(
+        () => true,
+        () => false,
+      );
+      await page.evaluate((url) => {
+        globalThis.location.href = url;
+      }, destination);
+      assert.equal(await navigation, false, 'Native navigation must stay in the app');
+      assert.equal(page.url(), applicationUrl);
+      assert.deepEqual(escaped, [], 'Navigation must be denied before contacting the server');
+    } finally {
+      canary.closeAllConnections();
+      await new Promise((resolve) => canary.close(resolve));
+    }
+    await page.getByRole('button', { name: '关于', exact: true }).click();
+    await expect(page.getByRole('link', { name: /Piano Practice · 源码/ })).toBeVisible();
+    await page.getByRole('button', { name: '练习室', exact: true }).click();
     await page.getByLabel('题目长度').selectOption('single');
     await page.getByRole('switch', { name: /自动下一题/ }).uncheck();
     await page.getByRole('button', { name: '开始练习' }).click();
@@ -92,7 +150,7 @@ if (process.platform !== 'win32') {
     await page.screenshot({ path: 'test-results/desktop-native.png', fullPage: true });
     assert.deepEqual(errors, []);
     console.log(
-      `PASS: native window, exercise, persistence and MIDI IPC (${ports.length} available inputs); physical keyboard not exercised`,
+      `PASS: native window, exercise, persistence, offline/navigation boundaries, About validation and MIDI IPC (${ports.length} available inputs); physical keyboard not exercised`,
     );
   } finally {
     await browser?.close();

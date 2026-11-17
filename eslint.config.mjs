@@ -10,9 +10,11 @@ export default tseslint.config(
     name: 'piano-practice/excludes',
     ignores: [
       '.git/**',
+      '.agents/**',
       '.husky/_/**',
       'node_modules/**',
       'dist/**',
+      'dist-desktop/**',
       'dist-ssr/**',
       'release/**',
       'release-assets/**',
@@ -61,6 +63,17 @@ export default tseslint.config(
     name: 'piano-practice/browser-tests',
     files: ['tests/browser/**/*.mjs'],
     languageOptions: { globals: globals.browser },
+  },
+  {
+    name: 'piano-practice/core-boundary',
+    files: ['src/practice/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: ['@tauri-apps/*', '**/platform/**', '**/composables/**', 'vue'] },
+      ],
+      'no-restricted-globals': ['error', 'window', 'document', 'navigator'],
+    },
   },
   {
     name: 'piano-practice/rules',

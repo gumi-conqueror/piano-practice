@@ -3,5 +3,12 @@
   "identifier": "default",
   "description": "Capability for the main window",
   "windows": ["main"],
-  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-midi-inputs",
+    "allow-midi-connect",
+    "allow-midi-disconnect",
+    "allow-open-about-link"
+  ]
 }

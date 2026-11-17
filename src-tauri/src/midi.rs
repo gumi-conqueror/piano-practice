@@ -15,6 +15,7 @@ pub struct InputPort {
 #[derive(Clone, Serialize)]
 struct NotePacket {
     port: String,
+    connection: String,
     data: [u8; 3],
 }
 
@@ -53,11 +54,15 @@ fn input_ports() -> Result<Vec<InputPort>, String> {
 #[tauri::command]
 pub async fn midi_connect(
     port_id: String,
+    connection_id: String,
     window: WebviewWindow,
     state: State<'_, MidiState>,
 ) -> Result<(), String> {
     if port_id.is_empty() || port_id.len() > 4096 {
         return Err("Invalid MIDI input identifier".into());
+    }
+    if !valid_connection_id(&connection_id) {
+        return Err("Invalid MIDI connection identifier".into());
     }
     let connection_state = Arc::clone(&state.0);
     tauri::async_runtime::spawn_blocking(move || {
@@ -80,6 +85,7 @@ pub async fn midi_connect(
                             "midi-note",
                             NotePacket {
                                 port: port_id.clone(),
+                                connection: connection_id.clone(),
                                 data,
                             },
                         );
@@ -93,6 +99,14 @@ pub async fn midi_connect(
     })
     .await
     .map_err(|error| error.to_string())?
+}
+
+fn valid_connection_id(id: &str) -> bool {
+    !id.is_empty()
+        && id.len() <= 128
+        && id
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
 }
 
 #[tauri::command]
@@ -111,7 +125,15 @@ pub async fn midi_disconnect(state: State<'_, MidiState>) -> Result<(), String> 
 
 #[cfg(test)]
 mod tests {
-    use super::note_message;
+    use super::{note_message, valid_connection_id};
+
+    #[test]
+    fn connection_ids_are_bounded_opaque_tokens() {
+        assert!(valid_connection_id("8d1f10d1-19c1-4c66-9138-294522739d5e"));
+        for id in ["", "a/b", "connection with spaces", &"x".repeat(129)] {
+            assert!(!valid_connection_id(id));
+        }
+    }
 
     #[test]
     fn only_channel_note_messages_cross_the_window_boundary() {

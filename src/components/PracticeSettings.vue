@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Settings } from '../practice/music.ts';
-import type { MidiPort } from '../practice/midi.ts';
+import type { MidiPort } from '../platform/input/midi.ts';
 import UiIcon from './UiIcon.vue';
 const settings = defineModel<Settings>({ required: true });
 defineProps<{

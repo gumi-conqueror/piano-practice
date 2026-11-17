@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:native": "vite --mode desktop",
     "prepare": "husky",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
@@ -21,6 +22,7 @@
     "test:ui": "playwright test",
     "test:desktop": "node scripts/test-desktop.mjs",
     "build": "node scripts/build-frontend.mjs",
+    "build:native": "node scripts/build-frontend.mjs --native",
     "package": "node scripts/tauri.mjs build",
     "preview": "vite preview",
     "tauri": "node scripts/tauri.mjs"

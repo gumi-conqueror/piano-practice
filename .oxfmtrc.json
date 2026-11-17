@@ -13,10 +13,12 @@
   "sortTailwindcss": false,
   "ignorePatterns": [
     ".git/",
+    ".agents/",
     ".husky/_/",
     ".vscode/",
     "node_modules/",
     "dist/",
+    "dist-desktop/",
     "dist-ssr/",
     "release/",
     "release-assets/",

@@ -10,6 +10,7 @@ defineProps<{
     | 'arrow'
     | 'history'
     | 'settings'
+    | 'info'
     | 'check'
     | 'volume';
   size?: number;
@@ -25,6 +26,7 @@ const paths = {
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   history: 'M3 11a9 9 0 1 1 2 7M3 4v7h7M12 7v5l3 2',
   settings: 'M4 7h16M4 17h16M8 4v6M16 14v6',
+  info: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 11v6M12 7v.1',
   check: 'm5 12 4 4L19 6',
   volume: 'm3 9 5 0 5-5v16l-5-5H3zM17 8a6 6 0 0 1 0 8M20 5a10 10 0 0 1 0 14',
 };

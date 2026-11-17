@@ -16,13 +16,13 @@ The build workflow checks the frontend and Rust code and packages the Tauri appl
 
 The additional targets are Windows ARM64, Linux x64/ARM64, and macOS x64/ARM64. Linux produces DEB and AppImage packages; macOS produces and validates the app bundle and uploads a DMG. Windows ZIPs contain the executable and require WebView2 on the destination machine. Each artifact includes a manifest with source identity and package checksums. Artifacts are unsigned. The [release workflow](RELEASING.md) publishes verified release artifacts when a version tag is pushed.
 
-The aggregate check fails if Web or Windows fails or is cancelled. Additional targets may be skipped only when they were not selected. Core tests verify generation, input matching, persistence boundaries and MIDI normalization. Playwright tests exercise the production frontend in Chromium, including a simulated MIDI device; they do not verify physical hardware. Rust tests cover the native MIDI message boundary. The optional Windows-local `npm run test:desktop` checks a built WebView2 window and native IPC using an isolated data directory.
+The aggregate check fails if Web or Windows fails or is cancelled. Additional targets may be skipped only when they were not selected. Core tests verify generation, input matching, persistence boundaries and MIDI normalization. Playwright tests exercise the production frontend in Chromium, including a simulated MIDI device; they do not verify physical hardware. Rust tests cover native MIDI messages, connection identifiers, navigation/resource policy and fixed About links. The optional Windows-local `npm run test:desktop` checks a built WebView2 window and native IPC using an isolated data directory.
 
 ## Dependencies and caches
 
 Node is selected by `.node-version`; Rust and its formatter/Clippy components are pinned by `rust-toolchain.toml`. `npm ci` and Cargo `--locked` use committed lockfiles. The composite action installs Linux build and packaging dependencies, including `libasound2-dev` for MIDI. The Web job installs Playwright Chromium and its system dependencies.
 
-Web and native jobs explicitly run `npm run build -- --release` on every branch. Native jobs build the frontend before Cargo checks, then reuse those assets when packaging by disabling the second frontend build hook. The desktop action sets `PIANO_BUILD_PROFILE` before restoring Cargo caches. Cargo tests, Clippy and the Tauri wrapper use that native profile; the wrapper translates debug into the Tauri CLI's `--debug` flag.
+Web jobs run `npm run build -- --release`; native jobs run `npm run build:native -- --release` on every branch. Native jobs build the frontend before Cargo checks, then reuse those assets when packaging by disabling the second frontend build hook. The desktop action sets `PIANO_BUILD_PROFILE` before restoring Cargo caches. Cargo tests, Clippy and the Tauri wrapper use that native profile; the wrapper translates debug into the Tauri CLI's `--debug` flag.
 
 Rust caches are separated by profile, OS and target. Only main writes Rust caches, allowing dev and PRs to reuse the default branch's caches. Main warms release caches for all desktop targets and a separate Windows x64 debug cache. Other manually selected debug targets can start with cold caches. Compiler, manifest, lockfile and relevant environment changes invalidate compatible cache keys; caches do not replace validation. Artifacts are retained for 14 days.
 
@@ -37,13 +37,15 @@ Use the npm entry points from the repository root. `build`, `package`, and `taur
 | `npm run dev` | Web development server |
 | `npm run tauri -- dev` | Desktop development window with hot reload |
 | `npm run build` | Debug static frontend in `dist/` |
-| `npm run build -- --release` | Release static frontend in `dist/` |
+| `npm run build -- --release` | Release static Web frontend in `dist/` |
+| `npm run build:native` | Debug desktop frontend in `dist-desktop/` with IPC policy |
+| `npm run build:native -- --release` | Release desktop frontend in `dist-desktop/` with IPC policy |
 | `npm run package` | Debug desktop bundles with embedded static frontend |
 | `npm run package -- --release` | Release desktop bundles with embedded static frontend |
 | `npm run tauri -- build --no-bundle -- --locked` | Debug desktop executable without installers |
 | `npm run tauri -- build --release --no-bundle -- --locked` | Release desktop executable without installers |
 
-Both frontend profiles run typechecking and Vite's static production build. Debug skips JS/CSS minification and compressed-size reporting. Release enables them. Both omit source maps; use the development server for source debugging. The profiles share `dist/`, so each build replaces the preceding output. Normal local Tauri builds pass the selected native profile to the frontend hook.
+Both frontend profiles run typechecking and Vite's static production build. Debug skips JS/CSS minification and compressed-size reporting. Release enables them. Both omit source maps; use the development server for source debugging. Within each delivery target, debug and release replace the preceding output. Web uses `dist/`; desktop uses `dist-desktop/` so their different CSP policies cannot overwrite each other. See [Input and offline boundaries](INPUT_AND_OFFLINE.md). Normal local Tauri builds pass the selected native profile to the frontend hook.
 
 Local Rust dev/test builds use `opt-level = 0`, `debug = 0`, incremental compilation, 256 codegen units and no LTO at this optimization level. Debug assertions and overflow checks remain enabled. These settings favor compile/link speed; they omit native source debugging information. Set `CARGO_PROFILE_DEV_DEBUG=2` for native source debugging, or `CARGO_PROFILE_TEST_DEBUG=2` for tests. This changes compiled dependencies and can require a rebuild.
 
@@ -61,6 +63,7 @@ npm run check:quality
 npm run build
 npm exec --no -- playwright install chromium
 npm run test:ui
+npm run build:native
 cargo fmt --manifest-path src-tauri/Cargo.toml --check
 cargo test --manifest-path src-tauri/Cargo.toml --locked --all-features
 cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets --all-features -- -D warnings
@@ -69,7 +72,7 @@ npm run tauri -- build --ci --no-bundle -- --locked
 
 On Windows, run `npm run test:desktop` after the native build. It uses the debug executable in Cargo's configured target directory. Add `-- --release` after building a release executable. The script enables WebView2 debugging only for its isolated test process; shipped builds do not configure a debug port. Screenshots and failure traces are written under ignored `test-results/`.
 
-For release validation, add `-- --release` to the frontend build, `--release` to Cargo tests and Clippy, and `--release` before the final `--` in the Tauri command. To reproduce a CI debug job, build the frontend with `--release`, then run the debug native build with `--config '{"build":{"beforeBuildCommand":""}}'` to reuse those assets. The CI Bash commands are in `.github/actions/build-desktop/action.yml`.
+For release validation, add `-- --release` to the frontend build, `--release` to Cargo tests and Clippy, and `--release` before the final `--` in the Tauri command. To reproduce a CI debug job, run `npm run build:native -- --release`, then run the debug native build with `--config '{"build":{"beforeBuildCommand":""}}'` to reuse those assets. The CI Bash commands are in `.github/actions/build-desktop/action.yml`.
 
 ## Lint, formatting and commit hooks
 

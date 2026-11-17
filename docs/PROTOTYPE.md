@@ -32,11 +32,13 @@ The screen piano supports mouse and touch. Computer keys `A W S E D F T G Y H U 
 
 Wrong notes leave the current target in place. A repeated target note requires a new press. The last note must be released before the question completes; extra simultaneous notes are recorded as errors. Automatic continuation also waits for feedback time to elapse and every held key to be released. Notes played during the demonstration do not answer the question. Input during feedback cannot answer the next question.
 
-Pause, focus loss, backgrounding and device disconnection stop scheduled audio and scoring. Resume explicitly confirms that physical keys have been released and starts a new attempt at the same question. If a note-off message is lost, pause and use this confirmation to recover. Switching to practice history pauses an active session.
+Pause, focus loss, backgrounding and device disconnection stop scheduled audio and scoring. Resume explicitly confirms that physical keys have been released and starts a new attempt at the same question. If a note-off message is lost, pause and use this confirmation to recover. Switching to practice history or About pauses an active session.
 
 Replays, retries, answer reveals and visible note-name hints exclude that question from the first-independent-completion count. Revealing an answer holds the next question until the user continues manually. Wrong notes also exclude it. Skipped questions are counted separately. The first-completion percentage is the independent first completions divided by completed questions; it is not a rhythm score or a calibrated ability grade.
 
 After completion, the timeline aligns the first played note with the target start and shows key-down durations. Green check marks mean correct pitch; orange crosses mean wrong pitch. Horizontal differences are descriptive only. Interrupted notes with no release retain an unknown end time.
+
+Device adapters, command routing, CSP policies and About links are described in [Input and offline boundaries](INPUT_AND_OFFLINE.md). The application is offline; explicit About links open outside it. Framework and build/release networking retain their existing behavior.
 
 ## MIDI and device validation
 
@@ -46,7 +48,9 @@ In Chrome, open the app on localhost or HTTPS, choose **Find MIDI keyboard**, al
 
 MIDI input monitoring is off by default to avoid duplicating an electronic piano's own sound. Enable it if you want the app's synthesized input sound. Demonstrations always use the app audio output.
 
-Physical-device acceptance remains manual:
+The user confirmed normal physical-device operation on 2026-11-17 for the previously selected Chrome / Roland GO-88PX setup. This is user-reported acceptance; OS/browser/driver versions were not recorded. Future automated work may mock the device boundary.
+
+For later device or adapter changes, the manual acceptance checklist is:
 
 1. Connect the GO-88PX and confirm it appears in Chrome and the desktop device selector.
 2. Play C4 and adjacent notes; confirm displayed input names and octaves. Check repeated notes and zero-velocity releases where the device emits them.
@@ -66,19 +70,19 @@ Storage failure leaves the current session running and displays an unsaved warni
 
 | Change | Entry point and state owner |
 | --- | --- |
-| Practice actions, assistance and first-completion counting | `src/App.vue` wires visible controls to `src/composables/usePractice.ts`. `Attempt.assisted` owns assistance for the current attempt; creating a retry/resume marks it assisted, while a new question derives assistance from visible hints. |
+| Practice actions, assistance and first-completion counting | `src/App.vue` dispatches typed `PracticeCommand` values to `src/composables/usePractice.ts`. `Attempt.assisted` owns assistance for the current attempt; creating a retry/resume marks it assisted, while a new question derives assistance from visible hints. |
 | Feedback timing | `src/practice/attempt.ts` evaluates elapsed time from the completed attempt. `usePractice.ts` coordinates this with the current phase, held keys and answer visibility. |
 | Practice settings or history layout | `PracticeSettings.vue` and `PracticeHistory.vue` contain their own scoped styles, including history's narrow-screen layout. Shared tokens, controls and app layout remain in `src/style.css`. |
 | Retention and saved record format | `src/practice/storage.ts` owns record types, storage validation and named retention limits. `usePractice.ts` bounds in-memory attempts with the same limit before saving or exporting. |
-| Audio or MIDI lifecycle | `useSound.ts` owns Web Audio playback and cancellation. `useMidi.ts` owns device selection and listeners; native input stays behind `src-tauri/src/midi.rs`. |
+| Audio or MIDI lifecycle | `useSound.ts` owns Web Audio playback and cancellation. `src/platform/input/useMidi.ts` owns device selection and listeners; native input stays behind `src-tauri/src/midi.rs`. |
 
 The timing scenarios in `tests/browser/practice.spec.mjs` use Playwright's clock to advance the app's real timers. They retain the actual session, score and storage implementation. Other browser and native smoke tests still run against the normal clock.
 
 ## Verification
 
 - `npm test`: deterministic generation, pitch/octave/order matching, repeated and extra notes, hold/release boundaries, MIDI parsing and persistence validation.
-- `npm run test:ui`: real Chromium sessions covering the two modes, pause/resume, storage failure, export, simulated MIDI disconnect and responsive score rendering. The MIDI test replaces only the unavailable hardware API.
+- `npm run test:ui`: real Chromium sessions covering the two modes, pause/resume, storage failure, export, simulated MIDI disconnect and responsive score rendering. Both browser and native adapter tests consume the shared device source in `tests/fixtures/midi-source.mjs`. Only Web MIDI or Tauri IPC delivery is simulated.
 - `npm run test:desktop`: Windows-local WebView2 smoke test for a built executable, exercise completion, local persistence, native input enumeration and rejection of an invalid device ID. Uses temporary WebView data and terminates its own process tree.
-- Rust tests validate the MIDI packet boundary. Formatting, strict TypeScript, ESLint and Clippy remain required.
+- Rust tests validate MIDI packets and connection IDs, local navigation/resource policies and fixed About link IDs. Formatting, strict TypeScript, ESLint and Clippy remain required.
 
 Physical-keyboard testing and other desktop platforms require separate evidence. See [initial design](INITIAL_DESIGN.md) for the broader proposal and [CI](CI.md) for the build commands.
