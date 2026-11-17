@@ -53,7 +53,7 @@ export function usePractice() {
   const live = new Map<string, number>();
   let sessionId = '';
   let startedAt = 0;
-  let sessionSettings = { ...defaultSettings };
+  const sessionSettings = shallowRef<Settings>({ ...defaultSettings });
   let attempts: Attempt[] = [];
   let archived = false;
   let epoch = 0;
@@ -87,14 +87,14 @@ export function usePractice() {
   function snapshot(): SessionRecord {
     return {
       version: 1,
-      settings: { ...sessionSettings },
+      settings: { ...sessionSettings.value },
       attempts: [...attempts, ...(!archived && attempt.value ? [attempt.value] : [])].slice(
         -recentAttemptLimit,
       ),
       summary: {
         id: sessionId,
         date: new Date().toISOString(),
-        mode: sessionSettings.mode,
+        mode: sessionSettings.value.mode,
         completed: completed.value,
         firstTry: firstTry.value,
         skipped: skipped.value,
@@ -131,13 +131,13 @@ export function usePractice() {
     if (!current) return;
     const ticket = ++epoch;
     phase.value = 'demonstrating';
-    message.value = sessionSettings.referenceTone
+    message.value = sessionSettings.value.referenceTone
       ? '先听参考音 C4，再听完整题目。'
       : '听完后，在琴键上复现这段旋律。';
     try {
       const finished = await sound.play(
         current.question,
-        sessionSettings.mode === 'listen' && sessionSettings.referenceTone,
+        sessionSettings.value.mode === 'listen' && sessionSettings.value.referenceTone,
       );
       if (!finished || ticket !== epoch || disposed) return;
       phase.value = live.size ? 'ready' : 'answering';
@@ -155,15 +155,19 @@ export function usePractice() {
     cancel();
     const question =
       newQuestion || !attempt.value
-        ? generateQuestion(sessionSettings, crypto.getRandomValues(new Uint32Array(1))[0] ?? 0)
+        ? generateQuestion(
+            sessionSettings.value,
+            crypto.getRandomValues(new Uint32Array(1))[0] ?? 0,
+          )
         : attempt.value.question;
     // Reusing a question is a retry, including an explicit resume after interruption.
-    const assisted = !newQuestion || (sessionSettings.mode === 'read' && sessionSettings.showNames);
+    const assisted =
+      !newQuestion || (sessionSettings.value.mode === 'read' && sessionSettings.value.showNames);
     attempt.value = createAttempt(question, performance.now(), assisted);
     archived = false;
     revealed.value = false;
     lastInput.value = null;
-    if (sessionSettings.mode === 'listen') void demonstrate();
+    if (sessionSettings.value.mode === 'listen') void demonstrate();
     else {
       phase.value = live.size ? 'ready' : 'answering';
       message.value = live.size ? '请先松开所有琴键。' : '按谱面顺序弹奏。弹错可在当前位置继续。';
@@ -173,7 +177,7 @@ export function usePractice() {
   async function start() {
     if (running.value) return;
     cancel();
-    sessionSettings = { ...settings.value };
+    sessionSettings.value = { ...settings.value };
     sessionId = crypto.randomUUID();
     startedAt = performance.now();
     completed.value = 0;
@@ -277,7 +281,7 @@ export function usePractice() {
       attempt.value = endAttempt(attempt.value, 'interrupted', performance.now());
     archive();
     prepare(false);
-    if (replay && sessionSettings.mode === 'read') {
+    if (replay && sessionSettings.value.mode === 'read') {
       void demonstrate();
     }
   }
@@ -354,10 +358,10 @@ export function usePractice() {
     if (running.value) elapsed.value = Math.floor((performance.now() - startedAt) / 1000);
     if (
       phase.value === 'feedback' &&
-      sessionSettings.autoNext &&
+      sessionSettings.value.autoNext &&
       !revealed.value &&
       attempt.value &&
-      mayAdvance(attempt.value, performance.now(), sessionSettings.feedbackMs) &&
+      mayAdvance(attempt.value, performance.now(), sessionSettings.value.feedbackMs) &&
       live.size === 0
     )
       next();
@@ -419,6 +423,7 @@ export function usePractice() {
   });
   return {
     settings,
+    sessionSettings: readonly(sessionSettings),
     history: readonly(history),
     storageError: readonly(storageError),
     phase: readonly(phase),

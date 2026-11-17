@@ -16,6 +16,7 @@ import { useWindowInput } from './platform/input/useWindowInput.ts';
 
 const {
   settings,
+  sessionSettings,
   history,
   storageError,
   phase,
@@ -360,6 +361,7 @@ function navigate(destination: 'practice' | 'history' | 'about') {
                   (phase === 'feedback' || phase === 'finished' || phase === 'paused')
                 "
                 :attempt="attempt"
+                :settings="sessionSettings"
               />
             </section>
 
@@ -408,7 +410,14 @@ function navigate(destination: 'practice' | 'history' | 'about') {
                 v-if="running || phase === 'finished'"
                 class="session-footer"
               >
-                <span>{{ skipped }} 题跳过 · 时值未评分</span>
+                <span
+                  >{{ skipped }} 题跳过 ·
+                  {{
+                    sessionSettings.checkOnsets || sessionSettings.checkDurations
+                      ? '时值分析不计入完成率'
+                      : '时值未评分'
+                  }}</span
+                >
                 <div>
                   <button
                     class="text-button"

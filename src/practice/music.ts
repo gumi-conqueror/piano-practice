@@ -12,6 +12,9 @@ export interface Settings {
   showNames: boolean;
   monitor: boolean;
   referenceTone: boolean;
+  checkOnsets: boolean;
+  checkDurations: boolean;
+  timingToleranceMs: number;
 }
 
 export const defaultSettings: Settings = {
@@ -24,6 +27,9 @@ export const defaultSettings: Settings = {
   showNames: false,
   monitor: false,
   referenceTone: true,
+  checkOnsets: false,
+  checkDurations: false,
+  timingToleranceMs: 200,
 };
 
 export interface ScoreNote {
@@ -50,6 +56,10 @@ export function parseSettings(value: unknown): Settings | null {
   if (!isRecord(value)) return null;
   const { mode, pattern, range, tempo, autoNext, feedbackMs, showNames, monitor, referenceTone } =
     value;
+  // Saved v1 settings from before timing analysis keep their original free-tempo behavior.
+  const checkOnsets = value.checkOnsets === undefined ? false : value.checkOnsets;
+  const checkDurations = value.checkDurations === undefined ? false : value.checkDurations;
+  const timingToleranceMs = value.timingToleranceMs === undefined ? 200 : value.timingToleranceMs;
   if (
     (mode !== 'read' && mode !== 'listen') ||
     (pattern !== 'single' && pattern !== 'four' && pattern !== 'eight' && pattern !== 'mixed') ||
@@ -65,10 +75,27 @@ export function parseSettings(value: unknown): Settings | null {
     typeof autoNext !== 'boolean' ||
     typeof showNames !== 'boolean' ||
     typeof monitor !== 'boolean' ||
-    typeof referenceTone !== 'boolean'
+    typeof referenceTone !== 'boolean' ||
+    typeof checkOnsets !== 'boolean' ||
+    typeof checkDurations !== 'boolean' ||
+    typeof timingToleranceMs !== 'number' ||
+    ![100, 200, 300].includes(timingToleranceMs)
   )
     return null;
-  return { mode, pattern, range, tempo, autoNext, feedbackMs, showNames, monitor, referenceTone };
+  return {
+    mode,
+    pattern,
+    range,
+    tempo,
+    autoNext,
+    feedbackMs,
+    showNames,
+    monitor,
+    referenceTone,
+    checkOnsets,
+    checkDurations,
+    timingToleranceMs,
+  };
 }
 
 export function noteName(midi: number): string {

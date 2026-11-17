@@ -2,19 +2,35 @@
 import { computed, type DeepReadonly } from 'vue';
 import type { Attempt } from '../practice/attempt.ts';
 import { noteName } from '../practice/music.ts';
-const props = defineProps<{ attempt: DeepReadonly<Attempt> }>();
+import { analyzeTiming, type TimingSettings } from '../practice/timing.ts';
+import TimingReview from './TimingReview.vue';
+const props = defineProps<{ attempt: DeepReadonly<Attempt>; settings: TimingSettings }>();
+const analysis = computed(() =>
+  analyzeTiming({
+    tempo: props.attempt.question.tempo,
+    targets: props.attempt.question.notes,
+    played: props.attempt.notes,
+    settings: props.settings,
+  }),
+);
 const notes = computed(() =>
   props.attempt.notes.filter((note) => note.verdict !== 'ignored').slice(-32),
 );
-const anchor = computed(() => notes.value[0]?.startedAt ?? props.attempt.startedAt);
-const span = computed(() =>
-  Math.max(
-    (4 * 60000) / props.attempt.question.tempo,
-    ...notes.value.map((note) => (note.endedAt ?? note.startedAt + 150) - anchor.value),
-  ),
+const anchor = computed(
+  () => analysis.value.anchorAt ?? notes.value[0]?.startedAt ?? props.attempt.startedAt,
+);
+const offset = computed(() =>
+  Math.min(0, ...notes.value.map((note) => note.startedAt - anchor.value)),
+);
+const span = computed(
+  () =>
+    Math.max(
+      (4 * 60000) / props.attempt.question.tempo,
+      ...notes.value.map((note) => (note.endedAt ?? note.startedAt + 150) - anchor.value),
+    ) - offset.value,
 );
 const style = (start: number, duration: number) => ({
-  left: `${(Math.max(0, start) / span.value) * 100}%`,
+  left: `${((start - offset.value) / span.value) * 100}%`,
   width: `${Math.max(1.8, (duration / span.value) * 100)}%`,
 });
 </script>
@@ -25,7 +41,7 @@ const style = (start: number, duration: number) => ({
   >
     <div class="section-heading">
       <h3>演奏回看</h3>
-      <span>首音对齐 · 时值未评分</span>
+      <span>首个正确音对齐</span>
     </div>
     <div class="timeline-row">
       <span>题目</span>
@@ -37,7 +53,7 @@ const style = (start: number, duration: number) => ({
           :style="
             style(
               (note.startBeat * 60000) / attempt.question.tempo,
-              ((note.beats * 60000) / attempt.question.tempo) * 0.9,
+              (note.beats * 60000) / attempt.question.tempo,
             )
           "
         >
@@ -66,8 +82,14 @@ const style = (start: number, duration: number) => ({
       </div>
     </div>
     <p class="timeline-caption">
-      绿色 ✓ 音高正确 / 橙色 × 错音 · 条形长度表示按键时长，不代表节奏评分。
+      绿色 ✓ 音高正确 / 橙色 × 错音 · 条形长度表示按键时长。
+      <template v-if="!settings.checkOnsets && !settings.checkDurations">时值未检查。</template>
     </p>
+    <TimingReview
+      v-if="settings.checkOnsets || settings.checkDurations"
+      :notes="analysis.notes"
+      :settings="settings"
+    />
   </section>
 </template>
 <style scoped>

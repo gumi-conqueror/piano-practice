@@ -7,7 +7,7 @@ The first prototype implements two continuous practice flows:
 - **Read and play:** read the score and play each note in order.
 - **Listen and repeat:** hear a demonstration, then reproduce it with the score hidden. An optional C4 reference tone precedes the melody. Replaying, retrying or revealing the answer marks the question as assisted.
 
-Questions contain one 4/4 bar: one whole note, four quarter notes, eight eighth notes, or a mixed pattern of three to six notes. Mixed patterns combine half, quarter and eighth notes in five complete-bar templates. Pitch choices are C-major white keys within C4–G4 or C4–C5. Generation is deterministic for a seed, configuration and generator version. Existing uniform patterns retain generator version 1 and their original seed output. Mixed patterns use version 2; records include the actual question snapshot. The prototype evaluates exact pitch, octave and order. Timing is recorded for review but is not scored. Polyphony, hand attribution, rhythm scoring and adaptive difficulty remain future work.
+Questions contain one 4/4 bar: one whole note, four quarter notes, eight eighth notes, or a mixed pattern of three to six notes. Mixed patterns combine half, quarter and eighth notes in five complete-bar templates. Pitch choices are C-major white keys within C4–G4 or C4–C5. Generation is deterministic for a seed, configuration and generator version. Existing uniform patterns retain generator version 1 and their original seed output. Mixed patterns use version 2; records include the actual question snapshot. The prototype evaluates exact pitch, octave and order. Optional timing analysis reports onset and key-duration deviations after playing. Completion and first-try counts still use pitch and order. Polyphony, hand attribution, rhythm scoring and adaptive difficulty remain future work.
 
 The app schedules a synthesized demonstration through Web Audio. It does not use piano samples or send MIDI output. Score fonts are bundled with VexFlow, so the loaded app does not fetch fonts or sound assets from a third-party service. The desktop package embeds its assets; the Web app needs its host to load or reload and has no service worker. Web hosting still follows the release configuration; Cloudflare Pages is disabled.
 
@@ -36,9 +36,19 @@ Pause, focus loss, backgrounding and device disconnection stop scheduled audio a
 
 Replays, retries, answer reveals and visible note-name hints exclude that question from the first-independent-completion count. Revealing an answer holds the next question until the user continues manually. Wrong notes also exclude it. Skipped questions are counted separately. The first-completion percentage is the independent first completions divided by completed questions; it is not a rhythm score or a calibrated ability grade.
 
-After completion, the timeline aligns the first played note with the target start and shows key-down durations. Green check marks mean correct pitch; orange crosses mean wrong pitch. Horizontal differences are descriptive only. Interrupted notes with no release retain an unknown end time.
+After completion, the timeline aligns the first correctly matched note with the target start and shows key-down durations. Green check marks mean correct pitch; orange crosses mean wrong pitch. Horizontal differences are descriptive only. Interrupted notes with no release retain an unknown end time.
 
 Device adapters, command routing, CSP policies and About links are described in [Input and offline boundaries](INPUT_AND_OFFLINE.md). The application is offline; explicit About links open outside it. Framework and build/release networking retain their existing behavior.
+
+## Optional timing analysis
+
+Enable **Analyze onset** and/or **Analyze key duration** before starting. Both switches default to off. Choose an inclusive tolerance of ±100, ±200 or ±300 ms. The selected tempo defines the target timing. These are configurable analysis thresholds, not calibrated device-latency or teaching standards.
+
+The first correctly matched note anchors the timeline. Its onset is not assessed. Later matched notes report early/late deviation. Duration compares note-off minus note-on against the full notated duration. Synthesized articulation and pedal sustain are separate from physical key duration. Wrong and ignored notes do not supply the anchor or timing matches. Missing targets and missing releases remain unassessed.
+
+The feedback panel shows separate within-tolerance counts and expandable per-note differences. Disabled dimensions say **Not checked**. Turning on analysis does not freeze pitch matching, change completion counts, or require a rhythm retry. Disable automatic continuation to inspect the result at your own pace. Fixed-window rhythm grading remains future work.
+
+Each session owns a snapshot of its settings. Changing settings after finishing affects the next session, not the previous review. Export contains that snapshot and the original note timestamps, so the analysis can be reproduced. Earlier saved settings migrate with timing analysis disabled.
 
 ## MIDI and device validation
 
@@ -71,6 +81,7 @@ Storage failure leaves the current session running and displays an unsaved warni
 | Change | Entry point and state owner |
 | --- | --- |
 | Practice actions, assistance and first-completion counting | `src/App.vue` dispatches typed `PracticeCommand` values to `src/composables/usePractice.ts`. `Attempt.assisted` owns assistance for the current attempt; creating a retry/resume marks it assisted, while a new question derives assistance from visible hints. |
+| Post-attempt timing analysis | `src/practice/timing.ts` computes per-note measurements. `PerformanceTimeline.vue` uses its anchor and `TimingReview.vue` displays the result. The session settings snapshot owns the original criteria. |
 | Feedback timing | `src/practice/attempt.ts` evaluates elapsed time from the completed attempt. `usePractice.ts` coordinates this with the current phase, held keys and answer visibility. |
 | Practice settings or history layout | `PracticeSettings.vue` and `PracticeHistory.vue` contain their own scoped styles, including history's narrow-screen layout. Shared tokens, controls and app layout remain in `src/style.css`. |
 | Retention and saved record format | `src/practice/storage.ts` owns record types, storage validation and named retention limits. `usePractice.ts` bounds in-memory attempts with the same limit before saving or exporting. |

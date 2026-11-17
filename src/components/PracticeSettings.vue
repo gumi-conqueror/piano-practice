@@ -127,6 +127,41 @@ function selectPort(event: Event) {
       >
         结束本次练习后可调整设置。
       </p>
+      <div class="settings-divider" />
+      <h3>答后时值分析</h3>
+      <label class="toggle-row"
+        ><span>分析起音<small>相对首个正确音检查早晚</small></span
+        ><input
+          v-model="settings.checkOnsets"
+          type="checkbox"
+          role="switch"
+      /></label>
+      <label class="toggle-row"
+        ><span>分析按键时长<small>比较谱面时值与实际松键</small></span
+        ><input
+          v-model="settings.checkDurations"
+          type="checkbox"
+          role="switch"
+      /></label>
+      <template v-if="settings.checkOnsets || settings.checkDurations">
+        <label
+          class="field-label"
+          for="timing-tolerance"
+          >时值分析容差</label
+        >
+        <select
+          id="timing-tolerance"
+          v-model.number="settings.timingToleranceMs"
+          class="settings-select"
+        >
+          <option :value="100">±100 ms</option>
+          <option :value="200">±200 ms</option>
+          <option :value="300">±300 ms</option>
+        </select>
+        <p class="field-help">
+          按示范速度分析，不影响音高完成判定。关闭自动下一题可停留查看；踏板余音不计入按键时长。
+        </p>
+      </template>
     </fieldset>
     <div class="settings-divider" />
     <div class="section-heading">
