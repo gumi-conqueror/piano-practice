@@ -7,7 +7,9 @@ The first prototype implements two continuous practice flows:
 - **Read and play:** read the score and play each note in order.
 - **Listen and repeat:** hear a demonstration, then reproduce it with the score hidden. An optional C4 reference tone precedes the melody. Replaying, retrying or revealing the answer marks the question as assisted.
 
-Questions contain one 4/4 bar: one whole note, four quarter notes, eight eighth notes, or a mixed pattern of three to six notes. Mixed patterns combine half, quarter and eighth notes in five complete-bar templates. Pitch choices are C-major white keys within C4–G4 or C4–C5. Generation is deterministic for a seed, configuration and generator version. Existing uniform patterns retain generator version 1 and their original seed output. Mixed patterns use version 2; records include the actual question snapshot. The prototype evaluates exact pitch, octave and order. Optional timing analysis reports onset and key-duration deviations after playing. Completion and first-try counts still use pitch and order. Polyphony, hand attribution, rhythm scoring and adaptive difficulty remain future work.
+Questions contain one 4/4 bar: one whole note, four quarter notes, eight eighth notes, or a mixed pattern of three to six notes. Mixed patterns combine half, quarter and eighth notes in five complete-bar templates. Pitch choices are C-major white keys within C4–G4 or C4–C5. The adjacent-note limit can be a step, third or fifth, measured in C-major scale degrees. All choices allow repeated notes and keep every note inside the selected range. The default is a third.
+
+Generation is deterministic for a seed, configuration and generator version. With the default interval limit, uniform patterns retain generator version 1 and their original seed output; mixed patterns use version 2. Non-default interval limits use version 3 and distinct question IDs. Records include the actual question snapshot. Older settings migrate with the original third limit. The prototype evaluates exact pitch, octave and order. Optional timing analysis reports onset and key-duration deviations after playing. Completion and first-try counts still use pitch and order. Polyphony, hand attribution, rhythm scoring and adaptive difficulty remain future work.
 
 The app schedules a synthesized demonstration through Web Audio. It does not use piano samples or send MIDI output. Score fonts are bundled with VexFlow, so the loaded app does not fetch fonts or sound assets from a third-party service. The desktop package embeds its assets; the Web app needs its host to load or reload and has no service worker. Web hosting still follows the release configuration; Cloudflare Pages is disabled.
 
@@ -26,7 +28,7 @@ npm run tauri -- dev
 
 ## Controls and behavior
 
-Choose a mode, question length and pitch range before starting. Tempo controls demonstration playback, not a response deadline. Settings stay fixed during a session; end it before changing them.
+Choose a mode, question pattern, pitch range and adjacent-note limit before starting. Tempo controls demonstration playback, not a response deadline. Settings stay fixed during a session; end it before changing them.
 
 The screen piano supports mouse and touch. Computer keys `A W S E D F T G Y H U J K` cover C4 through C5. They are inactive while typing in an input or select. Focused piano buttons also respond to Space and Enter. MIDI input is optional and uses one selected port at a time.
 
@@ -81,6 +83,7 @@ Storage failure leaves the current session running and displays an unsaved warni
 | Change | Entry point and state owner |
 | --- | --- |
 | Practice actions, assistance and first-completion counting | `src/App.vue` dispatches typed `PracticeCommand` values to `src/composables/usePractice.ts`. `Attempt.assisted` owns assistance for the current attempt; creating a retry/resume marks it assisted, while a new question derives assistance from visible hints. |
+| Question rhythms and pitch constraints | `src/practice/music.ts` owns deterministic generation, versioned question IDs and migration of saved settings. `PracticeSettings.vue` exposes the supported choices. |
 | Post-attempt timing analysis | `src/practice/timing.ts` computes per-note measurements. `PerformanceTimeline.vue` uses its anchor and `TimingReview.vue` displays the result. The session settings snapshot owns the original criteria. |
 | Feedback timing | `src/practice/attempt.ts` evaluates elapsed time from the completed attempt. `usePractice.ts` coordinates this with the current phase, held keys and answer visibility. |
 | Practice settings or history layout | `PracticeSettings.vue` and `PracticeHistory.vue` contain their own scoped styles, including history's narrow-screen layout. Shared tokens, controls and app layout remain in `src/style.css`. |

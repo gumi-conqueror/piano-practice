@@ -134,23 +134,42 @@ if (process.platform !== 'win32') {
     await page.getByRole('button', { name: '关于', exact: true }).click();
     await expect(page.getByRole('link', { name: /Piano Practice · 源码/ })).toBeVisible();
     await page.getByRole('button', { name: '练习室', exact: true }).click();
-    await page.getByLabel('题目长度').selectOption('single');
+    await page.getByLabel('题目长度').selectOption('mixed');
+    await page.getByLabel('音域', { exact: true }).selectOption('octave');
+    await page.getByLabel('相邻音跨度').selectOption('step');
     await page.getByRole('switch', { name: /自动下一题/ }).uncheck();
+    await page.getByRole('switch', { name: /分析起音/ }).check();
+    await page.getByRole('switch', { name: /分析按键时长/ }).check();
     await page.getByRole('button', { name: '开始练习' }).click();
     const label = await page.getByRole('img', { name: /^乐谱：/ }).getAttribute('aria-label');
     assert.ok(label);
-    const key = { C4: 'a', D4: 's', E4: 'd', F4: 'f', G4: 'g' }[label.replace('乐谱：', '')];
-    assert.ok(key, `Unexpected question: ${label}`);
-    await page.keyboard.press(key);
+    const names = label.replace('乐谱：', '').split('、');
+    assert.ok(names.length >= 3 && names.length <= 6);
+    for (const name of names) {
+      const key = { C4: 'a', D4: 's', E4: 'd', F4: 'f', G4: 'g', A4: 'h', B4: 'j', C5: 'k' }[name];
+      assert.ok(key, `Unexpected question: ${label}`);
+      await page.keyboard.press(key);
+    }
     await expect(page.getByText('本题完成', { exact: true })).toBeVisible();
+    const review = page.getByRole('region', { name: '时值分析', exact: true });
+    await expect(review).toContainText(/起音：范围内 \d+ \/ \d+/);
+    await expect(review).toContainText(/按键时长：范围内 \d+ \/ \d+/);
     await page.getByRole('button', { name: '结束本次练习' }).click();
     await expect(page.getByText('已保存到本机', { exact: true })).toBeVisible();
+    const saved = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('piano-practice.session.v1')),
+    );
+    assert.equal(saved.settings.maxInterval, 'step');
+    assert.equal(saved.settings.checkOnsets, true);
+    assert.equal(saved.settings.checkDurations, true);
+    assert.equal(saved.attempts[0].question.generatorVersion, 3);
+    assert.equal(saved.summary.completed, 1);
     mkdirSync('test-results', { recursive: true });
     await page.evaluate(() => globalThis.scrollTo(0, 0));
     await page.screenshot({ path: 'test-results/desktop-native.png', fullPage: true });
     assert.deepEqual(errors, []);
     console.log(
-      `PASS: native window, exercise, persistence, offline/navigation boundaries, About validation and MIDI IPC (${ports.length} available inputs); physical keyboard not exercised`,
+      `PASS: native window, mixed rhythm, interval setting, timing analysis, persistence, offline/navigation boundaries, About validation and MIDI IPC (${ports.length} available inputs); physical keyboard not exercised`,
     );
   } finally {
     await browser?.close();

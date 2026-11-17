@@ -1,6 +1,39 @@
 import { expect, test } from '@playwright/test';
 import { installMidiSource } from '../fixtures/midi-source.mjs';
 
+for (const maxInterval of ['step', 'fifth']) {
+  test(`${maxInterval}: interval choice reaches generation and survives reload`, async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByLabel('相邻音跨度').selectOption(maxInterval);
+    await page.getByLabel('音域', { exact: true }).selectOption('octave');
+    await page.getByRole('switch', { name: /自动下一题/ }).uncheck();
+    await page.getByRole('button', { name: '开始练习' }).click();
+    await expect(page.getByLabel('相邻音跨度')).toBeDisabled();
+    const label = await page.getByRole('img', { name: /^乐谱：/ }).getAttribute('aria-label');
+    for (const name of label.replace('乐谱：', '').split('、'))
+      await page.getByRole('button', { name: `琴键 ${name}`, exact: true }).click();
+    await expect(page.getByText('本题完成', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: '结束本次练习' }).click();
+    const saved = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('piano-practice.session.v1')),
+    );
+    expect(saved.settings.maxInterval).toBe(maxInterval);
+    const question = saved.attempts[0].question;
+    expect(question.generatorVersion).toBe(3);
+    const scale = [60, 62, 64, 65, 67, 69, 71, 72];
+    for (let index = 1; index < question.notes.length; index += 1)
+      expect(
+        Math.abs(
+          scale.indexOf(question.notes[index].midi) - scale.indexOf(question.notes[index - 1].midi),
+        ),
+      ).toBeLessThanOrEqual(maxInterval === 'step' ? 1 : 4);
+    await page.reload();
+    await expect(page.getByLabel('相邻音跨度')).toHaveValue(maxInterval);
+  });
+}
+
 test('mixed rhythm renders, completes and persists its actual note durations', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));

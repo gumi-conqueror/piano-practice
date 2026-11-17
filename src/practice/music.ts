@@ -1,11 +1,13 @@
 export type PracticeMode = 'read' | 'listen';
 export type Pattern = 'single' | 'four' | 'eight' | 'mixed';
 export type NoteRange = 'five' | 'octave';
+export type MaxInterval = 'step' | 'third' | 'fifth';
 
 export interface Settings {
   mode: PracticeMode;
   pattern: Pattern;
   range: NoteRange;
+  maxInterval: MaxInterval;
   tempo: number;
   autoNext: boolean;
   feedbackMs: number;
@@ -21,6 +23,7 @@ export const defaultSettings: Settings = {
   mode: 'read',
   pattern: 'four',
   range: 'five',
+  maxInterval: 'third',
   tempo: 80,
   autoNext: true,
   feedbackMs: 1000,
@@ -43,7 +46,7 @@ export interface ScoreNote {
 export interface Question {
   id: string;
   seed: number;
-  generatorVersion: 1 | 2;
+  generatorVersion: 1 | 2 | 3;
   tempo: number;
   notes: ScoreNote[];
 }
@@ -56,6 +59,8 @@ export function parseSettings(value: unknown): Settings | null {
   if (!isRecord(value)) return null;
   const { mode, pattern, range, tempo, autoNext, feedbackMs, showNames, monitor, referenceTone } =
     value;
+  // Earlier generators always limited adjacent pitches to a diatonic third.
+  const maxInterval = value.maxInterval === undefined ? 'third' : value.maxInterval;
   // Saved v1 settings from before timing analysis keep their original free-tempo behavior.
   const checkOnsets = value.checkOnsets === undefined ? false : value.checkOnsets;
   const checkDurations = value.checkDurations === undefined ? false : value.checkDurations;
@@ -64,6 +69,7 @@ export function parseSettings(value: unknown): Settings | null {
     (mode !== 'read' && mode !== 'listen') ||
     (pattern !== 'single' && pattern !== 'four' && pattern !== 'eight' && pattern !== 'mixed') ||
     (range !== 'five' && range !== 'octave') ||
+    (maxInterval !== 'step' && maxInterval !== 'third' && maxInterval !== 'fifth') ||
     typeof tempo !== 'number' ||
     !Number.isInteger(tempo) ||
     tempo < 40 ||
@@ -86,6 +92,7 @@ export function parseSettings(value: unknown): Settings | null {
     mode,
     pattern,
     range,
+    maxInterval,
     tempo,
     autoNext,
     feedbackMs,
@@ -108,6 +115,7 @@ export function generateQuestion(settings: Settings, seed: number): Question {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('Invalid seed');
   const pitches =
     settings.range === 'five' ? [60, 62, 64, 65, 67] : [60, 62, 64, 65, 67, 69, 71, 72];
+  const maxSteps = { step: 1, third: 2, fifth: 4 }[settings.maxInterval];
   const count = settings.pattern === 'single' ? 1 : settings.pattern === 'four' ? 4 : 8;
   const mixedRhythms = [
     [2, 1, 1],
@@ -130,7 +138,13 @@ export function generateQuestion(settings: Settings, seed: number): Question {
   let startBeat = 0;
   for (const [index, durationBeats] of beats.entries()) {
     if (index > 0)
-      position = Math.max(0, Math.min(pitches.length - 1, position + Math.floor(random() * 5) - 2));
+      position = Math.max(
+        0,
+        Math.min(
+          pitches.length - 1,
+          position + Math.floor(random() * (2 * maxSteps + 1)) - maxSteps,
+        ),
+      );
     const midi = pitches[position];
     if (midi === undefined) throw new Error('Pitch range is empty');
     const name = noteName(midi);
@@ -144,9 +158,11 @@ export function generateQuestion(settings: Settings, seed: number): Question {
     });
     startBeat += durationBeats;
   }
-  const generatorVersion = settings.pattern === 'mixed' ? 2 : 1;
+  const generatorVersion =
+    settings.maxInterval !== 'third' ? 3 : settings.pattern === 'mixed' ? 2 : 1;
+  const intervalId = generatorVersion === 3 ? `-${settings.maxInterval}` : '';
   return {
-    id: `v${generatorVersion}-${seed}-${settings.pattern}-${settings.range}`,
+    id: `v${generatorVersion}-${seed}-${settings.pattern}-${settings.range}${intervalId}`,
     seed,
     generatorVersion,
     tempo: settings.tempo,

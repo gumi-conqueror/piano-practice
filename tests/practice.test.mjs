@@ -95,9 +95,54 @@ test('settings and seed validation reject corrupt persistence and impossible cho
     { ...defaultSettings, range: 'all' },
     { ...defaultSettings, feedbackMs: -1 },
     { ...defaultSettings, autoNext: 'true' },
+    { ...defaultSettings, maxInterval: 'octave' },
+    { ...defaultSettings, maxInterval: null },
   ])
     assert.equal(parseSettings(value), null);
   assert.throws(() => generateQuestion(defaultSettings, -1), /seed/);
+});
+
+test('interval choices bound every adjacent pair and retain legacy settings', () => {
+  const legacy = { ...defaultSettings };
+  delete legacy.maxInterval;
+  assert.deepEqual(parseSettings(legacy), defaultSettings);
+  const scale = [60, 62, 64, 65, 67, 69, 71, 72];
+  for (const [maxInterval, limit] of [
+    ['step', 1],
+    ['third', 2],
+    ['fifth', 4],
+  ]) {
+    let largest = 0;
+    for (const range of ['five', 'octave']) {
+      for (const pattern of ['single', 'four', 'eight', 'mixed']) {
+        const settings = { ...defaultSettings, range, pattern, maxInterval };
+        for (let seed = 0; seed < 100; seed += 1) {
+          const question = generateQuestion(settings, seed * 1234567);
+          assert.deepEqual(question, generateQuestion(settings, seed * 1234567));
+          assert.equal(
+            question.generatorVersion,
+            maxInterval === 'third' ? (pattern === 'mixed' ? 2 : 1) : 3,
+          );
+          if (maxInterval !== 'third') assert.ok(question.id.endsWith(`-${maxInterval}`));
+          for (const [index, note] of question.notes.entries()) {
+            assert.ok(scale.includes(note.midi));
+            assert.ok(note.midi <= (range === 'five' ? 67 : 72));
+            if (index === 0) continue;
+            const distance = Math.abs(
+              scale.indexOf(note.midi) - scale.indexOf(question.notes[index - 1].midi),
+            );
+            assert.ok(distance <= limit);
+            largest = Math.max(largest, distance);
+          }
+        }
+      }
+    }
+    assert.equal(largest, limit, 'Each setting must permit its full interval range');
+  }
+  assert.notEqual(
+    generateQuestion({ ...defaultSettings, maxInterval: 'step' }, 88).id,
+    generateQuestion({ ...defaultSettings, maxInterval: 'fifth' }, 88).id,
+  );
 });
 
 test('wrong octave and wrong notes retain the target; duplicate presses cannot consume repeated notes', () => {

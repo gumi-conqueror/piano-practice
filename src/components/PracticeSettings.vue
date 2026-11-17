@@ -63,6 +63,21 @@ function selectPort(event: Event) {
         <option value="five">五指位置 · C4–G4</option>
         <option value="octave">一个八度 · C4–C5</option>
       </select>
+      <label
+        class="field-label"
+        for="max-interval"
+        >相邻音跨度</label
+      >
+      <select
+        id="max-interval"
+        v-model="settings.maxInterval"
+        class="settings-select"
+      >
+        <option value="step">级进或重复</option>
+        <option value="third">三度以内</option>
+        <option value="fifth">五度以内</option>
+      </select>
+      <p class="field-help">按 C 大调音级计算，均允许重复音。</p>
       <div class="field-label inline-label">
         <label for="tempo">示范速度</label><span>{{ settings.tempo }} <small>BPM</small></span>
       </div>
