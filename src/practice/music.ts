@@ -1,5 +1,5 @@
 export type PracticeMode = 'read' | 'listen';
-export type Pattern = 'single' | 'four' | 'eight';
+export type Pattern = 'single' | 'four' | 'eight' | 'mixed';
 export type NoteRange = 'five' | 'octave';
 
 export interface Settings {
@@ -31,13 +31,13 @@ export interface ScoreNote {
   key: string;
   startBeat: number;
   beats: number;
-  duration: 'w' | 'q' | '8';
+  duration: 'w' | 'h' | 'q' | '8';
 }
 
 export interface Question {
   id: string;
   seed: number;
-  generatorVersion: 1;
+  generatorVersion: 1 | 2;
   tempo: number;
   notes: ScoreNote[];
 }
@@ -52,7 +52,7 @@ export function parseSettings(value: unknown): Settings | null {
     value;
   if (
     (mode !== 'read' && mode !== 'listen') ||
-    (pattern !== 'single' && pattern !== 'four' && pattern !== 'eight') ||
+    (pattern !== 'single' && pattern !== 'four' && pattern !== 'eight' && pattern !== 'mixed') ||
     (range !== 'five' && range !== 'octave') ||
     typeof tempo !== 'number' ||
     !Number.isInteger(tempo) ||
@@ -78,12 +78,21 @@ export function noteName(midi: number): string {
 
 // The prototype uses one complete 4/4 bar and the C-major white keys.
 export function generateQuestion(settings: Settings, seed: number): Question {
-  if (!parseSettings(settings)) throw new Error('Invalid practice settings');
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('Invalid seed');
   const pitches =
     settings.range === 'five' ? [60, 62, 64, 65, 67] : [60, 62, 64, 65, 67, 69, 71, 72];
   const count = settings.pattern === 'single' ? 1 : settings.pattern === 'four' ? 4 : 8;
-  const duration = count === 1 ? 'w' : count === 4 ? 'q' : '8';
+  const mixedRhythms = [
+    [2, 1, 1],
+    [1, 1, 0.5, 0.5, 1],
+    [0.5, 0.5, 1, 2],
+    [1, 0.5, 0.5, 1, 1],
+    [0.5, 0.5, 0.5, 0.5, 1, 1],
+  ] satisfies [number[], ...number[][]];
+  const beats =
+    settings.pattern === 'mixed'
+      ? (mixedRhythms[seed % mixedRhythms.length] ?? mixedRhythms[0])
+      : Array.from({ length: count }, () => 4 / count);
   let state = seed;
   const random = () => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
@@ -91,7 +100,8 @@ export function generateQuestion(settings: Settings, seed: number): Question {
   };
   let position = Math.floor(random() * pitches.length);
   const notes: ScoreNote[] = [];
-  for (let index = 0; index < count; index += 1) {
+  let startBeat = 0;
+  for (const [index, durationBeats] of beats.entries()) {
     if (index > 0)
       position = Math.max(0, Math.min(pitches.length - 1, position + Math.floor(random() * 5) - 2));
     const midi = pitches[position];
@@ -100,15 +110,18 @@ export function generateQuestion(settings: Settings, seed: number): Question {
     notes.push({
       midi,
       key: `${name.slice(0, -1).toLowerCase()}/${name.slice(-1)}`,
-      startBeat: (index * 4) / count,
-      beats: 4 / count,
-      duration,
+      startBeat,
+      beats: durationBeats,
+      duration:
+        durationBeats === 4 ? 'w' : durationBeats === 2 ? 'h' : durationBeats === 1 ? 'q' : '8',
     });
+    startBeat += durationBeats;
   }
+  const generatorVersion = settings.pattern === 'mixed' ? 2 : 1;
   return {
-    id: `v1-${seed}-${settings.pattern}-${settings.range}`,
+    id: `v${generatorVersion}-${seed}-${settings.pattern}-${settings.range}`,
     seed,
-    generatorVersion: 1,
+    generatorVersion,
     tempo: settings.tempo,
     notes,
   };

@@ -34,7 +34,7 @@ const input = (midi, kind, at, source = 'keyboard') => ({
 });
 
 test('seeded questions reproduce and obey pitch and bar constraints', () => {
-  for (const pattern of ['single', 'four', 'eight']) {
+  for (const pattern of ['single', 'four', 'eight', 'mixed']) {
     for (const range of ['five', 'octave']) {
       const settings = { ...defaultSettings, pattern, range };
       for (let seed = 0; seed < 200; seed += 1) {
@@ -53,6 +53,37 @@ test('seeded questions reproduce and obey pitch and bar constraints', () => {
       }
     }
   }
+});
+
+test('mixed templates vary durations while existing v1 seeds remain unchanged', () => {
+  for (const [pattern, pitches] of [
+    ['single', [62]],
+    ['four', [62, 60, 60, 64]],
+    ['eight', [62, 60, 60, 64, 60, 60, 60, 60]],
+  ]) {
+    const result = generateQuestion({ ...defaultSettings, pattern }, 88);
+    assert.equal(result.generatorVersion, 1);
+    assert.deepEqual(
+      result.notes.map((note) => note.midi),
+      pitches,
+    );
+  }
+  const rhythms = new Set();
+  for (let seed = 0; seed < 100; seed += 1) {
+    const result = generateQuestion({ ...defaultSettings, pattern: 'mixed' }, seed);
+    assert.equal(result.generatorVersion, 2);
+    assert.ok(result.notes.length >= 3 && result.notes.length <= 6);
+    assert.ok(new Set(result.notes.map((note) => note.beats)).size > 1);
+    let end = 0;
+    for (const note of result.notes) {
+      assert.equal(note.startBeat, end);
+      assert.equal({ h: 2, q: 1, 8: 0.5 }[note.duration], note.beats);
+      end += note.beats;
+    }
+    assert.equal(end, 4);
+    rhythms.add(result.notes.map((note) => note.beats).join(','));
+  }
+  assert.equal(rhythms.size, 5);
 });
 
 test('settings and seed validation reject corrupt persistence and impossible choices', () => {

@@ -48,6 +48,7 @@ function selectPort(event: Event) {
         <option value="single">单音 · 全音符</option>
         <option value="four">4 个音 · 四分音符</option>
         <option value="eight">8 个音 · 八分音符</option>
+        <option value="mixed">混合节奏 · 3–6 个音</option>
       </select>
       <label
         class="field-label"
