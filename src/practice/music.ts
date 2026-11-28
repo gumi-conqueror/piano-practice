@@ -1,171 +1,148 @@
-export type PracticeMode = 'read' | 'listen';
-export type Pattern = 'single' | 'four' | 'eight' | 'mixed';
-export type NoteRange = 'five' | 'octave';
-export type MaxInterval = 'step' | 'third' | 'fifth';
+// Practice settings and question generation. Pure data: no DOM or Vue, so Node tests import it.
+
+export type Mode = 'read' | 'listen';
+export type Rhythm = 'whole' | 'quarter' | 'eighth' | 'mixed';
+export type Range = 'five' | 'octave';
+export type Interval = 'step' | 'third' | 'fifth';
+export type Timing = 'off' | 'loose' | 'strict';
 
 export interface Settings {
-  mode: PracticeMode;
-  pattern: Pattern;
-  range: NoteRange;
-  maxInterval: MaxInterval;
+  mode: Mode;
+  rhythm: Rhythm;
+  range: Range;
+  interval: Interval;
+  /** Demonstration tempo and the reference for timing checks, in quarter notes per minute. */
   tempo: number;
+  timing: Timing;
   autoNext: boolean;
-  feedbackMs: number;
   showNames: boolean;
-  monitor: boolean;
   referenceTone: boolean;
-  checkOnsets: boolean;
-  checkDurations: boolean;
-  timingToleranceMs: number;
+  /** Sound MIDI input through the app. Off by default because digital pianos have their own. */
+  monitor: boolean;
 }
 
 export const defaultSettings: Settings = {
   mode: 'read',
-  pattern: 'four',
+  rhythm: 'quarter',
   range: 'five',
-  maxInterval: 'third',
+  interval: 'third',
   tempo: 80,
+  timing: 'off',
   autoNext: true,
-  feedbackMs: 1000,
   showNames: false,
-  monitor: false,
   referenceTone: true,
-  checkOnsets: false,
-  checkDurations: false,
-  timingToleranceMs: 200,
+  monitor: false,
 };
 
-export interface ScoreNote {
-  midi: number;
-  key: string;
-  startBeat: number;
-  beats: number;
-  duration: 'w' | 'h' | 'q' | '8';
-}
-
-export interface Question {
-  id: string;
-  seed: number;
-  generatorVersion: 1 | 2 | 3;
-  tempo: number;
-  notes: ScoreNote[];
-}
+/** Allowed onset and key-duration deviation for each timing level. */
+export const timingToleranceMs: Record<Exclude<Timing, 'off'>, number> = {
+  loose: 200,
+  strict: 100,
+};
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-export function parseSettings(value: unknown): Settings | null {
-  if (!isRecord(value)) return null;
-  const { mode, pattern, range, tempo, autoNext, feedbackMs, showNames, monitor, referenceTone } =
-    value;
-  // Earlier generators always limited adjacent pitches to a diatonic third.
-  const maxInterval = value.maxInterval === undefined ? 'third' : value.maxInterval;
-  // Saved v1 settings from before timing analysis keep their original free-tempo behavior.
-  const checkOnsets = value.checkOnsets === undefined ? false : value.checkOnsets;
-  const checkDurations = value.checkDurations === undefined ? false : value.checkDurations;
-  const timingToleranceMs = value.timingToleranceMs === undefined ? 200 : value.timingToleranceMs;
-  if (
-    (mode !== 'read' && mode !== 'listen') ||
-    (pattern !== 'single' && pattern !== 'four' && pattern !== 'eight' && pattern !== 'mixed') ||
-    (range !== 'five' && range !== 'octave') ||
-    (maxInterval !== 'step' && maxInterval !== 'third' && maxInterval !== 'fifth') ||
-    typeof tempo !== 'number' ||
-    !Number.isInteger(tempo) ||
-    tempo < 40 ||
-    tempo > 160 ||
-    typeof feedbackMs !== 'number' ||
-    !Number.isInteger(feedbackMs) ||
-    feedbackMs < 500 ||
-    feedbackMs > 3000 ||
-    typeof autoNext !== 'boolean' ||
-    typeof showNames !== 'boolean' ||
-    typeof monitor !== 'boolean' ||
-    typeof referenceTone !== 'boolean' ||
-    typeof checkOnsets !== 'boolean' ||
-    typeof checkDurations !== 'boolean' ||
-    typeof timingToleranceMs !== 'number' ||
-    ![100, 200, 300].includes(timingToleranceMs)
-  )
-    return null;
+function oneOf<T extends string>(value: unknown, options: readonly T[], fallback: T): T {
+  return options.find((option) => option === value) ?? fallback;
+}
+
+function flag(value: unknown, fallback: boolean): boolean {
+  return typeof value === 'boolean' ? value : fallback;
+}
+
+/** Restores saved settings field by field. Missing or invalid fields use the defaults. */
+export function parseSettings(value: unknown): Settings {
+  const saved = isRecord(value) ? value : {};
+  const d = defaultSettings;
+  const tempo = saved.tempo;
   return {
-    mode,
-    pattern,
-    range,
-    maxInterval,
-    tempo,
-    autoNext,
-    feedbackMs,
-    showNames,
-    monitor,
-    referenceTone,
-    checkOnsets,
-    checkDurations,
-    timingToleranceMs,
+    mode: oneOf(saved.mode, ['read', 'listen'], d.mode),
+    rhythm: oneOf(saved.rhythm, ['whole', 'quarter', 'eighth', 'mixed'], d.rhythm),
+    range: oneOf(saved.range, ['five', 'octave'], d.range),
+    interval: oneOf(saved.interval, ['step', 'third', 'fifth'], d.interval),
+    tempo:
+      typeof tempo === 'number' && Number.isInteger(tempo) && tempo >= 40 && tempo <= 160
+        ? tempo
+        : d.tempo,
+    timing: oneOf(saved.timing, ['off', 'loose', 'strict'], d.timing),
+    autoNext: flag(saved.autoNext, d.autoNext),
+    showNames: flag(saved.showNames, d.showNames),
+    referenceTone: flag(saved.referenceTone, d.referenceTone),
+    monitor: flag(saved.monitor, d.monitor),
   };
 }
+
+/** One notated note. `start` and `beats` count quarter notes from the start of the bar. */
+export interface Note {
+  midi: number;
+  start: number;
+  beats: number;
+}
+
+export interface Question {
+  tempo: number;
+  notes: Note[];
+}
+
+const pitches: Record<Range, number[]> = {
+  five: [60, 62, 64, 65, 67],
+  octave: [60, 62, 64, 65, 67, 69, 71, 72],
+};
+const maxSteps: Record<Interval, number> = { step: 1, third: 2, fifth: 4 };
+const rhythms: Record<Exclude<Rhythm, 'mixed'>, number[]> = {
+  whole: [4],
+  quarter: [1, 1, 1, 1],
+  eighth: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+};
+// Each template fills one 4/4 bar with half, quarter and eighth notes.
+const mixedRhythms = [
+  [2, 1, 1],
+  [1, 1, 0.5, 0.5, 1],
+  [0.5, 0.5, 1, 2],
+  [1, 0.5, 0.5, 1, 1],
+  [0.5, 0.5, 0.5, 0.5, 1, 1],
+];
+
+/**
+ * Generates one 4/4 bar on C-major white keys. Adjacent notes move at most the selected
+ * number of scale steps. The same settings and seed always produce the same bar.
+ */
+export function generateQuestion(
+  settings: Pick<Settings, 'rhythm' | 'range' | 'interval' | 'tempo'>,
+  seed: number,
+): Question {
+  // mulberry32: small, fast and well mixed even for neighboring seeds.
+  let state = seed >>> 0;
+  const random = () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), state | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+  };
+  const scale = pitches[settings.range];
+  const steps = maxSteps[settings.interval];
+  const rhythm =
+    settings.rhythm === 'mixed'
+      ? mixedRhythms[Math.floor(random() * mixedRhythms.length)]
+      : rhythms[settings.rhythm];
+  let position = Math.floor(random() * scale.length);
+  let start = 0;
+  const notes = rhythm.map((beats, index) => {
+    if (index > 0) {
+      const move = Math.floor(random() * (2 * steps + 1)) - steps;
+      position = Math.min(scale.length - 1, Math.max(0, position + move));
+    }
+    const note = { midi: scale[position], start, beats };
+    start += beats;
+    return note;
+  });
+  return { tempo: settings.tempo, notes };
+}
+
+const names = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
 
 export function noteName(midi: number): string {
-  const names = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
-  return `${names[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
-}
-
-// The prototype uses one complete 4/4 bar and the C-major white keys.
-export function generateQuestion(settings: Settings, seed: number): Question {
-  if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('Invalid seed');
-  const pitches =
-    settings.range === 'five' ? [60, 62, 64, 65, 67] : [60, 62, 64, 65, 67, 69, 71, 72];
-  const maxSteps = { step: 1, third: 2, fifth: 4 }[settings.maxInterval];
-  const count = settings.pattern === 'single' ? 1 : settings.pattern === 'four' ? 4 : 8;
-  const mixedRhythms = [
-    [2, 1, 1],
-    [1, 1, 0.5, 0.5, 1],
-    [0.5, 0.5, 1, 2],
-    [1, 0.5, 0.5, 1, 1],
-    [0.5, 0.5, 0.5, 0.5, 1, 1],
-  ] satisfies [number[], ...number[][]];
-  const beats =
-    settings.pattern === 'mixed'
-      ? (mixedRhythms[seed % mixedRhythms.length] ?? mixedRhythms[0])
-      : Array.from({ length: count }, () => 4 / count);
-  let state = seed;
-  const random = () => {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    return state / 0x100000000;
-  };
-  let position = Math.floor(random() * pitches.length);
-  const notes: ScoreNote[] = [];
-  let startBeat = 0;
-  for (const [index, durationBeats] of beats.entries()) {
-    if (index > 0)
-      position = Math.max(
-        0,
-        Math.min(
-          pitches.length - 1,
-          position + Math.floor(random() * (2 * maxSteps + 1)) - maxSteps,
-        ),
-      );
-    const midi = pitches[position];
-    if (midi === undefined) throw new Error('Pitch range is empty');
-    const name = noteName(midi);
-    notes.push({
-      midi,
-      key: `${name.slice(0, -1).toLowerCase()}/${name.slice(-1)}`,
-      startBeat,
-      beats: durationBeats,
-      duration:
-        durationBeats === 4 ? 'w' : durationBeats === 2 ? 'h' : durationBeats === 1 ? 'q' : '8',
-    });
-    startBeat += durationBeats;
-  }
-  const generatorVersion =
-    settings.maxInterval !== 'third' ? 3 : settings.pattern === 'mixed' ? 2 : 1;
-  const intervalId = generatorVersion === 3 ? `-${settings.maxInterval}` : '';
-  return {
-    id: `v${generatorVersion}-${seed}-${settings.pattern}-${settings.range}${intervalId}`,
-    seed,
-    generatorVersion,
-    tempo: settings.tempo,
-    notes,
-  };
+  return `${names[midi % 12]}${Math.floor(midi / 12) - 1}`;
 }

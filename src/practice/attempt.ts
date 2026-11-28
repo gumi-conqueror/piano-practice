@@ -1,107 +1,103 @@
+// Matching played notes against a question. Pure functions over immutable attempts.
 import type { Question } from './music.ts';
 
-export interface NoteInput {
+/** A key press or release from any input device, normalized by the input adapters. */
+export interface NoteEvent {
+  /** Identifies one physical key so its release matches its press. Opaque to practice logic. */
   key: string;
   midi: number;
-  velocity: number;
+  on: boolean;
+  /** `performance.now()` milliseconds. */
   at: number;
-  kind: 'on' | 'off';
 }
 
 export interface PlayedNote {
   key: string;
   midi: number;
-  velocity: number;
-  startedAt: number;
-  endedAt: number | null;
-  verdict: 'correct' | 'wrong' | 'ignored';
-  targetIndex: number | null;
+  start: number;
+  end: number | null;
+  /** Index of the matched question note, or null for a wrong note. */
+  target: number | null;
 }
 
 export interface Attempt {
   question: Question;
-  startedAt: number;
-  endedAt: number | null;
-  status: 'active' | 'complete' | 'interrupted' | 'skipped';
-  cursor: number;
   notes: PlayedNote[];
-  assisted: boolean;
+  /** Index of the next question note to play. */
+  cursor: number;
+  completedAt: number | null;
 }
 
-export function createAttempt(question: Question, at: number, assisted = false): Attempt {
-  return {
-    question,
-    startedAt: at,
-    endedAt: null,
-    status: 'active',
-    cursor: 0,
-    notes: [],
-    assisted,
-  };
+export function createAttempt(question: Question): Attempt {
+  return { question, notes: [], cursor: 0, completedAt: null };
 }
 
-export function heldKeys(attempt: Attempt): PlayedNote[] {
-  return attempt.notes.filter((note) => note.endedAt === null);
-}
-
-export function wrongCount(attempt: Attempt): number {
-  return attempt.notes.filter((note) => note.verdict === 'wrong').length;
-}
-
-export function applyNote(attempt: Attempt, input: NoteInput, accepting: boolean): Attempt {
-  const activeIndex = attempt.notes.findIndex(
-    (note) => note.key === input.key && note.endedAt === null,
-  );
-  if (input.kind === 'off') {
-    if (activeIndex < 0) return attempt;
+/**
+ * Applies one key event. A wrong note leaves the cursor in place, so the player corrects it
+ * and continues. The attempt completes when every note is matched and every key is released.
+ */
+export function applyNote(attempt: Attempt, event: NoteEvent): Attempt {
+  if (attempt.completedAt !== null) return attempt;
+  const held = attempt.notes.findIndex((note) => note.key === event.key && note.end === null);
+  if (!event.on) {
+    // Releases of keys pressed before this attempt began are ignored.
+    if (held < 0) return attempt;
     const notes = attempt.notes.map((note, index) =>
-      index === activeIndex ? { ...note, endedAt: Math.max(note.startedAt, input.at) } : note,
+      index === held ? { ...note, end: Math.max(note.start, event.at) } : note,
     );
     const complete =
-      accepting &&
-      attempt.status === 'active' &&
-      attempt.cursor === attempt.question.notes.length &&
-      notes.every((note) => note.endedAt !== null);
-    return {
-      ...attempt,
-      notes,
-      status: complete ? 'complete' : attempt.status,
-      endedAt: complete ? input.at : attempt.endedAt,
-    };
+      attempt.cursor === attempt.question.notes.length && notes.every((note) => note.end !== null);
+    return { ...attempt, notes, completedAt: complete ? event.at : null };
   }
-  if (activeIndex >= 0) return attempt;
-  const target = attempt.question.notes[attempt.cursor];
-  const judging = accepting && attempt.status === 'active';
-  const correct = judging && target?.midi === input.midi;
+  if (held >= 0) return attempt;
+  const correct = attempt.question.notes.at(attempt.cursor)?.midi === event.midi;
   const played: PlayedNote = {
-    key: input.key,
-    midi: input.midi,
-    velocity: input.velocity,
-    startedAt: input.at,
-    endedAt: null,
-    verdict: judging ? (correct ? 'correct' : 'wrong') : 'ignored',
-    targetIndex: correct ? attempt.cursor : null,
+    key: event.key,
+    midi: event.midi,
+    start: event.at,
+    end: null,
+    target: correct ? attempt.cursor : null,
   };
   return {
     ...attempt,
-    cursor: attempt.cursor + Number(correct),
+    cursor: attempt.cursor + (correct ? 1 : 0),
     notes: [...attempt.notes, played],
   };
 }
 
-export function endAttempt(
-  attempt: Attempt,
-  status: 'interrupted' | 'skipped',
-  at: number,
-): Attempt {
-  return { ...attempt, status, endedAt: at };
+export function wrongCount(attempt: Attempt): number {
+  return attempt.notes.filter((note) => note.target === null).length;
 }
 
-export function mayAdvance(attempt: Attempt, now: number, feedbackMs: number): boolean {
-  return (
-    attempt.status === 'complete' &&
-    attempt.endedAt !== null &&
-    now - attempt.endedAt >= feedbackMs &&
-    heldKeys(attempt).length === 0
-  );
+export interface NoteTiming {
+  /** Start deviation in ms. The first note anchors the timeline, so its onset is 0. */
+  onset: number;
+  /** Held minus notated duration in ms, or null while the key is still held. */
+  duration: number | null;
+  ok: boolean;
+}
+
+/**
+ * Compares matched notes with the notated rhythm at the question tempo, aligned to the first
+ * matched note. Returns null for notes that were never matched.
+ */
+export function analyzeTiming(
+  attempt: Attempt,
+  toleranceMs: number,
+): { anchor: number | null; notes: (NoteTiming | null)[]; ok: boolean } {
+  const { tempo, notes: targets } = attempt.question;
+  const beatMs = 60000 / tempo;
+  const matched = targets.map((_, index) => attempt.notes.find((note) => note.target === index));
+  const first = matched[0];
+  const anchor = first ? first.start - targets[0].start * beatMs : null;
+  const notes = targets.map((target, index): NoteTiming | null => {
+    const note = matched[index];
+    if (!note || anchor === null) return null;
+    const onset = note.start - anchor - target.start * beatMs;
+    const duration = note.end === null ? null : note.end - note.start - target.beats * beatMs;
+    const ok =
+      Math.abs(onset) <= toleranceMs && duration !== null && Math.abs(duration) <= toleranceMs;
+    return { onset, duration, ok };
+  });
+  return { anchor, notes, ok: notes.every((note) => note?.ok === true) };
 }

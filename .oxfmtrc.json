@@ -18,7 +18,6 @@
     ".vscode/",
     "node_modules/",
     "dist/",
-    "dist-desktop/",
     "dist-ssr/",
     "release/",
     "release-assets/",

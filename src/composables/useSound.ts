@@ -1,90 +1,99 @@
 import { onScopeDispose } from 'vue';
 import type { Question } from '../practice/music.ts';
 
+export type Sound = ReturnType<typeof useSound>;
+
+/** Synthesized tones for demonstrations and input monitoring. No samples or network assets. */
 export function useSound() {
   let context: AudioContext | null = null;
-  let epoch = 0;
-  let cancelPlayback: (() => void) | null = null;
-  const voices = new Set<OscillatorNode>();
-  const held = new Map<string, OscillatorNode>();
+  let cancel: (() => void) | null = null;
+  const scheduled = new Set<OscillatorNode>();
+  const held = new Map<string, { oscillator: OscillatorNode; gain: GainNode }>();
 
-  async function activate() {
+  // Browsers start audio only after a user gesture. Every caller runs in or after one.
+  function audio(): AudioContext {
     context ??= new AudioContext();
-    await context.resume();
-    if (context.state !== 'running') throw new Error('声音未能启动，请再次点击开始或重播。');
+    if (context.state === 'suspended') context.resume().catch(() => undefined);
+    return context;
   }
 
-  function voice(midi: number, when: number, seconds: number) {
-    if (!context) return null;
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
+  function tone(ctx: AudioContext, midi: number, when: number, seconds: number) {
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
     oscillator.type = 'triangle';
     oscillator.frequency.value = 440 * 2 ** ((midi - 69) / 12);
     gain.gain.setValueAtTime(0, when);
-    gain.gain.linearRampToValueAtTime(0.16, when + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.035, when + Math.max(0.02, seconds * 0.75));
+    gain.gain.linearRampToValueAtTime(0.18, when + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.04, when + Math.max(0.05, seconds * 0.7));
     gain.gain.exponentialRampToValueAtTime(0.0001, when + seconds);
-    oscillator.connect(gain).connect(context.destination);
-    voices.add(oscillator);
+    oscillator.connect(gain).connect(ctx.destination);
     oscillator.onended = () => {
       oscillator.disconnect();
       gain.disconnect();
-      voices.delete(oscillator);
+      scheduled.delete(oscillator);
     };
     oscillator.start(when);
     oscillator.stop(when + seconds + 0.02);
-    return oscillator;
+    return { oscillator, gain };
   }
 
-  function stop() {
-    epoch += 1;
-    cancelPlayback?.();
-    cancelPlayback = null;
-    for (const oscillator of voices) oscillator.stop();
-    voices.clear();
-    held.clear();
-  }
-
-  async function play(question: Question, reference: boolean): Promise<boolean> {
+  /** Plays a question once. Resolves true when it finishes, false when stopped early. */
+  function play(question: Question, referenceTone: boolean): Promise<boolean> {
     stop();
-    const ticket = epoch;
-    await activate();
-    if (ticket !== epoch || !context) return false;
+    const ctx = audio();
     const beat = 60 / question.tempo;
-    const start = context.currentTime + 0.1;
-    const lead = reference ? 1.1 : 0;
-    if (reference) voice(60, start, 0.65);
-    for (const note of question.notes)
-      voice(note.midi, start + lead + note.startBeat * beat, note.beats * beat * 0.85);
+    const lead = referenceTone ? 1.2 : 0;
+    const start = ctx.currentTime + 0.1;
+    if (referenceTone) scheduled.add(tone(ctx, 60, start, 0.7).oscillator);
+    let end = 0;
+    for (const note of question.notes) {
+      scheduled.add(
+        tone(ctx, note.midi, start + lead + note.start * beat, note.beats * beat * 0.9).oscillator,
+      );
+      end = Math.max(end, note.start + note.beats);
+    }
     return new Promise((resolve) => {
       const timer = window.setTimeout(
         () => {
-          cancelPlayback = null;
-          resolve(ticket === epoch);
+          cancel = null;
+          resolve(true);
         },
-        (lead + 4 * beat + 0.2) * 1000,
+        (0.1 + lead + end * beat) * 1000,
       );
-      cancelPlayback = () => {
+      cancel = () => {
         window.clearTimeout(timer);
         resolve(false);
       };
     });
   }
 
+  function stop() {
+    cancel?.();
+    cancel = null;
+    for (const oscillator of scheduled) oscillator.stop();
+    scheduled.clear();
+  }
+
   function noteOn(key: string, midi: number) {
-    if (held.has(key) || !context || context.state !== 'running') return;
-    const oscillator = voice(midi, context.currentTime, 4);
-    if (oscillator) held.set(key, oscillator);
+    if (held.has(key)) return;
+    const ctx = audio();
+    held.set(key, tone(ctx, midi, ctx.currentTime, 4));
   }
 
   function noteOff(key: string) {
-    held.get(key)?.stop();
+    const voice = held.get(key);
+    if (!voice || !context) return;
     held.delete(key);
+    // A short release avoids an audible click.
+    const now = context.currentTime;
+    voice.gain.gain.cancelScheduledValues(now);
+    voice.gain.gain.setTargetAtTime(0, now, 0.02);
+    voice.oscillator.stop(now + 0.15);
   }
 
   onScopeDispose(() => {
     stop();
-    void context?.close();
+    context?.close().catch(() => undefined);
   });
-  return { activate, play, stop, noteOn, noteOff };
+  return { play, stop, noteOn, noteOff };
 }

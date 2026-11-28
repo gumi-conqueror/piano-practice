@@ -14,7 +14,6 @@ export default tseslint.config(
       '.husky/_/**',
       'node_modules/**',
       'dist/**',
-      'dist-desktop/**',
       'dist-ssr/**',
       'release/**',
       'release-assets/**',
@@ -70,7 +69,7 @@ export default tseslint.config(
     rules: {
       'no-restricted-imports': [
         'error',
-        { patterns: ['@tauri-apps/*', '**/platform/**', '**/composables/**', 'vue'] },
+        { patterns: ['@tauri-apps/*', '**/input/**', '**/composables/**', 'vue'] },
       ],
       'no-restricted-globals': ['error', 'window', 'document', 'navigator'],
     },

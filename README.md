@@ -1,25 +1,33 @@
 # Piano Practice
 
-An offline piano practice prototype for Web and desktop, built with Vue 3, TypeScript and Tauri 2. Read a short score or repeat a melody by ear, using MIDI, a computer keyboard or the on-screen piano.
+A small, offline piano practice tool for Web and desktop. Read a short bar and play it, or hear it and play it back. Wrong notes can be corrected in place, and the next question starts automatically once you release the keys, so your hands can stay on the keyboard.
 
-## Start practicing
+Input: a MIDI keyboard, the on-screen piano, or computer keys A–K.
 
-Run `npm ci`, then `npm run dev` for Web or `npm run tauri -- dev` for desktop. Choose a mode, select a MIDI device if available, and start a session. The on-screen keyboard works without a device. See [Prototype](docs/PROTOTYPE.md) for controls, scope, storage and device validation.
+## Run
 
-## Development and CI
+Use Node.js 26 and npm. The desktop app also needs the Rust toolchain in `rust-toolchain.toml` and the platform's [Tauri prerequisites](https://tauri.app/start/prerequisites/) (Linux also needs `libasound2-dev`).
 
-Use Node.js 26.x, npm, and the Rust toolchain pinned in `rust-toolchain.toml`.
-Run `npm ci`, then `npm run tauri -- dev` for the desktop application.
-`npm run build` builds the Web frontend; `npm run package` creates desktop bundles.
-Both default to debug. Append `-- --release` for a release build.
-See [CI](docs/CI.md) for build profiles, checks, artifacts and branch protection.
-Repository contribution instructions are in [AGENTS.md](AGENTS.md).
-See [Releasing](docs/RELEASING.md) for Web and desktop releases.
+```sh
+npm ci
+npm run dev            # Web, http://127.0.0.1:1420
+npm run tauri -- dev   # Desktop window
+```
 
-## Design
+Web MIDI needs Chrome or Edge on localhost or HTTPS.
 
-The [initial design draft](docs/INITIAL_DESIGN.md) records proposed training flows,
-scope, architecture and open questions. The [prototype guide](docs/PROTOTYPE.md)
-records the implemented subset and current validation limits.
+## Build and test
 
-See [Input and offline boundaries](docs/INPUT_AND_OFFLINE.md) for device adapters, application commands, offline policies and the explicit About-link exception. The Web app requires its host for initial load or reload; the desktop package embeds its assets.
+```sh
+npm run build          # Static frontend in dist/ (debug; add -- --release)
+npm run package        # Desktop bundles (debug; add -- --release)
+npm test               # Practice logic
+npm run test:ui        # Browser flows against the last build
+```
+
+## Documents
+
+- [Design](docs/DESIGN.md): requirements, practice rules, input, offline behavior and code map.
+- [CI](docs/CI.md): checks, build profiles and caches.
+- [Releasing](docs/RELEASING.md): Web and desktop releases.
+- [AGENTS.md](AGENTS.md): instructions for coding agents.

@@ -9,7 +9,6 @@ lerna-debug.log*
 
 node_modules
 dist
-dist-desktop
 dist-ssr
 release/
 release-assets/
@@ -17,6 +16,7 @@ release-notes.md
 test-results/
 playwright-report/
 .smell-check/
+.handoff/
 *.local
 
 # Editor directories and files

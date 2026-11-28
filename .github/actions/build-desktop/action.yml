@@ -54,7 +54,7 @@ runs:
         save-if: ${{ github.ref == 'refs/heads/main' }}
     - name: Build release frontend before Cargo
       shell: bash
-      run: npm run build:native -- --release
+      run: npm run build -- --release
     - name: Rust format, tests and Clippy
       shell: bash
       env:

@@ -1,142 +1,107 @@
+//! Native MIDI input through `midir`. One connection at a time; note messages stream to the
+//! frontend through a per-connection channel, so a closed connection can never deliver late.
+
 use midir::{MidiInput, MidiInputConnection};
 use serde::Serialize;
 use std::sync::{Arc, Mutex};
-use tauri::{Emitter, State, WebviewWindow};
+use tauri::{State, ipc::Channel};
 
 #[derive(Default)]
-pub struct MidiState(Arc<Mutex<Option<MidiInputConnection<()>>>>);
+pub struct MidiConnection(Arc<Mutex<Option<MidiInputConnection<()>>>>);
 
 #[derive(Serialize)]
-pub struct InputPort {
+pub struct Port {
     id: String,
     name: String,
 }
 
-#[derive(Clone, Serialize)]
-struct NotePacket {
-    port: String,
-    connection: String,
-    data: [u8; 3],
-}
-
+/// Keeps only three-byte Note On/Off messages.
 fn note_message(message: &[u8]) -> Option<[u8; 3]> {
-    let [status, pitch, velocity] = message else {
-        return None;
-    };
-    if matches!(status & 0xf0, 0x80 | 0x90) && *pitch < 128 && *velocity < 128 {
-        Some([*status, *pitch, *velocity])
-    } else {
-        None
+    match *message {
+        [status, pitch, velocity]
+            if matches!(status & 0xf0, 0x80 | 0x90) && pitch < 128 && velocity < 128 =>
+        {
+            Some([status, pitch, velocity])
+        }
+        _ => None,
     }
 }
 
-#[tauri::command]
-pub async fn midi_inputs() -> Result<Vec<InputPort>, String> {
-    tauri::async_runtime::spawn_blocking(input_ports)
-        .await
-        .map_err(|error| error.to_string())?
+fn error(cause: impl ToString) -> String {
+    cause.to_string()
 }
 
-fn input_ports() -> Result<Vec<InputPort>, String> {
-    let input = MidiInput::new("Piano Practice devices").map_err(|error| error.to_string())?;
-    input
-        .ports()
-        .iter()
-        .map(|port| {
-            Ok(InputPort {
-                id: port.id(),
-                name: input.port_name(port).map_err(|error| error.to_string())?,
+// Driver calls can block, so they run off the async runtime's worker threads.
+#[tauri::command]
+pub async fn midi_inputs() -> Result<Vec<Port>, String> {
+    tauri::async_runtime::spawn_blocking(|| {
+        let input = MidiInput::new("Piano Practice").map_err(error)?;
+        input
+            .ports()
+            .iter()
+            .map(|port| {
+                Ok(Port {
+                    id: port.id(),
+                    name: input.port_name(port).map_err(error)?,
+                })
             })
-        })
-        .collect()
+            .collect()
+    })
+    .await
+    .map_err(error)?
 }
 
 #[tauri::command]
 pub async fn midi_connect(
     port_id: String,
-    connection_id: String,
-    window: WebviewWindow,
-    state: State<'_, MidiState>,
+    on_note: Channel<[u8; 3]>,
+    state: State<'_, MidiConnection>,
 ) -> Result<(), String> {
-    if port_id.is_empty() || port_id.len() > 4096 {
-        return Err("Invalid MIDI input identifier".into());
-    }
-    if !valid_connection_id(&connection_id) {
-        return Err("Invalid MIDI connection identifier".into());
-    }
-    let connection_state = Arc::clone(&state.0);
+    let slot = Arc::clone(&state.0);
     tauri::async_runtime::spawn_blocking(move || {
-        let input = MidiInput::new("Piano Practice input").map_err(|error| error.to_string())?;
+        let mut connection = slot.lock().map_err(error)?;
+        *connection = None;
+        let input = MidiInput::new("Piano Practice").map_err(error)?;
         let port = input
             .find_port_by_id(&port_id)
-            .ok_or("The selected MIDI input is no longer available")?;
-        let mut connection = connection_state
-            .lock()
-            .map_err(|_| "MIDI connection lock failed")?;
-        *connection = None;
+            .ok_or("The MIDI input is no longer available")?;
         let opened = input
             .connect(
                 &port,
                 "Piano Practice notes",
                 move |_, message, ()| {
                     if let Some(data) = note_message(message) {
-                        // A closed window has no consumer; never retain or retry its input.
-                        let _ = window.emit(
-                            "midi-note",
-                            NotePacket {
-                                port: port_id.clone(),
-                                connection: connection_id.clone(),
-                                data,
-                            },
-                        );
+                        // A closed window has no listener; dropping the note is correct.
+                        let _ = on_note.send(data);
                     }
                 },
                 (),
             )
-            .map_err(|error| error.to_string())?;
+            .map_err(error)?;
         *connection = Some(opened);
         Ok(())
     })
     .await
-    .map_err(|error| error.to_string())?
-}
-
-fn valid_connection_id(id: &str) -> bool {
-    !id.is_empty()
-        && id.len() <= 128
-        && id
-            .bytes()
-            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+    .map_err(error)?
 }
 
 #[tauri::command]
-pub async fn midi_disconnect(state: State<'_, MidiState>) -> Result<(), String> {
-    let connection_state = Arc::clone(&state.0);
+pub async fn midi_disconnect(state: State<'_, MidiConnection>) -> Result<(), String> {
+    let slot = Arc::clone(&state.0);
     tauri::async_runtime::spawn_blocking(move || {
-        let mut connection = connection_state
-            .lock()
-            .map_err(|_| "MIDI connection lock failed")?;
-        *connection = None;
+        *slot.lock().map_err(error)? = None;
         Ok(())
     })
     .await
-    .map_err(|error| error.to_string())?
+    .map_err(error)?
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{note_message, valid_connection_id};
+    use super::note_message;
 
     #[test]
-    fn connection_ids_are_bounded_opaque_tokens() {
-        assert!(valid_connection_id("8d1f10d1-19c1-4c66-9138-294522739d5e"));
-        for id in ["", "a/b", "connection with spaces", &"x".repeat(129)] {
-            assert!(!valid_connection_id(id));
-        }
-    }
-
-    #[test]
-    fn only_channel_note_messages_cross_the_window_boundary() {
+    fn only_note_messages_reach_the_frontend() {
         assert_eq!(note_message(&[0x90, 60, 100]), Some([0x90, 60, 100]));
         assert_eq!(note_message(&[0x9f, 60, 0]), Some([0x9f, 60, 0]));
         assert_eq!(note_message(&[0x80, 60, 64]), Some([0x80, 60, 64]));
@@ -146,7 +111,7 @@ mod tests {
             &[0x90, 128, 1],
             &[0x90, 60],
         ] {
-            assert_eq!(note_message(message), None, "unexpected input {message:?}");
+            assert_eq!(note_message(message), None, "{message:?}");
         }
     }
 }

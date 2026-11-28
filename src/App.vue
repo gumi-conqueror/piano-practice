@@ -1,477 +1,313 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import UiIcon from './components/UiIcon.vue';
+import { computed, ref, watch } from 'vue';
+import { version } from '../package.json';
 import PianoKeyboard from './components/PianoKeyboard.vue';
-import PracticeSettings from './components/PracticeSettings.vue';
-import PracticeHistory from './components/PracticeHistory.vue';
-import PerformanceTimeline from './components/PerformanceTimeline.vue';
-import { usePractice } from './composables/usePractice.ts';
-import { useMidi } from './platform/input/useMidi.ts';
-import { generateQuestion, noteName } from './practice/music.ts';
-import './style.css';
-
 import ScoreView from './components/ScoreView.vue';
-import AboutPage from './components/AboutPage.vue';
-import { useWindowInput } from './platform/input/useWindowInput.ts';
+import SettingsPanel from './components/SettingsPanel.vue';
+import PerformanceTimeline from './components/PerformanceTimeline.vue';
+import { isClean, usePractice } from './composables/usePractice.ts';
+import { useSound } from './composables/useSound.ts';
+import { useComputerKeys } from './input/useComputerKeys.ts';
+import { useMidi } from './input/useMidi.ts';
+import type { NoteEvent } from './practice/attempt.ts';
+import { noteName, parseSettings, type Mode, type Settings } from './practice/music.ts';
 
-const {
+const settingsKey = 'piano-practice.settings';
+const projectUrl = 'https://github.com/gumi-conqueror/piano-practice';
+
+function loadSettings(): Settings {
+  try {
+    return parseSettings(JSON.parse(localStorage.getItem(settingsKey) ?? '{}'));
+  } catch {
+    return parseSettings({});
+  }
+}
+const settings = ref<Settings>(loadSettings());
+watch(
   settings,
-  sessionSettings,
-  history,
-  storageError,
-  phase,
-  attempt,
-  running,
-  scoreVisible,
-  accuracy,
-  message,
-  revealed,
-  lastInput,
-  pressed,
-  completed,
-  firstTry,
-  skipped,
-  wrong,
-  elapsed,
-  questionNumber,
-  dispatch,
-} = usePractice();
-const { ports, selected, busy, error, refresh, connect, native } = useMidi(dispatch);
-useWindowInput(dispatch);
-const page = ref<'practice' | 'history' | 'about'>('practice');
-const preview = computed(() => generateQuestion(settings.value, 88));
-const question = computed(() => attempt.value?.question ?? preview.value);
-const progress = computed(() => `${attempt.value?.cursor ?? 0} / ${question.value.notes.length}`);
-const showScore = computed(() =>
-  phase.value === 'idle' ? settings.value.mode === 'read' : scoreVisible.value,
+  (value) => {
+    try {
+      localStorage.setItem(settingsKey, JSON.stringify(value));
+    } catch {
+      // Storage can be unavailable or full; the settings still apply to this visit.
+    }
+  },
+  { deep: true },
 );
-const deviceName = computed(
-  () => ports.value.find((port) => port.id === selected.value)?.name ?? '屏幕／电脑键盘',
-);
-const minutes = computed(
-  () =>
-    `${Math.floor(elapsed.value / 60)
-      .toString()
-      .padStart(2, '0')}:${(elapsed.value % 60).toString().padStart(2, '0')}`,
-);
-const statusLabel = computed(
-  () =>
-    ({
-      idle: '准备开始',
-      demonstrating: '正在示范',
-      ready: '等待松键',
-      answering: '轮到你了',
-      feedback: '本题完成',
-      paused: '已暂停',
-      finished: '练习结束',
-    })[phase.value],
-);
-const controlsDisabled = computed(
-  () =>
-    !running.value ||
-    pressed.value.length > 0 ||
-    phase.value === 'feedback' ||
-    phase.value === 'paused',
-);
-function navigate(destination: 'practice' | 'history' | 'about') {
-  if (destination !== 'practice') dispatch({ kind: 'pause' });
-  page.value = destination;
+
+const sound = useSound();
+const practice = usePractice(settings, sound);
+const { phase, attempt, questionNumber, revealed, result, soundError, stats, pressed, tolerance } =
+  practice;
+
+function play(note: NoteEvent, audible: boolean) {
+  if (!note.on) sound.noteOff(note.key);
+  else if (audible) sound.noteOn(note.key, note.midi);
+  practice.input(note);
+}
+useComputerKeys((note) => play(note, true));
+const midi = useMidi((note) => play(note, settings.value.monitor));
+const { ports, selected, busy, error: midiError } = midi;
+
+const running = computed(() => phase.value !== 'idle');
+const listenMode = computed(() => settings.value.mode === 'listen');
+const scoreVisible = computed(() => !listenMode.value || revealed.value || phase.value === 'done');
+const lastNote = computed(() => attempt.value?.notes.at(-1));
+
+const status = computed(() => {
+  const outcome = result.value;
+  switch (phase.value) {
+    case 'idle':
+      return { tone: '', text: '设置好后点击「开始练习」。' };
+    case 'listening':
+      return {
+        tone: '',
+        text: settings.value.referenceTone && listenMode.value ? '先听 C4，再听题目…' : '仔细听…',
+      };
+    case 'playing':
+      if (lastNote.value?.target === null)
+        return { tone: 'bad', text: `${noteName(lastNote.value.midi)} 不对，再试一次` };
+      return { tone: '', text: listenMode.value ? '凭记忆弹出刚才的旋律' : '按谱面顺序弹奏' };
+    case 'done': {
+      if (!outcome || isClean(outcome)) return { tone: 'ok', text: '一次弹对！' };
+      const notes = [
+        outcome.wrong > 0 ? `${outcome.wrong} 个错音` : '',
+        outcome.timingOk === false ? '节奏有偏差' : '',
+        outcome.assisted ? '用了提示' : '',
+      ].filter(Boolean);
+      return { tone: 'warn', text: `完成 · ${notes.join(' · ')}` };
+    }
+  }
+});
+
+const modes: { mode: Mode; label: string }[] = [
+  { mode: 'read', label: '看谱弹奏' },
+  { mode: 'listen', label: '听后复述' },
+];
+function chooseMode(mode: Mode) {
+  if (!running.value) settings.value.mode = mode;
+}
+
+function selectPort(event: Event) {
+  if (event.target instanceof HTMLSelectElement) void midi.select(event.target.value);
 }
 </script>
 
 <template>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a
-        class="brand"
-        href="#"
-        aria-label="Piano Practice 练习室"
-        @click.prevent="navigate('practice')"
-        ><span class="brand-mark"
-          ><UiIcon
-            name="keyboard"
-            :size="25" /></span
-        ><span>Piano<span class="brand-sub">PRACTICE</span></span></a
-      >
-      <div class="nav-caption">你的练习空间</div>
-      <nav aria-label="主导航">
-        <button
-          :class="['nav-item', { active: page === 'practice' }]"
-          @click="navigate('practice')"
-        >
-          <UiIcon name="music" />练习室<span
-            v-if="page === 'practice'"
-            class="nav-indicator"
-          />
-        </button>
-        <button
-          :class="['nav-item', { active: page === 'history' }]"
-          @click="navigate('history')"
-        >
-          <UiIcon name="history" />练习记录<span
-            v-if="page === 'history'"
-            class="nav-indicator"
-          />
-        </button>
-        <button
-          :class="['nav-item', { active: page === 'about' }]"
-          @click="navigate('about')"
-        >
-          <UiIcon name="info" />关于<span
-            v-if="page === 'about'"
-            class="nav-indicator"
-          />
-        </button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="small-piano"><i /><i /><i /><i /><i /><i /></div>
-        <p>一点一滴，<br />让指尖更熟悉音乐。</p>
-        <span>本地优先 · 无需登录</span>
-      </div>
-      <div class="prototype-label"><span class="status-dot" /> 初期原型 <span>01</span></div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <span
-          >我的练习空间 <span class="crumb-slash">/</span> <strong>{{
-            page === 'practice' ? '练习室' : page === 'history' ? '练习记录' : '关于'
-          }}</strong></span
-        >
-        <div class="device-pill">
-          <span
-            class="status-dot"
-            :class="{ connected: selected }"
-          />{{ deviceName }}
-        </div>
-      </header>
-
+  <div class="app">
+    <header class="topbar">
+      <h1>Piano Practice</h1>
       <div
-        v-if="page === 'practice'"
-        class="workspace"
+        class="modes"
+        role="group"
+        aria-label="练习模式"
       >
-        <div class="page-heading">
-          <div>
-            <div class="eyebrow">A LITTLE PRACTICE, EVERY DAY</div>
-            <h1>把注意力，留在琴键上。</h1>
-            <p>看见音符，听见旋律。让每一次练习自然接续。</p>
-          </div>
-          <span class="mode-badge">自由速度练习</span>
-        </div>
-        <div
-          v-if="storageError"
-          class="notice warning"
-          role="alert"
+        <button
+          v-for="option in modes"
+          :key="option.mode"
+          type="button"
+          :aria-pressed="settings.mode === option.mode"
+          :disabled="running"
+          @click="chooseMode(option.mode)"
         >
-          {{ storageError }}
-        </div>
-        <div class="practice-layout">
-          <div class="practice-column">
-            <div
-              class="mode-picker"
-              aria-label="练习模式"
-            >
-              <button
-                :class="['mode-card', { selected: settings.mode === 'read' }]"
-                :aria-pressed="settings.mode === 'read'"
-                :disabled="running"
-                @click="settings.mode = 'read'"
-              >
-                <span class="mode-icon"
-                  ><UiIcon
-                    name="music"
-                    :size="23" /></span
-                ><span><strong>看谱弹奏</strong><small>让音符找到对应的琴键</small></span
-                ><span class="radio-mark" />
-              </button>
-              <button
-                :class="['mode-card', { selected: settings.mode === 'listen' }]"
-                :aria-pressed="settings.mode === 'listen'"
-                :disabled="running"
-                @click="settings.mode = 'listen'"
-              >
-                <span class="mode-icon"
-                  ><UiIcon
-                    name="headphones"
-                    :size="23" /></span
-                ><span><strong>听后复述</strong><small>听一段，再用琴键回答</small></span
-                ><span class="radio-mark" />
-              </button>
-            </div>
-
-            <section
-              class="score-panel panel"
-              aria-label="当前练习"
-            >
-              <div class="score-header">
-                <div>
-                  <span class="eyebrow">{{
-                    settings.mode === 'read' ? 'SIGHT READING' : 'LISTEN & REPEAT'
-                  }}</span>
-                  <h2>{{ phase === 'idle' ? '从一个小乐句开始' : `第 ${questionNumber} 题` }}</h2>
-                </div>
-                <div class="score-meta">
-                  <span>C 大调</span><span>4/4</span><span>♩ = {{ question.tempo }}</span>
-                </div>
-              </div>
-              <div class="score-body">
-                <ScoreView
-                  v-if="showScore"
-                  :question="question"
-                  :cursor="attempt?.cursor ?? 0"
-                  :show-names="settings.showNames"
-                />
-                <div
-                  v-else
-                  class="listening-placeholder"
-                >
-                  <div
-                    class="listening-symbol"
-                    :class="{ playing: phase === 'demonstrating' }"
-                  >
-                    <UiIcon
-                      name="headphones"
-                      :size="36"
-                    />
-                  </div>
-                  <h3>{{ phase === 'demonstrating' ? '把旋律留在耳朵里' : '先听，再弹' }}</h3>
-                  <p>
-                    {{
-                      phase === 'answering'
-                        ? '谱面已隐藏。按记忆弹出刚才的旋律。'
-                        : '示范结束后，按顺序复现听到的音符。'
-                    }}
-                  </p>
-                </div>
-                <div
-                  class="note-progress"
-                  :aria-label="`完成进度 ${progress}`"
-                >
-                  <span
-                    v-for="(_, index) in question.notes"
-                    :key="index"
-                    :class="{
-                      done: index < (attempt?.cursor ?? 0),
-                      current: index === (attempt?.cursor ?? 0) && phase === 'answering',
-                    }"
-                    >{{ index < (attempt?.cursor ?? 0) ? '✓' : index + 1 }}</span
-                  >
-                </div>
-              </div>
-              <div
-                class="feedback-strip"
-                :class="{ success: phase === 'feedback', paused: phase === 'paused' }"
-                role="status"
-                aria-live="polite"
-              >
-                <span class="feedback-status"><span class="status-dot" />{{ statusLabel }}</span
-                ><span>{{ message || '音高与顺序判定 · 不限答题速度 · 正确后自动下一题' }}</span>
-              </div>
-              <div class="practice-actions">
-                <button
-                  v-if="phase === 'idle' || phase === 'finished'"
-                  class="button primary start-button"
-                  @click="dispatch({ kind: 'start' })"
-                >
-                  <UiIcon
-                    name="play"
-                    :size="17"
-                  />{{ phase === 'finished' ? '再练一组' : '开始练习'
-                  }}<span aria-hidden="true">→</span>
-                </button>
-                <button
-                  v-else-if="phase === 'paused'"
-                  class="button primary"
-                  @click="dispatch({ kind: 'resume' })"
-                >
-                  <UiIcon
-                    name="play"
-                    :size="17"
-                  />琴键已松开，继续
-                </button>
-                <button
-                  v-else-if="phase === 'feedback'"
-                  class="button primary"
-                  :disabled="pressed.length > 0"
-                  @click="dispatch({ kind: 'next' })"
-                >
-                  {{
-                    pressed.length
-                      ? '松开琴键后继续'
-                      : settings.autoNext && !revealed
-                        ? '即将进入下一题'
-                        : '下一题'
-                  }}<UiIcon
-                    name="arrow"
-                    :size="17"
-                  />
-                </button>
-                <button
-                  v-else
-                  class="button primary"
-                  @click="dispatch({ kind: 'pause' })"
-                >
-                  <UiIcon
-                    name="pause"
-                    :size="17"
-                  />暂停练习
-                </button>
-                <div class="secondary-actions">
-                  <button
-                    class="text-button"
-                    :disabled="controlsDisabled"
-                    @click="dispatch({ kind: 'replay' })"
-                  >
-                    <UiIcon
-                      name="volume"
-                      :size="16"
-                    />{{ settings.mode === 'listen' ? '重听' : '听示范' }}</button
-                  ><button
-                    class="text-button"
-                    :disabled="controlsDisabled"
-                    @click="dispatch({ kind: 'retry' })"
-                  >
-                    <UiIcon
-                      name="refresh"
-                      :size="15"
-                    />重试</button
-                  ><button
-                    v-if="settings.mode === 'listen'"
-                    class="text-button"
-                    :disabled="!running || phase === 'demonstrating' || phase === 'feedback'"
-                    @click="dispatch({ kind: 'reveal' })"
-                  >
-                    看答案</button
-                  ><button
-                    class="text-button"
-                    :disabled="!running || pressed.length > 0"
-                    @click="dispatch({ kind: 'skip' })"
-                  >
-                    跳过<UiIcon
-                      name="arrow"
-                      :size="14"
-                    />
-                  </button>
-                </div>
-              </div>
-              <PerformanceTimeline
-                v-if="
-                  attempt &&
-                  showScore &&
-                  (phase === 'feedback' || phase === 'finished' || phase === 'paused')
-                "
-                :attempt="attempt"
-                :settings="sessionSettings"
-              />
-            </section>
-
-            <section
-              class="keyboard-panel panel"
-              aria-label="琴键输入"
-            >
-              <div class="section-heading">
-                <h2>
-                  <UiIcon
-                    name="keyboard"
-                    :size="18"
-                  />你的琴键
-                </h2>
-                <span class="input-readout">{{
-                  lastInput === null ? '等待输入' : `刚才弹奏 ${noteName(lastInput)}`
-                }}</span>
-              </div>
-              <PianoKeyboard
-                :pressed="pressed"
-                @command="dispatch"
-              />
-              <div class="keyboard-caption">
-                <span><kbd>A</kbd>–<kbd>K</kbd> 电脑键盘，或直接点击琴键</span
-                ><span>中央 C = C4</span>
-              </div>
-            </section>
-
-            <section
-              class="session-panel panel"
-              aria-label="本次练习统计"
-            >
-              <div class="section-heading">
-                <h2>本次练习</h2>
-                <span class="session-clock">{{ minutes }}</span>
-              </div>
-              <div class="session-metrics">
-                <div><strong>{{ completed }}</strong><span>完成题目</span></div>
-                <div><strong>{{ firstTry }}</strong><span>首次独立完成</span></div>
-                <div>
-                  <strong>{{ completed ? `${accuracy}%` : '—' }}</strong><span>首次完成率</span>
-                </div>
-                <div><strong>{{ wrong }}</strong><span>错音次数</span></div>
-              </div>
-              <div
-                v-if="running || phase === 'finished'"
-                class="session-footer"
-              >
-                <span
-                  >{{ skipped }} 题跳过 ·
-                  {{
-                    sessionSettings.checkOnsets || sessionSettings.checkDurations
-                      ? '时值分析不计入完成率'
-                      : '时值未评分'
-                  }}</span
-                >
-                <div>
-                  <button
-                    class="text-button"
-                    @click="dispatch({ kind: 'export' })"
-                  >
-                    导出记录</button
-                  ><button
-                    v-if="running"
-                    class="text-button"
-                    @click="dispatch({ kind: 'finish' })"
-                  >
-                    结束本次练习</button
-                  ><span
-                    v-else
-                    class="saved-label"
-                    >{{ storageError ? '尚未保存' : '已保存到本机' }}</span
-                  >
-                </div>
-              </div>
-            </section>
-          </div>
-
-          <div class="right-column">
-            <PracticeSettings
-              v-model="settings"
-              :running="running"
-              :ports="ports"
-              :selected="selected"
-              :busy="busy"
-              :error="error"
-              :native="native"
-              @refresh="refresh"
-              @connect="connect"
-            />
-            <div class="practice-tip">
-              <span class="tip-number">练习小提示 / 01</span>
-              <h3>慢一点，也是在前进。</h3>
-              <p>先找到准确的音，再考虑速度。弹错时不用从头开始，修正当前音符即可继续。</p>
-              <span class="tip-line" />
-            </div>
-          </div>
-        </div>
-        <footer class="workspace-footer">
-          <span>PIANO PRACTICE</span><span>单声部 · C 大调 · 音高与顺序</span>
-        </footer>
+          {{ option.label }}
+        </button>
       </div>
+      <div class="device">
+        <label for="midi-input">MIDI</label>
+        <select
+          id="midi-input"
+          :value="selected"
+          :disabled="busy"
+          @change="selectPort"
+        >
+          <option value="">{{ ports.length ? '不使用' : '未连接' }}</option>
+          <option
+            v-for="port in ports"
+            :key="port.id"
+            :value="port.id"
+          >
+            {{ port.name }}
+          </option>
+        </select>
+        <button
+          type="button"
+          class="btn"
+          :disabled="busy"
+          @click="midi.refresh"
+        >
+          {{ busy ? '连接中…' : '查找设备' }}
+        </button>
+      </div>
+    </header>
+    <p
+      v-if="midiError || soundError"
+      class="notice"
+      role="alert"
+    >
+      {{ midiError || soundError }}
+    </p>
 
-      <PracticeHistory
-        v-else-if="page === 'history'"
-        :history="history"
-        :storage-error="storageError"
-        @back="navigate('practice')"
+    <div class="layout">
+      <main class="main">
+        <section
+          class="card stage"
+          aria-label="练习"
+        >
+          <div class="stage-head">
+            <strong>{{
+              running ? `第 ${questionNumber} 题` : listenMode ? '听后复述' : '看谱弹奏'
+            }}</strong>
+            <dl class="stats">
+              <div>
+                <dt>完成</dt>
+                <dd>{{ stats.completed }}</dd>
+              </div>
+              <div>
+                <dt>一次弹对</dt>
+                <dd>{{ stats.clean }}</dd>
+              </div>
+              <div>
+                <dt>错音</dt>
+                <dd>{{ stats.wrong }}</dd>
+              </div>
+              <div>
+                <dt>跳过</dt>
+                <dd>{{ stats.skipped }}</dd>
+              </div>
+            </dl>
+          </div>
+          <p
+            :class="['status', status.tone]"
+            role="status"
+          >
+            {{ status.text }}
+            <span
+              v-if="attempt && phase !== 'done'"
+              class="progress"
+              >{{ attempt.cursor }} / {{ attempt.question.notes.length }}</span
+            >
+          </p>
+
+          <ScoreView
+            v-if="attempt && scoreVisible"
+            :question="attempt.question"
+            :cursor="attempt.cursor"
+            :show-names="settings.showNames"
+          />
+          <div
+            v-else
+            class="placeholder"
+          >
+            <template v-if="attempt">
+              <span class="glyph">♪</span>
+              {{ phase === 'listening' ? '正在播放' : '谱面已隐藏' }}
+            </template>
+            <ul v-else>
+              <li>弹错不用重来，改对当前音即可继续。</li>
+              <li>答对并松开琴键后，自动进入下一题。</li>
+              <li>没有 MIDI 键盘时，可点击下方琴键或用电脑键盘 A–K。</li>
+            </ul>
+          </div>
+
+          <PerformanceTimeline
+            v-if="attempt && phase === 'done'"
+            :attempt="attempt"
+            :tolerance-ms="tolerance"
+          />
+
+          <div class="actions">
+            <button
+              v-if="!running"
+              type="button"
+              class="btn primary"
+              @click="practice.start"
+            >
+              开始练习
+            </button>
+            <template v-else-if="phase === 'done'">
+              <button
+                type="button"
+                class="btn primary"
+                @click="practice.next"
+              >
+                下一题
+              </button>
+            </template>
+            <template v-else>
+              <button
+                type="button"
+                class="btn"
+                :disabled="phase !== 'playing'"
+                @click="practice.replay"
+              >
+                {{ listenMode ? '重听' : '示范' }}
+              </button>
+              <button
+                type="button"
+                class="btn"
+                :disabled="phase !== 'playing'"
+                @click="practice.restart"
+              >
+                重弹
+              </button>
+              <button
+                v-if="listenMode"
+                type="button"
+                class="btn"
+                :disabled="revealed"
+                @click="practice.reveal"
+              >
+                看答案
+              </button>
+              <button
+                type="button"
+                class="btn"
+                @click="practice.skip"
+              >
+                跳过
+              </button>
+            </template>
+            <button
+              v-if="running"
+              type="button"
+              class="btn quiet"
+              @click="practice.stop"
+            >
+              结束练习
+            </button>
+          </div>
+        </section>
+
+        <section
+          class="card"
+          aria-label="琴键"
+        >
+          <PianoKeyboard
+            :pressed="pressed"
+            @note="play($event, true)"
+          />
+          <p class="key-hint">
+            <span>电脑键盘 A–K 对应 C4–C5，W E T Y U 为黑键</span>
+            <span v-if="pressed.length">正在按：{{ pressed.map(noteName).join(' ') }}</span>
+          </p>
+        </section>
+      </main>
+
+      <SettingsPanel
+        v-model="settings"
+        :locked="running"
       />
-      <AboutPage v-else />
-    </main>
+    </div>
+
+    <footer>
+      Piano Practice {{ version }} · 在本机运行，不联网 ·
+      <a
+        :href="projectUrl"
+        target="_blank"
+        rel="noreferrer"
+        >项目主页</a
+      >
+    </footer>
   </div>
 </template>
