@@ -33,3 +33,8 @@ npm run test:ui        # Browser flows against the last build
 - [CI](docs/CI.md): checks, build profiles and caches.
 - [Releasing](docs/RELEASING.md): Web and desktop releases.
 - [AGENTS.md](AGENTS.md): instructions for coding agents.
+
+## License
+
+- Code: [GPL-3.0-only](LICENSE). GPLv3 is the software license Creative Commons lists as compatible with CC BY-SA 4.0, so material adapted from the book stays compatible wherever it ends up in the project.
+- Curriculum data in `curriculum/`: [CC BY-SA 4.0](curriculum/LICENSE), adapted from [Open Music Theory, Version 2](https://viva.pressbooks.pub/openmusictheory/).

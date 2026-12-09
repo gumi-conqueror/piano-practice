@@ -2,6 +2,7 @@
 name = "piano-practice"
 version = "0.1.0"
 description = "Piano sight-reading and ear-training practice"
+license = "GPL-3.0-only"
 edition = "2024"
 
 [lib]
