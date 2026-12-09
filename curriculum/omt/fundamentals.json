@@ -1,0 +1,5140 @@
+{
+  "id": "fundamentals",
+  "title": "Fundamentals",
+  "titleZh": "基础乐理",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/fundamentals/",
+  "chapters": [
+    {
+      "id": "introduction-to-western-musical-notation",
+      "title": "Introduction to Western Musical Notation",
+      "titleZh": "西方音乐记谱法导论",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/introduction-to-western-musical-notation/",
+      "summaryZh": "说明西方记谱法是用书写符号传达音乐声音的一种体系，也只是古今各地众多记谱体系之一。记谱只能有取舍地记录部分音乐要素，记谱者会依其社会语境选择体系。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "introduction-to-western-musical-notation.definition",
+          "title": "Western musical notation",
+          "titleZh": "西方记谱法",
+          "type": "term",
+          "statementZh": "“西方记谱法”指用来传达音乐声音的一套书写符号。它只是跨越不同时代、地域与文化的众多记谱体系中的一种。",
+          "terms": ["Western musical notation", "notation"]
+        },
+        {
+          "id": "introduction-to-western-musical-notation.selectivity",
+          "title": "Notation as selective representation",
+          "titleZh": "记谱的取舍",
+          "type": "concept",
+          "statementZh": "任何记谱体系都不可能把声音的全部细节记下来而仍然实用易读，因此只能记录部分音乐要素。记谱者选择哪种体系、记录哪些要素，取决于其社会语境（milieu）。",
+          "terms": ["social context", "milieu"],
+          "requires": ["introduction-to-western-musical-notation.definition"]
+        },
+        {
+          "id": "introduction-to-western-musical-notation.advantages",
+          "title": "Advantages of written notation",
+          "titleZh": "书面记谱的好处",
+          "type": "concept",
+          "statementZh": "书面记谱让作品无需背诵即可保存，并能留下容易遗忘的细节。懂得该记谱体系的人不需要老师也能自行学会记谱作品，因而作品能被更多人接触。",
+          "requires": ["introduction-to-western-musical-notation.definition"]
+        }
+      ],
+      "exercises": []
+    },
+    {
+      "id": "notation-of-notes-clefs-and-ledger-lines",
+      "title": "Notation of Notes, Clefs, and Ledger Lines",
+      "titleZh": "音符、谱号与加线的记写",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/notation-of-notes-clefs-and-ledger-lines/",
+      "summaryZh": "介绍音符的组成、五线谱表与符头的写法、符干方向和二度的写法、四种谱号的作用与画法，以及加线的正确写法。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.pitch-and-rhythm-axes",
+          "title": "Pitch and rhythm in notation",
+          "titleZh": "音高与节奏的记写方向",
+          "type": "concept",
+          "statementZh": "西方记谱法主要记录音高与节奏：音高在纵轴上表示，节奏在横轴上表示。乐谱像英文书页一样从左到右、从上到下阅读。",
+          "terms": ["pitch", "rhythm"]
+        },
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.note-parts",
+          "title": "Parts of a note",
+          "titleZh": "音符的组成",
+          "type": "term",
+          "statementZh": "一个音符同时表示音高与节奏。音符由空心或实心的符头构成，还可能带有符干，以及符杠或符尾。",
+          "terms": ["note", "notehead", "stem", "beam", "flag"]
+        },
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.staff",
+          "title": "Staff",
+          "titleZh": "谱表",
+          "type": "concept",
+          "statementZh": "谱表由五条等距的水平线组成，音符按音高写在相应的线或间上。谱表上位置越高表示音越高，而音越高，声波频率越高、波长越短。",
+          "terms": ["staff", "staves"]
+        },
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.noteheads",
+          "title": "Drawing noteheads",
+          "titleZh": "符头的写法",
+          "type": "rule",
+          "statementZh": "线上的符头上下各占相邻两间的一半，间里的符头恰好碰到上下两条线。符头应为椭圆形（不是圆形）、略向右上倾斜，大小适中。",
+          "terms": ["notehead"],
+          "requires": ["notation-of-notes-clefs-and-ledger-lines.staff"]
+        },
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.stem-direction",
+          "title": "Stem direction",
+          "titleZh": "符干方向",
+          "type": "rule",
+          "statementZh": "中线以上的音符干朝下，写在符头左侧；中线以下的音符干朝上，写在符头右侧。中线上的音符干朝上朝下均可，视周围的音而定。",
+          "terms": ["stem"],
+          "requires": ["notation-of-notes-clefs-and-ledger-lines.staff"],
+          "data": {
+            "stem": {
+              "aboveMiddleLine": "down-left",
+              "belowMiddleLine": "up-right",
+              "onMiddleLine": "either"
+            },
+            "middleLine": {
+              "treble": "B4",
+              "bass": "D3",
+              "alto": "C4",
+              "tenor": "A3"
+            }
+          }
+        },
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.drawing-seconds",
+          "title": "Drawing seconds",
+          "titleZh": "二度的写法",
+          "type": "rule",
+          "statementZh": "同时发声的二度音位于相邻的线与间，必须把其中一个音错开到符干的另一侧。无论符干朝上还是朝下，较低的音总写在左边、较高的音写在右边；两音不可上下叠放，也不可把低音放在右边。",
+          "terms": ["second"],
+          "requires": [
+            "notation-of-notes-clefs-and-ledger-lines.stem-direction",
+            "the-keyboard-and-grand-staff.generic-intervals"
+          ]
+        },
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.clefs",
+          "title": "Clefs",
+          "titleZh": "谱号",
+          "type": "concept",
+          "statementZh": "谱号规定谱表上各线与间代表哪些音高，没有谱号的音符只能表示相对高低。最常用的是高音谱号和低音谱号，较少见的有中音谱号和次中音谱号。较高的声部（如长笛、女高音）通常用高音谱号，较低的（如长号、男低音）用低音谱号，中音谱号可用于中高音区，次中音谱号用于中低音区。",
+          "terms": ["clef", "treble clef", "bass clef", "alto clef", "tenor clef"],
+          "requires": ["notation-of-notes-clefs-and-ledger-lines.staff"]
+        },
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.drawing-treble-bass-clefs",
+          "title": "Drawing treble and bass clefs",
+          "titleZh": "高音谱号与低音谱号的画法",
+          "type": "procedure",
+          "statementZh": "高音谱号分三步：画一条略超出谱表上下的斜竖线；画一个半圆与竖线交于从上数第二线；再绕从下数第二线画圈，圈保持在最下面两间之内。低音谱号分三步：在从上数第二线上点一个点；再画一个反向的C，结束于最下一间，顶部不超出谱表；在反C右侧、最上两间的中央各点一点。",
+          "requires": ["notation-of-notes-clefs-and-ledger-lines.clefs"],
+          "data": {
+            "lineFromBottom": {
+              "treble": 2,
+              "bass": 4
+            }
+          }
+        },
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.drawing-c-clefs",
+          "title": "Drawing alto and tenor clefs",
+          "titleZh": "中音谱号与次中音谱号的画法",
+          "type": "procedure",
+          "statementZh": "中音谱号分四步：画一条贯穿谱表的粗竖线，旁边再画一条细竖线；画上下两个反向的C，各占略少于谱表的一半；两个C在中线上以一个尖角相接。次中音谱号画法相同，只是整体上移一线，尖角落在从上数第二线；手写时也常用字母“K”来简写这两种谱号。",
+          "requires": ["notation-of-notes-clefs-and-ledger-lines.clefs"],
+          "data": {
+            "lineFromBottom": {
+              "alto": 3,
+              "tenor": 4
+            }
+          }
+        },
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.ledger-lines",
+          "title": "Writing ledger lines",
+          "titleZh": "加线的写法",
+          "type": "rule",
+          "statementZh": "音过高或过低、超出谱表时，用短小的加线延伸谱表。加线只画到该音所在的位置为止：谱表上方的音不在其上方多加线，谱表下方的音不在其下方多加线。",
+          "terms": ["ledger line"],
+          "requires": ["notation-of-notes-clefs-and-ledger-lines.staff"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.choose-stem-direction",
+          "titleZh": "判断符干方向",
+          "knowledge": ["notation-of-notes-clefs-and-ledger-lines.stem-direction"],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "谱表上的这个音符，符干应朝上写在右侧，还是朝下写在左侧？",
+          "checksZh": [
+            "中线以上的音选“朝下、在左侧”",
+            "中线以下的音选“朝上、在右侧”",
+            "中线上的音两种方向都算对"
+          ],
+          "commonErrorsZh": ["中线以上的音写成符干朝上", "符干朝下却写在符头右侧"],
+          "difficulty": ["clef", "ledger-lines"],
+          "level": 1
+        },
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.write-harmonic-seconds",
+          "titleZh": "写和声二度",
+          "knowledge": ["notation-of-notes-clefs-and-ledger-lines.drawing-seconds"],
+          "task": "write",
+          "stimulus": ["text"],
+          "response": "notation",
+          "engine": "interval",
+          "params": {
+            "sizes": [2],
+            "direction": ["above", "below"],
+            "form": ["harmonic"],
+            "accidentals": ["natural"],
+            "ask": "build"
+          },
+          "promptZh": "在谱表上写出 {given} 以及它{direction}的二度音，两音同时发声、共用一根符干",
+          "checksZh": [
+            "两个音位于相邻的线与间",
+            "较低的音在左、较高的音在右，分列符干两侧",
+            "两个符头没有上下叠放"
+          ],
+          "commonErrorsZh": ["把两个符头上下叠在一起", "符干朝下时把较低的音放在右侧"],
+          "difficulty": ["direction"],
+          "level": 1
+        },
+        {
+          "id": "notation-of-notes-clefs-and-ledger-lines.write-ledger-line-notes",
+          "titleZh": "写加线上的音",
+          "knowledge": [
+            "notation-of-notes-clefs-and-ledger-lines.ledger-lines",
+            "notation-of-notes-clefs-and-ledger-lines.stem-direction"
+          ],
+          "task": "write",
+          "stimulus": ["text"],
+          "response": "notation",
+          "engine": "note",
+          "params": {
+            "clefs": ["treble", "bass"],
+            "accidentals": ["natural"],
+            "ledgerLines": 3
+          },
+          "promptZh": "在{clef}谱表上写出 {note}（四分音符）",
+          "checksZh": [
+            "音符位于正确的线或间",
+            "加线数量恰好够用，音符外侧没有多余的加线",
+            "符干方向符合中线规则"
+          ],
+          "commonErrorsZh": ["在谱表上方音符的上面多画一条加线", "把线上的音写到了间里"],
+          "difficulty": ["ledger-lines", "clef"],
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "clefs",
+      "title": "Reading Clefs",
+      "titleZh": "谱号的识读",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/clefs/",
+      "summaryZh": "音名以A到G七个字母循环命名。本章给出高音、低音、中音、次中音谱号的线与间的音名及记忆口诀，并介绍八度高音谱号、其他C谱号、加线上的音名和中性谱号。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "clefs.letter-names",
+          "title": "Letter names and octave equivalence",
+          "titleZh": "音名与八度等同",
+          "type": "rule",
+          "statementZh": "西方记谱法用A、B、C、D、E、F、G七个字母为音命名，到G之后又回到A循环。只用七个字母是因为今天普遍接受八度等同，即相隔八度的音同名；这一假设因语境而异，部分古希腊理论家就不接受它，并使用多于七个字母。",
+          "terms": ["letter name", "octave equivalence"],
+          "data": {
+            "letters": ["A", "B", "C", "D", "E", "F", "G"]
+          }
+        },
+        {
+          "id": "clefs.clef-ranges",
+          "title": "Clefs and ranges",
+          "titleZh": "谱号与音域",
+          "type": "concept",
+          "statementZh": "多种谱号便于读写不同音域：高音谱号用于较高的人声和乐器（长笛、小提琴、小号、女高音），低音谱号用于较低者（大管、大提琴、长号、男低音）。中音谱号主要用于中提琴；次中音谱号有时用于大提琴、大管和长号，但这些乐器的主要谱号仍是低音谱号。",
+          "requires": ["notation-of-notes-clefs-and-ledger-lines.clefs"],
+          "data": {
+            "instruments": {
+              "treble": ["flute", "violin", "trumpet", "soprano voice"],
+              "bass": ["bassoon", "cello", "trombone", "bass voice"],
+              "alto": ["viola"],
+              "tenor": ["cello", "bassoon", "trombone"]
+            }
+          }
+        },
+        {
+          "id": "clefs.treble-clef",
+          "title": "Reading treble clef",
+          "titleZh": "高音谱号的读法",
+          "type": "rule",
+          "statementZh": "高音谱号绕在从下数第二线（G线）上，因此又称G谱号。五条线自下而上为E、G、B、D、F（口诀“Every Good Bird Does Fly”），四个间自下而上为F、A、C、E（拼成“FACE”）。",
+          "terms": ["treble clef", "G clef"],
+          "requires": ["clefs.letter-names", "notation-of-notes-clefs-and-ledger-lines.clefs"],
+          "data": {
+            "clef": "treble",
+            "lines": ["E4", "G4", "B4", "D5", "F5"],
+            "spaces": ["F4", "A4", "C5", "E5"],
+            "mnemonics": ["Every Good Bird Does Fly", "FACE"]
+          }
+        },
+        {
+          "id": "clefs.bass-clef",
+          "title": "Reading bass clef",
+          "titleZh": "低音谱号的读法",
+          "type": "rule",
+          "statementZh": "低音谱号的起笔圆点落在从上数第二线（F线）上，因此又称F谱号。五条线自下而上为G、B、D、F、A（口诀“Good Bikes Don't Fall Apart”），四个间自下而上为A、C、E、G（口诀“All Cows Eat Grass”）。",
+          "terms": ["bass clef", "F clef"],
+          "requires": ["clefs.letter-names", "notation-of-notes-clefs-and-ledger-lines.clefs"],
+          "data": {
+            "clef": "bass",
+            "lines": ["G2", "B2", "D3", "F3", "A3"],
+            "spaces": ["A2", "C3", "E3", "G3"],
+            "mnemonics": ["Good Bikes Don't Fall Apart", "All Cows Eat Grass"]
+          }
+        },
+        {
+          "id": "clefs.alto-clef",
+          "title": "Reading alto clef",
+          "titleZh": "中音谱号的读法",
+          "type": "rule",
+          "statementZh": "中音谱号的中心凹口对准中线（C线），属于C谱号。五条线自下而上为F、A、C、E、G（口诀“Fat Alley Cats Eat Garbage”），四个间自下而上为G、B、D、F（口诀“Grand Boats Drift Flamboyantly”）。",
+          "terms": ["alto clef", "C clef"],
+          "requires": ["clefs.letter-names", "notation-of-notes-clefs-and-ledger-lines.clefs"],
+          "data": {
+            "clef": "alto",
+            "lines": ["F3", "A3", "C4", "E4", "G4"],
+            "spaces": ["G3", "B3", "D4", "F4"],
+            "mnemonics": ["Fat Alley Cats Eat Garbage", "Grand Boats Drift Flamboyantly"]
+          }
+        },
+        {
+          "id": "clefs.tenor-clef",
+          "title": "Reading tenor clef",
+          "titleZh": "次中音谱号的读法",
+          "type": "rule",
+          "statementZh": "次中音谱号也是C谱号，但中心凹口对准从上数第二线。五条线自下而上为D、F、A、C、E（口诀“Dodges, Fords, and Chevrolets Everywhere”），四个间自下而上为E、G、B、D（口诀“Elvis's Guitar Broke Down”）。",
+          "terms": ["tenor clef", "C clef"],
+          "requires": ["clefs.letter-names", "notation-of-notes-clefs-and-ledger-lines.clefs"],
+          "data": {
+            "clef": "tenor",
+            "lines": ["D3", "F3", "A3", "C4", "E4"],
+            "spaces": ["E3", "G3", "B3", "D4"],
+            "mnemonics": ["Dodges, Fords, and Chevrolets Everywhere", "Elvis's Guitar Broke Down"]
+          }
+        },
+        {
+          "id": "clefs.octave-treble-clefs",
+          "title": "Octave treble clefs",
+          "titleZh": "八度高音谱号",
+          "type": "rule",
+          "statementZh": "底部带“8”的高音谱号表示实际音高比记谱低八度，常用于男高音、吉他和贝斯；双高音谱号意义相同，但少见得多。顶部带“8”的高音谱号表示比记谱高八度，有时用于短笛或长笛；不过短笛无论用普通还是八度高音谱号，都默认比记谱高八度。",
+          "terms": ["octave treble clef", "double treble clef"],
+          "requires": ["clefs.treble-clef"],
+          "data": {
+            "octaveShift": {
+              "treble-8-below": -1,
+              "double-treble": -1,
+              "treble-8-above": 1
+            }
+          }
+        },
+        {
+          "id": "clefs.other-c-clefs",
+          "title": "Other C clefs",
+          "titleZh": "其他C谱号",
+          "type": "term",
+          "statementZh": "女高音谱号、次女高音谱号和上低音谱号也是C谱号，中心同样对准C所在的线。它们今天很少使用，但在文艺复兴时期（1400–1600）很常见。",
+          "terms": ["soprano clef", "mezzo-soprano clef", "baritone clef"],
+          "requires": ["clefs.alto-clef"],
+          "data": {
+            "lineFromBottom": {
+              "soprano": 1,
+              "mezzo-soprano": 2,
+              "alto": 3,
+              "tenor": 4,
+              "baritone": 5
+            }
+          }
+        },
+        {
+          "id": "clefs.ledger-line-names",
+          "title": "Letter names on ledger lines",
+          "titleZh": "加线上的音名",
+          "type": "rule",
+          "statementZh": "加线可以用于任何谱号。谱表上方或下方的每条加线和每个间依次获得音名，就像谱表继续向上或向下延伸一样，字母按A到G循环。",
+          "requires": [
+            "notation-of-notes-clefs-and-ledger-lines.ledger-lines",
+            "clefs.letter-names"
+          ]
+        },
+        {
+          "id": "clefs.neutral-clef",
+          "title": "Neutral clef",
+          "titleZh": "中性谱号",
+          "type": "term",
+          "statementZh": "中性谱号又称打击乐谱号，多用于无固定音高的打击乐器。在这种谱表上，线与间不代表音名，而可能代表不同的乐器；中性谱号有时也用于单线谱表。",
+          "terms": ["neutral clef", "percussion clef", "single-line staff"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "clefs.play-treble-bass-notes",
+          "titleZh": "高音与低音谱号认音",
+          "knowledge": ["clefs.treble-clef", "clefs.bass-clef"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-note",
+          "engine": "note",
+          "params": {
+            "clefs": ["treble", "bass"],
+            "accidentals": ["natural"],
+            "ledgerLines": 0,
+            "ask": "pc"
+          },
+          "promptZh": "读出{clef}谱表上的这个音，在键盘上弹出同名的键（音名正确即可，八度不限）",
+          "checksZh": ["弹出的键与谱上音符的音名相同"],
+          "commonErrorsZh": [
+            "把低音谱号按高音谱号的位置去读，音名差了三度",
+            "把线上的音读成相邻间的音"
+          ],
+          "difficulty": ["clef"],
+          "level": 1
+        },
+        {
+          "id": "clefs.play-c-clef-notes",
+          "titleZh": "中音与次中音谱号认音",
+          "knowledge": ["clefs.alto-clef", "clefs.tenor-clef"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-note",
+          "engine": "note",
+          "params": {
+            "clefs": ["alto", "tenor"],
+            "accidentals": ["natural"],
+            "ledgerLines": 0,
+            "ask": "pc"
+          },
+          "promptZh": "读出{clef}谱表上的这个音，在键盘上弹出同名的键（音名正确即可，八度不限）",
+          "checksZh": ["弹出的键与谱上音符的音名相同"],
+          "commonErrorsZh": ["混淆中音谱号与次中音谱号的C线位置，音名差了三度"],
+          "difficulty": ["clef"],
+          "level": 1
+        },
+        {
+          "id": "clefs.play-ledger-line-notes",
+          "titleZh": "加线音认读",
+          "knowledge": [
+            "clefs.ledger-line-names",
+            "clefs.treble-clef",
+            "clefs.bass-clef",
+            "clefs.alto-clef",
+            "clefs.tenor-clef"
+          ],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-note",
+          "engine": "note",
+          "params": {
+            "clefs": ["treble", "bass", "alto", "tenor"],
+            "accidentals": ["natural"],
+            "ledgerLines": 3,
+            "ask": "pc"
+          },
+          "promptZh": "读出{clef}谱表上这个带加线的音，在键盘上弹出同名的键（音名正确即可，八度不限）",
+          "checksZh": ["弹出的键与谱上音符的音名相同"],
+          "commonErrorsZh": ["从谱表外侧数加线时漏数了线与线之间的间"],
+          "difficulty": ["ledger-lines", "clef"],
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "the-keyboard-and-grand-staff",
+      "title": "The Keyboard and the Grand Staff",
+      "titleZh": "键盘与大谱表",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/the-keyboard-and-grand-staff/",
+      "summaryZh": "介绍钢琴键盘上黑键两个一组、三个一组的排列与白键音名、弹琴的基本坐姿、大谱表的构成与中央C，以及“首音记为一”的度数（类属音程）计数法。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "the-keyboard-and-grand-staff.black-key-groups",
+          "title": "Black-key groups",
+          "titleZh": "黑键的分组",
+          "type": "rule",
+          "statementZh": "键盘上的黑键分为两个一组和三个一组，两种组交替出现，每个八度重复一次。钢琴上这一图案重复约七个八度，可以借它快速定位白键。",
+          "terms": ["white key", "black key"]
+        },
+        {
+          "id": "the-keyboard-and-grand-staff.white-key-names",
+          "title": "White-key letter names",
+          "titleZh": "白键音名",
+          "type": "rule",
+          "statementZh": "两个一组的黑键紧左边的白键是C，三个一组的黑键紧左边的白键是F，其余白键按字母顺序向右排列。由于八度等同，相隔一个八度的键同名，同一字母名在键盘上反复出现。",
+          "terms": ["octave equivalence"],
+          "requires": ["the-keyboard-and-grand-staff.black-key-groups", "clefs.letter-names"],
+          "data": {
+            "leftOfTwoBlackKeys": "C",
+            "leftOfThreeBlackKeys": "F",
+            "whiteKeys": ["C", "D", "E", "F", "G", "A", "B"]
+          }
+        },
+        {
+          "id": "the-keyboard-and-grand-staff.piano-posture",
+          "title": "Posture at the piano",
+          "titleZh": "弹琴坐姿",
+          "type": "procedure",
+          "statementZh": "坐直，头部在双肩上方，肩膀放松下沉；肘部与身体保持舒适距离，手指保持弧形（像从书架上抽出一本书那样）。膝盖和手腕保持灵活、不僵硬，不踩踏板时双脚平放在地面。",
+          "terms": ["posture"]
+        },
+        {
+          "id": "the-keyboard-and-grand-staff.grand-staff",
+          "title": "Grand staff",
+          "titleZh": "大谱表",
+          "type": "rule",
+          "statementZh": "大谱表由上方的高音谱表和下方的低音谱表组成，两谱表左端用一条竖线和花括号相连。钢琴音乐通常写在大谱表上，一般右手弹高音谱表的较高音，左手弹低音谱表的较低音。",
+          "terms": ["grand staff", "brace"],
+          "requires": ["clefs.treble-clef", "clefs.bass-clef"]
+        },
+        {
+          "id": "the-keyboard-and-grand-staff.middle-c",
+          "title": "Middle C",
+          "titleZh": "中央C",
+          "type": "rule",
+          "statementZh": "中央C写在两谱表之间的那条线上：既可写在高音谱表下方第一加线，也可写在低音谱表上方第一加线，两者是同一个音高。两谱表之间的其他加线音同样可以写在任一谱表上；在键盘上，中央C大约位于中间，通常在品牌名下方。",
+          "terms": ["middle C"],
+          "requires": ["the-keyboard-and-grand-staff.grand-staff", "clefs.ledger-line-names"],
+          "data": {
+            "middleC": "C4",
+            "c4Position": {
+              "treble": "ledger-below-1",
+              "bass": "ledger-above-1"
+            }
+          }
+        },
+        {
+          "id": "the-keyboard-and-grand-staff.generic-intervals",
+          "title": "Generic intervals (interval size)",
+          "titleZh": "度数（类属音程）",
+          "type": "rule",
+          "statementZh": "类属音程（音程的度数）是在键盘或谱表上从一个音数到另一个音所经过的音名个数。计数时起始音算“一”而不是“零”，例如从F数到C为F、G、A、B、C，是五度而不是四度。",
+          "terms": ["generic interval", "interval size"],
+          "requires": ["clefs.letter-names"],
+          "data": {
+            "countFrom": 1,
+            "example": {
+              "from": "F",
+              "to": "C",
+              "size": 5
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "the-keyboard-and-grand-staff.find-white-keys",
+          "titleZh": "找白键",
+          "knowledge": [
+            "the-keyboard-and-grand-staff.white-key-names",
+            "the-keyboard-and-grand-staff.black-key-groups"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-note",
+          "engine": "note",
+          "params": {
+            "accidentals": ["natural"],
+            "ask": "pc"
+          },
+          "promptZh": "在键盘上弹出白键 {letter}：只看字母名，任意八度都算对。",
+          "checksZh": ["弹出的是白键", "音名与题目一致，八度不限"],
+          "commonErrorsZh": ["把两个一组与三个一组黑键旁的C、F弄混", "把E与F、B与C之间当成有黑键"],
+          "difficulty": [],
+          "level": 1
+        },
+        {
+          "id": "the-keyboard-and-grand-staff.play-grand-staff-notes",
+          "titleZh": "大谱表视奏单音",
+          "knowledge": [
+            "the-keyboard-and-grand-staff.grand-staff",
+            "the-keyboard-and-grand-staff.middle-c",
+            "clefs.treble-clef",
+            "clefs.bass-clef"
+          ],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-note",
+          "engine": "note",
+          "params": {
+            "clefs": ["treble", "bass"],
+            "accidentals": ["natural"],
+            "ledgerLines": 2,
+            "range": ["C2", "C6"]
+          },
+          "promptZh": "弹出大谱表上的这个音，键位和八度都要正确",
+          "checksZh": ["弹出的键与谱上音符音高完全一致（含八度）"],
+          "commonErrorsZh": ["音名对但八度错，常见于离中央C较远的音", "把低音谱表的音按高音谱表读"],
+          "difficulty": ["clef", "ledger-lines"],
+          "level": 1
+        },
+        {
+          "id": "the-keyboard-and-grand-staff.notes-around-middle-c",
+          "titleZh": "中央C附近的加线音",
+          "knowledge": ["the-keyboard-and-grand-staff.middle-c"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-note",
+          "engine": "note",
+          "params": {
+            "clefs": ["treble", "bass"],
+            "accidentals": ["natural"],
+            "ledgerLines": 2,
+            "range": ["A3", "E4"]
+          },
+          "promptZh": "这个音写在两谱表之间的加线区域，请在键盘上弹出它",
+          "checksZh": [
+            "弹出的键与谱上音符音高完全一致（含八度）",
+            "同一音高无论写在高音谱表还是低音谱表都弹同一个键"
+          ],
+          "commonErrorsZh": ["把低音谱表上方的加线音当成更低八度的音"],
+          "difficulty": ["ledger-lines", "clef"],
+          "level": 1
+        },
+        {
+          "id": "the-keyboard-and-grand-staff.count-generic-intervals",
+          "titleZh": "按度数找音",
+          "knowledge": ["the-keyboard-and-grand-staff.generic-intervals"],
+          "task": "play",
+          "stimulus": ["keyboard"],
+          "response": "keyboard-note",
+          "engine": "interval",
+          "params": {
+            "sizes": [2, 3, 4, 5, 6, 7, 8],
+            "direction": ["above", "below"],
+            "form": ["melodic"],
+            "accidentals": ["natural"],
+            "ask": "generic"
+          },
+          "promptZh": "从高亮的白键开始只数白键，向{direction}数{size}（起始键算一），弹出到达的键",
+          "checksZh": ["弹出的键与起始键相隔正确的度数", "起始键算作“一”", "方向与八度正确"],
+          "commonErrorsZh": ["把起始键算作“零”，结果少数一度"],
+          "difficulty": ["size", "direction"],
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "half-and-whole-steps",
+      "title": "Half Steps, Whole Steps, and Accidentals",
+      "titleZh": "半音、全音与变音记号",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/half-and-whole-steps/",
+      "summaryZh": "介绍半音与全音在键盘上的位置，升号、降号、还原号及重升、重降号的作用与写法，黑键与白键的变音名称，以及等音（异名同音）。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "half-and-whole-steps.half-step",
+          "title": "Half step",
+          "titleZh": "半音",
+          "type": "rule",
+          "statementZh": "半音被视为西方记谱法中最小的音程。在键盘上，某键上方的半音是紧邻其右侧的键，下方的半音是紧邻其左侧的键，不论黑白；E与F、B与C之间没有黑键，因为它们本身就相距半音。",
+          "terms": ["half step", "interval"],
+          "requires": ["the-keyboard-and-grand-staff.white-key-names"],
+          "data": {
+            "semitones": 1,
+            "whiteKeyHalfSteps": [
+              ["E", "F"],
+              ["B", "C"]
+            ]
+          }
+        },
+        {
+          "id": "half-and-whole-steps.whole-step",
+          "title": "Whole step",
+          "titleZh": "全音",
+          "type": "rule",
+          "statementZh": "全音等于两个半音：上方全音是向右数第二个键，下方全音是向左数第二个键，黑白键都要数。中间夹一个黑键的白键对C–D、D–E、F–G、G–A、A–B都相距全音；E和B上方的全音、C和F下方的全音都落在黑键上。",
+          "terms": ["whole step"],
+          "requires": ["half-and-whole-steps.half-step"],
+          "data": {
+            "semitones": 2,
+            "whiteKeyWholeSteps": [
+              ["C", "D"],
+              ["D", "E"],
+              ["F", "G"],
+              ["G", "A"],
+              ["A", "B"]
+            ]
+          }
+        },
+        {
+          "id": "half-and-whole-steps.accidentals",
+          "title": "Accidentals",
+          "titleZh": "变音记号",
+          "type": "rule",
+          "statementZh": "变音记号改变音高：升号（♯）升高半音，降号（♭）降低半音，还原号（♮）取消之前的变音记号。重升号（𝄪，较少写作♯♯）升高两个半音即一个全音，重降号（𝄫）降低一个全音。",
+          "terms": ["accidental", "sharp", "flat", "natural", "double sharp", "double flat"],
+          "requires": ["half-and-whole-steps.half-step", "half-and-whole-steps.whole-step"],
+          "data": {
+            "offsetFromLetter": {
+              "natural": 0,
+              "sharp": 1,
+              "flat": -1,
+              "double-sharp": 2,
+              "double-flat": -2
+            }
+          }
+        },
+        {
+          "id": "half-and-whole-steps.writing-accidentals",
+          "title": "Writing accidentals",
+          "titleZh": "变音记号的写法",
+          "type": "rule",
+          "statementZh": "变音记号总是写在音符左侧（不论符干朝向），并且正对音符所在的线或间。同一线或间上相邻两个音带不同的变音记号时（如B♭后接B♮），各记号分别作用于各自的音。",
+          "requires": ["half-and-whole-steps.accidentals"]
+        },
+        {
+          "id": "half-and-whole-steps.black-key-names",
+          "title": "Names of the black keys",
+          "titleZh": "黑键的名称",
+          "type": "rule",
+          "statementZh": "位于某白键上方半音的黑键用该白键名加“升”命名，如C右侧的黑键是C♯；位于某白键下方半音的黑键用该白键名加“降”命名，如D左侧的黑键是D♭。因此每个黑键同时有一个升名和一个降名。",
+          "requires": ["half-and-whole-steps.half-step", "half-and-whole-steps.accidentals"],
+          "data": {
+            "blackKeys": [
+              ["C#", "Db"],
+              ["D#", "Eb"],
+              ["F#", "Gb"],
+              ["G#", "Ab"],
+              ["A#", "Bb"]
+            ]
+          }
+        },
+        {
+          "id": "half-and-whole-steps.white-keys-with-accidentals",
+          "title": "White keys and double accidentals",
+          "titleZh": "白键的变音名称与重升重降",
+          "type": "rule",
+          "statementZh": "白键也可以用变音记号命名：F也叫E♯，E也叫F♭，C也叫B♯，B也叫C♭。重升、重降指向相距两个半音的键，例如D𝄪即E，E𝄪即F♯（G♭），A𝄫即G，C𝄫即B♭（A♯）。",
+          "requires": ["half-and-whole-steps.black-key-names"],
+          "data": {
+            "enharmonicGroups": [
+              ["F", "E#"],
+              ["E", "Fb"],
+              ["C", "B#"],
+              ["B", "Cb"],
+              ["E", "Dx"],
+              ["F#", "Gb", "Ex"],
+              ["G", "Abb"],
+              ["Bb", "A#", "Cbb"]
+            ]
+          }
+        },
+        {
+          "id": "half-and-whole-steps.enharmonic-equivalence",
+          "title": "Enharmonic equivalence",
+          "titleZh": "等音（异名同音）",
+          "type": "rule",
+          "statementZh": "拼写不同而发音相同的音互为等音，键盘上每个键都有不止一个名称。例如C♯与D♭互为等音，D、C𝄪与E𝄫弹的是同一个键。",
+          "terms": ["enharmonic equivalence"],
+          "requires": ["half-and-whole-steps.white-keys-with-accidentals"],
+          "data": {
+            "enharmonicGroups": [
+              ["C#", "Db"],
+              ["D", "Cx", "Ebb"]
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "half-and-whole-steps.play-half-steps",
+          "titleZh": "键盘上找半音",
+          "knowledge": ["half-and-whole-steps.half-step"],
+          "task": "play",
+          "stimulus": ["keyboard"],
+          "response": "keyboard-note",
+          "engine": "interval",
+          "params": {
+            "qualities": ["m"],
+            "sizes": [2],
+            "direction": ["above", "below"],
+            "form": ["melodic"],
+            "accidentals": ["natural", "sharp", "flat"],
+            "ask": "build"
+          },
+          "promptZh": "弹出高亮键{direction}相距半音的键",
+          "checksZh": ["弹出的是紧邻高亮键的键（含黑键）", "方向正确"],
+          "commonErrorsZh": ["以为E–F、B–C之间还有黑键，从而多走了一个键"],
+          "difficulty": ["direction"],
+          "level": 1
+        },
+        {
+          "id": "half-and-whole-steps.play-whole-steps",
+          "titleZh": "键盘上找全音",
+          "knowledge": ["half-and-whole-steps.whole-step"],
+          "task": "play",
+          "stimulus": ["keyboard"],
+          "response": "keyboard-note",
+          "engine": "interval",
+          "params": {
+            "qualities": ["M"],
+            "sizes": [2],
+            "direction": ["above", "below"],
+            "form": ["melodic"],
+            "accidentals": ["natural", "sharp", "flat"],
+            "ask": "build"
+          },
+          "promptZh": "弹出高亮键{direction}相距全音的键",
+          "checksZh": ["弹出的键与高亮键之间恰好隔一个键（黑白键都算）", "方向正确"],
+          "commonErrorsZh": ["只数白键、跳过了中间的黑键", "在E–F、B–C处只走了一个半音"],
+          "difficulty": ["direction"],
+          "level": 1
+        },
+        {
+          "id": "half-and-whole-steps.identify-half-and-whole-steps",
+          "titleZh": "谱上辨认半音与全音",
+          "knowledge": [
+            "half-and-whole-steps.half-step",
+            "half-and-whole-steps.whole-step",
+            "half-and-whole-steps.accidentals"
+          ],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "choice",
+          "engine": "interval",
+          "params": {
+            "qualities": ["m", "M"],
+            "sizes": [2],
+            "form": ["melodic", "harmonic"],
+            "accidentals": ["natural", "sharp", "flat"],
+            "ask": "step"
+          },
+          "promptZh": "谱上这两个音相距半音还是全音？",
+          "checksZh": ["小二度判为半音，大二度判为全音"],
+          "commonErrorsZh": ["忽略变音记号，只按白键位置判断"],
+          "difficulty": ["accidentals"],
+          "level": 1
+        },
+        {
+          "id": "half-and-whole-steps.play-spelled-notes",
+          "titleZh": "弹出带变音记号的音",
+          "knowledge": [
+            "half-and-whole-steps.accidentals",
+            "half-and-whole-steps.black-key-names",
+            "half-and-whole-steps.white-keys-with-accidentals",
+            "half-and-whole-steps.enharmonic-equivalence"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-note",
+          "engine": "note",
+          "params": {
+            "accidentals": ["natural", "sharp", "flat", "double-sharp", "double-flat"],
+            "ask": "pc"
+          },
+          "promptZh": "在键盘上弹出 {letter}（只看音名，任意八度）。",
+          "checksZh": [
+            "弹出的键与该音名对应的键相同，八度不限",
+            "等音拼写（如E♯与F、C𝄫与B♭）弹的是同一个键"
+          ],
+          "commonErrorsZh": ["把E♯、B♯、F♭、C♭当成黑键", "重升、重降只移动了一个半音"],
+          "difficulty": ["accidentals"],
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "aspn",
+      "title": "American Standard Pitch Notation (ASPN)",
+      "titleZh": "美国标准音高记法（ASPN）",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/aspn/",
+      "summaryZh": "介绍用“音名+八度编号”标记具体音高的ASPN、音高与音级的区别、从C开始的八度编号，以及ASPN在钢琴键盘和各谱号中的对应位置。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "aspn.aspn-labels",
+          "title": "American Standard Pitch Notation",
+          "titleZh": "ASPN音高标记",
+          "type": "rule",
+          "statementZh": "ASPN把音名和表示八度的下标数字组合成两部分的标签来指称具体音高，如C4，可以标出人耳可闻范围内的任何音。ASPN标签与乐器或人声种类无关：C4无论由长笛、长号、小提琴还是人声发出都叫C4。",
+          "terms": ["American Standard Pitch Notation", "ASPN", "octave designation"],
+          "requires": ["clefs.letter-names"]
+        },
+        {
+          "id": "aspn.pitch-and-pitch-class",
+          "title": "Pitch versus pitch class",
+          "titleZh": "音高与音级",
+          "type": "concept",
+          "statementZh": "音高（pitch）指具有特定频率的具体音，如C4；音级（pitch class）则较笼统，包括所有八度中同名的音及其等音，如泛指的“C”。例如所有的C都属于同一音级，与之等音的B♯和D𝄫也属于C音级。",
+          "terms": ["pitch", "pitch class"],
+          "requires": ["aspn.aspn-labels", "half-and-whole-steps.enharmonic-equivalence"],
+          "data": {
+            "example": {
+              "pitchClass": 0,
+              "spellings": ["C", "B#", "Dbb"]
+            }
+          }
+        },
+        {
+          "id": "aspn.octave-numbers",
+          "title": "ASPN octave designations",
+          "titleZh": "八度编号",
+          "type": "rule",
+          "statementZh": "ASPN的每个八度从C开始、到B结束，八度编号从低到高依次为0、1、2……。从某个C到其上方B之间的所有音共用同一编号，例如C4到B4都属于第4八度；中央C是C4，应当牢记。",
+          "requires": ["aspn.aspn-labels", "the-keyboard-and-grand-staff.middle-c"],
+          "data": {
+            "octaveStartsOn": "C",
+            "middleC": "C4",
+            "octave4": ["C4", "D4", "E4", "F4", "G4", "A4", "B4"]
+          }
+        },
+        {
+          "id": "aspn.accidentals-and-octave-numbers",
+          "title": "Accidentals do not change the octave number",
+          "titleZh": "变音记号不改变八度编号",
+          "type": "rule",
+          "statementZh": "八度编号由字母名决定，变音记号不影响它。因此B♯3与C4等音但编号不同，因为B♯仍属于较低的八度；同理，C♭4与B3等音。",
+          "requires": ["aspn.octave-numbers", "half-and-whole-steps.white-keys-with-accidentals"],
+          "data": {
+            "enharmonicGroups": [
+              ["B#3", "C4"],
+              ["Cb4", "B3"]
+            ]
+          }
+        },
+        {
+          "id": "aspn.piano-range",
+          "title": "ASPN and the keyboard",
+          "titleZh": "钢琴键盘上的八度编号",
+          "type": "rule",
+          "statementZh": "钢琴键盘完整包含第1至第7八度，另有第0八度和第8八度的一小部分。标准88键钢琴的最低音为A0，最高音为C8。",
+          "requires": ["aspn.octave-numbers"],
+          "data": {
+            "fullOctaves": [1, 2, 3, 4, 5, 6, 7],
+            "partialOctaves": [0, 8],
+            "lowest": "A0",
+            "highest": "C8"
+          }
+        },
+        {
+          "id": "aspn.c4-in-clefs",
+          "title": "C4 in each clef",
+          "titleZh": "C4在各谱号中的位置",
+          "type": "rule",
+          "statementZh": "记住C4在各谱号中的位置可以更快地确定ASPN：高音谱表下方第一加线、低音谱表上方第一加线、中音谱号的中线、次中音谱号的从上数第二线。由C4出发按线与间顺次推算，即可得到其他音的编号。",
+          "requires": [
+            "aspn.octave-numbers",
+            "clefs.treble-clef",
+            "clefs.bass-clef",
+            "clefs.alto-clef",
+            "clefs.tenor-clef"
+          ],
+          "data": {
+            "c4Position": {
+              "treble": "ledger-below-1",
+              "bass": "ledger-above-1",
+              "alto": "line-3",
+              "tenor": "line-4"
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "aspn.play-named-pitch",
+          "titleZh": "按ASPN弹音",
+          "knowledge": [
+            "aspn.aspn-labels",
+            "aspn.octave-numbers",
+            "aspn.accidentals-and-octave-numbers",
+            "aspn.piano-range"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-note",
+          "engine": "note",
+          "params": {
+            "range": ["C2", "C7"],
+            "accidentals": ["natural", "sharp", "flat"]
+          },
+          "promptZh": "在键盘上弹出 {note}",
+          "checksZh": ["音名与八度都正确"],
+          "commonErrorsZh": ["把八度的分界放在A而不是C", "遇到B♯、C♭等拼写时弹错八度"],
+          "difficulty": ["accidentals"],
+          "level": 1
+        },
+        {
+          "id": "aspn.label-highlighted-key",
+          "titleZh": "说出高亮键的ASPN",
+          "knowledge": ["aspn.aspn-labels", "aspn.octave-numbers", "aspn.piano-range"],
+          "task": "identify",
+          "stimulus": ["keyboard"],
+          "response": "label",
+          "engine": "note",
+          "params": {
+            "range": ["A0", "C8"],
+            "accidentals": ["natural", "sharp", "flat"]
+          },
+          "promptZh": "写出键盘上高亮键的ASPN名称",
+          "checksZh": ["字母名正确", "八度编号正确", "黑键用升名或降名均可"],
+          "commonErrorsZh": ["以中央C为参照数八度时差了一个八度"],
+          "difficulty": ["accidentals"],
+          "level": 1
+        },
+        {
+          "id": "aspn.play-staff-pitch",
+          "titleZh": "四种谱号视奏单音（含八度）",
+          "knowledge": ["aspn.c4-in-clefs", "aspn.octave-numbers"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-note",
+          "engine": "note",
+          "params": {
+            "clefs": ["treble", "bass", "alto", "tenor"],
+            "accidentals": ["natural", "sharp", "flat"],
+            "ledgerLines": 2
+          },
+          "promptZh": "弹出{clef}谱表上的这个音，八度必须正确",
+          "checksZh": ["弹出的键与谱上音符音高完全一致（含八度）"],
+          "commonErrorsZh": ["中音谱号或次中音谱号的音弹高或弹低一个八度"],
+          "difficulty": ["clef", "ledger-lines", "accidentals"],
+          "level": 1
+        },
+        {
+          "id": "aspn.name-staff-pitch",
+          "titleZh": "写出谱上音的ASPN",
+          "knowledge": ["aspn.c4-in-clefs", "aspn.accidentals-and-octave-numbers"],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": "note",
+          "params": {
+            "clefs": ["treble", "bass", "alto", "tenor"],
+            "accidentals": ["natural", "sharp", "flat"],
+            "ledgerLines": 2
+          },
+          "promptZh": "用ASPN写出{clef}谱表上这个音的名称",
+          "checksZh": ["字母名与变音记号正确", "八度编号正确"],
+          "commonErrorsZh": ["把C♭、B♯的八度编号按发音的键来写"],
+          "difficulty": ["clef", "ledger-lines", "accidentals"],
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "other-aspects-of-notation",
+      "title": "Other Aspects of Notation",
+      "titleZh": "记谱的其他要素",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/other-aspects-of-notation/",
+      "summaryZh": "介绍音高与时值之外的记谱要素：力度及其变化、奏法记号、速度标记与速度变化、延长与反复等结构记号、D.C./D.S.跳转，以及西方古典音乐的风格时期划分。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "other-aspects-of-notation.dynamics",
+          "title": "Dynamics",
+          "titleZh": "力度",
+          "type": "rule",
+          "statementZh": "力度表示音量，通常用斜体意大利文（可缩写）写在谱表上方或下方：forte（f）为强，piano（p）为弱，mezzo（m）意为“中等”，后缀-issimo意为“很”且可叠加。由弱到强依次为ppp、pp、p、mp、mf、f、ff、fff，偶尔还会见到更多的p或f。",
+          "terms": [
+            "dynamics",
+            "piano",
+            "forte",
+            "mezzo piano",
+            "mezzo forte",
+            "pianissimo",
+            "fortissimo",
+            "pianississimo",
+            "fortississimo"
+          ],
+          "data": {
+            "dynamicsSoftToLoud": ["ppp", "pp", "p", "mp", "mf", "f", "ff", "fff"]
+          }
+        },
+        {
+          "id": "other-aspects-of-notation.dynamic-changes",
+          "title": "Crescendo and decrescendo",
+          "titleZh": "渐强与渐弱",
+          "type": "term",
+          "statementZh": "crescendo（cresc.）表示渐强，decrescendo（decresc.）和diminuendo（dim.）都表示渐弱。它们可以写成缩写（后面可接延续的点），也可以画成“发夹”形记号。",
+          "terms": ["crescendo", "decrescendo", "diminuendo", "hairpin"],
+          "requires": ["other-aspects-of-notation.dynamics"]
+        },
+        {
+          "id": "other-aspects-of-notation.articulations",
+          "title": "Articulations",
+          "titleZh": "奏法记号",
+          "type": "term",
+          "statementZh": "奏法（articulation）指音与音之间的连断以及音头（attack）的重音程度。连奏（legato）用圆滑线表示，保持音（tenuto，音符上方或下方的短横线）也表示连贯；断奏（staccato）用音符上方或下方的圆点表示，音与音之间留出空隙。重音记号（accent，横置的V）表示加重，强音记号（marcato，倒置的V）表示更有力的重音。",
+          "terms": [
+            "articulation",
+            "attack",
+            "legato",
+            "slur",
+            "tenuto",
+            "staccato",
+            "accent",
+            "marcato"
+          ],
+          "data": {
+            "marks": {
+              "legato": "slur",
+              "tenuto": "line",
+              "staccato": "dot",
+              "accent": ">",
+              "marcato": "^"
+            }
+          }
+        },
+        {
+          "id": "other-aspects-of-notation.sforzando",
+          "title": "Sforzando, forzando, and forzato",
+          "titleZh": "sfz、sf与fz",
+          "type": "term",
+          "statementZh": "斜体缩写sfz、sf、fz（sforzando、forzando、forzato）也表示重音，通常理解为比普通重音记号更有力、更响。它们像力度记号一样，写在所作用音符的正上方或正下方。",
+          "terms": ["sforzando", "forzando", "forzato"],
+          "requires": ["other-aspects-of-notation.articulations"]
+        },
+        {
+          "id": "other-aspects-of-notation.metronome-marking",
+          "title": "Metronome marking",
+          "titleZh": "节拍器标记",
+          "type": "rule",
+          "statementZh": "速度（tempo）可以用节拍器标记精确表示，单位为每分钟拍数（bpm）：♩ = 60表示每分钟60个四分音符，即每秒一个。速度标记通常写在作品、乐章或段落开头第一行谱的左上方。",
+          "terms": ["tempo", "metronome marking", "beats per minute"],
+          "data": {
+            "example": {
+              "beat": "q",
+              "bpm": 60,
+              "secondsPerBeat": 1
+            }
+          }
+        },
+        {
+          "id": "other-aspects-of-notation.tempo-terms",
+          "title": "Tempo terms",
+          "titleZh": "速度术语",
+          "type": "term",
+          "statementZh": "常用的意大利文速度术语分三类：快速vivace、presto、allegro、allegretto（-etto意为“小”），中速moderato、andante，慢速adagio、largo、lento、grave。assai（很、相当）、espressivo（有表情地）、cantabile（如歌地）等词常加在速度术语之后，1800年以后的作品中尤其多见，如allegro assai、andante cantabile。",
+          "terms": [
+            "vivace",
+            "presto",
+            "allegro",
+            "allegretto",
+            "moderato",
+            "andante",
+            "adagio",
+            "largo",
+            "lento",
+            "grave",
+            "assai",
+            "espressivo",
+            "cantabile"
+          ],
+          "requires": ["other-aspects-of-notation.metronome-marking"],
+          "data": {
+            "tempoGroups": {
+              "fast": ["vivace", "presto", "allegro", "allegretto"],
+              "medium": ["moderato", "andante"],
+              "slow": ["adagio", "largo", "lento", "grave"]
+            },
+            "modifiers": ["assai", "espressivo", "cantabile"]
+          }
+        },
+        {
+          "id": "other-aspects-of-notation.tempo-changes",
+          "title": "Ritardando, accelerando, and a tempo",
+          "titleZh": "渐慢、渐快与回原速",
+          "type": "term",
+          "statementZh": "ritardando（rit.）表示逐渐变慢，accelerando（accel.）表示逐渐变快，通常用斜体缩写，作用于多个小节时后面接延续的点。速度变化之后常用a tempo（多写在谱表上方）表示回到原来的速度。",
+          "terms": ["ritardando", "accelerando", "a tempo"],
+          "requires": ["other-aspects-of-notation.tempo-terms"]
+        },
+        {
+          "id": "other-aspects-of-notation.pauses",
+          "title": "Fermata, caesura, and breath mark",
+          "titleZh": "延长记号、中断记号与换气记号",
+          "type": "term",
+          "statementZh": "延长记号（fermata）表示音要保持得比原时值更长，常出现在段落的开头或结尾；中断记号（caesura）表示中断或切断。换气记号对管乐和声乐表示换气，对打击乐、键盘和弦乐则表示约一次呼吸长度的停顿。",
+          "terms": ["fermata", "caesura", "breath mark"]
+        },
+        {
+          "id": "other-aspects-of-notation.repeats",
+          "title": "Repeat signs and endings",
+          "titleZh": "反复记号与多结尾",
+          "type": "rule",
+          "statementZh": "反复记号表示其间的段落要重复；若每次的结尾不同，用第一、第二结尾标出，第三、第四结尾（常见于百老汇音乐剧等）依此类推，第n遍时演奏第n结尾。一小节或两小节反复记号表示重复前一小节或前两小节。",
+          "terms": [
+            "repeat sign",
+            "first ending",
+            "second ending",
+            "one-measure repeat sign",
+            "two-measure repeat sign"
+          ]
+        },
+        {
+          "id": "other-aspects-of-notation.dc-ds",
+          "title": "D.C. and D.S. directions",
+          "titleZh": "D.C.与D.S.跳转",
+          "type": "procedure",
+          "statementZh": "D.C. al Coda：演奏到该标记后回到开头，奏到“to Coda”记号处，再跳到尾声（coda）一直奏完。D.C. al Fine：演奏到该标记后回到开头，奏到Fine处结束。D.S. al Coda与D.S. al Fine做法相同，只是回到segno记号处而不是开头。",
+          "terms": [
+            "D.C. al Coda",
+            "D.C. al Fine",
+            "D.S. al Coda",
+            "D.S. al Fine",
+            "da capo",
+            "segno",
+            "coda",
+            "Fine"
+          ],
+          "requires": ["other-aspects-of-notation.repeats"]
+        },
+        {
+          "id": "other-aspects-of-notation.stylistic-periods",
+          "title": "Stylistic periods",
+          "titleZh": "风格时期",
+          "type": "rule",
+          "statementZh": "西方古典音乐常用的分期（年代界限有弹性）为：中世纪约600–1400、文艺复兴约1400–1600、巴洛克约1600–1750、古典主义约1750–1820、浪漫主义约1800–1910、后调性约1900年至今。同一时期的作品往往具有相近的风格特征。",
+          "terms": ["Medieval", "Renaissance", "Baroque", "Classical", "Romantic", "Post-tonal"],
+          "data": {
+            "periods": [
+              {
+                "name": "Medieval",
+                "from": 600,
+                "to": 1400
+              },
+              {
+                "name": "Renaissance",
+                "from": 1400,
+                "to": 1600
+              },
+              {
+                "name": "Baroque",
+                "from": 1600,
+                "to": 1750
+              },
+              {
+                "name": "Classical",
+                "from": 1750,
+                "to": 1820
+              },
+              {
+                "name": "Romantic",
+                "from": 1800,
+                "to": 1910
+              },
+              {
+                "name": "Post-tonal",
+                "from": 1900,
+                "to": null
+              }
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "other-aspects-of-notation.order-dynamics-and-periods",
+          "titleZh": "力度与风格时期排序",
+          "knowledge": [
+            "other-aspects-of-notation.dynamics",
+            "other-aspects-of-notation.stylistic-periods"
+          ],
+          "task": "identify",
+          "stimulus": ["text"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "把给出的力度记号按由弱到强排列，或把给出的风格时期按年代先后排列",
+          "checksZh": [
+            "力度顺序符合 ppp < pp < p < mp < mf < f < ff < fff",
+            "时期顺序为中世纪、文艺复兴、巴洛克、古典主义、浪漫主义、后调性"
+          ],
+          "commonErrorsZh": ["把mp与mf的顺序弄反", "把古典主义与巴洛克的先后弄反"],
+          "difficulty": ["item-count"],
+          "level": 1
+        },
+        {
+          "id": "other-aspects-of-notation.identify-markings",
+          "titleZh": "认识记号与术语",
+          "knowledge": [
+            "other-aspects-of-notation.dynamic-changes",
+            "other-aspects-of-notation.articulations",
+            "other-aspects-of-notation.sforzando",
+            "other-aspects-of-notation.metronome-marking",
+            "other-aspects-of-notation.tempo-terms",
+            "other-aspects-of-notation.tempo-changes",
+            "other-aspects-of-notation.pauses"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "text"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这个记号或术语是什么意思？（速度术语请判断属于快速、中速还是慢速）",
+          "checksZh": ["含义选择正确", "速度术语归类正确"],
+          "commonErrorsZh": [
+            "混淆重音记号（>）与强音记号（^）",
+            "把decrescendo误认为渐强",
+            "把andante当作慢速"
+          ],
+          "difficulty": ["rare-terms"],
+          "level": 1
+        },
+        {
+          "id": "other-aspects-of-notation.play-legato-staccato",
+          "titleZh": "按奏法记号弹旋律",
+          "knowledge": ["other-aspects-of-notation.articulations"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-sequence",
+          "engine": null,
+          "params": {},
+          "promptZh": "按谱上标注的奏法弹出这段旋律：有圆滑线的音连奏，带圆点的音断奏",
+          "checksZh": ["音高与顺序正确", "断奏的音在下一个音之前明显松开", "连奏的音之间不留空隙"],
+          "commonErrorsZh": ["断奏松键过早，把音弹得过短", "连奏时提前松键造成断开"],
+          "difficulty": [],
+          "level": 1
+        },
+        {
+          "id": "other-aspects-of-notation.performance-order",
+          "titleZh": "写出演奏顺序",
+          "knowledge": ["other-aspects-of-notation.repeats", "other-aspects-of-notation.dc-ds"],
+          "task": "analyze",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "这段乐谱带有反复记号、多个结尾或D.C./D.S.指示，按实际演奏顺序写出小节编号",
+          "checksZh": [
+            "反复段落与各结尾的先后正确",
+            "D.C.回到开头、D.S.回到segno记号处",
+            "al Fine在Fine处结束，al Coda在“to Coda”处跳到尾声"
+          ],
+          "commonErrorsZh": ["第二遍仍演奏第一结尾", "D.S.时错误地回到乐曲开头"],
+          "difficulty": ["nested-repeats"],
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "texture",
+      "title": "Texture",
+      "titleZh": "织体",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/texture/",
+      "summaryZh": "织体指作品中各声部的疏密及其相互关系。本章介绍单声部、支声、主调（含同节奏与旋律加伴奏）和复调四类织体，并指出多数作品会在不同织体之间变换。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "texture.definition",
+          "title": "Texture",
+          "titleZh": "织体",
+          "type": "concept",
+          "statementZh": "织体指作品中各声部的疏密以及它们之间的相互关系。音乐学者常用的四大类是单声部、支声、主调和复调织体；多数作品并不只用一种织体，而会在不同织体之间变换。",
+          "terms": ["texture", "voice"]
+        },
+        {
+          "id": "texture.monophony",
+          "title": "Monophony",
+          "titleZh": "单声部织体",
+          "type": "concept",
+          "statementZh": "单声部织体只有一条无伴奏的旋律线；所有乐器或人声齐奏同一旋律也属于单声部。它是最简单、最“裸露”的织体，例如巴赫无伴奏大提琴组曲第一号的前奏曲。",
+          "terms": ["monophony", "unison"],
+          "requires": ["texture.definition"]
+        },
+        {
+          "id": "texture.heterophony",
+          "title": "Heterophony",
+          "titleZh": "支声织体",
+          "type": "concept",
+          "statementZh": "支声织体是同一旋律的几个变体在不同声部中同时出现。变化可以是细小的装饰音，也可以是某一声部较长的经过句，只要各声部的旋律材料基本一致。",
+          "terms": ["heterophony"],
+          "requires": ["texture.definition"]
+        },
+        {
+          "id": "texture.homophony",
+          "title": "Homophony",
+          "titleZh": "主调织体",
+          "type": "concept",
+          "statementZh": "主调织体是多个声部以相同步调在和声上一起进行，是很常见的织体，往往由一条主旋律居主导、其他声部填充和声。它可再细分为同节奏织体和旋律加伴奏织体。",
+          "terms": ["homophony"],
+          "requires": ["texture.definition"]
+        },
+        {
+          "id": "texture.homorhythm",
+          "title": "Homorhythm",
+          "titleZh": "同节奏织体",
+          "type": "concept",
+          "statementZh": "同节奏织体是所有声部节奏极为相似或完全一致的主调织体，多见于众赞歌式的写法：旋律与和声以柱式和弦同步进行。即使其中有一条突出的旋律，各声部的节奏仍保持一致。",
+          "terms": ["homorhythm", "chorale", "block chords"],
+          "requires": ["texture.homophony"]
+        },
+        {
+          "id": "texture.melody-and-accompaniment",
+          "title": "Melody and accompaniment",
+          "titleZh": "旋律加伴奏",
+          "type": "concept",
+          "statementZh": "旋律加伴奏大概是最常见的主调织体：一条清晰的旋律与起支撑作用的其他声部（伴奏）明显区分开。旋律的节奏往往与伴奏不同，伴奏主要在和声上充实织体。",
+          "terms": ["melody and accompaniment", "accompaniment"],
+          "requires": ["texture.homophony"]
+        },
+        {
+          "id": "texture.polyphony",
+          "title": "Polyphony",
+          "titleZh": "复调织体",
+          "type": "concept",
+          "statementZh": "复调织体由多个各自具有独立旋律线和节奏的声部构成，这些独立声部交织在一起形成和声。西方古典音乐中的赋格是典型例子。",
+          "terms": ["polyphony", "fugue"],
+          "requires": ["texture.definition"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "texture.identify-texture",
+          "titleZh": "听辨织体",
+          "knowledge": [
+            "texture.monophony",
+            "texture.heterophony",
+            "texture.homorhythm",
+            "texture.melody-and-accompaniment",
+            "texture.polyphony"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听这段音乐，判断它的织体：单声部、支声、同节奏、旋律加伴奏，还是复调？",
+          "checksZh": ["织体类别判断正确"],
+          "commonErrorsZh": ["把齐奏误判为主调织体", "把旋律加伴奏误判为复调", "把支声误判为复调"],
+          "difficulty": ["similar-textures"],
+          "level": 1
+        },
+        {
+          "id": "texture.texture-changes",
+          "titleZh": "标出织体变化",
+          "knowledge": [
+            "texture.definition",
+            "texture.monophony",
+            "texture.homophony",
+            "texture.polyphony"
+          ],
+          "task": "analyze",
+          "stimulus": ["audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "听完整段音乐，标出织体发生变化的时间点，并写出变化前后的织体",
+          "checksZh": ["变化位置大致正确", "每一段的织体类别正确"],
+          "commonErrorsZh": ["忽略独奏引入后转为旋律加伴奏的变化"],
+          "difficulty": ["frequent-changes"],
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "notating-rhythm",
+      "title": "Notating Rhythm",
+      "titleZh": "节奏的记写",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/notating-rhythm/",
+      "summaryZh": "介绍音符与休止符的时值层级（全、二分、四分、八分、十六分）、各时值的外形与美英名称对照、二全音符与二全休止符，以及附点和延音线如何延长时值。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "notating-rhythm.note-value-hierarchy",
+          "title": "Note values",
+          "titleZh": "音符时值的层级",
+          "type": "rule",
+          "statementZh": "节奏指声音与静默在时间中的长短。常用音符时值彼此成二分关系：一个全音符等于2个二分音符、4个四分音符、8个八分音符或16个十六分音符，每个时值都可分为两个下一级时值。",
+          "terms": [
+            "rhythm",
+            "note value",
+            "whole note",
+            "half note",
+            "quarter note",
+            "eighth note",
+            "sixteenth note"
+          ],
+          "data": {
+            "values": ["w", "h", "q", "8", "16"],
+            "quarterLengths": {
+              "w": 4,
+              "h": 2,
+              "q": 1,
+              "8": 0.5,
+              "16": 0.25
+            }
+          }
+        },
+        {
+          "id": "notating-rhythm.note-value-appearance",
+          "title": "Noteheads, stems, and flags of note values",
+          "titleZh": "各时值音符的外形",
+          "type": "rule",
+          "statementZh": "四分音符及更短时值的符头是实心的，二分音符和全音符是空心的；空心符头不一定有符干，实心符头一定有符干，符尾只加在实心符头的符干上。把时值减半有三种方式：加符干（全音符→二分音符）、把符头涂实（二分→四分）、加一条符尾（四分→八分、八分→十六分）。",
+          "terms": ["notehead", "stem", "flag"],
+          "requires": [
+            "notating-rhythm.note-value-hierarchy",
+            "notation-of-notes-clefs-and-ledger-lines.note-parts"
+          ]
+        },
+        {
+          "id": "notating-rhythm.other-note-values",
+          "title": "Shorter values and the double whole note",
+          "titleZh": "更短时值与二全音符",
+          "type": "rule",
+          "statementZh": "比十六分音符更短的时值（三十二分、六十四分音符等）通过继续增加符尾得到。较少见的二全音符（英式称breve）等于两个全音符，符头两侧带竖线（有时每侧只有一条），旧式记谱中符头接近方形。",
+          "terms": ["thirty-second note", "sixty-fourth note", "double whole note", "breve"],
+          "requires": ["notating-rhythm.note-value-appearance"]
+        },
+        {
+          "id": "notating-rhythm.british-names",
+          "title": "British names for note values",
+          "titleZh": "音符的英式名称",
+          "type": "term",
+          "statementZh": "本书以北美名称为主，对应的英式名称为：全音符semibreve、二分音符minim、四分音符crotchet、八分音符quaver、十六分音符semiquaver。",
+          "terms": ["semibreve", "minim", "crotchet", "quaver", "semiquaver"],
+          "requires": ["notating-rhythm.note-value-hierarchy"],
+          "data": {
+            "britishNames": {
+              "w": "semibreve",
+              "h": "minim",
+              "q": "crotchet",
+              "8": "quaver",
+              "16": "semiquaver"
+            }
+          }
+        },
+        {
+          "id": "notating-rhythm.rest-values",
+          "title": "Rest values",
+          "titleZh": "休止符时值",
+          "type": "rule",
+          "statementZh": "休止符表示静默的时长，每种音符时值都有对应的休止符，同样逐级二分，给休止符加一条符尾会使时值减半（八分→十六分）。全休止符挂在线下，二分休止符坐在线上（像一顶礼帽）。少见的二全休止符等于两个全休止符，是位于从上数第二间的实心方块。",
+          "terms": [
+            "rest",
+            "whole rest",
+            "half rest",
+            "quarter rest",
+            "eighth rest",
+            "sixteenth rest",
+            "breve rest"
+          ],
+          "requires": ["notating-rhythm.note-value-hierarchy"],
+          "data": {
+            "values": ["w", "h", "q", "8", "16"]
+          }
+        },
+        {
+          "id": "notating-rhythm.dots",
+          "title": "Dots",
+          "titleZh": "附点",
+          "type": "rule",
+          "statementZh": "附点紧跟在音符或休止符之后，使其时值增加一半，例如附点四分音符等于三个八分音符，附点全音符等于三个二分音符。每多加一个附点，就再加上前一个附点所代表时值的一半：双附点四分音符等于四分加八分加十六分，即原时值的1¾倍。",
+          "terms": ["dot", "dotted note", "double-dotted note"],
+          "requires": ["notating-rhythm.note-value-hierarchy"],
+          "data": {
+            "quarterLengths": {
+              "w.": 6,
+              "h.": 3,
+              "q.": 1.5,
+              "8.": 0.75
+            },
+            "doubleDotFactor": 1.75
+          }
+        },
+        {
+          "id": "notating-rhythm.ties",
+          "title": "Ties",
+          "titleZh": "延音线",
+          "type": "rule",
+          "statementZh": "延音线是连接两个或多个同音高音符的弧线，被连接的后续音不重新奏出，时值相加；例如二分音符连四分音符要保持三拍，与附点二分音符等长。延音线从不用于休止符。",
+          "terms": ["tie"],
+          "requires": ["notating-rhythm.note-value-hierarchy"],
+          "data": {
+            "example": {
+              "tied": ["h", "q"],
+              "equals": "h."
+            }
+          }
+        },
+        {
+          "id": "notating-rhythm.tie-versus-slur",
+          "title": "Tie versus slur",
+          "titleZh": "延音线与圆滑线的区别",
+          "type": "rule",
+          "statementZh": "延音线与圆滑线外形相似：延音线连接同音高的音，把它们合成一个更长的音；圆滑线连接不同音高的音，表示连贯地演奏或演唱。",
+          "terms": ["tie", "slur"],
+          "requires": ["notating-rhythm.ties", "other-aspects-of-notation.articulations"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "notating-rhythm.rhythmic-equations",
+          "titleZh": "时值等式",
+          "knowledge": [
+            "notating-rhythm.note-value-hierarchy",
+            "notating-rhythm.rest-values",
+            "notating-rhythm.dots"
+          ],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "左边的音符或休止符（可带附点）等于右边多少个所给时值？",
+          "checksZh": ["按二分层级换算正确", "附点按增加一半（双附点为1¾倍）计算"],
+          "commonErrorsZh": ["把附点理解为增加一倍", "把双附点算成原时值的2倍"],
+          "difficulty": ["dots"],
+          "level": 1
+        },
+        {
+          "id": "notating-rhythm.tap-note-values",
+          "titleZh": "拍出基本时值",
+          "knowledge": ["notating-rhythm.note-value-hierarchy", "notating-rhythm.rest-values"],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["4/4"],
+            "values": ["w", "h", "q", "8"],
+            "features": ["rests"],
+            "bars": 2
+          },
+          "promptZh": "按 {tempo} 的速度，在键盘上拍出这 {bars} 小节节奏（休止处不按键）",
+          "checksZh": ["每个起音时间在容差范围内", "休止处没有按键", "音符时值保持到下一个起音前"],
+          "commonErrorsZh": ["二分音符或全音符没有保持足够长", "在休止符处多按了一下"],
+          "difficulty": ["subdivision"],
+          "level": 1
+        },
+        {
+          "id": "notating-rhythm.tap-dots-and-ties",
+          "titleZh": "拍出附点与延音线",
+          "knowledge": ["notating-rhythm.dots", "notating-rhythm.ties"],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["4/4"],
+            "values": ["h", "q", "8", "h.", "q."],
+            "features": ["dots", "ties", "rests"],
+            "bars": 2
+          },
+          "promptZh": "按 {tempo} 的速度拍出这 {bars} 小节节奏，延音线连接的音不要重新按键",
+          "checksZh": [
+            "附点音符的长度为原时值的1.5倍",
+            "被延音线连接的后一个音没有新的起音",
+            "其余起音时间在容差范围内"
+          ],
+          "commonErrorsZh": ["在被连接的音上重新按键", "附点四分音符后的八分音符抢早"],
+          "difficulty": ["ties", "subdivision"],
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "simple-meter-and-time-signatures",
+      "title": "Simple Meter and Time Signatures",
+      "titleZh": "单拍子与拍号",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter-and-time-signatures/",
+      "summaryZh": "介绍拍、单拍子（每拍二分、再四分）、二拍/三拍/四拍子及其指挥图式、小节与单拍子拍号、美国传统数拍法与弱起，以及按拍连符杠、符干方向、多小节休止和用延音线显示拍点等记谱规范。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "simple-meter-and-time-signatures.beat",
+          "title": "Beat",
+          "titleZh": "拍",
+          "type": "term",
+          "statementZh": "拍是音乐中规律重复出现的脉动，跟着音乐拍手或点脚时跟随的就是拍。拍子（meter）大体上来自演奏中周期性重复出现的重音模式。",
+          "terms": ["beat", "meter"],
+          "requires": ["notating-rhythm"]
+        },
+        {
+          "id": "simple-meter-and-time-signatures.simple-meter",
+          "title": "Simple meter",
+          "titleZh": "单拍子",
+          "type": "rule",
+          "statementZh": "单拍子（simple meter）是每拍分为两份、再细分为四份的拍子。注意：本书按拍的划分方式区分单拍子与复拍子，与国内乐理按每小节强拍数目区分“单拍子/复拍子”的用法不同，例如4/4在本书中属于单四拍子。",
+          "terms": ["simple meter", "division", "subdivision"],
+          "requires": ["simple-meter-and-time-signatures.beat"],
+          "data": {
+            "beatDivision": 2,
+            "beatSubdivision": 4
+          }
+        },
+        {
+          "id": "simple-meter-and-time-signatures.beat-grouping",
+          "title": "Duple, triple, and quadruple meter",
+          "titleZh": "二拍子、三拍子与四拍子",
+          "type": "rule",
+          "statementZh": "拍两个一组为二拍子，三个一组为三拍子，四个一组为四拍子；记谱时用小节线把音乐分成小节，每小节恰好是一个拍组。单四拍子听起来与单二拍子相近（四拍可以分成两组两拍），仅凭听觉未必能分辨。",
+          "terms": ["duple meter", "triple meter", "quadruple meter", "measure", "bar", "bar line"],
+          "requires": ["simple-meter-and-time-signatures.beat"],
+          "data": {
+            "beatsPerMeasure": {
+              "duple": 2,
+              "triple": 3,
+              "quadruple": 4
+            }
+          }
+        },
+        {
+          "id": "simple-meter-and-time-signatures.conducting-patterns",
+          "title": "Conducting patterns",
+          "titleZh": "指挥图式",
+          "type": "rule",
+          "statementZh": "指挥图式用来确立速度和拍子：二拍子为“下（或向下偏外）—上”，三拍子为“下—外—上”，四拍子为“下—内—外—上”。第1拍是下拍（downbeat），向下挥，听感较重；小节最后一拍是上拍（upbeat），向上挥，带有预备感。",
+          "terms": ["conducting pattern", "downbeat", "upbeat"],
+          "requires": ["simple-meter-and-time-signatures.beat-grouping"],
+          "data": {
+            "conducting": {
+              "duple": ["down", "up"],
+              "triple": ["down", "out", "up"],
+              "quadruple": ["down", "in", "out", "up"]
+            }
+          }
+        },
+        {
+          "id": "simple-meter-and-time-signatures.simple-time-signatures",
+          "title": "Time signatures in simple meter",
+          "titleZh": "单拍子的拍号",
+          "type": "rule",
+          "statementZh": "单拍子拍号的上方数字是每小节拍数（只能是2、3或4），下方数字是拍单位：2为二分音符、4为四分音符、8为八分音符，偶尔也有16（十六分音符）和1（全音符）。拍号写在谱号之后，两数之间没有横线，不是分数；𝄴（common time）等于4/4，𝄵（cut time）等于2/2。",
+          "terms": ["time signature", "meter signature", "beat unit", "common time", "cut time"],
+          "requires": [
+            "simple-meter-and-time-signatures.simple-meter",
+            "simple-meter-and-time-signatures.beat-grouping",
+            "notating-rhythm.note-value-hierarchy"
+          ],
+          "data": {
+            "topNumber": {
+              "duple": 2,
+              "triple": 3,
+              "quadruple": 4
+            },
+            "beatUnit": {
+              "1": "w",
+              "2": "h",
+              "4": "q",
+              "8": "8",
+              "16": "16"
+            },
+            "symbols": {
+              "common-time": "4/4",
+              "cut-time": "2/2"
+            }
+          }
+        },
+        {
+          "id": "simple-meter-and-time-signatures.counting-simple",
+          "title": "Counting in simple meter",
+          "titleZh": "单拍子的数拍法",
+          "type": "rule",
+          "statementZh": "本书采用美国传统数拍法（并非唯一的体系）：拍用数字1、2、3、4，拍的二分念“and”（记作+），十六分音符层级念“1 e + a”，三十二分音符层级在这些音节之间再插入“ta”。持续多拍的音，以及因休止、延音线、附点而没有新起音的拍不念出，计数写在括号里。",
+          "terms": ["counting"],
+          "requires": ["simple-meter-and-time-signatures.simple-time-signatures"],
+          "data": {
+            "syllables": {
+              "division": ["1", "+"],
+              "subdivision": ["1", "e", "+", "a"],
+              "thirtySecond": ["1", "ta", "e", "ta", "+", "ta", "a", "ta"]
+            }
+          }
+        },
+        {
+          "id": "simple-meter-and-time-signatures.anacrusis",
+          "title": "Anacrusis",
+          "titleZh": "弱起",
+          "type": "rule",
+          "statementZh": "以弱起（anacrusis，又称pickup）开始的音乐不从“1”数起，弱起音按一个假想小节的最后部分来数。作品以弱起开始时，最后一小节通常相应缩短弱起的长度，例如4/4中弱起为一个四分音符时，末小节只有三拍。",
+          "terms": ["anacrusis", "pickup"],
+          "requires": ["simple-meter-and-time-signatures.counting-simple"]
+        },
+        {
+          "id": "simple-meter-and-time-signatures.beat-unit-equivalence",
+          "title": "Simple meters with other beat units",
+          "titleZh": "不同拍单位的单拍子",
+          "type": "rule",
+          "statementZh": "同一节奏可以写成4/4、4/2、4/8或4/16等拍号，它们听起来一样、数法也一样，都是单四拍子。不同的只是下方数字规定的拍单位，因此同一计数位置对应的音符时值不同。",
+          "requires": ["simple-meter-and-time-signatures.counting-simple"],
+          "data": {
+            "meters": ["4/4", "4/2", "4/8", "4/16"]
+          }
+        },
+        {
+          "id": "simple-meter-and-time-signatures.beaming",
+          "title": "Beaming by beat",
+          "titleZh": "按拍连符杠",
+          "type": "rule",
+          "statementZh": "符杠按拍把音符连成组，所以随拍号而变：4/4中四个十六分音符正好一拍、连成一组，4/8中一拍只有两个十六分音符、两个一组。四分音符从不连符杠，混合节奏组可使用部分符杠；声乐中符杠有时只连接唱同一音节的音。",
+          "terms": ["beam", "partial beam"],
+          "requires": ["simple-meter-and-time-signatures.simple-time-signatures"],
+          "data": {
+            "beamGroups": {
+              "4/4": {
+                "16": 4
+              },
+              "4/8": {
+                "16": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "simple-meter-and-time-signatures.stems-and-flags",
+          "title": "Stems and flags",
+          "titleZh": "符干与符尾方向",
+          "type": "rule",
+          "statementZh": "单个音符：中线以上符干朝下、写在左侧，中线以下符干朝上、写在右侧，中线上的音可依旋律走向任选，符尾方向随符干而定。用符杠连成一组时，整组的符干方向由离中线最远的那个音决定。",
+          "terms": ["stem", "flag"],
+          "requires": [
+            "notation-of-notes-clefs-and-ledger-lines.stem-direction",
+            "simple-meter-and-time-signatures.beaming"
+          ],
+          "data": {
+            "beamedGroupStem": "farthest-note-from-middle-line"
+          }
+        },
+        {
+          "id": "simple-meter-and-time-signatures.multi-measure-rest",
+          "title": "Multi-measure rest",
+          "titleZh": "多小节休止",
+          "type": "term",
+          "statementZh": "休止持续若干个完整小节时，可以用一个多小节休止记号代替逐小节写休止符，记号会标明休止的小节数。",
+          "terms": ["multi-measure rest"],
+          "requires": ["notating-rhythm.rest-values"]
+        },
+        {
+          "id": "simple-meter-and-time-signatures.ties-show-beats",
+          "title": "Ties that clarify the beat",
+          "titleZh": "用延音线显示拍点",
+          "type": "rule",
+          "statementZh": "延音线除了让音符跨过小节线，也可以像符杠一样在小节内显示拍子结构。若某个音跨越了下一拍的起点，可以把它拆成两个较短的音并用延音线连接，使拍点清晰可见，例如把跨拍的八分音符写成两个相连的十六分音符。",
+          "requires": ["notating-rhythm.ties", "simple-meter-and-time-signatures.beaming"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "simple-meter-and-time-signatures.tap-simple-meters",
+          "titleZh": "拍出单拍子节奏",
+          "knowledge": [
+            "simple-meter-and-time-signatures.beat-grouping",
+            "simple-meter-and-time-signatures.simple-time-signatures",
+            "simple-meter-and-time-signatures.counting-simple"
+          ],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["2/4", "3/4", "4/4"],
+            "values": ["h", "h.", "q", "q.", "8", "16"],
+            "features": ["rests", "ties", "dots"],
+            "bars": 2
+          },
+          "promptZh": "按 {tempo} 的速度，在键盘上拍出这 {bars} 小节 {meter} 节奏",
+          "checksZh": ["每个起音时间在容差范围内", "延音线连接的音没有重新起音", "休止处没有按键"],
+          "commonErrorsZh": ["十六分音符抢拍或拖拍", "附点后的短音不准"],
+          "difficulty": ["subdivision", "ties"],
+          "level": 1
+        },
+        {
+          "id": "simple-meter-and-time-signatures.tap-other-beat-units",
+          "titleZh": "拍出其他拍单位的节奏",
+          "knowledge": [
+            "simple-meter-and-time-signatures.beat-unit-equivalence",
+            "simple-meter-and-time-signatures.simple-time-signatures"
+          ],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["2/2", "3/2", "3/8", "4/8"],
+            "values": ["w", "h", "q", "8", "16"],
+            "features": ["rests"],
+            "bars": 2
+          },
+          "promptZh": "按 {tempo} 的速度拍出这 {bars} 小节 {meter} 节奏，注意拍单位由拍号下方的数字决定",
+          "checksZh": ["以拍号规定的拍单位为一拍，起音时间在容差范围内"],
+          "commonErrorsZh": ["在2/2中仍把四分音符当作一拍", "在4/8中把八分音符拍成半拍"],
+          "difficulty": ["subdivision"],
+          "level": 1
+        },
+        {
+          "id": "simple-meter-and-time-signatures.identify-meter-from-beaming",
+          "titleZh": "由符杠判断拍子",
+          "knowledge": [
+            "simple-meter-and-time-signatures.beaming",
+            "simple-meter-and-time-signatures.beat-grouping",
+            "simple-meter-and-time-signatures.simple-time-signatures"
+          ],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "choice",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["2/4", "3/4", "4/4", "3/8", "4/8"],
+            "values": ["q", "8", "16"],
+            "bars": 2,
+            "ask": "meter"
+          },
+          "promptZh": "这段节奏没有标拍号，请根据小节长度与符杠分组判断它的拍号",
+          "checksZh": ["每小节拍数（二、三、四）判断正确", "拍单位判断正确"],
+          "commonErrorsZh": ["只看小节总长，忽略符杠显示的拍单位，把4/8判为2/4"],
+          "difficulty": ["subdivision"],
+          "level": 1
+        },
+        {
+          "id": "simple-meter-and-time-signatures.rebeam-simple",
+          "titleZh": "按拍重新连符杠",
+          "knowledge": [
+            "simple-meter-and-time-signatures.beaming",
+            "simple-meter-and-time-signatures.ties-show-beats"
+          ],
+          "task": "write",
+          "stimulus": ["notation"],
+          "response": "notation",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["2/4", "3/4", "4/4", "4/8"],
+            "values": ["q", "8", "16", "8."],
+            "features": ["ties"],
+            "bars": 2
+          },
+          "promptZh": "这段 {meter} 节奏的符杠没有反映拍子，请按拍重新连符杠，必要时把跨拍的音拆开并用延音线连接",
+          "checksZh": [
+            "每拍内的八分、十六分音符用符杠连成一组",
+            "跨越拍点的音被拆开并用延音线连接",
+            "节奏的实际时值保持不变"
+          ],
+          "commonErrorsZh": [
+            "把跨拍的音直接写成一个音，看不出下一拍从哪里开始",
+            "把四分音符也连上符杠"
+          ],
+          "difficulty": ["subdivision", "ties"],
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "compound-meters-and-time-signatures",
+      "title": "Compound Meter and Time Signatures",
+      "titleZh": "复拍子与拍号",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/compound-meters-and-time-signatures/",
+      "summaryZh": "介绍复拍子（每拍三分、再六分）及其二拍、三拍、四拍类型，复拍子拍号上下数字的含义（分拍数与分拍单位）、以附点音符为拍的数拍法（1 la li），以及复拍子中按拍连符杠的规范。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "compound-meters-and-time-signatures.compound-meter",
+          "title": "Compound meter",
+          "titleZh": "复拍子",
+          "type": "rule",
+          "statementZh": "复拍子（compound meter）是每拍分为三份、再细分为六份的拍子，同样有二拍、三拍、四拍三类，指挥图式与单拍子相同。本书按拍的划分方式定义复拍子，与国内乐理中“由相同单拍子组合而成”的复拍子含义不同；书中也指出复拍子的音乐相对少见。",
+          "terms": ["compound meter", "compound duple", "compound triple", "compound quadruple"],
+          "requires": [
+            "simple-meter-and-time-signatures.simple-meter",
+            "simple-meter-and-time-signatures.conducting-patterns"
+          ],
+          "data": {
+            "beatDivision": 3,
+            "beatSubdivision": 6
+          }
+        },
+        {
+          "id": "compound-meters-and-time-signatures.compound-time-signatures",
+          "title": "Time signatures in compound meter",
+          "titleZh": "复拍子的拍号",
+          "type": "rule",
+          "statementZh": "复拍子拍号的上方数字是每小节的分拍数，下方数字是分拍单位（8为八分音符、4为四分音符、16为十六分音符）。上方数字总是3的倍数，除以3即得每小节拍数：6、9、12分别对应二拍、三拍、四拍子，例如6/8每小节有六个八分音符、两拍。",
+          "terms": ["division unit"],
+          "requires": [
+            "compound-meters-and-time-signatures.compound-meter",
+            "simple-meter-and-time-signatures.simple-time-signatures"
+          ],
+          "data": {
+            "topNumber": {
+              "duple": 6,
+              "triple": 9,
+              "quadruple": 12
+            },
+            "divisionUnit": {
+              "4": "q",
+              "8": "8",
+              "16": "16"
+            }
+          }
+        },
+        {
+          "id": "compound-meters-and-time-signatures.meter-categories",
+          "title": "Six categories of meter",
+          "titleZh": "六类拍子",
+          "type": "rule",
+          "statementZh": "本书归纳的六类拍子及示例拍号：单二拍子2/4、2/8、2/2、2/16，单三拍子3/4、3/8、3/2、3/16，单四拍子4/4、4/8、4/2、4/16，复二拍子6/8、6/4、6/16，复三拍子9/8、9/4、9/16，复四拍子12/8、12/4、12/16。单拍子每拍分为二，复拍子每拍分为三。",
+          "requires": ["compound-meters-and-time-signatures.compound-time-signatures"],
+          "data": {
+            "categories": {
+              "simple-duple": ["2/4", "2/8", "2/2", "2/16"],
+              "simple-triple": ["3/4", "3/8", "3/2", "3/16"],
+              "simple-quadruple": ["4/4", "4/8", "4/2", "4/16"],
+              "compound-duple": ["6/8", "6/4", "6/16"],
+              "compound-triple": ["9/8", "9/4", "9/16"],
+              "compound-quadruple": ["12/8", "12/4", "12/16"]
+            }
+          }
+        },
+        {
+          "id": "compound-meters-and-time-signatures.dotted-beat",
+          "title": "Dotted beat in compound meter",
+          "titleZh": "复拍子的附点拍",
+          "type": "rule",
+          "statementZh": "复拍子的拍要分成三份，所以总是附点音符：下方数字为8时拍是附点四分音符，为4时是附点二分音符，为16时是附点八分音符。",
+          "requires": [
+            "compound-meters-and-time-signatures.compound-time-signatures",
+            "notating-rhythm.dots"
+          ],
+          "data": {
+            "beatUnit": {
+              "4": "h.",
+              "8": "q.",
+              "16": "8."
+            }
+          }
+        },
+        {
+          "id": "compound-meters-and-time-signatures.division-accents",
+          "title": "Accented and unaccented divisions",
+          "titleZh": "拍内分拍的强弱",
+          "type": "rule",
+          "statementZh": "单拍子中一拍分为两份，第一份强、第二份弱；复拍子中一拍分为三份，第一份强、后两份弱。",
+          "requires": ["compound-meters-and-time-signatures.compound-meter"],
+          "data": {
+            "divisionAccents": {
+              "simple": ["strong", "weak"],
+              "compound": ["strong", "weak", "weak"]
+            }
+          }
+        },
+        {
+          "id": "compound-meters-and-time-signatures.counting-compound",
+          "title": "Counting in compound meter",
+          "titleZh": "复拍子的数拍法",
+          "type": "rule",
+          "statementZh": "复拍子中每拍用数字计数，三个分拍念“1 la li”，十六分音符层级在其间插入“ta”（1 ta la ta li ta），la和li的位置保持不变。因休止或延音线而没有起音的拍写在括号里不念；但附点音符不会像在单拍子中那样产生括号，因为复拍子的拍本身就是附点音符。",
+          "terms": ["counting"],
+          "requires": [
+            "compound-meters-and-time-signatures.dotted-beat",
+            "simple-meter-and-time-signatures.counting-simple"
+          ],
+          "data": {
+            "syllables": {
+              "division": ["1", "la", "li"],
+              "subdivision": ["1", "ta", "la", "ta", "li", "ta"]
+            }
+          }
+        },
+        {
+          "id": "compound-meters-and-time-signatures.division-unit-equivalence",
+          "title": "Compound meters with other division units",
+          "titleZh": "不同分拍单位的复拍子",
+          "type": "rule",
+          "statementZh": "同一节奏写成9/8（拍为附点四分音符）、9/4（附点二分音符）或9/16（附点八分音符）时，听起来与数法都相同，都是复三拍子。下方数字决定分拍单位，进而决定拍单位。",
+          "requires": ["compound-meters-and-time-signatures.counting-compound"],
+          "data": {
+            "meters": ["9/8", "9/4", "9/16"]
+          }
+        },
+        {
+          "id": "compound-meters-and-time-signatures.compound-beaming",
+          "title": "Beaming in compound meter",
+          "titleZh": "复拍子的符杠",
+          "type": "rule",
+          "statementZh": "复拍子中符杠仍按拍连接：6/8中六个十六分音符为一拍、连成一组，6/16中三个十六分音符为一组。只要有短于四分音符的时值，无论单拍子还是复拍子都应用符杠标明拍子，例如十二个十六分音符在单拍子中四个一组、在复拍子中六个一组；符干与符尾方向的规则与单拍子相同。",
+          "requires": [
+            "simple-meter-and-time-signatures.beaming",
+            "compound-meters-and-time-signatures.dotted-beat"
+          ],
+          "data": {
+            "beamGroups": {
+              "6/8": {
+                "16": 6
+              },
+              "6/16": {
+                "16": 3
+              }
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "compound-meters-and-time-signatures.tap-compound-meters",
+          "titleZh": "拍出复拍子节奏",
+          "knowledge": [
+            "compound-meters-and-time-signatures.compound-meter",
+            "compound-meters-and-time-signatures.dotted-beat",
+            "compound-meters-and-time-signatures.counting-compound"
+          ],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["6/8", "9/8", "12/8"],
+            "values": ["h.", "q.", "q", "8", "16"],
+            "features": ["rests", "ties", "dots"],
+            "bars": 2
+          },
+          "promptZh": "按 {tempo} 的速度，在键盘上拍出这 {bars} 小节 {meter} 节奏（附点四分音符为一拍）",
+          "checksZh": ["每个起音时间在容差范围内", "延音线连接的音没有重新起音", "休止处没有按键"],
+          "commonErrorsZh": ["把“四分+八分”拍成均分的两半", "把6/8当作六拍、每个八分音符一拍"],
+          "difficulty": ["compound-meter", "subdivision", "ties"],
+          "level": 1
+        },
+        {
+          "id": "compound-meters-and-time-signatures.tap-other-division-units",
+          "titleZh": "拍出其他分拍单位的复拍子",
+          "knowledge": [
+            "compound-meters-and-time-signatures.division-unit-equivalence",
+            "compound-meters-and-time-signatures.dotted-beat"
+          ],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["6/4", "9/4", "6/16", "9/16"],
+            "values": ["h.", "h", "q", "8.", "8", "16"],
+            "features": ["rests"],
+            "bars": 2
+          },
+          "promptZh": "按 {tempo} 的速度拍出这 {bars} 小节 {meter} 节奏，拍是由三个分拍组成的附点音符",
+          "checksZh": ["以附点音符为一拍，起音时间在容差范围内"],
+          "commonErrorsZh": ["在6/4中把四分音符当作一拍"],
+          "difficulty": ["compound-meter", "subdivision"],
+          "level": 2
+        },
+        {
+          "id": "compound-meters-and-time-signatures.classify-time-signatures",
+          "titleZh": "拍号分类",
+          "knowledge": [
+            "compound-meters-and-time-signatures.meter-categories",
+            "compound-meters-and-time-signatures.dotted-beat",
+            "simple-meter-and-time-signatures.simple-time-signatures"
+          ],
+          "task": "identify",
+          "stimulus": ["text"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "给出的拍号属于单拍子还是复拍子？是二拍、三拍还是四拍子？每拍是什么音符？",
+          "checksZh": ["单/复拍子判断正确", "每小节拍数判断正确", "拍单位正确（复拍子为附点音符）"],
+          "commonErrorsZh": ["把6/8当作六拍子", "按本书分类3/8是单三拍子，却误判为复拍子"],
+          "difficulty": ["uncommon-beat-unit"],
+          "level": 1
+        },
+        {
+          "id": "compound-meters-and-time-signatures.rebeam-compound",
+          "titleZh": "复拍子重新连符杠",
+          "knowledge": ["compound-meters-and-time-signatures.compound-beaming"],
+          "task": "write",
+          "stimulus": ["notation"],
+          "response": "notation",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["6/8", "9/8", "12/8", "6/16"],
+            "values": ["q.", "q", "8", "16"],
+            "bars": 2
+          },
+          "promptZh": "这段 {meter} 节奏的符杠没有反映拍子，请按附点音符的拍重新连符杠",
+          "checksZh": [
+            "每个附点拍内的短音用符杠连成一组",
+            "十六分音符在6/8中六个一组、在6/16中三个一组",
+            "节奏的实际时值保持不变"
+          ],
+          "commonErrorsZh": ["按单拍子的习惯把八分音符两个一组"],
+          "difficulty": ["compound-meter", "subdivision"],
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "other-rhythmic-essentials",
+      "title": "Other Rhythmic Essentials",
+      "titleZh": "其他节奏要点",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/other-rhythmic-essentials/",
+      "summaryZh": "介绍连音（单拍子中的三连音、复拍子中的二连音）的记法与数法，超小节节拍的初步概念，以及由延音线、附点、休止或力度造成的切分。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "other-rhythmic-essentials.tuplets",
+          "title": "Tuplets and borrowed divisions",
+          "titleZh": "连音与借用的拍分",
+          "type": "concept",
+          "statementZh": "拍子通常由固定的拍分方式来界定：单拍子每拍二分，复拍子每拍三分。在单拍子中使用三分、或在复拍子中使用二分的节奏称为连音（tuplet），可看作从另一类拍子“借用”来的拍分。",
+          "terms": ["tuplet", "borrowed division"],
+          "requires": [
+            "simple-meter-and-time-signatures.simple-meter",
+            "compound-meters-and-time-signatures.compound-meter"
+          ]
+        },
+        {
+          "id": "other-rhythmic-essentials.triplets",
+          "title": "Triplets",
+          "titleZh": "三连音",
+          "type": "rule",
+          "statementZh": "三连音把单拍子中的一拍（也可以是一个分拍或几拍）均分为三份，在节奏上方写数字3。拍层级的三连音最常见；十六分音符三连音占一个八分音符的时值，三个四分音符组成的三连音占一个二分音符的时值。",
+          "terms": ["triplet"],
+          "requires": ["other-rhythmic-essentials.tuplets"],
+          "data": {
+            "mark": 3,
+            "examples": [
+              {
+                "level": "beat",
+                "notes": ["8", "8", "8"],
+                "span": "q"
+              },
+              {
+                "level": "division",
+                "notes": ["16", "16", "16"],
+                "span": "8"
+              },
+              {
+                "level": "multi-beat",
+                "notes": ["q", "q", "q"],
+                "span": "h"
+              }
+            ]
+          }
+        },
+        {
+          "id": "other-rhythmic-essentials.duplets",
+          "title": "Duplets",
+          "titleZh": "二连音",
+          "type": "rule",
+          "statementZh": "二连音把复拍子中的一拍（或一个分拍）均分为两份，在节奏上方写数字2。二连音也相当常见，但可能不如三连音常见。",
+          "terms": ["duplet"],
+          "requires": ["other-rhythmic-essentials.tuplets"],
+          "data": {
+            "mark": 2
+          }
+        },
+        {
+          "id": "other-rhythmic-essentials.counting-tuplets",
+          "title": "Counting tuplets",
+          "titleZh": "连音的数法",
+          "type": "rule",
+          "statementZh": "连音的数法通常也是“借用”来的：三连音像复拍子那样念“1 la li”，二连音像单拍子那样念“1 +、2 +”（+读作and）。",
+          "requires": [
+            "other-rhythmic-essentials.triplets",
+            "other-rhythmic-essentials.duplets",
+            "simple-meter-and-time-signatures.counting-simple",
+            "compound-meters-and-time-signatures.counting-compound"
+          ],
+          "data": {
+            "syllables": {
+              "triplet": ["1", "la", "li"],
+              "duplet": ["1", "+"]
+            }
+          }
+        },
+        {
+          "id": "other-rhythmic-essentials.hypermeter",
+          "title": "Hypermeter",
+          "titleZh": "超小节节拍",
+          "type": "concept",
+          "statementZh": "超小节节拍（hypermeter）指若干小节组合起来形成的强弱模式，在较快的速度下尤其明显。可以在谱上为各小节标注超小节拍数，并按四拍子图式指挥来感受：例如第1、3小节较强，第2、4小节较弱。",
+          "terms": ["hypermeter", "hypermetric count"],
+          "requires": ["simple-meter-and-time-signatures.conducting-patterns"],
+          "data": {
+            "hypermetricCounts": [1, 2, 3, 4],
+            "strong": [1, 3],
+            "weak": [2, 4]
+          }
+        },
+        {
+          "id": "other-rhythmic-essentials.syncopation",
+          "title": "Syncopation",
+          "titleZh": "切分",
+          "type": "rule",
+          "statementZh": "切分是落在非拍点上的节奏重音。它可以由延音线、附点、休止（如在拍的起点休止）或力度（如在后半拍上加重音）造成，也可以几种手段并用。",
+          "terms": ["syncopation", "off-beat accent"],
+          "requires": [
+            "notating-rhythm.ties",
+            "notating-rhythm.dots",
+            "other-aspects-of-notation.dynamics"
+          ],
+          "data": {
+            "sources": ["ties", "dots", "rests", "dynamics"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "other-rhythmic-essentials.tap-triplets",
+          "titleZh": "拍出三连音",
+          "knowledge": [
+            "other-rhythmic-essentials.triplets",
+            "other-rhythmic-essentials.counting-tuplets"
+          ],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["2/4", "3/4", "4/4"],
+            "values": ["q", "8", "8t"],
+            "features": ["triplets", "rests"],
+            "bars": 2
+          },
+          "promptZh": "按 {tempo} 的速度拍出这 {bars} 小节 {meter} 节奏，三连音要把一拍均分为三份",
+          "checksZh": [
+            "三连音的三个起音均分一拍",
+            "普通八分音符仍均分为两份",
+            "其余起音时间在容差范围内"
+          ],
+          "commonErrorsZh": [
+            "把三连音拍成“八分加两个十六分”或前短后长",
+            "三连音之后的八分音符也被拍成三分"
+          ],
+          "difficulty": ["tuplets"],
+          "level": 2
+        },
+        {
+          "id": "other-rhythmic-essentials.tap-duplets",
+          "titleZh": "拍出二连音",
+          "knowledge": [
+            "other-rhythmic-essentials.duplets",
+            "other-rhythmic-essentials.counting-tuplets"
+          ],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": null,
+          "promptZh": "拍出这段6/8或9/8节奏，其中的二连音要把一个附点四分音符拍均分为两份",
+          "checksZh": ["二连音的两个起音均分一个附点四分音符拍", "其余三分节奏仍均分为三份"],
+          "commonErrorsZh": ["把二连音拍成“四分加八分”的长短型"],
+          "difficulty": ["tuplets"],
+          "level": 2
+        },
+        {
+          "id": "other-rhythmic-essentials.tap-syncopation",
+          "titleZh": "拍出切分节奏",
+          "knowledge": ["other-rhythmic-essentials.syncopation"],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["2/4", "4/4"],
+            "values": ["q", "q.", "8", "16"],
+            "features": ["syncopation", "ties", "dots", "rests"],
+            "bars": 2
+          },
+          "promptZh": "按 {tempo} 的速度拍出这 {bars} 小节 {meter} 切分节奏",
+          "checksZh": [
+            "落在后半拍的起音时间准确",
+            "延音线跨拍的音没有在拍点上重新起音",
+            "拍点上的休止处没有按键"
+          ],
+          "commonErrorsZh": ["在被延音线连接的拍点上重新按键", "把后半拍的起音提前到拍点上"],
+          "difficulty": ["syncopation", "ties"],
+          "level": 2
+        },
+        {
+          "id": "other-rhythmic-essentials.hypermetric-counts",
+          "titleZh": "标注超小节拍数",
+          "knowledge": ["other-rhythmic-essentials.hypermeter"],
+          "task": "analyze",
+          "stimulus": ["audio", "notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "边听边看这段快速的八小节音乐，为每小节标出超小节拍数（1–4）",
+          "checksZh": ["每组从较强的小节开始标1", "较强小节（1、3）与较弱小节（2、4）的判断正确"],
+          "commonErrorsZh": ["从弱起或较弱的小节开始标1"],
+          "difficulty": ["fast-tempo"],
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "major-scales",
+      "title": "Major Scales, Scale Degrees, and Key Signatures",
+      "titleZh": "大调音阶、音阶级数与调号",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/major-scales/",
+      "summaryZh": "介绍大调音阶的全半音结构（全-全-半-全-全-全-半），以及用级数、首调唱名和级名称呼音阶中的各音。还讲解调号的位置、升降号顺序、由调号判断大调的方法、理论调与五度圈。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "major-scales.step-pattern",
+          "title": "Major scale",
+          "titleZh": "大调音阶的全半音结构",
+          "type": "rule",
+          "statementZh": "音阶是按顺序排列的一组全音（W）与半音（H）。大调音阶上行依次为 全-全-半-全-全-全-半（W-W-H-W-W-W-H），半音位于 3̂–4̂ 与 7̂–1̂ 之间。所有大调音阶都使用这同一个模式。",
+          "terms": ["scale", "major scale", "whole step (W)", "half step (H)"],
+          "requires": ["half-and-whole-steps"],
+          "data": {
+            "steps": {
+              "major": ["W", "W", "H", "W", "W", "W", "H"]
+            },
+            "semitonesFromTonic": {
+              "major": [0, 2, 4, 5, 7, 9, 11]
+            }
+          }
+        },
+        {
+          "id": "major-scales.scale-naming",
+          "title": "Naming and spelling a major scale",
+          "titleZh": "大调音阶的命名与拼写",
+          "type": "rule",
+          "statementZh": "大调音阶的首音与尾音同名、相隔八度，音阶以这个音（主音）命名，名称包括它的变音记号：B♭ 大调与 B 大调是两组不同的音。七个音依次占用相邻的七个字母名，再按全半音模式加上升降号。",
+          "terms": ["tonic"],
+          "requires": ["major-scales.step-pattern"]
+        },
+        {
+          "id": "major-scales.scale-degrees",
+          "title": "Scale degrees and solfège",
+          "titleZh": "音阶级数与首调唱名",
+          "type": "term",
+          "statementZh": "音阶中的各音可用带尖角号的阿拉伯数字 1̂–7̂ 表示，结尾的高八度主音仍记作 1̂（也有老师记作 8̂）。也可用唱名 do、re、mi、fa、sol、la、ti 对应 1̂–7̂，结尾的主音仍唱 do。do 随音阶首音移动的叫首调唱名法（movable do），固定唱名法（fixed do）中 do 永远是 C。",
+          "terms": ["scale degree", "caret", "solfège", "solmization", "movable do", "fixed do"],
+          "requires": ["major-scales.step-pattern"],
+          "data": {
+            "degrees": ["1", "2", "3", "4", "5", "6", "7"],
+            "solfege": {
+              "major": ["do", "re", "mi", "fa", "sol", "la", "ti"]
+            }
+          }
+        },
+        {
+          "id": "major-scales.degree-names",
+          "title": "Scale-degree names",
+          "titleZh": "音级名称",
+          "type": "term",
+          "statementZh": "1̂ 至 7̂ 依次叫主音、上主音、中音、下属音、属音、下中音、导音。上主音在主音上方二度，属音在主音上方五度，中音位于主音与属音之间；前缀“下”（sub-）表示在主音下方，下属音在主音下方五度，下中音在主音下方三度。导音在主音下方半音（下主音则在主音下方全音，见小调一章）。",
+          "terms": [
+            "tonic",
+            "supertonic",
+            "mediant",
+            "subdominant",
+            "dominant",
+            "submediant",
+            "leading tone"
+          ],
+          "requires": ["major-scales.scale-degrees"],
+          "data": {
+            "degreeNames": {
+              "major": [
+                "tonic",
+                "supertonic",
+                "mediant",
+                "subdominant",
+                "dominant",
+                "submediant",
+                "leading tone"
+              ]
+            }
+          }
+        },
+        {
+          "id": "major-scales.key-signature",
+          "title": "Key signature",
+          "titleZh": "调号的位置与作用",
+          "type": "rule",
+          "statementZh": "调号由一组升号或一组降号构成，写在谱号之后、拍号之前（顺序为谱号—调号—拍号）。调号中的升降作用于该字母名在所有八度上的音。",
+          "terms": ["key signature"],
+          "requires": ["half-and-whole-steps"]
+        },
+        {
+          "id": "major-scales.accidental-order",
+          "title": "Order of sharps and flats",
+          "titleZh": "升号与降号的顺序",
+          "type": "rule",
+          "statementZh": "调号中升号的顺序永远是 F、C、G、D、A、E、B，降号的顺序正好相反：B、E、A、D、G、C、F。无论用哪种谱号，这两个顺序都不变。",
+          "terms": ["order of sharps", "order of flats"],
+          "requires": ["major-scales.key-signature"],
+          "data": {
+            "sharpOrder": ["F", "C", "G", "D", "A", "E", "B"],
+            "flatOrder": ["B", "E", "A", "D", "G", "C", "F"]
+          }
+        },
+        {
+          "id": "major-scales.major-key-signatures",
+          "title": "Major key signatures",
+          "titleZh": "大调调号",
+          "type": "rule",
+          "statementZh": "C 大调没有升降号；升号调依次为 G、D、A、E、B、F♯、C♯（1–7 个升号），降号调依次为 F、B♭、E♭、A♭、D♭、G♭、C♭（1–7 个降号）。C♯ 大调七个音全升，C♭ 大调七个音全降。",
+          "requires": ["major-scales.accidental-order"],
+          "data": {
+            "majorSharpKeys": ["C", "G", "D", "A", "E", "B", "F#", "C#"],
+            "majorFlatKeys": ["C", "F", "Bb", "Eb", "Ab", "Db", "Gb", "Cb"]
+          }
+        },
+        {
+          "id": "major-scales.key-from-signature",
+          "title": "Identifying a major key from its signature",
+          "titleZh": "由调号判断大调",
+          "type": "procedure",
+          "statementZh": "升号调中，最后一个升号上方半音就是主音（如最后一个升号是 E♯，则为 F♯ 大调）。降号调中，倒数第二个降号就是主音（如 B♭、E♭、A♭、D♭ 四个降号为 A♭ 大调）。C 大调（无升降号）和 F 大调（一个降号 B♭）没有窍门，需要直接记住。",
+          "requires": ["major-scales.accidental-order"]
+        },
+        {
+          "id": "major-scales.imaginary-keys",
+          "title": "Real and imaginary keys",
+          "titleZh": "实际调与理论调",
+          "type": "concept",
+          "statementZh": "能用 15 种标准调号（无升降号、1–7 个升号或 1–7 个降号）之一表示的大调是“实际”调；若调号需要重升或重降记号，该调就是“理论调”（imaginary key），如 F♭ 大调需要 B𝄫。理论调偶尔也会在乐曲中出现。",
+          "terms": ["real key", "imaginary key"],
+          "requires": ["major-scales.major-key-signatures"]
+        },
+        {
+          "id": "major-scales.circle-of-fifths",
+          "title": "Circle of fifths",
+          "titleZh": "五度圈",
+          "type": "concept",
+          "statementZh": "五度圈把大调调号按升降号数目排在圆周上：顶端为 C，顺时针每个调多一个升号，逆时针每个调多一个降号，相邻两调相距五度。底部三个位置是等音调：B 与 C♭、F♯ 与 G♭、C♯ 与 D♭，例如 B 大调（五个升号）与 C♭ 大调（七个降号）调号不同，听起来却相同。",
+          "terms": ["circle of fifths", "enharmonic"],
+          "requires": ["major-scales.major-key-signatures"],
+          "data": {
+            "clockwise": ["C", "G", "D", "A", "E", "B", "F#", "C#"],
+            "counterclockwise": ["C", "F", "Bb", "Eb", "Ab", "Db", "Gb", "Cb"],
+            "enharmonicPairs": [
+              ["B", "Cb"],
+              ["F#", "Gb"],
+              ["C#", "Db"]
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "major-scales.play-scale",
+          "titleZh": "弹奏大调音阶",
+          "knowledge": [
+            "major-scales.step-pattern",
+            "major-scales.scale-naming",
+            "major-scales.major-key-signatures"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": ["major"],
+            "maxAccidentals": 7,
+            "direction": ["ascending", "descending"],
+            "ask": "scale"
+          },
+          "promptZh": "弹奏 {tonic} 大调音阶，{direction}一个八度。",
+          "checksZh": [
+            "从主音开始，结束于相隔八度的主音",
+            "相邻音的全半音排列为 全-全-半-全-全-全-半（下行时倒过来）",
+            "每个音的音高都属于该大调"
+          ],
+          "commonErrorsZh": [
+            "在 3̂–4̂ 或 7̂–1̂ 之间弹成全音",
+            "漏掉调号中的升降音，如 F 大调弹 B 而不是 B♭",
+            "下行时仍套用上行的全半音顺序"
+          ],
+          "difficulty": ["key-accidentals", "direction"],
+          "level": 2
+        },
+        {
+          "id": "major-scales.play-degree",
+          "titleZh": "弹出大调中的指定级",
+          "knowledge": ["major-scales.scale-degrees", "major-scales.degree-names"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-note",
+          "engine": "scale",
+          "params": {
+            "types": ["major"],
+            "maxAccidentals": 7,
+            "ask": "degree"
+          },
+          "promptZh": "在 {key}中弹出 {degree}（可能以级数、唱名或级名给出）。",
+          "checksZh": ["所弹音与主音的关系符合所给的级", "音高包含该调调号中的升降"],
+          "commonErrorsZh": ["混淆下属音（4̂）与下中音（6̂）", "把导音弹在主音下方全音处"],
+          "difficulty": ["key-accidentals"],
+          "level": 2
+        },
+        {
+          "id": "major-scales.signature-to-tonic",
+          "titleZh": "看调号弹大调主音",
+          "knowledge": ["major-scales.key-from-signature", "major-scales.major-key-signatures"],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "keyboard-note",
+          "engine": "key",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 7,
+            "ask": "tonic"
+          },
+          "promptZh": "这是一个大调的调号：{signature}。弹出它的主音。",
+          "checksZh": [
+            "主音正确：升号调为最后一个升号上方半音，降号调为倒数第二个降号，C 大调无升降号，F 大调一个降号"
+          ],
+          "commonErrorsZh": ["把最后一个升号本身当成主音", "把最后一个降号当成主音"],
+          "difficulty": ["key-accidentals"],
+          "level": 2
+        },
+        {
+          "id": "major-scales.play-signature",
+          "titleZh": "按顺序弹出大调调号",
+          "knowledge": ["major-scales.accidental-order", "major-scales.major-key-signatures"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "key",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 7,
+            "ask": "signature"
+          },
+          "promptZh": "按调号的书写顺序，依次弹出 {key}调号中每个升号或降号所在的音。",
+          "checksZh": [
+            "音的个数等于该调升号或降号的数目",
+            "顺序符合升号 F–C–G–D–A–E–B 或降号 B–E–A–D–G–C–F"
+          ],
+          "commonErrorsZh": [
+            "把升号顺序与降号顺序弄反",
+            "混淆 B 大调（五个升号）与 C♭ 大调（七个降号）"
+          ],
+          "difficulty": ["key-accidentals"],
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "minor-scales",
+      "title": "Minor Scales, Scale Degrees, and Key Signatures",
+      "titleZh": "小调音阶、音阶级数与调号",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/minor-scales/",
+      "summaryZh": "介绍自然小调、和声小调、旋律小调三种音阶的全半音结构，以及小调的唱名和级名（下主音与导音）。还讲解同主音大小调与关系大小调、小调调号与五度圈，以及如何根据调号和上下文判断大调还是小调。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "minor-scales.compared-with-major",
+          "title": "Minor scales compared with major",
+          "titleZh": "小调与同主音大调的比较",
+          "type": "rule",
+          "statementZh": "小调音阶的第 3 个音总比同名大调低半音（如 B 大调的 D♯ 在 B 小调中是 D）。与同主音大调相比，自然小调降低 3̂、6̂、7̂，和声小调降低 3̂、6̂，旋律小调上行只降低 3̂。旋律小调下行与自然小调相同。",
+          "terms": ["minor scale"],
+          "requires": ["major-scales.step-pattern"],
+          "data": {
+            "degreesVsMajor": {
+              "natural-minor": ["1", "2", "b3", "4", "5", "b6", "b7"],
+              "harmonic-minor": ["1", "2", "b3", "4", "5", "b6", "7"],
+              "melodic-minor-ascending": ["1", "2", "b3", "4", "5", "6", "7"],
+              "melodic-minor-descending": ["1", "2", "b3", "4", "5", "b6", "b7"]
+            }
+          }
+        },
+        {
+          "id": "minor-scales.natural-minor",
+          "title": "Natural minor",
+          "titleZh": "自然小调",
+          "type": "rule",
+          "statementZh": "自然小调上行的全半音排列为 全-半-全-全-半-全-全（W-H-W-W-H-W-W），上行与下行使用相同的音。",
+          "terms": ["natural minor"],
+          "requires": ["minor-scales.compared-with-major"],
+          "data": {
+            "steps": {
+              "natural-minor": ["W", "H", "W", "W", "H", "W", "W"]
+            },
+            "semitonesFromTonic": {
+              "natural-minor": [0, 2, 3, 5, 7, 8, 10]
+            }
+          }
+        },
+        {
+          "id": "minor-scales.harmonic-minor",
+          "title": "Harmonic minor",
+          "titleZh": "和声小调",
+          "type": "rule",
+          "statementZh": "和声小调上行为 全-半-全-全-半-三个半音-半（书中记作 W-H-W-W-H-3Hs-H），即在自然小调基础上升高 7̂，6̂ 到升高的 7̂ 相距三个半音（一个全音加一个半音）。上行与下行使用相同的音。",
+          "terms": ["harmonic minor", "3Hs"],
+          "requires": ["minor-scales.natural-minor"],
+          "data": {
+            "steps": {
+              "harmonic-minor": ["W", "H", "W", "W", "H", "3H", "H"]
+            },
+            "semitonesFromTonic": {
+              "harmonic-minor": [0, 2, 3, 5, 7, 8, 11]
+            }
+          }
+        },
+        {
+          "id": "minor-scales.melodic-minor",
+          "title": "Melodic minor",
+          "titleZh": "旋律小调",
+          "type": "rule",
+          "statementZh": "旋律小调上行为 全-半-全-全-全-全-半（W-H-W-W-W-W-H），即升高 6̂ 和 7̂，上半部分与大调相同。下行从高八度主音往下为 全-全-半-全-全-半-全（W-W-H-W-W-H-W），还原为自然小调。",
+          "terms": ["melodic minor"],
+          "requires": ["minor-scales.natural-minor"],
+          "data": {
+            "steps": {
+              "melodic-minor-ascending": ["W", "H", "W", "W", "W", "W", "H"]
+            },
+            "stepsFromTop": {
+              "melodic-minor-descending": ["W", "W", "H", "W", "W", "H", "W"]
+            },
+            "semitonesFromTonic": {
+              "melodic-minor-ascending": [0, 2, 3, 5, 7, 9, 11],
+              "melodic-minor-descending": [0, 2, 3, 5, 7, 8, 10]
+            }
+          }
+        },
+        {
+          "id": "minor-scales.minor-keys",
+          "title": "Minor keys are simply minor",
+          "titleZh": "小调只称“某小调”",
+          "type": "concept",
+          "statementZh": "虽然有三种小调音阶，乐曲、调和调号都只称“某小调”（如 A 小调），不说是在和声小调或旋律小调中。小调调号以自然小调为准；三种形式主要用来让演奏者熟悉小调中常见的音型。",
+          "terms": ["minor key"],
+          "requires": ["minor-scales.natural-minor"]
+        },
+        {
+          "id": "minor-scales.solfege",
+          "title": "Minor-key solfège",
+          "titleZh": "小调唱名",
+          "type": "term",
+          "statementZh": "小调的级数数字与大调相同，唱名则不同：自然小调把 mi、la、ti 换成 me、le、te。和声小调用 ti（升高的 7̂）代替 te，旋律小调上行用 la–ti（升高的 6̂、7̂），下行回到 te–le。大调结尾的收束感部分来自 ti 到 do 的上行半音，自然小调用 te，因而缺少这种收束感。",
+          "terms": ["me", "le", "te"],
+          "requires": ["major-scales.scale-degrees", "minor-scales.compared-with-major"],
+          "data": {
+            "solfege": {
+              "natural-minor": ["do", "re", "me", "fa", "sol", "le", "te"],
+              "harmonic-minor": ["do", "re", "me", "fa", "sol", "le", "ti"],
+              "melodic-minor-ascending": ["do", "re", "me", "fa", "sol", "la", "ti"],
+              "melodic-minor-descending": ["do", "re", "me", "fa", "sol", "le", "te"]
+            }
+          }
+        },
+        {
+          "id": "minor-scales.degree-names",
+          "title": "Subtonic and leading tone",
+          "titleZh": "下主音与导音",
+          "type": "term",
+          "statementZh": "小调的级名与大调相同，只是第 7 级有两种：未升高的 7̂（te）叫下主音，在主音下方全音；升高的 7̂（ti）叫导音，在主音下方半音。上主音在主音上方全音，下主音在主音下方全音。旋律小调上行用导音，下行用下主音。",
+          "terms": ["subtonic", "leading tone"],
+          "requires": ["major-scales.degree-names", "minor-scales.solfege"],
+          "data": {
+            "degreeNames": {
+              "natural-minor": [
+                "tonic",
+                "supertonic",
+                "mediant",
+                "subdominant",
+                "dominant",
+                "submediant",
+                "subtonic"
+              ],
+              "harmonic-minor": [
+                "tonic",
+                "supertonic",
+                "mediant",
+                "subdominant",
+                "dominant",
+                "submediant",
+                "leading tone"
+              ],
+              "melodic-minor-ascending": [
+                "tonic",
+                "supertonic",
+                "mediant",
+                "subdominant",
+                "dominant",
+                "submediant",
+                "leading tone"
+              ],
+              "melodic-minor-descending": [
+                "tonic",
+                "supertonic",
+                "mediant",
+                "subdominant",
+                "dominant",
+                "submediant",
+                "subtonic"
+              ]
+            }
+          }
+        },
+        {
+          "id": "minor-scales.parallel-keys",
+          "title": "Parallel keys",
+          "titleZh": "同主音大小调（parallel）",
+          "type": "rule",
+          "statementZh": "主音相同的大调与小调构成 parallel 关系，中文称同主音大小调，如 C 大调与 C 小调、F♯ 大调与 F♯ 小调。C 小调是 C 大调的 parallel minor，C 大调是 C 小调的 parallel major。注意中文的“平行大小调”通常指关系大小调，与英文 parallel 不同。",
+          "terms": ["parallel relationship", "parallel major", "parallel minor"],
+          "requires": ["minor-scales.compared-with-major"]
+        },
+        {
+          "id": "minor-scales.relative-keys",
+          "title": "Relative keys",
+          "titleZh": "关系大小调（relative）",
+          "type": "rule",
+          "statementZh": "调号相同的大调与小调互为关系大小调，如 C 大调与 A 小调。小调主音总在其关系大调主音下方三个半音，反之从小调主音向上数三个半音得到关系大调。升号调与降号调不能互为关系调，须选同一调号的等音拼法：D♭ 大调（五个降号）的关系小调是 B♭ 小调，而不是 A♯ 小调（七个升号）。",
+          "terms": ["relative relationship", "relative major", "relative minor"],
+          "requires": ["minor-scales.compared-with-major", "major-scales.major-key-signatures"],
+          "data": {
+            "relativeMinorTonic": {
+              "semitonesBelowMajorTonic": 3,
+              "interval": "m3"
+            }
+          }
+        },
+        {
+          "id": "minor-scales.minor-key-signatures",
+          "title": "Minor key signatures",
+          "titleZh": "小调调号",
+          "type": "rule",
+          "statementZh": "小调调号与关系大调相同，升降号的顺序和在谱表上的位置也一样。A 小调无升降号，升号小调依次为 E、B、F♯、C♯、G♯、D♯、A♯（1–7 个升号），降号小调依次为 D、G、C、F、B♭、E♭、A♭（1–7 个降号）；需要重升降记号的小调同样是理论调。五度圈外圈写大调（大写字母），内圈写对应的小调（小写字母），底部三个位置可写成等音的升号调或降号调。",
+          "terms": ["minor key signature", "circle of fifths"],
+          "requires": ["minor-scales.relative-keys", "major-scales.circle-of-fifths"],
+          "data": {
+            "minorSharpKeys": ["A", "E", "B", "F#", "C#", "G#", "D#", "A#"],
+            "minorFlatKeys": ["A", "D", "G", "C", "F", "Bb", "Eb", "Ab"],
+            "enharmonicPairs": [
+              ["G#", "Ab"],
+              ["D#", "Eb"],
+              ["A#", "Bb"]
+            ]
+          }
+        },
+        {
+          "id": "minor-scales.major-or-minor",
+          "title": "Major or minor?",
+          "titleZh": "判断大调还是小调",
+          "type": "procedure",
+          "statementZh": "调号只能把调缩小到一个大调及其关系小调两种可能，还要借助上下文判断，例如乐曲常以主音开始和结束。例：调号有四个降号，而声乐声部和钢琴最低声部的第一个音都是 F，则多半是 F 小调而不是 A♭ 大调。对 1700–1900 年以外的音乐，还应考虑自然音阶调式。",
+          "requires": ["minor-scales.relative-keys"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "minor-scales.play-scale",
+          "titleZh": "弹奏三种小调音阶",
+          "knowledge": [
+            "minor-scales.natural-minor",
+            "minor-scales.harmonic-minor",
+            "minor-scales.melodic-minor"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": ["natural-minor", "harmonic-minor", "melodic-minor"],
+            "maxAccidentals": 7,
+            "direction": ["ascending", "descending"],
+            "ask": "scale"
+          },
+          "promptZh": "弹奏 {tonic} {scaleType}，{direction}一个八度。",
+          "checksZh": [
+            "全半音排列符合所要求的小调形式",
+            "和声小调的 6̂ 与升高的 7̂ 相距三个半音",
+            "旋律小调上行升高 6̂、7̂，下行按自然小调"
+          ],
+          "commonErrorsZh": [
+            "和声小调忘记升高 7̂",
+            "旋律小调下行仍弹升高的 6̂、7̂",
+            "按同名大调的调号弹奏"
+          ],
+          "difficulty": ["key-accidentals", "scale-type", "direction"],
+          "level": 2
+        },
+        {
+          "id": "minor-scales.play-degree",
+          "titleZh": "弹出小调中的指定级",
+          "knowledge": ["minor-scales.solfege", "minor-scales.degree-names"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-note",
+          "engine": "scale",
+          "params": {
+            "types": ["natural-minor", "harmonic-minor", "melodic-minor"],
+            "maxAccidentals": 7,
+            "ask": "degree"
+          },
+          "promptZh": "在 {key}中弹出 {degree}（以唱名或级名给出，如 me、le、la、te、ti、下主音、导音）。",
+          "checksZh": [
+            "te（下主音）在主音下方全音，ti（导音）在主音下方半音",
+            "me、le、te 按小调调号弹出，la、ti 为升高的 6̂、7̂"
+          ],
+          "commonErrorsZh": ["把下主音与导音混淆", "在小调中按同名大调弹出 mi 或 la"],
+          "difficulty": ["key-accidentals", "scale-type"],
+          "level": 2
+        },
+        {
+          "id": "minor-scales.relative-key",
+          "titleZh": "弹出关系调的主音",
+          "knowledge": ["minor-scales.relative-keys"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-note",
+          "engine": "key",
+          "params": {
+            "modes": ["major", "minor"],
+            "maxAccidentals": 7,
+            "ask": "relative"
+          },
+          "promptZh": "弹出 {key} 的关系调（relative）主音：大调求关系小调，小调求关系大调。",
+          "checksZh": [
+            "大调主音向下三个半音为关系小调主音，小调主音向上三个半音为关系大调主音",
+            "两调的调号相同"
+          ],
+          "commonErrorsZh": ["数半音的方向弄反", "把同主音大小调（parallel）当成关系调"],
+          "difficulty": ["key-accidentals", "minor"],
+          "level": 2
+        },
+        {
+          "id": "minor-scales.signature-to-tonic",
+          "titleZh": "看调号弹小调主音",
+          "knowledge": ["minor-scales.minor-key-signatures", "minor-scales.relative-keys"],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "keyboard-note",
+          "engine": "key",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 7,
+            "ask": "tonic"
+          },
+          "promptZh": "这是一个小调的调号：{signature}。弹出它的主音。",
+          "checksZh": ["主音正确：先找出同调号的大调主音，再向下数三个半音"],
+          "commonErrorsZh": ["弹成了关系大调的主音", "向上而不是向下数三个半音"],
+          "difficulty": ["key-accidentals", "minor"],
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "intro-to-diatonic-modes-and-the-chromatic-scale",
+      "title": "Introduction to Diatonic Modes and the Chromatic Scale",
+      "titleZh": "自然音阶调式与半音阶入门",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-diatonic-modes-and-the-chromatic-scale/",
+      "summaryZh": "以同主音关系介绍七种自然音阶调式，按由亮到暗排列，并说明各调式相对大调或自然小调改变了哪些级。还介绍大调五声音集、半音阶的写法以及升高和降低的唱名。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "intro-to-diatonic-modes-and-the-chromatic-scale.modal-brightness",
+          "title": "Modal brightness",
+          "titleZh": "调式的明暗",
+          "type": "concept",
+          "statementZh": "自然音阶调式是全半音排列各不相同的类音阶音集，本章用同主音（parallel）关系相互比较。由亮到暗依次为利底亚、伊奥尼亚、混合利底亚、多利亚、爱奥利亚、弗里吉亚、洛克里亚，越亮越像大调，越暗越像小调。前三种含 mi（主音上方大三度），后四种含 me（主音上方小三度）。",
+          "terms": ["diatonic modes", "modal brightness"],
+          "requires": ["minor-scales.parallel-keys"],
+          "data": {
+            "brightToDark": [
+              "lydian",
+              "ionian",
+              "mixolydian",
+              "dorian",
+              "aeolian",
+              "phrygian",
+              "locrian"
+            ],
+            "bright": ["lydian", "ionian", "mixolydian"],
+            "dark": ["dorian", "aeolian", "phrygian", "locrian"]
+          }
+        },
+        {
+          "id": "intro-to-diatonic-modes-and-the-chromatic-scale.bright-modes",
+          "title": "Lydian, ionian, and mixolydian modes",
+          "titleZh": "较亮的调式：利底亚、伊奥尼亚、混合利底亚",
+          "type": "rule",
+          "statementZh": "利底亚调式为 W-W-W-H-W-W-H，即大调升高 4̂（唱 fi）。伊奥尼亚调式为 W-W-H-W-W-W-H，与大调相同。混合利底亚调式为 W-W-H-W-W-H-W，即大调降低 7̂。",
+          "terms": ["lydian", "ionian", "mixolydian"],
+          "requires": [
+            "intro-to-diatonic-modes-and-the-chromatic-scale.modal-brightness",
+            "major-scales.step-pattern"
+          ],
+          "data": {
+            "steps": {
+              "lydian": ["W", "W", "W", "H", "W", "W", "H"],
+              "ionian": ["W", "W", "H", "W", "W", "W", "H"],
+              "mixolydian": ["W", "W", "H", "W", "W", "H", "W"]
+            },
+            "semitonesFromTonic": {
+              "lydian": [0, 2, 4, 6, 7, 9, 11],
+              "ionian": [0, 2, 4, 5, 7, 9, 11],
+              "mixolydian": [0, 2, 4, 5, 7, 9, 10]
+            },
+            "degreesVsMajor": {
+              "lydian": ["1", "2", "3", "#4", "5", "6", "7"],
+              "ionian": ["1", "2", "3", "4", "5", "6", "7"],
+              "mixolydian": ["1", "2", "3", "4", "5", "6", "b7"]
+            },
+            "solfege": {
+              "lydian": ["do", "re", "mi", "fi", "sol", "la", "ti"],
+              "ionian": ["do", "re", "mi", "fa", "sol", "la", "ti"],
+              "mixolydian": ["do", "re", "mi", "fa", "sol", "la", "te"]
+            }
+          }
+        },
+        {
+          "id": "intro-to-diatonic-modes-and-the-chromatic-scale.dark-modes",
+          "title": "Dorian, aeolian, phrygian, and locrian modes",
+          "titleZh": "较暗的调式：多利亚、爱奥利亚、弗里吉亚、洛克里亚",
+          "type": "rule",
+          "statementZh": "多利亚调式为 W-H-W-W-W-H-W，即小调升高 6̂（唱 la）；爱奥利亚调式为 W-H-W-W-H-W-W，与自然小调相同。弗里吉亚调式为 H-W-W-W-H-W-W，即自然小调降低 2̂（唱 ra）。洛克里亚调式为 H-W-W-H-W-W-W，即自然小调降低 2̂（ra）和 5̂（唱 se）。",
+          "terms": ["dorian", "aeolian", "phrygian", "locrian"],
+          "requires": [
+            "intro-to-diatonic-modes-and-the-chromatic-scale.modal-brightness",
+            "minor-scales.natural-minor"
+          ],
+          "data": {
+            "steps": {
+              "dorian": ["W", "H", "W", "W", "W", "H", "W"],
+              "aeolian": ["W", "H", "W", "W", "H", "W", "W"],
+              "phrygian": ["H", "W", "W", "W", "H", "W", "W"],
+              "locrian": ["H", "W", "W", "H", "W", "W", "W"]
+            },
+            "semitonesFromTonic": {
+              "dorian": [0, 2, 3, 5, 7, 9, 10],
+              "aeolian": [0, 2, 3, 5, 7, 8, 10],
+              "phrygian": [0, 1, 3, 5, 7, 8, 10],
+              "locrian": [0, 1, 3, 5, 6, 8, 10]
+            },
+            "degreesVsMajor": {
+              "dorian": ["1", "2", "b3", "4", "5", "6", "b7"],
+              "aeolian": ["1", "2", "b3", "4", "5", "b6", "b7"],
+              "phrygian": ["1", "b2", "b3", "4", "5", "b6", "b7"],
+              "locrian": ["1", "b2", "b3", "4", "b5", "b6", "b7"]
+            },
+            "solfege": {
+              "dorian": ["do", "re", "me", "fa", "sol", "la", "te"],
+              "aeolian": ["do", "re", "me", "fa", "sol", "le", "te"],
+              "phrygian": ["do", "ra", "me", "fa", "sol", "le", "te"],
+              "locrian": ["do", "ra", "me", "fa", "se", "le", "te"]
+            }
+          }
+        },
+        {
+          "id": "intro-to-diatonic-modes-and-the-chromatic-scale.spell-mode",
+          "title": "Writing modes on any tonic",
+          "titleZh": "在任意音上构建调式",
+          "type": "procedure",
+          "statementZh": "每种调式都可以从任何音开始，如 D♭ 混合利底亚、G♭ 爱奥利亚、F♯ 利底亚。构建时先想同主音的大调（亮调式）或自然小调（暗调式），再改变该调式的特征级，并仔细处理变音记号。",
+          "requires": [
+            "intro-to-diatonic-modes-and-the-chromatic-scale.bright-modes",
+            "intro-to-diatonic-modes-and-the-chromatic-scale.dark-modes"
+          ]
+        },
+        {
+          "id": "intro-to-diatonic-modes-and-the-chromatic-scale.pentatonic",
+          "title": "Pentatonic collection",
+          "titleZh": "五声音集",
+          "type": "rule",
+          "statementZh": "五声音集是只有五个音的自然音集，相邻音程依次为 大二度–大二度–小三度–大二度–小三度（最后回到八度），正好对应钢琴的黑键，但可从任何音开始。大调五声音集唱 do、re、mi、sol、la，即大调去掉 4̂ 和 7̂（1̂-2̂-3̂-5̂-6̂）。拼写时参照同主音大调，如 B♭ 大调五声音集为 B♭–C–D–F–G–B♭。",
+          "terms": ["pentatonic collection", "major pentatonic"],
+          "requires": ["major-scales.scale-degrees"],
+          "data": {
+            "stepIntervals": {
+              "major-pentatonic": ["M2", "M2", "m3", "M2", "m3"]
+            },
+            "semitonesFromTonic": {
+              "major-pentatonic": [0, 2, 4, 7, 9]
+            },
+            "degreesVsMajor": {
+              "major-pentatonic": ["1", "2", "3", "5", "6"]
+            },
+            "solfege": {
+              "major-pentatonic": ["do", "re", "mi", "sol", "la"]
+            }
+          }
+        },
+        {
+          "id": "intro-to-diatonic-modes-and-the-chromatic-scale.chromatic-scale",
+          "title": "Chromatic scale",
+          "titleZh": "半音阶",
+          "type": "rule",
+          "statementZh": "半音阶由十二个相邻的半音构成。通常（并非总是）上行用升号、下行用降号（和／或还原号）书写；以降号音开始的半音阶，上行常用还原号和升号，下行用降号。书写时注意白键 B–C、E–F 本身就是半音。",
+          "terms": ["chromatic scale"],
+          "requires": ["half-and-whole-steps"],
+          "data": {
+            "semitonesFromTonic": {
+              "chromatic": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+            },
+            "usualSpelling": {
+              "ascending": "sharps",
+              "descending": "flats"
+            }
+          }
+        },
+        {
+          "id": "intro-to-diatonic-modes-and-the-chromatic-scale.chromatic-solfege",
+          "title": "Chromatic solfège",
+          "titleZh": "升高与降低的唱名",
+          "type": "term",
+          "statementZh": "升高的唱名一般以 -i 结尾：di（升高的 do）、ri（升高的 re）、fi（升高的 fa）、si（升高的 sol）、li（升高的 la）。降低的唱名一般以 -e 结尾，如 me、se、le、te，但降低的 re 唱 ra，是例外。",
+          "terms": ["di", "ri", "fi", "si", "li", "ra", "se"],
+          "requires": ["major-scales.scale-degrees", "minor-scales.solfege"],
+          "data": {
+            "raised": {
+              "1": "di",
+              "2": "ri",
+              "4": "fi",
+              "5": "si",
+              "6": "li"
+            },
+            "lowered": {
+              "2": "ra",
+              "3": "me",
+              "5": "se",
+              "6": "le",
+              "7": "te"
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "intro-to-diatonic-modes-and-the-chromatic-scale.play-mode",
+          "titleZh": "弹奏七种调式",
+          "knowledge": [
+            "intro-to-diatonic-modes-and-the-chromatic-scale.bright-modes",
+            "intro-to-diatonic-modes-and-the-chromatic-scale.dark-modes",
+            "intro-to-diatonic-modes-and-the-chromatic-scale.spell-mode"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": ["lydian", "ionian", "mixolydian", "dorian", "aeolian", "phrygian", "locrian"],
+            "maxAccidentals": 7,
+            "direction": ["ascending"],
+            "ask": "scale"
+          },
+          "promptZh": "以 {tonic} 为主音，弹奏 {mode}调式，上行一个八度。",
+          "checksZh": [
+            "从主音开始，结束于高八度主音",
+            "全半音排列与该调式一致",
+            "相对同主音大调或自然小调的变化级正确，如利底亚升高 4̂、洛克里亚降低 2̂ 和 5̂"
+          ],
+          "commonErrorsZh": [
+            "多利亚弹成自然小调，6̂ 应唱 la",
+            "混合利底亚忘记降低 7̂",
+            "洛克里亚漏掉降低的 5̂（se）"
+          ],
+          "difficulty": ["key-accidentals", "scale-type"],
+          "level": 2
+        },
+        {
+          "id": "intro-to-diatonic-modes-and-the-chromatic-scale.identify-mode",
+          "titleZh": "听辨调式",
+          "knowledge": [
+            "intro-to-diatonic-modes-and-the-chromatic-scale.modal-brightness",
+            "intro-to-diatonic-modes-and-the-chromatic-scale.bright-modes",
+            "intro-to-diatonic-modes-and-the-chromatic-scale.dark-modes"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "scale",
+          "params": {
+            "types": ["lydian", "ionian", "mixolydian", "dorian", "aeolian", "phrygian", "locrian"],
+            "direction": ["ascending"],
+            "ask": "scale"
+          },
+          "promptZh": "听一条以 {tonic} 为主音的上行调式音阶，选出它的调式名称。",
+          "checksZh": ["调式名称正确"],
+          "commonErrorsZh": [
+            "只凭三音判断明暗，没有再分辨 4̂、7̂ 或 2̂、5̂、6̂",
+            "混淆只差一个音的相邻调式，如伊奥尼亚与混合利底亚、多利亚与爱奥利亚"
+          ],
+          "difficulty": ["scale-type"],
+          "level": 2
+        },
+        {
+          "id": "intro-to-diatonic-modes-and-the-chromatic-scale.play-pentatonic",
+          "titleZh": "弹奏大调五声音阶",
+          "knowledge": ["intro-to-diatonic-modes-and-the-chromatic-scale.pentatonic"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": ["major-pentatonic"],
+            "maxAccidentals": 7,
+            "direction": ["ascending", "descending"],
+            "ask": "scale"
+          },
+          "promptZh": "弹奏 {tonic} 大调五声音阶（do–re–mi–sol–la–do），{direction}。",
+          "checksZh": [
+            "五个音为同主音大调的 1̂、2̂、3̂、5̂、6̂，并回到八度主音",
+            "相邻音程依次为大二度、大二度、小三度、大二度、小三度"
+          ],
+          "commonErrorsZh": ["误加入 4̂ 或 7̂", "用了小调的三音（me）"],
+          "difficulty": ["key-accidentals", "direction"],
+          "level": 2
+        },
+        {
+          "id": "intro-to-diatonic-modes-and-the-chromatic-scale.chromatic-solfege-line",
+          "titleZh": "按半音唱名弹奏",
+          "knowledge": [
+            "intro-to-diatonic-modes-and-the-chromatic-scale.chromatic-scale",
+            "intro-to-diatonic-modes-and-the-chromatic-scale.chromatic-solfege"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 7,
+            "patterns": [
+              ["1", "#1", "2", "#2", "3", "4", "#4", "5", "#5", "6", "#6", "7", "1"],
+              ["1", "7", "b7", "6", "b6", "5", "b5", "4", "3", "b3", "2", "b2", "1"],
+              ["1", "#1", "2"],
+              ["4", "#4", "5"],
+              ["5", "#5", "6"],
+              ["3", "b3", "2"],
+              ["6", "b6", "5"],
+              ["2", "b2", "1"],
+              ["1", "7", "b7", "6"]
+            ],
+            "register": "melody"
+          },
+          "promptZh": "在 {key}中按唱名弹奏：{solfege}。",
+          "checksZh": [
+            "每个音与唱名对应：升高的唱名以 -i 结尾，降低的唱名以 -e 结尾，ra 例外",
+            "完整的半音阶为十二个相邻半音并回到八度音"
+          ],
+          "commonErrorsZh": [
+            "在 mi–fa 或 ti–do 之间多插入一个音",
+            "把 te 弹成 ti，或把 le 弹成 la"
+          ],
+          "difficulty": ["length", "chromatic", "key-accidentals"],
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "intervals",
+      "title": "Intervals",
+      "titleZh": "音程",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/intervals/",
+      "summaryZh": "介绍音程的度数与五种性质，以及用“大调音阶法”和“白键法”识别、构建音程。还讲解增减音程、复音程、音程转位、旋律与和声上的协和与不协和，以及音程的等音关系。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "intervals.melodic-harmonic",
+          "title": "Melodic and harmonic intervals",
+          "titleZh": "旋律音程与和声音程",
+          "type": "term",
+          "statementZh": "两个音构成一个音程，通常理解为两音之间的距离，本书同时从记谱上的距离和听觉上的距离来理解它。两音先后发出为旋律音程，同时发出为和声音程。",
+          "terms": ["interval", "melodic interval", "harmonic interval"]
+        },
+        {
+          "id": "intervals.size",
+          "title": "Interval size",
+          "titleZh": "音程的度数",
+          "type": "rule",
+          "statementZh": "度数是两音在谱表上跨越的线和间的数目，把下方音算作“一”开始数，读作二度、三度等；同一线或间上的两音叫一度（unison），相隔八个线间叫八度（octave）。度数是一般音程：无论加什么变音记号度数都不变，例如 C–E、C♯–E♭、C♭–E♯ 都是三度。",
+          "terms": ["size", "unison", "octave", "generic interval"],
+          "requires": ["the-keyboard-and-grand-staff"]
+        },
+        {
+          "id": "intervals.qualities",
+          "title": "Interval qualities",
+          "titleZh": "音程的性质",
+          "type": "rule",
+          "statementZh": "音程性质有五种：增（A 或 +）、大（书中写作 ma）、纯（P）、小（书中写作 mi）、减（d 或 o），书写时性质在前、度数在后，如 P4、mi3、A2。一度、四度、五度、八度属于纯音程一类，二度、三度、六度、七度属于大／小音程一类。",
+          "terms": ["quality", "augmented", "major", "perfect", "minor", "diminished"],
+          "requires": ["intervals.size"],
+          "data": {
+            "perfectSizes": [1, 4, 5, 8],
+            "majorMinorSizes": [2, 3, 6, 7],
+            "bookAbbreviations": {
+              "A": ["A", "+"],
+              "M": ["ma"],
+              "P": ["P"],
+              "m": ["mi"],
+              "d": ["d", "o"]
+            }
+          }
+        },
+        {
+          "id": "intervals.major-scale-method",
+          "title": "The “Major Scale” method",
+          "titleZh": "大调音阶法判断音程性质",
+          "type": "procedure",
+          "statementZh": "先数出度数，再把下方音想成一个大调的主音：若上方音在这个大调中，则为纯音程（一、四、五、八度）或大音程（二、三、六、七度），否则可能是小、增或减音程。例：F–C 的 C 在 F 大调中，为纯五度；E♭–C♭ 的 C♭ 不在 E♭ 大调中，为小六度。本书推荐此法，不推荐费时又易错的数半音法。",
+          "requires": ["intervals.qualities", "major-scales.major-key-signatures"]
+        },
+        {
+          "id": "intervals.augmented-diminished",
+          "title": "Augmented and diminished intervals",
+          "titleZh": "增音程与减音程",
+          "type": "rule",
+          "statementZh": "增音程比纯音程或大音程大一个半音，减音程比纯音程或小音程小一个半音，大音程缩小半音则变为小音程。升高上方音或降低下方音使音程扩大（F–C♯、F♭–C 为增五度），降低上方音或升高下方音使音程缩小（F–C♭、F♯–C 为减五度）。比增音程再大半音为倍增音程、再大为三倍增音程，比减音程再小半音为倍减音程、再小为三倍减音程。",
+          "terms": [
+            "augmented interval",
+            "diminished interval",
+            "doubly augmented",
+            "triply augmented",
+            "doubly diminished",
+            "triply diminished"
+          ],
+          "requires": ["intervals.major-scale-method"],
+          "data": {
+            "perfectLadder": ["d", "P", "A"],
+            "majorMinorLadder": ["d", "m", "M", "A"],
+            "ladderStepSemitones": 1
+          }
+        },
+        {
+          "id": "intervals.compound",
+          "title": "Compound intervals",
+          "titleZh": "复音程",
+          "type": "rule",
+          "statementZh": "八度及以内的为单音程，超过八度的为复音程。单音程变为复音程时度数加 7：一度→八度、二度→九度、三度→十度、四度→十一度、五度→十二度、六度→十三度。性质保持不变，所以八度、十一度、十二度是纯音程，九度、十度、十三度是大／小音程（如 A–C 为小三度，把 C 移高八度则为小十度）。",
+          "terms": ["simple interval", "compound interval"],
+          "requires": ["intervals.qualities"],
+          "data": {
+            "addToSize": 7,
+            "simpleSizeOf": {
+              "9": 2,
+              "10": 3,
+              "11": 4,
+              "12": 5,
+              "13": 6
+            },
+            "compoundPerfectSizes": [8, 11, 12],
+            "compoundMajorMinorSizes": [9, 10, 13]
+          }
+        },
+        {
+          "id": "intervals.inversion",
+          "title": "Intervallic inversion",
+          "titleZh": "音程转位",
+          "type": "rule",
+          "statementZh": "把两个音上下翻转（如把下方音移高八度）叫音程转位，转位前后的度数之和为 9：一度↔八度、二度↔七度、三度↔六度、四度↔五度。性质对应为纯↔纯、大↔小、增↔减。例：大七度转位为小二度，增六度转位为减三度，纯四度转位为纯五度。",
+          "terms": ["intervallic inversion"],
+          "requires": ["intervals.augmented-diminished"],
+          "data": {
+            "sizeSum": 9,
+            "qualityMap": {
+              "P": "P",
+              "M": "m",
+              "m": "M",
+              "A": "d",
+              "d": "A"
+            }
+          }
+        },
+        {
+          "id": "intervals.identify-by-inversion",
+          "title": "Using inversion to identify intervals",
+          "titleZh": "借助转位识别难音程",
+          "type": "procedure",
+          "statementZh": "当下方音是难调或理论调的主音时（如 E𝄫–A♭，E𝄫 没有实际调号），可先把音程转位，从另一个音所在的调来判断。A♭ 大调中 A♭ 上方的 E♭ 为纯五度，E𝄫 再小半音，故 A♭–E𝄫 为减五度。再转位回来，原音程 E𝄫–A♭ 就是增四度。",
+          "requires": ["intervals.inversion", "major-scales.imaginary-keys"]
+        },
+        {
+          "id": "intervals.melodic-consonance",
+          "title": "Melodic consonance and dissonance",
+          "titleZh": "旋律上的协和与不协和音程",
+          "type": "rule",
+          "statementZh": "协和音程被认为较稳定，好像不需要解决；不协和音程较不稳定，好像需要解决，这种划分随时代与环境而变化。旋律上，纯音程以及大小二度、大小三度、大小六度为协和，增音程、减音程以及大小七度为不协和。",
+          "terms": ["consonance", "dissonance", "melodically consonant", "melodically dissonant"],
+          "requires": ["intervals.augmented-diminished"],
+          "data": {
+            "consonant": ["P1", "P4", "P5", "P8", "m2", "M2", "m3", "M3", "m6", "M6"],
+            "dissonant": ["m7", "M7"],
+            "dissonantQualities": ["A", "d"]
+          }
+        },
+        {
+          "id": "intervals.harmonic-consonance",
+          "title": "Harmonic consonance and dissonance",
+          "titleZh": "和声上的协和与不协和音程",
+          "type": "rule",
+          "statementZh": "和声上，大小三度、大小六度以及纯一度、纯五度、纯八度为协和音程。大小二度、大小七度、纯四度以及所有增、减音程为不协和音程；注意纯四度在旋律上协和，在和声上却算不协和。",
+          "terms": ["harmonically consonant", "harmonically dissonant"],
+          "requires": ["intervals.melodic-consonance"],
+          "data": {
+            "consonant": ["P1", "P5", "P8", "m3", "M3", "m6", "M6"],
+            "dissonant": ["m2", "M2", "P4", "m7", "M7"],
+            "dissonantQualities": ["A", "d"]
+          }
+        },
+        {
+          "id": "intervals.white-key-method",
+          "title": "The white-key method",
+          "titleZh": "白键法",
+          "type": "procedure",
+          "statementZh": "先记住白键（C 大调）之间的音程：二度都是大二度，只有 E–F、B–C 是小二度；三度都是小三度，只有 C–E、F–A、G–B 是大三度；四度都是纯四度，只有 F–B 是增四度（三全音）。借助转位可推出其余，例如七度都是小七度，只有 F–E、C–B 是大七度。有变音记号时再在白键音程上增减，例如 D–F 为小三度，所以 D–F♯ 为大三度。",
+          "terms": ["white-key method", "tritone"],
+          "requires": ["intervals.inversion"],
+          "data": {
+            "whiteKeyDefault": {
+              "2": "M",
+              "3": "m",
+              "4": "P",
+              "5": "P",
+              "6": "M",
+              "7": "m"
+            },
+            "whiteKeyExceptions": {
+              "2": {
+                "m": ["E-F", "B-C"]
+              },
+              "3": {
+                "M": ["C-E", "F-A", "G-B"]
+              },
+              "4": {
+                "A": ["F-B"]
+              },
+              "5": {
+                "d": ["B-F"]
+              },
+              "6": {
+                "m": ["E-C", "A-F", "B-G"]
+              },
+              "7": {
+                "M": ["F-E", "C-B"]
+              }
+            }
+          }
+        },
+        {
+          "id": "intervals.enharmonic-intervals",
+          "title": "Intervallic enharmonic equivalence",
+          "titleZh": "音程的等音关系",
+          "type": "rule",
+          "statementZh": "所含半音数相同的音程互为等音音程，例如大二度与减三度都是 2 个半音，增四度与减五度都是 6 个半音（三全音）。识别难音程时也可以把音等音改写：E𝄫–A♭ 可看作 D–G♯，用 D 大调判断为增四度，与转位法的结果相同。",
+          "terms": ["enharmonic equivalence", "tritone"],
+          "requires": ["half-and-whole-steps", "intervals.augmented-diminished"],
+          "data": {
+            "semitones": {
+              "P1": 0,
+              "d2": 0,
+              "A1": 1,
+              "m2": 1,
+              "M2": 2,
+              "d3": 2,
+              "A2": 3,
+              "m3": 3,
+              "M3": 4,
+              "d4": 4,
+              "A3": 5,
+              "P4": 5,
+              "A4": 6,
+              "d5": 6,
+              "P5": 7,
+              "d6": 7,
+              "A5": 8,
+              "m6": 8,
+              "M6": 9,
+              "d7": 9,
+              "A6": 10,
+              "m7": 10,
+              "M7": 11,
+              "d8": 11,
+              "A7": 12,
+              "P8": 12
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "intervals.build-simple",
+          "titleZh": "在给定音上方构建纯、大、小音程",
+          "knowledge": ["intervals.size", "intervals.qualities", "intervals.major-scale-method"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "interval",
+          "params": {
+            "qualities": ["P", "M", "m"],
+            "sizes": [2, 3, 4, 5, 6, 7, 8],
+            "direction": ["above"],
+            "form": ["harmonic"],
+            "accidentals": ["natural", "sharp", "flat"]
+          },
+          "promptZh": "以 {note} 为下方音，同时弹出它上方的 {interval}。",
+          "checksZh": ["下方音是给定音", "两音相距的半音数与目标音程一致"],
+          "commonErrorsZh": [
+            "数度数时没有把下方音算作 1",
+            "大小弄反，如把小六度弹成大六度",
+            "把纯四度、纯五度当成大／小音程来处理"
+          ],
+          "difficulty": ["size", "quality-rarity", "accidentals"],
+          "level": 2
+        },
+        {
+          "id": "intervals.build-altered",
+          "titleZh": "在给定音上方或下方构建任意音程",
+          "knowledge": [
+            "intervals.augmented-diminished",
+            "intervals.qualities",
+            "intervals.enharmonic-intervals"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "interval",
+          "params": {
+            "qualities": ["P", "M", "m", "A", "d"],
+            "sizes": [2, 3, 4, 5, 6, 7, 8],
+            "direction": ["above", "below"],
+            "form": ["harmonic"]
+          },
+          "promptZh": "以 {note} 为基准，同时弹出它{direction}的 {interval}。",
+          "checksZh": [
+            "给定音保持不变，另一音位于要求的方向",
+            "半音数正确：增音程比纯或大音程多一个半音，减音程比纯或小音程少一个半音"
+          ],
+          "commonErrorsZh": [
+            "把比大音程小半音的音程当成减音程（应为小音程）",
+            "向下构建时把扩大和缩小的方向弄反"
+          ],
+          "difficulty": ["quality-rarity", "direction", "accidentals"],
+          "level": 2
+        },
+        {
+          "id": "intervals.build-compound",
+          "titleZh": "构建复音程",
+          "knowledge": ["intervals.compound"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "interval",
+          "params": {
+            "qualities": ["P", "M", "m"],
+            "sizes": [9, 10, 11, 12, 13],
+            "direction": ["above"],
+            "form": ["harmonic"]
+          },
+          "promptZh": "以 {note} 为下方音，同时弹出它上方的复音程 {interval}。",
+          "checksZh": ["上方音比对应的单音程（度数减 7）高一个八度", "性质与对应的单音程相同"],
+          "commonErrorsZh": ["换算时度数减 8 而不是减 7", "把十一度、十二度当成大／小音程"],
+          "difficulty": ["compound", "size", "quality-rarity"],
+          "level": 2
+        },
+        {
+          "id": "intervals.invert",
+          "titleZh": "说出音程的转位",
+          "knowledge": ["intervals.inversion"],
+          "task": "identify",
+          "stimulus": ["text"],
+          "response": "label",
+          "engine": "interval",
+          "params": {
+            "qualities": ["P", "M", "m", "A", "d"],
+            "sizes": [1, 2, 3, 4, 5, 6, 7, 8],
+            "ask": "invert"
+          },
+          "promptZh": "{interval} 转位后是什么音程？",
+          "checksZh": ["度数与原音程之和为 9", "性质按 纯↔纯、大↔小、增↔减 对应"],
+          "commonErrorsZh": [
+            "以为转位前后度数之和为 8",
+            "转位后性质保持不变（应大小互换、增减互换）"
+          ],
+          "difficulty": ["quality-rarity"],
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "triads",
+      "title": "Triads",
+      "titleZh": "三和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/triads/",
+      "summaryZh": "介绍三和弦的组成（根音、三音、五音）和四种性质、本书的和弦符号写法，以及大小调中各级三和弦的性质。还讲解拼写与识别三和弦的步骤，并说明重复音和开放排列不影响识别。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "triads.definition",
+          "title": "Triad",
+          "titleZh": "三和弦及其组成音",
+          "type": "concept",
+          "statementZh": "三和弦是能按三度叠置的三个音构成的和弦，叠置后三个音全在线上或全在间里。以最紧凑的三度叠置（俗称“雪人”形，正式名称为原位）排列时，最低音为根音，中间为三音（根音上方三度），最高音为五音（根音上方五度）。",
+          "terms": ["triad", "root", "third", "fifth", "root position"],
+          "requires": ["intervals.size"]
+        },
+        {
+          "id": "triads.qualities",
+          "title": "Triad qualities",
+          "titleZh": "三和弦的四种性质",
+          "type": "rule",
+          "statementZh": "三和弦的性质由根音到三音、根音到五音的音程决定：大三和弦为大三度＋纯五度，小三和弦为小三度＋纯五度，减三和弦为小三度＋减五度，增三和弦为大三度＋增五度。大、小三和弦以三度命名（五度都是纯五度），减、增三和弦以五度命名。听感上常把大、小、减、增三和弦分别联想为“快乐”“悲伤”“恐怖”“奇幻”，增三和弦在多数古典与流行音乐中较少见。",
+          "terms": ["major triad", "minor triad", "diminished triad", "augmented triad", "quality"],
+          "requires": ["triads.definition", "intervals.augmented-diminished"],
+          "data": {
+            "intervalsFromRoot": {
+              "major": ["M3", "P5"],
+              "minor": ["m3", "P5"],
+              "diminished": ["m3", "d5"],
+              "augmented": ["M3", "A5"]
+            },
+            "semitonesFromRoot": {
+              "major": [0, 4, 7],
+              "minor": [0, 3, 7],
+              "diminished": [0, 3, 6],
+              "augmented": [0, 4, 8]
+            }
+          }
+        },
+        {
+          "id": "triads.chord-symbols",
+          "title": "Chord symbols for triads",
+          "titleZh": "三和弦的和弦符号",
+          "type": "rule",
+          "statementZh": "和弦符号以大写字母（必要时加变音记号）表示根音，再加性质：大三和弦不加符号，小三和弦加小写“mi”，减三和弦加上标“o”，增三和弦加“+”，如 C、Cmi、Co、C+、B♭mi、F♯o。若最低音不是根音，就在斜线后写出低音的大写音名，如 Cmi/E♭、Cmi/G。其他场合也可能见到别的写法（见“和弦符号”一章）。",
+          "terms": ["chord symbol", "bass"],
+          "requires": ["triads.qualities"],
+          "data": {
+            "symbolSuffix": {
+              "major": "",
+              "minor": "mi",
+              "diminished": "o",
+              "augmented": "+"
+            },
+            "bassSeparator": "/"
+          }
+        },
+        {
+          "id": "triads.diatonic-major",
+          "title": "Triad qualities in major",
+          "titleZh": "大调中各级三和弦的性质",
+          "type": "rule",
+          "statementZh": "大调中以 1̂、4̂、5̂（do、fa、sol）为根音的三和弦是大三和弦，以 2̂、3̂、6̂（re、mi、la）为根音的是小三和弦，以 7̂（ti）为根音的是减三和弦。这些性质在所有大调中都相同。",
+          "requires": ["triads.qualities", "major-scales.scale-degrees"],
+          "data": {
+            "qualityByDegree": {
+              "1": "major",
+              "2": "minor",
+              "3": "minor",
+              "4": "major",
+              "5": "major",
+              "6": "minor",
+              "7": "diminished"
+            }
+          }
+        },
+        {
+          "id": "triads.diatonic-minor",
+          "title": "Triad qualities in minor",
+          "titleZh": "小调中各级三和弦的性质",
+          "type": "rule",
+          "statementZh": "小调中不升高导音时，以 1̂、4̂、5̂（do、fa、sol）为根音的三和弦是小三和弦，以 3̂、6̂、7̂（me、le、te）为根音的是大三和弦，以 2̂（re）为根音的是减三和弦。升高导音后，5̂ 上的三和弦变为大三和弦，升高的 7̂（ti）上的三和弦为减三和弦。",
+          "requires": ["triads.qualities", "minor-scales.degree-names"],
+          "data": {
+            "qualityByDegree": {
+              "1": "minor",
+              "2": "diminished",
+              "3": "major",
+              "4": "minor",
+              "5": "minor",
+              "6": "major",
+              "7": "major"
+            },
+            "withRaisedLeadingTone": {
+              "qualityByDegree": {
+                "5": "major",
+                "7": "diminished"
+              }
+            }
+          }
+        },
+        {
+          "id": "triads.spelling",
+          "title": "Spelling triads",
+          "titleZh": "拼写三和弦",
+          "type": "procedure",
+          "statementZh": "先写根音，再写它上方的三度和五度（“雪人”），然后想以根音为主音的大调调号，加上其中适用的升降号，得到大三和弦。小三和弦把三音降低半音，减三和弦把三音和五音都降低半音，增三和弦把五音升高半音。例：A♭ 小三和弦先得 A♭–C–E♭，再把 C 降为 C♭。",
+          "requires": ["triads.qualities", "major-scales.major-key-signatures"],
+          "data": {
+            "alterFromMajorKey": {
+              "major": {},
+              "minor": {
+                "3": -1
+              },
+              "diminished": {
+                "3": -1,
+                "5": -1
+              },
+              "augmented": {
+                "5": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "triads.identify",
+          "title": "Identifying triads",
+          "titleZh": "识别三和弦",
+          "type": "procedure",
+          "statementZh": "先找根音：把和弦排成最紧凑的三度叠置，最低音即根音。再想根音的大调调号，看三音和五音是否被升高或降低来确定性质，例如 C♯–E–G 的 E、G 都比 C♯ 大调中的 E♯、G♯ 低半音，所以是 C♯o。若根音的大调是理论调，先把和弦等音改写再判断。",
+          "requires": ["triads.spelling", "intervals.enharmonic-intervals"]
+        },
+        {
+          "id": "triads.doubling-spacing",
+          "title": "Doubling and spacing",
+          "titleZh": "重复音与开放排列不影响识别",
+          "type": "rule",
+          "statementZh": "根据八度等同原则，八度重复或开放排列（音程较宽）都不改变三和弦的名称和符号。识别时把各音想成（或写成）不含重复音的密集排列再判断。",
+          "terms": ["doubling", "open spacing", "closed spacing", "octave equivalence"],
+          "requires": ["triads.identify", "the-keyboard-and-grand-staff"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "triads.play-from-symbol",
+          "titleZh": "看和弦符号弹原位三和弦",
+          "knowledge": [
+            "triads.qualities",
+            "triads.chord-symbols",
+            "triads.spelling",
+            "triads.doubling-spacing"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "chord",
+          "params": {
+            "qualities": ["major", "minor", "diminished", "augmented"],
+            "inversions": [0],
+            "voicing": "any"
+          },
+          "promptZh": "弹出原位三和弦 {symbol}：根音在最低，其余音可以重复或开放排列。",
+          "checksZh": [
+            "最低音是根音",
+            "包含且只包含该和弦的三个音级",
+            "三音和五音与根音的音程符合该性质"
+          ],
+          "commonErrorsZh": [
+            "减三和弦只降低了五音，忘记降低三音",
+            "增三和弦升高了三音而不是五音",
+            "把带“mi”的符号当成大三和弦"
+          ],
+          "difficulty": ["quality-rarity", "accidentals"],
+          "level": 2
+        },
+        {
+          "id": "triads.identify-by-ear",
+          "titleZh": "听辨三和弦性质",
+          "knowledge": ["triads.qualities"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "chord",
+          "params": {
+            "qualities": ["major", "minor", "diminished", "augmented"],
+            "inversions": [0],
+            "voicing": "close"
+          },
+          "promptZh": "听一个原位三和弦，选出它的性质。",
+          "checksZh": ["性质正确"],
+          "commonErrorsZh": ["把减三和弦听成小三和弦", "把增三和弦听成大三和弦"],
+          "difficulty": ["quality-rarity"],
+          "level": 2
+        },
+        {
+          "id": "triads.play-diatonic-major",
+          "titleZh": "弹出大调各级三和弦",
+          "knowledge": ["triads.diatonic-major", "triads.spelling"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 7,
+            "numerals": ["I", "ii", "iii", "IV", "V", "vi", "viio"]
+          },
+          "promptZh": "在 {key}中，只用调内音弹出以 {degree} 为根音的原位三和弦。",
+          "checksZh": ["根音是该级的音且在最低", "性质符合大调模式：1̂、4̂、5̂ 大，2̂、3̂、6̂ 小，7̂ 减"],
+          "commonErrorsZh": ["漏掉调号中的升降音，使性质出错", "把 7̂ 上的三和弦弹成小三和弦"],
+          "difficulty": ["key-accidentals"],
+          "level": 2
+        },
+        {
+          "id": "triads.play-diatonic-minor",
+          "titleZh": "弹出小调各级三和弦",
+          "knowledge": ["triads.diatonic-minor", "triads.spelling"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 7,
+            "numerals": ["i", "iio", "III", "iv", "v", "V", "VI", "VII", "viio"]
+          },
+          "promptZh": "在 {key}中，弹出以 {degree} 为根音的原位三和弦（题目会注明是否升高导音）。",
+          "checksZh": [
+            "根音正确且在最低",
+            "不升高导音时：1̂、4̂、5̂ 小，3̂、6̂、7̂ 大，2̂ 减",
+            "升高导音时：5̂ 上为大三和弦，升高的 7̂ 上为减三和弦"
+          ],
+          "commonErrorsZh": ["题目要求升高导音时仍弹 te", "把 3̂ 上的三和弦按大调习惯弹成小三和弦"],
+          "difficulty": ["key-accidentals", "minor"],
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "seventh-chords",
+      "title": "Seventh Chords",
+      "titleZh": "七和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/seventh-chords/",
+      "summaryZh": "介绍七和弦的组成和五种常见性质（大大七、大小七、小小七、半减七、减减七）及其别名与和弦符号。还讲解大小调中各级七和弦的性质，以及拼写与识别七和弦的步骤。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "seventh-chords.definition",
+          "title": "Seventh chord",
+          "titleZh": "七和弦及其组成音",
+          "type": "concept",
+          "statementZh": "七和弦是能按三度叠置的四个音构成的和弦，叠置后四个音全在线上或全在间里（“加长的雪人”）。按三度叠置时由低到高为根音、三音、五音和七音；七音也叫“和弦七音”，以区别于音阶的第 7 级。",
+          "terms": ["seventh chord", "chordal seventh"],
+          "requires": ["triads.definition"]
+        },
+        {
+          "id": "seventh-chords.qualities",
+          "title": "Seventh chord qualities",
+          "titleZh": "五种常见七和弦",
+          "type": "rule",
+          "statementZh": "七和弦的性质由根音、三音、五音构成的三和弦性质和根音到七音的七度性质共同决定。大大七和弦＝大三和弦＋大七度，大小七和弦＝大三和弦＋小七度，小小七和弦＝小三和弦＋小七度。半减七和弦＝减三和弦＋小七度，减减七和弦＝减三和弦＋减七度。",
+          "terms": [
+            "major-major seventh chord",
+            "major-minor seventh chord",
+            "minor-minor seventh chord",
+            "half-diminished seventh chord",
+            "fully diminished seventh chord"
+          ],
+          "requires": ["seventh-chords.definition", "triads.qualities"],
+          "data": {
+            "definition": {
+              "major-7": {
+                "triad": "major",
+                "seventh": "M7"
+              },
+              "dominant-7": {
+                "triad": "major",
+                "seventh": "m7"
+              },
+              "minor-7": {
+                "triad": "minor",
+                "seventh": "m7"
+              },
+              "half-diminished-7": {
+                "triad": "diminished",
+                "seventh": "m7"
+              },
+              "diminished-7": {
+                "triad": "diminished",
+                "seventh": "d7"
+              }
+            },
+            "intervalsFromRoot": {
+              "major-7": ["M3", "P5", "M7"],
+              "dominant-7": ["M3", "P5", "m7"],
+              "minor-7": ["m3", "P5", "m7"],
+              "half-diminished-7": ["m3", "d5", "m7"],
+              "diminished-7": ["m3", "d5", "d7"]
+            },
+            "semitonesFromRoot": {
+              "major-7": [0, 4, 7, 11],
+              "dominant-7": [0, 4, 7, 10],
+              "minor-7": [0, 3, 7, 10],
+              "half-diminished-7": [0, 3, 6, 10],
+              "diminished-7": [0, 3, 6, 9]
+            }
+          }
+        },
+        {
+          "id": "seventh-chords.alternate-names",
+          "title": "Alternate names for seventh chords",
+          "titleZh": "七和弦的常用别名",
+          "type": "term",
+          "statementZh": "大大七和弦常称大七和弦，大小七和弦常称属七和弦，小小七和弦常称小七和弦，减减七和弦常简称减七和弦；半减七和弦一般没有别名。两套名称可以单独使用，也可以混用。",
+          "terms": [
+            "major seventh chord",
+            "dominant seventh chord",
+            "minor seventh chord",
+            "diminished seventh chord"
+          ],
+          "requires": ["seventh-chords.qualities"],
+          "data": {
+            "alternateNames": {
+              "major-7": "major seventh chord",
+              "dominant-7": "dominant seventh chord",
+              "minor-7": "minor seventh chord",
+              "diminished-7": "diminished seventh chord"
+            }
+          }
+        },
+        {
+          "id": "seventh-chords.chord-symbols",
+          "title": "Chord symbols for seventh chords",
+          "titleZh": "七和弦的和弦符号",
+          "type": "rule",
+          "statementZh": "本书的七和弦符号（以 F 为根音）：大大七 Fma7，大小七 F7，小小七 Fmi7，半减七 F∅7，减减七 Fo7。根音有变音记号时一并写出，如 B♭mi7、G♯ma7。低音不是根音时，在斜线后写出低音，如 G∅7/F。",
+          "terms": ["chord symbol"],
+          "requires": ["seventh-chords.qualities", "triads.chord-symbols"],
+          "data": {
+            "symbolSuffix": {
+              "major-7": "ma7",
+              "dominant-7": "7",
+              "minor-7": "mi7",
+              "half-diminished-7": "∅7",
+              "diminished-7": "o7"
+            },
+            "bassSeparator": "/"
+          }
+        },
+        {
+          "id": "seventh-chords.diatonic-major",
+          "title": "Seventh chord qualities in major",
+          "titleZh": "大调中各级七和弦的性质",
+          "type": "rule",
+          "statementZh": "大调中 1̂、4̂（do、fa）上的七和弦是大大七和弦，5̂（sol）上的是大小七（属七）和弦，2̂、3̂、6̂（re、mi、la）上的是小小七和弦，7̂（ti）上的是半减七和弦。这些性质在所有大调中都相同。",
+          "requires": ["seventh-chords.qualities", "triads.diatonic-major"],
+          "data": {
+            "qualityByDegree": {
+              "1": "major-7",
+              "2": "minor-7",
+              "3": "minor-7",
+              "4": "major-7",
+              "5": "dominant-7",
+              "6": "minor-7",
+              "7": "half-diminished-7"
+            }
+          }
+        },
+        {
+          "id": "seventh-chords.diatonic-minor",
+          "title": "Seventh chord qualities in minor",
+          "titleZh": "小调中各级七和弦的性质",
+          "type": "rule",
+          "statementZh": "小调中 5̂ 和 7̂ 上的七和弦通常使用升高的导音（ti 而不是 te）。由此 1̂、4̂（do、fa）上为小小七和弦，5̂（sol）上为大小七（属七）和弦，3̂、6̂（me、le）上为大大七和弦。2̂（re）上为半减七和弦，升高的 7̂（ti）上为减减七和弦。",
+          "requires": ["seventh-chords.qualities", "triads.diatonic-minor"],
+          "data": {
+            "qualityByDegree": {
+              "1": "minor-7",
+              "2": "half-diminished-7",
+              "3": "major-7",
+              "4": "minor-7",
+              "6": "major-7"
+            },
+            "withRaisedLeadingTone": {
+              "qualityByDegree": {
+                "5": "dominant-7",
+                "7": "diminished-7"
+              }
+            }
+          }
+        },
+        {
+          "id": "seventh-chords.spelling",
+          "title": "Spelling seventh chords",
+          "titleZh": "拼写七和弦",
+          "type": "procedure",
+          "statementZh": "先写根音及其上方的三度、五度、七度（“加长的雪人”），再加上根音大调调号中适用的升降号，得到大大七和弦；其他性质再改变三音、五音或七音。例：A♭o7 先得 A♭–C–E♭–G，再把 C、E♭ 降半音为 C♭、E𝄫，把 G 降两个半音为 G𝄫。",
+          "requires": ["seventh-chords.qualities", "triads.spelling"],
+          "data": {
+            "alterFromMajorKey": {
+              "major-7": {},
+              "dominant-7": {
+                "7": -1
+              },
+              "minor-7": {
+                "3": -1,
+                "7": -1
+              },
+              "half-diminished-7": {
+                "3": -1,
+                "5": -1,
+                "7": -1
+              },
+              "diminished-7": {
+                "3": -1,
+                "5": -1,
+                "7": -2
+              }
+            }
+          }
+        },
+        {
+          "id": "seventh-chords.identify",
+          "title": "Identifying seventh chords",
+          "titleZh": "识别七和弦",
+          "type": "procedure",
+          "statementZh": "识别原位七和弦时，先找出根音（最低音），想根音的大调调号，再分别判断三和弦性质和七度性质。例：C♯–E–G–B 中 E、G 比 C♯ 大调低半音，构成减三和弦，B 比 B♯ 低半音，为小七度，所以是 C♯∅7。根音为理论调时先等音改写；重复音和开放排列（即使跨越谱表）不影响识别。",
+          "requires": ["seventh-chords.spelling", "triads.doubling-spacing"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "seventh-chords.play-from-symbol",
+          "titleZh": "看和弦符号弹原位七和弦",
+          "knowledge": [
+            "seventh-chords.qualities",
+            "seventh-chords.chord-symbols",
+            "seventh-chords.spelling"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "chord",
+          "params": {
+            "qualities": ["major-7", "dominant-7", "minor-7", "half-diminished-7", "diminished-7"],
+            "inversions": [0],
+            "voicing": "any"
+          },
+          "promptZh": "弹出原位七和弦 {symbol}：根音在最低。",
+          "checksZh": ["最低音是根音", "四个音级齐全且没有多余的音", "三和弦性质与七度性质都正确"],
+          "commonErrorsZh": [
+            "Fma7 与 F7 混淆：ma7 为大七度，7 为小七度",
+            "减减七和弦的七音只降了一个半音，弹成了半减七"
+          ],
+          "difficulty": ["quality-rarity", "accidentals"],
+          "level": 3
+        },
+        {
+          "id": "seventh-chords.identify-by-ear",
+          "titleZh": "听辨七和弦性质",
+          "knowledge": ["seventh-chords.qualities", "seventh-chords.alternate-names"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "chord",
+          "params": {
+            "qualities": ["major-7", "dominant-7", "minor-7", "half-diminished-7", "diminished-7"],
+            "inversions": [0],
+            "voicing": "close"
+          },
+          "promptZh": "听一个原位七和弦，选出它的性质。",
+          "checksZh": ["性质正确"],
+          "commonErrorsZh": ["把半减七听成小小七", "把大大七听成大小七"],
+          "difficulty": ["quality-rarity"],
+          "level": 3
+        },
+        {
+          "id": "seventh-chords.play-diatonic-major",
+          "titleZh": "弹出大调各级七和弦",
+          "knowledge": ["seventh-chords.diatonic-major", "seventh-chords.spelling"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 7,
+            "numerals": ["I7", "ii7", "iii7", "IV7", "V7", "vi7", "viiø7"]
+          },
+          "promptZh": "在 {key}中，只用调内音弹出以 {degree} 为根音的原位七和弦。",
+          "checksZh": [
+            "根音正确且在最低",
+            "性质符合：1̂、4̂ 大大七，5̂ 大小七，2̂、3̂、6̂ 小小七，7̂ 半减七"
+          ],
+          "commonErrorsZh": ["把 4̂ 上的七和弦弹成属七（应为大七度）", "把 7̂ 上的七和弦弹成减减七"],
+          "difficulty": ["key-accidentals", "seventh"],
+          "level": 3
+        },
+        {
+          "id": "seventh-chords.play-diatonic-minor",
+          "titleZh": "弹出小调各级七和弦",
+          "knowledge": ["seventh-chords.diatonic-minor", "seventh-chords.spelling"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 7,
+            "numerals": ["i7", "iiø7", "III7", "iv7", "V7", "VI7", "viio7"]
+          },
+          "promptZh": "在 {key}中，弹出以 {degree} 为根音的原位七和弦（5̂ 与 7̂ 上使用升高的导音）。",
+          "checksZh": [
+            "根音正确且在最低",
+            "性质符合：1̂、4̂ 小小七，2̂ 半减七，3̂、6̂ 大大七，5̂ 大小七，升高的 7̂ 减减七"
+          ],
+          "commonErrorsZh": ["5̂ 上的七和弦忘记升高导音", "升高的 7̂ 上弹成半减七（七音应为减七度）"],
+          "difficulty": ["key-accidentals", "minor", "seventh"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "inversion",
+      "title": "Inversion",
+      "titleZh": "和弦转位",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/inversion/",
+      "summaryZh": "说明低音与根音的区别，三和弦的原位与两种转位、七和弦的三种转位，并用带斜线的和弦符号表示低音。还讲解拼写与识别转位和弦的步骤。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "inversion.bass-and-root",
+          "title": "Bass versus root",
+          "titleZh": "低音与根音",
+          "type": "concept",
+          "statementZh": "低音指乐曲中最低的声部，与由哪件乐器或哪种嗓音演奏无关。低音不等于根音：A 大三和弦的根音始终是 A，而低音可以是 A、C♯ 或 E。根音不在低音的和弦称为转位和弦。",
+          "terms": ["bass", "inverted"],
+          "requires": ["triads.definition"]
+        },
+        {
+          "id": "inversion.triad-inversions",
+          "title": "Triadic inversion",
+          "titleZh": "三和弦的转位",
+          "type": "rule",
+          "statementZh": "根音在低音为原位，三音在低音为第一转位，五音在低音为第二转位。以 A 大三和弦为例，三者分别写作 A、A/C♯、A/E。",
+          "terms": ["root position", "first inversion", "second inversion"],
+          "requires": ["inversion.bass-and-root"],
+          "data": {
+            "bassMember": {
+              "0": "root",
+              "1": "third",
+              "2": "fifth"
+            }
+          }
+        },
+        {
+          "id": "inversion.seventh-inversions",
+          "title": "Seventh chord inversion",
+          "titleZh": "七和弦的转位",
+          "type": "rule",
+          "statementZh": "七和弦比三和弦多一个音，因此多一种转位：根音、三音、五音、七音在低音时分别为原位、第一转位、第二转位、第三转位。例如 A7、A7/C♯、A7/E、A7/G，无论哪种转位，根音始终是 A。",
+          "terms": ["third inversion"],
+          "requires": ["inversion.triad-inversions", "seventh-chords.definition"],
+          "data": {
+            "bassMember": {
+              "0": "root",
+              "1": "third",
+              "2": "fifth",
+              "3": "seventh"
+            }
+          }
+        },
+        {
+          "id": "inversion.slash-symbols",
+          "title": "Slash chord symbols",
+          "titleZh": "用斜线和弦符号表示转位",
+          "type": "rule",
+          "statementZh": "本章只用和弦符号表示转位：在和弦符号后加斜线和低音音名，如 Dmi/F（第一转位）、A/E（第二转位）、Emi7/G（第一转位）、G7/F（第三转位）。原位不加斜线。",
+          "terms": ["chord symbol"],
+          "requires": ["inversion.seventh-inversions", "seventh-chords.chord-symbols"],
+          "data": {
+            "format": "<root><quality>/<bass>",
+            "examples": {
+              "Dmi/F": 1,
+              "A/E": 2,
+              "Emi7/G": 1,
+              "G7/F": 3
+            }
+          }
+        },
+        {
+          "id": "inversion.spelling",
+          "title": "Spelling inverted chords",
+          "titleZh": "拼写转位和弦",
+          "type": "procedure",
+          "statementZh": "先按原位的方法拼出和弦，再把相应的和弦音放到低音：A♭mi/C♭ 先拼出 A♭–C♭–E♭，再把 C♭ 放在最低；Dma7/A 先拼出 D–F♯–A–C♯，再把 A 放在最低。熟练后应能直接在乐器上弹出各种性质与转位的和弦，不必逐步推导。",
+          "requires": ["inversion.slash-symbols", "seventh-chords.spelling"]
+        },
+        {
+          "id": "inversion.identify",
+          "title": "Identifying inverted chords",
+          "titleZh": "识别转位和弦",
+          "type": "procedure",
+          "statementZh": "先（最好在脑中）把和弦排回原位找出根音，再判断性质（七和弦分别判断三和弦和七度），然后看低音是哪个和弦音以确定转位，最后写出带斜线的和弦符号。例：含 D、F、A 且 F 在最低的小三和弦为 Dmi/F；含 G、B、D、F 且 F 在最低的大小七和弦为 G7/F。重复音与开放排列不影响识别。",
+          "requires": ["inversion.slash-symbols", "triads.identify", "seventh-chords.identify"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "inversion.play-triad-inversions",
+          "titleZh": "看斜线符号弹三和弦转位",
+          "knowledge": [
+            "inversion.triad-inversions",
+            "inversion.slash-symbols",
+            "inversion.spelling"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "chord",
+          "params": {
+            "qualities": ["major", "minor", "diminished", "augmented"],
+            "inversions": [0, 1, 2],
+            "voicing": "any"
+          },
+          "promptZh": "弹出 {symbol}：斜线后的音在最低，没有斜线时根音在最低。",
+          "checksZh": ["最低音与要求的低音一致", "和弦音级齐全且性质正确"],
+          "commonErrorsZh": ["把斜线后的低音当成根音", "第二转位时把三音放在最低"],
+          "difficulty": ["inversion", "quality-rarity", "accidentals"],
+          "level": 2
+        },
+        {
+          "id": "inversion.play-seventh-inversions",
+          "titleZh": "看斜线符号弹七和弦转位",
+          "knowledge": [
+            "inversion.seventh-inversions",
+            "inversion.slash-symbols",
+            "inversion.spelling"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "chord",
+          "params": {
+            "qualities": ["major-7", "dominant-7", "minor-7", "half-diminished-7", "diminished-7"],
+            "inversions": [0, 1, 2, 3],
+            "voicing": "any"
+          },
+          "promptZh": "弹出 {symbol}：斜线后的音在最低，没有斜线时根音在最低。",
+          "checksZh": [
+            "最低音与要求的低音一致，第三转位时七音在最低",
+            "四个和弦音级齐全且性质正确"
+          ],
+          "commonErrorsZh": ["第三转位时把根音放在最低", "转位后漏掉了某个和弦音"],
+          "difficulty": ["inversion", "quality-rarity", "accidentals"],
+          "level": 3
+        },
+        {
+          "id": "inversion.identify-chord",
+          "titleZh": "写出转位和弦的和弦符号",
+          "knowledge": ["inversion.identify", "inversion.bass-and-root"],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": "chord",
+          "params": {
+            "qualities": [
+              "major",
+              "minor",
+              "diminished",
+              "augmented",
+              "major-7",
+              "dominant-7",
+              "minor-7",
+              "half-diminished-7",
+              "diminished-7"
+            ],
+            "inversions": [0, 1, 2, 3],
+            "voicing": "any",
+            "ask": "symbol"
+          },
+          "promptZh": "写出这个和弦的和弦符号：根音、性质，转位时再加斜线和低音。",
+          "checksZh": ["根音正确", "性质正确", "转位时斜线后的低音与最低音一致，原位不加斜线"],
+          "commonErrorsZh": ["把最低音当成根音", "转位时漏写斜线低音"],
+          "difficulty": ["inversion", "quality-rarity", "seventh"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "roman-numerals",
+      "title": "Roman Numerals",
+      "titleZh": "罗马数字级数标记",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/roman-numerals/",
+      "summaryZh": "介绍用罗马数字标记和弦根音级数的方法，以及用大小写和 o、∅（ø）、+、7 表示和弦性质的规则，包括小调中升高导音带来的变化。还讲解罗马数字分析的步骤，以及哪些因素不影响罗马数字。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "roman-numerals.root-degree",
+          "title": "Roman numerals show the root's scale degree",
+          "titleZh": "罗马数字表示根音的级",
+          "type": "rule",
+          "statementZh": "罗马数字分析在乐曲调性中标记和弦，罗马数字表示和弦根音的级：1̂–7̂ 对应 I–VII（或小写 i–vii）。由于基于级而非具体音名，同一罗马数字在不同调中有相似的作用。打字时用字母 I、V（小写 i、v），手写的大写罗马数字上下要加横线以区别于小写。",
+          "terms": ["Roman numeral analysis"],
+          "requires": ["major-scales.scale-degrees"],
+          "data": {
+            "upper": ["I", "II", "III", "IV", "V", "VI", "VII"],
+            "lower": ["i", "ii", "iii", "iv", "v", "vi", "vii"]
+          }
+        },
+        {
+          "id": "roman-numerals.triad-quality",
+          "title": "Roman numerals and triad quality",
+          "titleZh": "大小写与三和弦性质",
+          "type": "rule",
+          "statementZh": "大写罗马数字表示大三和弦，小写表示小三和弦；小写加上标 o 表示减三和弦（如 viio），大写加 + 表示增三和弦（如 V+）。概括地说，根音上方为大三度的和弦（大、增）用大写，为小三度的和弦（小、减、半减）用小写。",
+          "requires": ["roman-numerals.root-degree", "triads.qualities"],
+          "data": {
+            "numeralStyle": {
+              "major": {
+                "case": "upper",
+                "symbol": "",
+                "example": "V"
+              },
+              "minor": {
+                "case": "lower",
+                "symbol": "",
+                "example": "ii"
+              },
+              "augmented": {
+                "case": "upper",
+                "symbol": "+",
+                "example": "V+"
+              },
+              "diminished": {
+                "case": "lower",
+                "symbol": "o",
+                "example": "viio"
+              }
+            }
+          }
+        },
+        {
+          "id": "roman-numerals.seventh-chords",
+          "title": "Roman numerals for seventh chords",
+          "titleZh": "七和弦的罗马数字",
+          "type": "rule",
+          "statementZh": "七和弦在罗马数字后加上标 7。大大七和弦与属七和弦用大写（IV7、V7），小小七、半减七、减减七和弦用小写（ii7、ii∅7、viio7）。半减七加 ∅（本数据写作 ø），减减七加 o。",
+          "requires": ["roman-numerals.triad-quality", "seventh-chords.qualities"],
+          "data": {
+            "numeralStyle": {
+              "major-7": {
+                "case": "upper",
+                "symbol": "",
+                "example": "IV7"
+              },
+              "dominant-7": {
+                "case": "upper",
+                "symbol": "",
+                "example": "V7"
+              },
+              "minor-7": {
+                "case": "lower",
+                "symbol": "",
+                "example": "ii7"
+              },
+              "half-diminished-7": {
+                "case": "lower",
+                "symbol": "ø",
+                "bookSymbol": "∅",
+                "example": "iiø7"
+              },
+              "diminished-7": {
+                "case": "lower",
+                "symbol": "o",
+                "example": "viio7"
+              }
+            }
+          }
+        },
+        {
+          "id": "roman-numerals.dominant-or-major-seventh",
+          "title": "Major seventh or dominant seventh?",
+          "titleZh": "大写加 7：属七还是大七",
+          "type": "rule",
+          "statementZh": "大大七和弦与属七和弦的罗马数字外形相同（大写加 7），需要从调性推断。属七和弦只出现在 V7 上（小调中也出现在 VII7 上）；其他大写加 7 的罗马数字一律按大大七和弦理解，如 I7、IV7。",
+          "requires": ["roman-numerals.seventh-chords"],
+          "data": {
+            "dominantSeventhNumerals": {
+              "major": ["V7"],
+              "minor": ["V7", "VII7"]
+            }
+          }
+        },
+        {
+          "id": "roman-numerals.diatonic-major",
+          "title": "Roman numerals in major",
+          "titleZh": "大调各级和弦的罗马数字",
+          "type": "rule",
+          "statementZh": "大调的七个三和弦依次为 I、ii、iii、IV、V、vi、viio，七和弦依次为 I7、ii7、iii7、IV7、V7、vi7、viiø7。这套罗马数字适用于任何大调。",
+          "requires": [
+            "roman-numerals.seventh-chords",
+            "triads.diatonic-major",
+            "seventh-chords.diatonic-major"
+          ],
+          "data": {
+            "triads": {
+              "1": "I",
+              "2": "ii",
+              "3": "iii",
+              "4": "IV",
+              "5": "V",
+              "6": "vi",
+              "7": "viio"
+            },
+            "sevenths": {
+              "1": "I7",
+              "2": "ii7",
+              "3": "iii7",
+              "4": "IV7",
+              "5": "V7",
+              "6": "vi7",
+              "7": "viiø7"
+            }
+          }
+        },
+        {
+          "id": "roman-numerals.diatonic-minor",
+          "title": "Roman numerals in minor",
+          "titleZh": "小调各级和弦的罗马数字",
+          "type": "rule",
+          "statementZh": "小调中不升高导音的三和弦依次为 i、iio、III、iv、v、VI、VII，升高导音后 5̂ 与 7̂ 上为 V 与 viio。七和弦常用 i7、iiø7、III7、iv7、V7、VI7、viio7，其中 V7、viio7 含升高的导音；用未升高的下主音时，7̂ 上的七和弦为属七性质的 VII7。",
+          "requires": [
+            "roman-numerals.seventh-chords",
+            "triads.diatonic-minor",
+            "seventh-chords.diatonic-minor"
+          ],
+          "data": {
+            "triads": {
+              "1": "i",
+              "2": "iio",
+              "3": "III",
+              "4": "iv",
+              "5": "v",
+              "6": "VI",
+              "7": "VII"
+            },
+            "sevenths": {
+              "1": "i7",
+              "2": "iiø7",
+              "3": "III7",
+              "4": "iv7",
+              "6": "VI7",
+              "7": "VII7"
+            },
+            "withRaisedLeadingTone": {
+              "triads": {
+                "5": "V",
+                "7": "viio"
+              },
+              "sevenths": {
+                "5": "V7",
+                "7": "viio7"
+              }
+            }
+          }
+        },
+        {
+          "id": "roman-numerals.minor-leading-tone",
+          "title": "The raised leading tone in minor",
+          "titleZh": "小调中的升高导音",
+          "type": "rule",
+          "statementZh": "小调中升高导音会改变和弦性质，罗马数字随之改变：v 变为 V，VII 变为 viio。反过来，在小调中看到 V（V7）或 viio（viio7）就表示要用升高的导音，如 A 小调中的 G♯。用未升高的下主音（如 A 小调的 G♮）时，其上的七和弦为属七性质的 VII7，也可分析为 III 的副属和弦（V/III）。",
+          "terms": ["raised leading tone", "subtonic"],
+          "requires": ["roman-numerals.diatonic-minor", "minor-scales.degree-names"],
+          "data": {
+            "raisedLeadingToneNumerals": ["V", "V7", "viio", "viio7"],
+            "subtonicNumerals": ["v", "VII", "VII7"]
+          }
+        },
+        {
+          "id": "roman-numerals.key-label",
+          "title": "Labeling the key",
+          "titleZh": "标明调性",
+          "type": "rule",
+          "statementZh": "罗马数字分析要在开头标明调：大调写大写音名（如 B♭），小调在音名后加“mi”（如 B♭mi），也常用小写音名表示（如 b♭）。罗马数字写在谱表下方，和弦不变时不必重复标记。",
+          "requires": ["roman-numerals.root-degree"],
+          "data": {
+            "examples": {
+              "major": "B♭",
+              "minor": ["B♭mi", "b♭"]
+            }
+          }
+        },
+        {
+          "id": "roman-numerals.analysis-steps",
+          "title": "Steps of Roman numeral analysis",
+          "titleZh": "罗马数字分析的步骤",
+          "type": "procedure",
+          "statementZh": "一、确定调（别漏了升降号）；二、找出和弦根音（必要时在脑中排回原位）及其所在的级，即罗马数字；三、用大小写和特殊符号写出和弦性质。同一调中每级和弦的性质固定，熟记大小调各级和弦的性质就能直接决定大小写与符号。",
+          "requires": [
+            "roman-numerals.diatonic-major",
+            "roman-numerals.diatonic-minor",
+            "inversion.identify"
+          ]
+        },
+        {
+          "id": "roman-numerals.what-does-not-change",
+          "title": "What does not change the Roman numeral",
+          "titleZh": "不影响罗马数字的因素",
+          "type": "rule",
+          "statementZh": "和弦的排列（音的八度、重复、省略，尤其是省略五音）、转位与低音（转位可另用数字标示）以及装饰音都不改变罗马数字，例如省略五音的 V7 仍是 V7。节奏、音色、演奏法、力度等非音高因素也很少影响罗马数字。因此完整的分析不能只看罗马数字。",
+          "terms": ["voicing", "embellishing tone"],
+          "requires": ["roman-numerals.analysis-steps"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "roman-numerals.play-in-major",
+          "titleZh": "在大调中弹出罗马数字和弦",
+          "knowledge": [
+            "roman-numerals.diatonic-major",
+            "roman-numerals.triad-quality",
+            "roman-numerals.seventh-chords"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 7,
+            "numerals": [
+              "I",
+              "ii",
+              "iii",
+              "IV",
+              "V",
+              "vi",
+              "viio",
+              "I7",
+              "ii7",
+              "iii7",
+              "IV7",
+              "V7",
+              "vi7",
+              "viiø7"
+            ]
+          },
+          "promptZh": "在 {key}中弹出 {numeral}（原位）。",
+          "checksZh": ["根音是罗马数字所示级的音且在最低", "和弦性质与大小写及 o、ø、7 等符号一致"],
+          "commonErrorsZh": ["把 IV7 当成属七和弦", "弹 viio 或 viiø7 时漏掉调号中的升降"],
+          "difficulty": ["key-accidentals", "seventh"],
+          "level": 3
+        },
+        {
+          "id": "roman-numerals.play-in-minor",
+          "titleZh": "在小调中弹出罗马数字和弦",
+          "knowledge": ["roman-numerals.diatonic-minor", "roman-numerals.minor-leading-tone"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 7,
+            "numerals": [
+              "i",
+              "iio",
+              "III",
+              "iv",
+              "v",
+              "V",
+              "VI",
+              "VII",
+              "viio",
+              "i7",
+              "iiø7",
+              "III7",
+              "iv7",
+              "V7",
+              "VI7",
+              "VII7",
+              "viio7"
+            ]
+          },
+          "promptZh": "在 {key}中弹出 {numeral}（原位）。",
+          "checksZh": [
+            "根音正确且在最低",
+            "V、V7、viio、viio7 使用升高的导音，v、VII、VII7 使用下主音",
+            "其余和弦按小调调号弹出"
+          ],
+          "commonErrorsZh": ["弹 V 时忘记升高导音", "弹 VII 时误用升高的导音"],
+          "difficulty": ["key-accidentals", "minor", "seventh"],
+          "level": 3
+        },
+        {
+          "id": "roman-numerals.identify-in-major",
+          "titleZh": "为大调中的和弦标罗马数字",
+          "knowledge": [
+            "roman-numerals.analysis-steps",
+            "roman-numerals.diatonic-major",
+            "roman-numerals.what-does-not-change"
+          ],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": "roman",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 7,
+            "numerals": [
+              "I",
+              "ii",
+              "iii",
+              "IV",
+              "V",
+              "vi",
+              "viio",
+              "I7",
+              "ii7",
+              "iii7",
+              "IV7",
+              "V7",
+              "vi7",
+              "viiø7"
+            ]
+          },
+          "promptZh": "在 {key}中，这个和弦的罗马数字是什么？（排列、重复、转位都不影响罗马数字）",
+          "checksZh": ["级按根音而不是低音确定", "大小写与 o、ø、7 等符号正确"],
+          "commonErrorsZh": ["按低音而不是根音确定级", "把省略五音的 V7 认成别的和弦"],
+          "difficulty": ["key-accidentals", "inversion", "seventh"],
+          "level": 3
+        },
+        {
+          "id": "roman-numerals.identify-in-minor",
+          "titleZh": "为小调中的和弦标罗马数字",
+          "knowledge": [
+            "roman-numerals.analysis-steps",
+            "roman-numerals.diatonic-minor",
+            "roman-numerals.minor-leading-tone"
+          ],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": "roman",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 7,
+            "numerals": [
+              "i",
+              "iio",
+              "III",
+              "iv",
+              "v",
+              "V",
+              "VI",
+              "VII",
+              "viio",
+              "i7",
+              "iiø7",
+              "III7",
+              "iv7",
+              "V7",
+              "VI7",
+              "VII7",
+              "viio7"
+            ]
+          },
+          "promptZh": "在 {key}中，这个和弦的罗马数字是什么？",
+          "checksZh": ["级按根音确定", "根据是否含升高的导音区分 v／V、VII／viio、VII7／viio7"],
+          "commonErrorsZh": ["含升高导音的属和弦仍标成 v", "把下主音上的属七性质和弦标成 V7"],
+          "difficulty": ["key-accidentals", "minor", "inversion", "seventh"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "figured-bass",
+      "title": "Figured Bass and Roman Numerals with Figures",
+      "titleZh": "数字低音与带数字的罗马数字",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/figured-bass/",
+      "summaryZh": "介绍数字低音的历史用途和读法：三和弦与七和弦各种位置的完整数字与省略数字，变音记号、斜线、加号和横线的含义，以及如何实现数字低音。还说明数字与三和弦简写及罗马数字的配合。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "figured-bass.definition",
+          "title": "Figured bass",
+          "titleZh": "数字低音",
+          "type": "concept",
+          "statementZh": "数字低音是 17、18 世纪常用的记谱方式：只写出低音声部，在其下方用数字和符号表示应有的和声。数字表示低音上方的音程，上下叠写时大数在上、小数在下。把数字低音变成具体的和弦（写在纸上或即兴演奏）称为“实现”数字低音。",
+          "terms": ["figured bass", "figures", "realizing figured bass"],
+          "requires": ["intervals.size", "inversion.triad-inversions"]
+        },
+        {
+          "id": "figured-bass.triad-figures",
+          "title": "Triadic figures",
+          "titleZh": "三和弦的数字",
+          "type": "rule",
+          "statementZh": "完整数字：原位为 5/3（低音上方三度和五度），第一转位为 6/3，第二转位为 6/4。通常用省略写法：原位不写数字，第一转位只写 6，第二转位保留完整的 6/4，以免与 6 混淆。",
+          "terms": ["five-three", "six-three", "six-four"],
+          "requires": ["figured-bass.definition"],
+          "data": {
+            "fullFigures": {
+              "0": [5, 3],
+              "1": [6, 3],
+              "2": [6, 4]
+            },
+            "abbreviatedFigures": {
+              "0": [],
+              "1": [6],
+              "2": [6, 4]
+            }
+          }
+        },
+        {
+          "id": "figured-bass.seventh-figures",
+          "title": "Seventh chord figures",
+          "titleZh": "七和弦的数字",
+          "type": "rule",
+          "statementZh": "完整数字：原位为 7/5/3，第一转位为 6/5/3，第二转位为 6/4/3，第三转位为 6/4/2。省略写法依次为 7、6/5、4/3、4/2；较老的写法中第三转位也可只写 2。",
+          "terms": ["six-five", "four-three", "four-two"],
+          "requires": ["figured-bass.definition", "inversion.seventh-inversions"],
+          "data": {
+            "fullFigures": {
+              "0": [7, 5, 3],
+              "1": [6, 5, 3],
+              "2": [6, 4, 3],
+              "3": [6, 4, 2]
+            },
+            "abbreviatedFigures": {
+              "0": [7],
+              "1": [6, 5],
+              "2": [4, 3],
+              "3": [4, 2]
+            },
+            "olderAbbreviatedFigures": {
+              "3": [2]
+            }
+          }
+        },
+        {
+          "id": "figured-bass.realization",
+          "title": "Realizing figured bass",
+          "titleZh": "实现数字低音",
+          "type": "procedure",
+          "statementZh": "实现时先补全省略的数字，再在低音上方写出数字所示的各音程（按调内的音）。例：E♭ 无数字实现为原位 E♭ 大三和弦；G 下标 6 实现为 G 上方三度和六度，即 E♭ 大三和弦第一转位；B♭ 下标 6/4 实现为四度和六度，即第二转位。七和弦同理：A 下标 7、C♯ 下标 6/5、E 下标 4/3、G 下标 4/2 依次实现为 A 属七和弦的原位与三种转位。",
+          "requires": ["figured-bass.triad-figures", "figured-bass.seventh-figures"]
+        },
+        {
+          "id": "figured-bass.accidentals",
+          "title": "Accidentals, slashes, and plus signs",
+          "titleZh": "数字中的变音记号",
+          "type": "rule",
+          "statementZh": "数字前的变音记号（♭、♯、♮）表示把低音上方该音程的音作相应的变化。数字上加斜线或数字前加“+”号，表示把该音升高半音。单独出现的变音记号（orphaned／hanging accidental）作用于低音上方三度。",
+          "terms": ["orphaned accidental", "hanging accidental"],
+          "requires": ["figured-bass.realization"],
+          "data": {
+            "loneAccidentalAppliesTo": 3,
+            "raiseHalfStepMarks": ["slash through the figure", "plus sign before the figure"]
+          }
+        },
+        {
+          "id": "figured-bass.horizontal-lines",
+          "title": "Horizontal lines",
+          "titleZh": "数字低音中的横线",
+          "type": "rule",
+          "statementZh": "横线表示在给定低音上方某音的变化，例如 5–6（五度进行到六度）、4–3（四度到三度，常为延留音），以及终止四六和弦的 6/4–5/3（可同时出现两条横线）。当低音本身移动时，横线也可表示和弦的改变，如从含六度的和弦进行到含五度的和弦。",
+          "terms": ["suspension", "cadential 6/4"],
+          "requires": ["figured-bass.realization"],
+          "data": {
+            "overHeldBass": [
+              {
+                "from": [5],
+                "to": [6]
+              },
+              {
+                "from": [4],
+                "to": [3]
+              },
+              {
+                "from": [6, 4],
+                "to": [5, 3]
+              }
+            ]
+          }
+        },
+        {
+          "id": "figured-bass.triadic-shorthand",
+          "title": "Triadic shorthand",
+          "titleZh": "三和弦简写",
+          "type": "rule",
+          "statementZh": "数字一般不加在和弦符号上，而是加在“三和弦简写”上：和弦符号 A/E 在三和弦简写中写作 A6/4，即根音名后接表示转位的数字。",
+          "terms": ["triadic shorthand"],
+          "requires": ["figured-bass.triad-figures", "inversion.slash-symbols"],
+          "data": {
+            "example": {
+              "chordSymbol": "A/E",
+              "triadicShorthand": "A64"
+            }
+          }
+        },
+        {
+          "id": "figured-bass.roman-with-figures",
+          "title": "Roman numerals with figures",
+          "titleZh": "带数字的罗马数字",
+          "type": "rule",
+          "statementZh": "罗马数字常与数字配合来表示转位和某些装饰音：I6 表示主三和弦第一转位，V4/3 表示属七和弦第二转位。并非所有老师都要求在罗马数字上加数字，按课程要求使用。",
+          "requires": [
+            "roman-numerals.root-degree",
+            "figured-bass.triad-figures",
+            "figured-bass.seventh-figures"
+          ],
+          "data": {
+            "numeralFigures": {
+              "triad": {
+                "0": "",
+                "1": "6",
+                "2": "64"
+              },
+              "seventh": {
+                "0": "7",
+                "1": "65",
+                "2": "43",
+                "3": "42"
+              }
+            },
+            "examples": ["I6", "V43"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "figured-bass.realize-triads",
+          "titleZh": "实现三和弦的数字低音（大调）",
+          "knowledge": ["figured-bass.triad-figures", "figured-bass.realization"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 7,
+            "numerals": [
+              "I",
+              "I6",
+              "I64",
+              "ii",
+              "ii6",
+              "IV",
+              "IV6",
+              "IV64",
+              "V",
+              "V6",
+              "V64",
+              "vi",
+              "viio6"
+            ]
+          },
+          "promptZh": "在 {key}中实现数字低音：低音 {bass}，数字 {figures}。",
+          "checksZh": [
+            "最低音是给定的低音",
+            "上方各音符合补全后的数字所示的低音上方音程",
+            "只用调内的音"
+          ],
+          "commonErrorsZh": [
+            "把 6 实现成第二转位（6/4）",
+            "把无数字的低音当成转位和弦的低音",
+            "上方漏掉了六度音"
+          ],
+          "difficulty": ["inversion", "key-accidentals"],
+          "level": 3
+        },
+        {
+          "id": "figured-bass.realize-minor-accidentals",
+          "titleZh": "实现带变音记号的数字低音（小调）",
+          "knowledge": ["figured-bass.accidentals", "figured-bass.realization"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 7,
+            "numerals": ["i", "i6", "iv", "iv6", "V", "V6", "VI", "iio6", "viio6"]
+          },
+          "promptZh": "在 {key}中实现数字低音：低音 {bass}，数字 {figures}（注意数字中的变音记号）。",
+          "checksZh": [
+            "最低音是给定的低音",
+            "单独的变音记号作用于低音上方三度",
+            "数字前的变音记号、斜线或“+”号使对应音程的音作半音变化"
+          ],
+          "commonErrorsZh": ["忽略单独的 ♯ 或 ♮，把 V 弹成小三和弦", "把 ♯6 的升号用在了三度上"],
+          "difficulty": ["inversion", "key-accidentals", "minor"],
+          "level": 3
+        },
+        {
+          "id": "figured-bass.realize-sevenths",
+          "titleZh": "实现属七和弦的数字低音",
+          "knowledge": [
+            "figured-bass.seventh-figures",
+            "figured-bass.realization",
+            "figured-bass.roman-with-figures"
+          ],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major", "minor"],
+            "maxAccidentals": 7,
+            "numerals": ["V7", "V65", "V43", "V42"]
+          },
+          "promptZh": "在 {key} 中实现数字低音：低音 {bass}，数字 {figures}。",
+          "checksZh": [
+            "最低音是给定的低音",
+            "按省略数字补全：7＝7/5/3，6/5＝6/5/3，4/3＝6/4/3，4/2＝6/4/2",
+            "小调中属七和弦含升高的导音"
+          ],
+          "commonErrorsZh": ["把 4/3 只实现为四度和三度，漏掉六度", "把 4/2 的低音当成根音"],
+          "difficulty": ["inversion", "key-accidentals", "minor", "seventh"],
+          "level": 3
+        },
+        {
+          "id": "figured-bass.identify-figures",
+          "titleZh": "写出和弦的数字",
+          "knowledge": ["figured-bass.triad-figures", "figured-bass.seventh-figures"],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": "chord",
+          "params": {
+            "qualities": [
+              "major",
+              "minor",
+              "diminished",
+              "augmented",
+              "major-7",
+              "dominant-7",
+              "minor-7",
+              "half-diminished-7",
+              "diminished-7"
+            ],
+            "inversions": [0, 1, 2, 3],
+            "voicing": "close",
+            "ask": "figures"
+          },
+          "promptZh": "写出表示这个和弦位置的数字（三和弦：5/3、6、6/4；七和弦：7、6/5、4/3、4/2）。",
+          "checksZh": [
+            "根音与性质正确",
+            "数字与低音所对应的转位一致",
+            "第二转位三和弦写 6/4 而不是 6"
+          ],
+          "commonErrorsZh": ["把第二转位三和弦只写成 6", "把 4/3 与 4/2 混淆"],
+          "difficulty": ["inversion", "quality-rarity", "seventh"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "chords-in-satb-style",
+      "title": "Chords in SATB style",
+      "titleZh": "SATB 四部写法中的和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chords-in-satb-style/",
+      "summaryZh": "介绍把和弦写成女高音、女低音、男高音、男低音四个声部时的六条规则：符干方向、和弦构成、音域、间距、声部交叉与重复音。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "chords-in-satb-style.satb",
+          "title": "SATB style",
+          "titleZh": "SATB 四部写法",
+          "type": "concept",
+          "statementZh": "理论上常把作品简化为四个声部，以便看清和声内容，这称为 SATB 写法，名称取自合唱的女高音（S）、女低音（A）、男高音（T）、男低音（B）。严格的 SATB 和弦要遵守六条规则：符干方向、和弦构成、音域、间距、声部交叉、重复音。这些规则也是之后对位与声部写作的基础。",
+          "terms": ["SATB style", "soprano", "alto", "tenor", "bass", "part writing"],
+          "requires": ["triads.definition", "figured-bass.roman-with-figures"]
+        },
+        {
+          "id": "chords-in-satb-style.stem-direction",
+          "title": "Stem direction",
+          "titleZh": "符干方向",
+          "type": "rule",
+          "statementZh": "在大谱表上，女高音和女低音写在高音谱表，男高音和男低音写在低音谱表。女高音、男高音的符干向上，女低音、男低音的符干向下，方向弄反即为错误。",
+          "terms": ["stem direction"],
+          "requires": ["chords-in-satb-style.satb", "notation-of-notes-clefs-and-ledger-lines"],
+          "data": {
+            "staff": {
+              "S": "treble",
+              "A": "treble",
+              "T": "bass",
+              "B": "bass"
+            },
+            "stem": {
+              "S": "up",
+              "A": "down",
+              "T": "up",
+              "B": "down"
+            }
+          }
+        },
+        {
+          "id": "chords-in-satb-style.chord-construction",
+          "title": "Chord construction",
+          "titleZh": "和弦构成",
+          "type": "rule",
+          "statementZh": "检查每个和弦的音和变音记号是否正确，并且没有缺少和弦音。低音必须与罗马数字的数字所表示的转位一致，而上方三个声部的排列有多种可能，并非只有一种正确答案。",
+          "terms": ["chord construction"],
+          "requires": ["chords-in-satb-style.satb"]
+        },
+        {
+          "id": "chords-in-satb-style.range",
+          "title": "Range",
+          "titleZh": "各声部音域",
+          "type": "rule",
+          "statementZh": "一般公认的音域为：女高音 C4–G5，女低音 G3–D5，男高音 C3–G4，男低音 F2–D4。超出音域时可把该音移高或移低一个八度。",
+          "terms": ["range"],
+          "requires": ["chords-in-satb-style.satb", "aspn"],
+          "data": {
+            "ranges": {
+              "S": ["C4", "G5"],
+              "A": ["G3", "D5"],
+              "T": ["C3", "G4"],
+              "B": ["F2", "D4"]
+            }
+          }
+        },
+        {
+          "id": "chords-in-satb-style.spacing",
+          "title": "Spacing",
+          "titleZh": "声部间距",
+          "type": "rule",
+          "statementZh": "相邻的上方声部（女高音与女低音、女低音与男高音）之间不超过一个八度，男高音与男低音之间不超过十二度。最常见的间距错误出现在女低音与男高音之间，因为两者写在不同的谱表上。",
+          "terms": ["spacing"],
+          "requires": ["chords-in-satb-style.satb", "intervals.compound"],
+          "data": {
+            "maxInterval": {
+              "S-A": "P8",
+              "A-T": "P8",
+              "T-B": "P12"
+            },
+            "maxSemitones": {
+              "S-A": 12,
+              "A-T": 12,
+              "T-B": 19
+            }
+          }
+        },
+        {
+          "id": "chords-in-satb-style.voice-crossing",
+          "title": "Voice crossing",
+          "titleZh": "声部交叉",
+          "type": "rule",
+          "statementZh": "声部不能交叉：女高音必须始终高于女低音，女低音高于男高音，男高音高于男低音。声部交叉也最常发生在女低音与男高音之间。",
+          "terms": ["voice crossing"],
+          "requires": ["chords-in-satb-style.satb"],
+          "data": {
+            "orderHighToLow": ["S", "A", "T", "B"]
+          }
+        },
+        {
+          "id": "chords-in-satb-style.doubling",
+          "title": "Doubling",
+          "titleZh": "重复音",
+          "type": "rule",
+          "statementZh": "三和弦中通常在上方声部重复低音，但导音永远不重复，和弦七音等其他倾向音也不重复。七和弦有四个音，正好每个声部一个，因此不重复任何音。",
+          "terms": ["doubling", "tendency tone", "leading tone"],
+          "requires": [
+            "chords-in-satb-style.satb",
+            "minor-scales.degree-names",
+            "seventh-chords.definition"
+          ],
+          "data": {
+            "triadDoubling": "bass",
+            "neverDouble": ["leading-tone", "chordal-seventh"],
+            "seventhChordDoubling": "none"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "chords-in-satb-style.voice-chord",
+          "titleZh": "用 SATB 四声部弹出和弦",
+          "knowledge": [
+            "chords-in-satb-style.chord-construction",
+            "chords-in-satb-style.range",
+            "chords-in-satb-style.spacing",
+            "chords-in-satb-style.voice-crossing",
+            "chords-in-satb-style.doubling"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["I"],
+              ["I6"],
+              ["ii"],
+              ["ii6"],
+              ["IV"],
+              ["V"],
+              ["V6"],
+              ["vi"],
+              ["viio6"],
+              ["V7"],
+              ["ii7"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": false
+          },
+          "promptZh": "在 {key}中，用女高音、女低音、男高音、男低音四个声部弹出 {numeral}。",
+          "checksZh": [
+            "低音与罗马数字所示的转位一致，和弦音齐全且没有错音",
+            "四个声部都在各自的音域内",
+            "女高音与女低音、女低音与男高音不超过八度，男高音与男低音不超过十二度",
+            "不重复导音或七音；三和弦通常重复低音"
+          ],
+          "commonErrorsZh": [
+            "女低音与男高音相距超过八度",
+            "在 V 或 V6 中重复了导音",
+            "七和弦重复了某个音却缺少另一个和弦音"
+          ],
+          "difficulty": ["inversion", "key-accidentals"],
+          "level": 3
+        },
+        {
+          "id": "chords-in-satb-style.complete-inner-voices",
+          "titleZh": "补写内声部",
+          "knowledge": [
+            "chords-in-satb-style.spacing",
+            "chords-in-satb-style.voice-crossing",
+            "chords-in-satb-style.doubling",
+            "chords-in-satb-style.range"
+          ],
+          "task": "complete",
+          "stimulus": ["notation"],
+          "response": "keyboard-chord",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["I"],
+              ["I6"],
+              ["ii6"],
+              ["IV"],
+              ["V"],
+              ["V6"],
+              ["vi"],
+              ["viio6"],
+              ["V7"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": false
+          },
+          "promptZh": "已给出 {numeral} 的女高音 {soprano} 和男低音 {bass}，补上女低音和男高音，弹出完整的四个声部。",
+          "checksZh": [
+            "给定的女高音与男低音保持不变",
+            "补上的两个声部使和弦音齐全",
+            "音域、间距、声部顺序与重复音规则都满足"
+          ],
+          "commonErrorsZh": ["男高音高于女低音（声部交叉）", "女低音与男高音之间超过八度"],
+          "difficulty": ["inversion", "key-accidentals"],
+          "level": 3
+        },
+        {
+          "id": "chords-in-satb-style.find-error",
+          "titleZh": "找出 SATB 和弦的错误",
+          "knowledge": [
+            "chords-in-satb-style.stem-direction",
+            "chords-in-satb-style.chord-construction",
+            "chords-in-satb-style.range",
+            "chords-in-satb-style.spacing",
+            "chords-in-satb-style.voice-crossing",
+            "chords-in-satb-style.doubling"
+          ],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这个 SATB 和弦违反了哪一条规则？（符干方向、和弦构成、音域、间距、声部交叉、重复音）",
+          "checksZh": ["所选规则与和弦中的错误一致"],
+          "commonErrorsZh": [
+            "只看高音谱表，忽略了女低音与男高音之间的间距",
+            "没有注意到导音被重复"
+          ],
+          "difficulty": ["error-type", "inner-voices"],
+          "level": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "title": "Open Music Theory",
+  "version": "Version 2",
+  "authors": [
+    "Mark Gotham",
+    "Kyle Gullings",
+    "Chelsey Hamm",
+    "Bryn Hughes",
+    "Brian Jarvis",
+    "Megan Lavengood",
+    "John Peterson"
+  ],
+  "editor": "Erin K. Maher",
+  "url": "https://viva.pressbooks.pub/openmusictheory/",
+  "license": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "licenseExceptions": [
+    {
+      "chapter": "fragile-absent-and-emergent-tonics",
+      "license": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Not compatible with CC BY-SA 4.0: only the title and link are kept."
+    },
+    {
+      "chapter": "composing-with-twelve-tones",
+      "license": "All Rights Reserved",
+      "note": "Only the title and link are kept."
+    }
+  ],
+  "retrieved": "2026-12-09",
+  "note": "Short Chinese paraphrases and structured facts derived from the book; see curriculum/README.md.",
+  "parts": [
+    {
+      "id": "fundamentals",
+      "title": "Fundamentals",
+      "titleZh": "基础乐理",
+      "chapters": 22
+    },
+    {
+      "id": "counterpoint",
+      "title": "Counterpoint and Galant Schemas",
+      "titleZh": "对位与加朗特图式",
+      "chapters": 13
+    },
+    {
+      "id": "diatonic-harmony",
+      "title": "Diatonic Harmony, Tonicization, and Modulation in Western Classical Music",
+      "titleZh": "自然音和声、离调与转调",
+      "chapters": 16
+    },
+    {
+      "id": "form",
+      "title": "Form",
+      "titleZh": "曲式",
+      "chapters": 9
+    },
+    {
+      "id": "chromaticism",
+      "title": "Chromaticism in Western Classical Music",
+      "titleZh": "半音化和声",
+      "chapters": 13
+    },
+    {
+      "id": "jazz",
+      "title": "Jazz",
+      "titleZh": "爵士乐",
+      "chapters": 9
+    },
+    {
+      "id": "popular-music",
+      "title": "Popular Music",
+      "titleZh": "流行音乐",
+      "chapters": 15
+    },
+    {
+      "id": "20th-and-21st-century-techniques",
+      "title": "20th- and 21st-Century Techniques",
+      "titleZh": "20 与 21 世纪技法",
+      "chapters": 10
+    },
+    {
+      "id": "twelve-tone-music",
+      "title": "Twelve-Tone Music",
+      "titleZh": "十二音音乐",
+      "chapters": 6
+    },
+    {
+      "id": "orchestration",
+      "title": "Orchestration",
+      "titleZh": "配器",
+      "chapters": 3
+    },
+    {
+      "id": "rhythm-and-meter",
+      "title": "Rhythm and Meter",
+      "titleZh": "节奏与节拍",
+      "chapters": 2
+    },
+    {
+      "id": "ear-training",
+      "title": "Ear Training Appendix",
+      "titleZh": "视唱练耳附录",
+      "chapters": 3
+    }
+  ],
+  "setClasses": "set-classes.json"
+}

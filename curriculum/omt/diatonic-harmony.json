@@ -1,0 +1,3184 @@
+{
+  "id": "diatonic-harmony",
+  "title": "Diatonic Harmony, Tonicization, and Modulation in Western Classical Music",
+  "titleZh": "自然音和声、离调与转调",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/diatonic-harmony/",
+  "chapters": [
+    {
+      "id": "intro-to-harmony",
+      "title": "Introduction to Harmony, Cadences, and Phrase Endings",
+      "titleZh": "和声导论：终止式与乐句结尾",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-harmony/",
+      "summaryZh": "介绍和声功能（主、前属、属）与乐句模式，以及两类主要终止式：听起来收束的正格终止（分完全与不完全）和听起来未完结的半终止。本章只用 I（小调 i）与 V 写作和辨认终止式。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "intro-to-harmony.harmonic-function",
+          "title": "Harmonic function",
+          "titleZh": "和声功能",
+          "type": "rule",
+          "statementZh": "主功能（T）听起来稳定，只有 I（小调 i）。前属功能（PD）把音乐从主引向属：强前属 IV、ii（小调 iv、iio）预示属和弦将至，弱前属 iii、vi（小调 VII、III、VI）离开主之后通常再进到强前属。属功能（D）为 V 与 viio（大小调相同），有强烈的解决到主和弦的倾向。",
+          "terms": [
+            "harmonic function",
+            "tonic (T)",
+            "predominant (PD)",
+            "strong predominant",
+            "weak predominant",
+            "dominant (D)"
+          ],
+          "requires": ["roman-numerals"],
+          "data": {
+            "functionMembers": {
+              "T": {
+                "major": ["I"],
+                "minor": ["i"]
+              },
+              "strongPD": {
+                "major": ["IV", "ii"],
+                "minor": ["iv", "iio"]
+              },
+              "weakPD": {
+                "major": ["iii", "vi"],
+                "minor": ["VII", "III", "VI"]
+              },
+              "D": {
+                "major": ["V", "viio"],
+                "minor": ["V", "viio"]
+              }
+            }
+          }
+        },
+        {
+          "id": "intro-to-harmony.phrase-model",
+          "title": "Phrase model",
+          "titleZh": "乐句模式",
+          "type": "rule",
+          "statementZh": "乐句至少要有主功能与属功能和声才有方向感；更常见的布局是 T–PD–D–T，结尾的 T 可以没有。功能通常按这个顺序从左向右推进，不会逆行（如 D 回到 PD），少数例外在后续章节讨论。",
+          "terms": ["phrase model"],
+          "requires": ["intro-to-harmony.harmonic-function"],
+          "data": {
+            "functionOrder": ["T", "PD", "D", "T"],
+            "minimum": ["T", "D"],
+            "optionalFinal": "T"
+          }
+        },
+        {
+          "id": "intro-to-harmony.cadence",
+          "title": "Cadence",
+          "titleZh": "终止式",
+          "type": "concept",
+          "statementZh": "终止式是乐句结尾处旋律与和声共同形成的目标模式，类似句子的标点，既标示乐句结束，也帮助确立调性。只有旋律与和声都表示结束时才算终止式；终止式分为听起来收束的正格终止和听起来未完结的半终止。",
+          "terms": ["cadence", "conclusive", "inconclusive"],
+          "data": {
+            "types": ["PAC", "IAC", "HC"]
+          }
+        },
+        {
+          "id": "intro-to-harmony.authentic-cadence",
+          "title": "Authentic cadence (PAC and IAC)",
+          "titleZh": "正格终止（完全与不完全）",
+          "type": "rule",
+          "statementZh": "正格终止（AC）指乐句以 V–I（小调 V–i）结束。若 V 与 I 都是原位，且主和弦上方的女高音为 do（1̂），为完全正格终止（PAC）；只要有一项不满足（如女高音为 mi/me 或 sol，或 V、I 有转位），即为不完全正格终止（IAC）。",
+          "terms": [
+            "authentic cadence (AC)",
+            "perfect authentic cadence (PAC)",
+            "imperfect authentic cadence (IAC)"
+          ],
+          "requires": ["intro-to-harmony.cadence", "inversion"],
+          "data": {
+            "numerals": ["V", "I"],
+            "pacBass": ["5", "1"],
+            "pacSopranoEnd": "1",
+            "iacSopranoEnd": ["3", "5"]
+          }
+        },
+        {
+          "id": "intro-to-harmony.half-cadence",
+          "title": "Half cadence",
+          "titleZh": "半终止",
+          "type": "rule",
+          "statementZh": "半终止（HC）指乐句停在 V 上，听起来未完结。V 之前可以是多种和弦，因此其进行记作 x–V。",
+          "terms": ["half cadence (HC)"],
+          "requires": ["intro-to-harmony.cadence"],
+          "data": {
+            "final": "V"
+          }
+        },
+        {
+          "id": "intro-to-harmony.cadential-strength",
+          "title": "Cadential strength and the IAC",
+          "titleZh": "终止力度与不完全正格终止",
+          "type": "rule",
+          "statementZh": "终止力度由强到弱依次为 PAC、IAC、HC。IAC 的写法很多，作曲家可通过和弦位置、旋律音、时值、其后的休止以及是否接新乐句来调节其强弱；较弱的 IAC 是否成立，演奏者可能有不同判断。",
+          "terms": ["cadential strength"],
+          "requires": ["intro-to-harmony.authentic-cadence", "intro-to-harmony.half-cadence"],
+          "data": {
+            "strengthOrder": ["PAC", "IAC", "HC"]
+          }
+        },
+        {
+          "id": "intro-to-harmony.hearing-cadences",
+          "title": "Hearing cadences",
+          "titleZh": "听辨终止式",
+          "type": "procedure",
+          "statementZh": "先标出可能的休止或目标点（除非速度很慢，两小节长的乐句并不常见，初学者常标得太多）。再检查和声：x–V 可能是 HC，V–I 可能是 AC（再按 PAC/IAC 的条件细分），两者都不是就不是终止式。最后听其后是否有新的开始：接着出现开头材料或新材料，说明终止成立；若重复前一乐句中部的材料，这个终止很可能被回避了。",
+          "terms": ["potential cadence", "subverted cadence"],
+          "requires": ["intro-to-harmony.authentic-cadence", "intro-to-harmony.half-cadence"]
+        },
+        {
+          "id": "intro-to-harmony.writing-cadences",
+          "title": "Writing authentic and half cadences with I and V",
+          "titleZh": "用 I 与 V 写作正格终止和半终止",
+          "type": "procedure",
+          "statementZh": "先定调，写出整条低音（AC 为 sol–do，HC 为 do–sol），再写出整条女高音：PAC 用 re–do 或 ti–do，IAC 用 re–mi 或 sol–sol，HC 用 do–ti 或 mi–re（sol–sol 可用但少见）。最后按“已有什么、缺什么、重复哪个音”填写内声部，原位和弦通常重复低音。小调中 V 必须使用升高的导音 ti，使其成为大三和弦。",
+          "terms": ["leading tone"],
+          "requires": [
+            "chords-in-satb-style",
+            "intro-to-harmony.authentic-cadence",
+            "intro-to-harmony.half-cadence"
+          ],
+          "data": {
+            "major": {
+              "PAC": {
+                "numerals": ["V", "I"],
+                "bass": ["5", "1"],
+                "sopranos": [
+                  ["2", "1"],
+                  ["7", "1"]
+                ]
+              },
+              "IAC": {
+                "numerals": ["V", "I"],
+                "bass": ["5", "1"],
+                "sopranos": [
+                  ["2", "3"],
+                  ["5", "5"]
+                ]
+              },
+              "HC": {
+                "numerals": ["I", "V"],
+                "bass": ["1", "5"],
+                "sopranos": [
+                  ["1", "7"],
+                  ["3", "2"]
+                ],
+                "rareSopranos": [["5", "5"]]
+              }
+            },
+            "minor": {
+              "PAC": {
+                "numerals": ["V", "i"],
+                "bass": ["5", "1"],
+                "sopranos": [
+                  ["2", "1"],
+                  ["#7", "1"]
+                ]
+              },
+              "IAC": {
+                "numerals": ["V", "i"],
+                "bass": ["5", "1"],
+                "sopranos": [
+                  ["2", "3"],
+                  ["5", "5"]
+                ]
+              },
+              "HC": {
+                "numerals": ["i", "V"],
+                "bass": ["1", "5"],
+                "sopranos": [
+                  ["1", "#7"],
+                  ["3", "2"]
+                ],
+                "rareSopranos": [["5", "5"]]
+              }
+            },
+            "rootPositionDoubling": "bass"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "intro-to-harmony.write-cadences-major",
+          "titleZh": "四声部写作终止式（大调）",
+          "knowledge": [
+            "intro-to-harmony.writing-cadences",
+            "intro-to-harmony.authentic-cadence",
+            "intro-to-harmony.half-cadence"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["V", "I"],
+              ["I", "V"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true,
+            "sopranos": [
+              ["2", "1"],
+              ["3", "2"]
+            ]
+          },
+          "promptZh": "在 {key} 中用四声部弹奏终止式 {progression}，女高音为 {soprano}",
+          "checksZh": [
+            "低音为 sol–do（正格终止）或 do–sol（半终止）",
+            "女高音符合所要求的终止类型",
+            "和弦音完整，原位和弦重复低音",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": [
+            "PAC 的女高音没有落在 do 上",
+            "V–I 都是原位但女高音结束在 mi，却当作 PAC"
+          ],
+          "difficulty": ["key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "intro-to-harmony.write-cadences-minor",
+          "titleZh": "四声部写作终止式（小调）",
+          "knowledge": ["intro-to-harmony.writing-cadences"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["V", "i"],
+              ["i", "V"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true,
+            "sopranos": [
+              ["2", "1"],
+              ["3", "2"]
+            ]
+          },
+          "promptZh": "在 {key} 中用四声部弹奏终止式 {progression}，女高音为 {soprano}",
+          "checksZh": [
+            "V 含升高的导音 ti，为大三和弦",
+            "低音与女高音符合所要求的终止类型",
+            "原位和弦重复低音",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": ["V 中用了未升高的 te，属和弦变成小三和弦"],
+          "difficulty": ["key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "intro-to-harmony.identify-cadence",
+          "titleZh": "听辨终止类型",
+          "knowledge": [
+            "intro-to-harmony.authentic-cadence",
+            "intro-to-harmony.half-cadence",
+            "intro-to-harmony.hearing-cadences"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 3,
+            "progressions": [
+              ["I", "V", "I"],
+              ["I", "V", "I"],
+              ["I", "V6", "I"],
+              ["I", "IV", "V"],
+              ["I", "ii6", "V"]
+            ],
+            "sopranos": [
+              ["3", "2", "1"],
+              ["5", "5", "3"],
+              ["3", "2", "1"],
+              ["3", "4", "2"],
+              ["3", "4", "2"]
+            ],
+            "labels": ["PAC", "IAC", "IAC", "HC", "HC"]
+          },
+          "promptZh": "听这个乐句结尾，选择终止类型：PAC、IAC 或 HC",
+          "checksZh": ["根据最后两个和弦、和弦位置与女高音末音判断终止类型"],
+          "commonErrorsZh": [
+            "把女高音结束在 mi 或 sol 上的原位 V–I 当成 PAC",
+            "把含转位和弦的 V–I 当成 PAC"
+          ],
+          "difficulty": ["inversion", "length"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "strengthening-endings-with-v7",
+      "title": "Strengthening Endings with V⁷",
+      "titleZh": "用属七和弦加强结尾",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/strengthening-endings-with-v7/",
+      "summaryZh": "在 V 上加入七音 fa 构成属七和弦，七音的不协和加强了它走向主和弦的倾向。本章讲 V7–I 的三种解决方式：默认解决、不完整 V7 和导音下跳。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "strengthening-endings-with-v7.v7-strengthens-dominant",
+          "title": "V7 strengthens the pull to tonic",
+          "titleZh": "属七和弦加强属到主的倾向",
+          "type": "rule",
+          "statementZh": "在 V 上加入 fa（4̂）构成属七和弦 V7，七音带来的不协和与不稳定使属和弦更强烈地倾向主和弦。V7 很少用于半终止，因为半终止本已不稳定；带 V7 的半终止多见于浪漫派音乐，Schmalfeldt 称之为“19 世纪半终止”。",
+          "terms": ["dominant seventh chord", "19th-century HC"],
+          "requires": ["seventh-chords", "intro-to-harmony.authentic-cadence"],
+          "data": {
+            "numerals": ["V7", "I"],
+            "chordalSeventh": "4"
+          }
+        },
+        {
+          "id": "strengthening-endings-with-v7.active-note-tendencies",
+          "title": "Tendencies of active notes in V7",
+          "titleZh": "属七和弦活跃音的倾向",
+          "type": "rule",
+          "statementZh": "V7 中的活跃音按倾向进到主和弦：fa（4̂）下行到 mi/me（3̂），re（2̂）到 do（1̂），ti（7̂）上行到 do（1̂）。小调的 V7 必须使用升高的 ti，而不是 te。",
+          "terms": ["active note", "tendency tone"],
+          "requires": ["strengthening-endings-with-v7.v7-strengthens-dominant"],
+          "data": {
+            "tendencies": {
+              "major": {
+                "4": "3",
+                "2": "1",
+                "7": "1"
+              },
+              "minor": {
+                "4": "3",
+                "2": "1",
+                "#7": "1"
+              }
+            }
+          }
+        },
+        {
+          "id": "strengthening-endings-with-v7.default-resolution",
+          "title": "Default resolution of V7 to I",
+          "titleZh": "V7 到 I 的默认解决",
+          "type": "rule",
+          "statementZh": "完整的 V7 若所有活跃音都按倾向解决，得到的主和弦有三个根音、一个三音、没有五音；这是正常且常见的解决，五音可省，根音与三音不可省。若让 re 上行到 mi，主和弦成为两个根音、两个三音，这种写法很少见且容易引出声部进行问题，应避免。",
+          "terms": ["default resolution"],
+          "requires": ["strengthening-endings-with-v7.active-note-tendencies"],
+          "data": {
+            "numerals": ["V7", "I"],
+            "v7": "complete",
+            "tonicMembers": {
+              "root": 3,
+              "third": 1,
+              "fifth": 0
+            },
+            "avoidMotion": ["2", "3"]
+          }
+        },
+        {
+          "id": "strengthening-endings-with-v7.incomplete-v7",
+          "title": "Incomplete V7",
+          "titleZh": "不完整属七和弦",
+          "type": "rule",
+          "statementZh": "若要得到完整的主和弦，可省略 V7 的五音并重复其根音。只能重复根音：重复 ti 或 fa 会在两个声部都按倾向解决时形成平行八度。",
+          "terms": ["incomplete V7"],
+          "requires": ["strengthening-endings-with-v7.default-resolution"],
+          "data": {
+            "numerals": ["V7", "I"],
+            "v7Omits": "fifth",
+            "v7Doubles": "root",
+            "tonicMembers": {
+              "root": 2,
+              "third": 1,
+              "fifth": 1
+            }
+          }
+        },
+        {
+          "id": "strengthening-endings-with-v7.leading-tone-drop",
+          "title": "Leading-tone drop",
+          "titleZh": "导音下跳",
+          "type": "rule",
+          "statementZh": "也可让完整 V7 中的导音 ti 下跳到 sol（5̂），从而得到完整的主和弦，这称为导音下跳。它只能用在女低音或男高音声部，以掩盖导音未按预期解决；导音只能下跳到 sol，不能跳到更远的 mi。",
+          "terms": ["leading-tone drop"],
+          "requires": ["strengthening-endings-with-v7.default-resolution"],
+          "data": {
+            "numerals": ["V7", "I"],
+            "v7": "complete",
+            "leap": {
+              "major": ["7", "5"],
+              "minor": ["#7", "5"]
+            },
+            "voices": ["alto", "tenor"],
+            "tonicMembers": {
+              "root": 2,
+              "third": 1,
+              "fifth": 1
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "strengthening-endings-with-v7.resolve-v7-default",
+          "titleZh": "V7–I 的默认解决",
+          "knowledge": [
+            "strengthening-endings-with-v7.default-resolution",
+            "strengthening-endings-with-v7.active-note-tendencies"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["V7", "I"],
+              ["I", "V7", "I"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true,
+            "sopranos": [
+              ["4", "3"],
+              ["3", "4", "3"]
+            ]
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}，V7 写完整，女高音为 {soprano}，所有活跃音按倾向解决",
+          "checksZh": [
+            "低音为 sol–do",
+            "fa 下行到 mi，re 到 do，ti 上行到 do",
+            "主和弦为三个根音加一个三音",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": ["让 re 上行到 mi，使主和弦成为两个根音、两个三音", "fa 没有下行解决"],
+          "difficulty": ["key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "strengthening-endings-with-v7.resolve-v7-complete-tonic",
+          "titleZh": "V7 解决到完整的主和弦",
+          "knowledge": [
+            "strengthening-endings-with-v7.incomplete-v7",
+            "strengthening-endings-with-v7.leading-tone-drop"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["V7", "I"],
+              ["I", "V7", "I"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}，使最后的主和弦完整：省略 V7 的五音并重复根音，或在内声部让导音下跳到 sol",
+          "checksZh": [
+            "主和弦含根音、三音、五音",
+            "不完整 V7 只重复根音",
+            "导音下跳只出现在女低音或男高音，且只跳到 sol",
+            "其余活跃音按倾向解决，无平行五度、平行八度"
+          ],
+          "commonErrorsZh": [
+            "不完整 V7 中重复了 ti 或 fa，造成平行八度",
+            "在女高音中让导音下跳",
+            "导音下跳到 mi"
+          ],
+          "difficulty": ["key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "strengthening-endings-with-v7.resolve-v7-minor",
+          "titleZh": "小调中的 V7–i",
+          "knowledge": [
+            "strengthening-endings-with-v7.active-note-tendencies",
+            "strengthening-endings-with-v7.default-resolution",
+            "strengthening-endings-with-v7.incomplete-v7"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["V7", "i"],
+              ["i", "V7", "i"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true,
+            "sopranos": [
+              ["4", "3"],
+              ["3", "4", "3"]
+            ]
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}，女高音为 {soprano}",
+          "checksZh": [
+            "V7 使用升高的导音 ti",
+            "fa 下行到 me，ti 上行到 do（导音下跳除外）",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": ["V7 中用了 te，属七和弦不再是属七和弦"],
+          "difficulty": ["key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "strengthening-endings-with-v7.identify-resolution",
+          "titleZh": "辨认 V7 的解决方式",
+          "knowledge": [
+            "strengthening-endings-with-v7.default-resolution",
+            "strengthening-endings-with-v7.incomplete-v7",
+            "strengthening-endings-with-v7.leading-tone-drop"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation"],
+          "response": "choice",
+          "engine": null,
+          "params": {},
+          "promptZh": "这个 V7–I 用的是哪种解决方式：默认解决、不完整 V7 还是导音下跳？",
+          "checksZh": ["根据 V7 是否完整、主和弦是否完整以及导音的去向判断"],
+          "difficulty": [],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "strong-predominants",
+      "title": "Strengthening Endings with Strong Predominants",
+      "titleZh": "用强前属和弦加强结尾",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/strong-predominants/",
+      "summaryZh": "介绍两个强前属和弦 ii6 与 IV：它们为终止前低音的 fa 配和声，预示属和弦即将到来。写作重点是用反向进行避免强前属区域常见的平行五度和平行八度。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "strong-predominants.fa-in-the-bass",
+          "title": "Fa in the bass before the cadence",
+          "titleZh": "终止前低音的 fa",
+          "type": "pattern",
+          "statementZh": "多数乐句结尾会在 V 之前加入强前属来加强终止：半终止的低音常为 fa–sol（4̂–5̂），正格终止为 fa–sol–do（4̂–5̂–1̂）。终止前低音的 fa 通常配强前属 ii6（更常见）或 IV。",
+          "terms": ["strong predominant"],
+          "requires": ["intro-to-harmony.harmonic-function", "intro-to-harmony.phrase-model"],
+          "data": {
+            "bass": ["4", "5", "1"],
+            "halfCadenceBass": ["4", "5"],
+            "progressions": [
+              ["ii6", "V", "I"],
+              ["IV", "V", "I"]
+            ],
+            "frequencyOrder": ["ii6", "IV"]
+          }
+        },
+        {
+          "id": "strong-predominants.contrary-motion",
+          "title": "Avoiding parallels in the strong predominant area",
+          "titleZh": "强前属区域避免平行",
+          "type": "rule",
+          "statementZh": "强前属区域最容易出现平行五度和平行八度，IV 与 V 根音级进，风险比 ii6 更大。低音由 fa 上行到 sol，因此上方声部应尽量向下与低音反向进行，不要让所有声部一起上行。",
+          "terms": ["parallel fifths", "parallel octaves", "contrary motion"],
+          "requires": ["chords-in-satb-style"],
+          "data": {
+            "bass": ["4", "5"],
+            "upperVoices": "down"
+          }
+        },
+        {
+          "id": "strong-predominants.writing-procedure",
+          "title": "Steps for writing with ii6 and IV",
+          "titleZh": "用 ii6 与 IV 写作的步骤",
+          "type": "procedure",
+          "statementZh": "先写出整条低音 fa–sol–do。再写女高音：先在 V 上放一个活跃音并让它在 I 上正确解决，再从上方（与低音反向）或以保持音进入这个活跃音。最后填写内声部，使进行平稳并避免平行；写半终止时去掉最后的 I 即可。",
+          "requires": [
+            "strong-predominants.fa-in-the-bass",
+            "strengthening-endings-with-v7.active-note-tendencies"
+          ]
+        },
+        {
+          "id": "strong-predominants.doubling",
+          "title": "Doubling in ii6 and IV",
+          "titleZh": "ii6 与 IV 的重复音",
+          "type": "rule",
+          "statementZh": "ii6 是第一转位和弦，可以重复任何能使声部进行最平稳且不产生平行的音。IV 是原位和弦，几乎总是重复低音。",
+          "requires": ["chords-in-satb-style"],
+          "data": {
+            "doubling": {
+              "ii6": "any",
+              "IV": "bass"
+            }
+          }
+        },
+        {
+          "id": "strong-predominants.root-position-ii",
+          "title": "Root-position ii",
+          "titleZh": "原位 ii",
+          "type": "rule",
+          "statementZh": "原位 ii 比 ii6 和 IV 少见，但在大调中可以作强前属；小调的 iio 与其他减三和弦一样，通常不用原位。原位 ii 上方的女高音最常用 re 或 fa，而不是 la。",
+          "data": {
+            "mode": "major",
+            "numerals": ["ii", "V", "I"],
+            "sopranoOverII": ["2", "4"],
+            "avoidSopranoOverII": "6"
+          }
+        },
+        {
+          "id": "strong-predominants.iv-before-ii",
+          "title": "Using IV and ii(6) in combination",
+          "titleZh": "IV 与 ii(6) 连用",
+          "type": "rule",
+          "statementZh": "在属和弦之前同时使用 IV 与 ii(6) 时，ii 总是在 IV 之后，不会在 IV 之前。因为 ii 的根音与 V 的根音相距五度（如同 V 与 I），所以 ii 是比 IV 更强的前属。",
+          "requires": ["strong-predominants.fa-in-the-bass"],
+          "data": {
+            "progressions": [
+              ["IV", "ii6", "V", "I"],
+              ["IV", "ii", "V", "I"]
+            ],
+            "avoid": ["ii", "IV"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "strong-predominants.write-strong-pd-major",
+          "titleZh": "强前属终止的四声部写作（大调）",
+          "knowledge": [
+            "strong-predominants.writing-procedure",
+            "strong-predominants.contrary-motion",
+            "strong-predominants.doubling",
+            "strong-predominants.iv-before-ii"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["ii6", "V", "I"],
+              ["IV", "V", "I"],
+              ["ii", "V", "I"],
+              ["IV", "ii6", "V", "I"],
+              ["ii6", "V"],
+              ["IV", "V"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}，低音为 {bass}",
+          "checksZh": [
+            "低音为 fa–sol（–do）",
+            "女高音在 V 上的活跃音从上方或以保持音进入，并在 I 上正确解决",
+            "IV 重复低音；ii6 的重复音不造成平行",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": [
+            "IV 进到 V 时所有声部一起上行，形成平行五度或平行八度",
+            "原位 ii 上方的女高音放 la"
+          ],
+          "difficulty": ["length", "key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "strong-predominants.write-strong-pd-minor",
+          "titleZh": "强前属终止的四声部写作（小调）",
+          "knowledge": [
+            "strong-predominants.writing-procedure",
+            "strong-predominants.contrary-motion",
+            "strong-predominants.iv-before-ii"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["iv", "V", "i"],
+              ["iio6", "V", "i"],
+              ["iv", "iio6", "V", "i"],
+              ["iio6", "V"],
+              ["iv", "V"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}，低音为 {bass}",
+          "checksZh": [
+            "V 使用升高的导音 ti",
+            "iio 只用第一转位",
+            "上方声部尽量与上行的低音反向",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": ["把 iio 写成原位", "V 中忘记升高导音"],
+          "difficulty": ["length", "key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "strong-predominants.identify-strong-pd",
+          "titleZh": "听辨终止前的强前属",
+          "knowledge": ["strong-predominants.fa-in-the-bass", "strong-predominants.iv-before-ii"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "ii6", "V", "I"],
+              ["I", "IV", "V", "I"],
+              ["I", "ii", "V", "I"],
+              ["I", "IV", "ii6", "V", "I"]
+            ],
+            "voicing": "satb",
+            "labels": ["ii6", "IV", "ii", "IV–ii6"]
+          },
+          "promptZh": "听这个进行，选出属和弦之前的强前属：ii6、IV、ii，还是 IV–ii6",
+          "checksZh": ["选出的前属和弦与播放的进行一致"],
+          "commonErrorsZh": ["混淆 ii6 与 IV（两者低音都是 fa）"],
+          "difficulty": ["length", "inversion"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "embellishing-tones",
+      "title": "Embellishing Tones",
+      "titleZh": "和弦外音",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/",
+      "summaryZh": "和弦外音（本书称 embellishing tones）装饰和弦音，按进行方式分三类：只含级进的经过音与辅助音，含跳进的倚音与逃音，含保持音的延留音、上行延留音、持续音与先现音。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "embellishing-tones.three-note-gesture",
+          "title": "Three-note layout of embellishing tones",
+          "titleZh": "和弦外音的三音组",
+          "type": "concept",
+          "statementZh": "绝大多数和弦外音是三音组的中间音，首尾两音与低音协和。和弦外音本身与低音可以协和也可以不协和，但几乎总是不属于当前和弦。",
+          "terms": ["embellishing tone"],
+          "requires": ["intervals", "triads"]
+        },
+        {
+          "id": "embellishing-tones.passing-tone",
+          "title": "Passing tone (PT)",
+          "titleZh": "经过音",
+          "type": "rule",
+          "statementZh": "经过音（PT）以级进进入，再以同方向的级进离开，可以上行也可以下行。",
+          "terms": ["passing tone (PT)"],
+          "requires": ["embellishing-tones.three-note-gesture"],
+          "data": {
+            "label": "PT",
+            "approach": "step",
+            "leave": "step",
+            "direction": "same"
+          }
+        },
+        {
+          "id": "embellishing-tones.neighbor-tone",
+          "title": "Neighbor tone (NT)",
+          "titleZh": "辅助音",
+          "type": "rule",
+          "statementZh": "辅助音（NT）以级进进入，再以反方向的级进离开，回到原来的音；分上辅助音和下辅助音。",
+          "terms": ["neighbor tone (NT)", "upper neighbor", "lower neighbor"],
+          "requires": ["embellishing-tones.three-note-gesture"],
+          "data": {
+            "label": "NT",
+            "approach": "step",
+            "leave": "step",
+            "direction": "opposite"
+          }
+        },
+        {
+          "id": "embellishing-tones.appoggiatura",
+          "title": "Appoggiatura (APP)",
+          "titleZh": "倚音",
+          "type": "rule",
+          "statementZh": "倚音（APP）以跳进进入，再以反方向的级进离开，通常位于比前后音更强的拍位。倚音向下离开比向上离开更常见。",
+          "terms": ["appoggiatura (APP)"],
+          "requires": ["embellishing-tones.three-note-gesture"],
+          "data": {
+            "label": "APP",
+            "approach": "leap",
+            "leave": "step",
+            "direction": "opposite",
+            "metric": "strong",
+            "usualLeave": "down"
+          }
+        },
+        {
+          "id": "embellishing-tones.escape-tone",
+          "title": "Escape tone (ET)",
+          "titleZh": "逃音",
+          "type": "rule",
+          "statementZh": "逃音（ET）以级进进入，再以反方向的跳进离开，通常位于比前后音更弱的拍位。逃音向下离开比向上离开更常见。",
+          "terms": ["escape tone (ET)"],
+          "requires": ["embellishing-tones.three-note-gesture"],
+          "data": {
+            "label": "ET",
+            "approach": "step",
+            "leave": "leap",
+            "direction": "opposite",
+            "metric": "weak",
+            "usualLeave": "down"
+          }
+        },
+        {
+          "id": "embellishing-tones.suspension-retardation",
+          "title": "Suspension (SUS) and retardation (RET)",
+          "titleZh": "延留音与上行延留音",
+          "type": "rule",
+          "statementZh": "延留音（SUS）与上行延留音（RET）都由保持不动的音进入：延留音级进下行离开，上行延留音级进上行离开。两者总是位于比前后音更强的拍位。",
+          "terms": ["suspension (SUS)", "retardation (RET)"],
+          "requires": ["embellishing-tones.three-note-gesture", "fourth-species-counterpoint"],
+          "data": {
+            "SUS": {
+              "label": "SUS",
+              "approach": "static",
+              "leave": "step",
+              "direction": "down",
+              "metric": "strong"
+            },
+            "RET": {
+              "label": "RET",
+              "approach": "static",
+              "leave": "step",
+              "direction": "up",
+              "metric": "strong"
+            }
+          }
+        },
+        {
+          "id": "embellishing-tones.pedal-tone",
+          "title": "Pedal tone (Ped)",
+          "titleZh": "持续音",
+          "type": "rule",
+          "statementZh": "持续音是一串保持不动的音，通常在低音声部；上方的和弦在变化，而这些和弦并不包含该持续音。标记时写出持续音的音级，如“1̂ Ped”。",
+          "terms": ["pedal tone"],
+          "data": {
+            "label": "x̂ Ped",
+            "approach": "static",
+            "leave": "static",
+            "usualVoice": "bass"
+          }
+        },
+        {
+          "id": "embellishing-tones.anticipation",
+          "title": "Anticipation (ANT)",
+          "titleZh": "先现音",
+          "type": "rule",
+          "statementZh": "先现音（ANT）是两音组而不是三音组：后一个和弦的和弦音提前以和弦外音的身份出现，然后保持不动进入该和弦。先现音通常位于较弱的拍位。",
+          "terms": ["anticipation (ANT)"],
+          "data": {
+            "label": "ANT",
+            "notes": 2,
+            "leave": "static",
+            "metric": "weak"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "embellishing-tones.identify-type",
+          "titleZh": "辨认和弦外音类型",
+          "knowledge": [
+            "embellishing-tones.passing-tone",
+            "embellishing-tones.neighbor-tone",
+            "embellishing-tones.appoggiatura",
+            "embellishing-tones.escape-tone",
+            "embellishing-tones.suspension-retardation",
+            "embellishing-tones.pedal-tone",
+            "embellishing-tones.anticipation"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "判断标出的音属于哪种和弦外音（PT、NT、APP、ET、SUS、RET、Ped、ANT）",
+          "checksZh": ["根据进入方式、离开方式、方向与拍位判断类型"],
+          "commonErrorsZh": [
+            "混淆倚音（跳进进入、级进离开）与逃音（级进进入、跳进离开）",
+            "混淆延留音（下行解决）与上行延留音（上行解决）"
+          ],
+          "difficulty": ["leap-types", "static-types", "metric-position"],
+          "level": 3
+        },
+        {
+          "id": "embellishing-tones.add-stepwise-tone",
+          "titleZh": "补写经过音或辅助音",
+          "knowledge": ["embellishing-tones.passing-tone", "embellishing-tones.neighbor-tone"],
+          "task": "complete",
+          "stimulus": ["notation"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [
+              ["3", "2", "1"],
+              ["1", "2", "3"],
+              ["5", "4", "3"],
+              ["3", "4", "5"],
+              ["3", "4", "3"],
+              ["3", "2", "3"],
+              ["5", "6", "5"],
+              ["1", "7", "1"]
+            ],
+            "register": "melody"
+          },
+          "promptZh": "在 {key} 中补上谱中两音之间缺少的经过音或辅助音，然后弹出完整的三个音",
+          "checksZh": [
+            "中间音与首尾两音都是级进",
+            "首尾两音不同时为同向级进（经过音），首尾相同时为反向回到原音（辅助音）"
+          ],
+          "commonErrorsZh": ["在两音之间放入跳进的音"],
+          "difficulty": ["key-accidentals"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "cadential-64",
+      "title": "Strengthening Endings with Cadential 6/4",
+      "titleZh": "用终止四六和弦加强结尾",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/cadential-64/",
+      "summaryZh": "终止四六和弦由低音 sol 上方六度与四度两个和弦外音组成，用来装饰属和弦，连同其解决一起标为 V(8–7) 6–5 4–3。它通常由强前属引入，解决时六度降到五度、四度降到三度。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "cadential-64.definition",
+          "title": "Cadential 6/4 as an embellishment of V",
+          "titleZh": "终止四六和弦是属和弦的装饰",
+          "type": "concept",
+          "statementZh": "终止四六和弦（cad.6/4）是属和弦的装饰：低音 sol（5̂）上方出现两个和弦外音，分别在低音上方六度和四度，随后解决到 V 或 V7。它与解决合起来作为一个单位，标为 V(8–7) 6–5 4–3（本数据中的罗马数字记作 V64）。它常出现在终止处，但也可以在乐句中任何位置装饰 V(7)。",
+          "terms": ["cadential 6/4 (cad. 6/4)"],
+          "requires": ["embellishing-tones.three-note-gesture", "figured-bass"],
+          "data": {
+            "numerals": ["V64", "V"],
+            "bass": ["5", "5"],
+            "intervalsAboveBass": [6, 4]
+          }
+        },
+        {
+          "id": "cadential-64.label",
+          "title": "Labeling cadential 6/4 as V, not I",
+          "titleZh": "终止四六标为 V 而不是 I",
+          "type": "rule",
+          "statementZh": "终止四六和弦的音与主三和弦第二转位相同，但应标为 V64 而不是 I64。理由是：它由两个和弦外音构成而非独立和弦；它出现在强前属之后，标作 I64 会暗示前属进到主；V64 反映它作为属和弦装饰、听起来不稳定的效果，I64 只反映拼写。",
+          "requires": ["cadential-64.definition", "intro-to-harmony.phrase-model"],
+          "data": {
+            "label": "V64",
+            "notLabel": "I64"
+          }
+        },
+        {
+          "id": "cadential-64.spelling",
+          "title": "Spelling cadential 6/4 in four voices",
+          "titleZh": "四声部终止四六的写法",
+          "type": "procedure",
+          "statementZh": "先在低音写 sol，找出低音上方六度（mi/me）和四度（do）的音，一个放在女高音，另一个放在内声部。剩下的内声部重复低音 sol，这是避免平行所必需的。",
+          "requires": ["cadential-64.definition"],
+          "data": {
+            "bass": "5",
+            "sixthAbove": "3",
+            "fourthAbove": "1",
+            "doubled": "5"
+          }
+        },
+        {
+          "id": "cadential-64.resolution",
+          "title": "Resolving cadential 6/4",
+          "titleZh": "终止四六的解决",
+          "type": "rule",
+          "statementZh": "终止四六解决到 V 或 V7 时，低音上方六度的声部级进下行到五度，四度的声部级进下行到三度，即 6–5、4–3 都保持在同一声部。若解决到 V7，重复低音的声部级进下行成为七音（8–7）。",
+          "terms": ["6–5", "4–3", "8–7"],
+          "requires": ["cadential-64.spelling"],
+          "data": {
+            "figures": ["6-5", "4-3", "8-7"],
+            "degreeMotions": {
+              "major": {
+                "3": "2",
+                "1": "7",
+                "5": "4"
+              },
+              "minor": {
+                "3": "2",
+                "1": "#7",
+                "5": "4"
+              }
+            }
+          }
+        },
+        {
+          "id": "cadential-64.approach",
+          "title": "Approaching cadential 6/4",
+          "titleZh": "终止四六的进入",
+          "type": "rule",
+          "statementZh": "凡能进入 V 的和弦都能进入终止四六，最常见的是强前属 IV 和 ii6。从前属进入时要注意避免平行八度；进出终止四六应平稳，避免跳进到它的和弦音，尤其不要跳进到不协和的四度音（跳进到六度音偶尔可见）。",
+          "requires": ["cadential-64.definition", "strong-predominants.fa-in-the-bass"],
+          "data": {
+            "progressions": [
+              ["IV", "V64", "V", "I"],
+              ["ii6", "V64", "V7", "I"]
+            ],
+            "avoidLeapTo": "fourth above bass"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "cadential-64.write-cad64-major",
+          "titleZh": "四声部写作终止四六（大调）",
+          "knowledge": [
+            "cadential-64.spelling",
+            "cadential-64.resolution",
+            "cadential-64.approach"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["ii6", "V64", "V", "I"],
+              ["IV", "V64", "V7", "I"],
+              ["ii6", "V64", "V7", "I"],
+              ["IV", "V64", "V"],
+              ["ii6", "V64", "V"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}，其中 V64 为终止四六和弦",
+          "checksZh": [
+            "终止四六的低音为 sol，并在 V 上保持",
+            "终止四六重复低音",
+            "六度音下行到五度、四度音下行到三度，且在同一声部",
+            "解决到 V7 时重复低音的声部下行成为七音",
+            "不跳进到四度音，前属与终止四六之间无平行八度"
+          ],
+          "commonErrorsZh": [
+            "把终止四六当成独立的主和弦，改变了低音",
+            "跳进到低音上方四度的音",
+            "六度音与四度音没有在原声部下行解决"
+          ],
+          "difficulty": ["length", "key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "cadential-64.write-cad64-minor",
+          "titleZh": "四声部写作终止四六（小调）",
+          "knowledge": [
+            "cadential-64.spelling",
+            "cadential-64.resolution",
+            "cadential-64.approach"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["iv", "V64", "V", "i"],
+              ["iio6", "V64", "V7", "i"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}，其中 V64 为终止四六和弦",
+          "checksZh": [
+            "终止四六上方为 me 与 do",
+            "四度音 do 下行到升高的导音 ti",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": ["解决后的 V 中忘记升高导音"],
+          "difficulty": ["key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "cadential-64.spell-cad64",
+          "titleZh": "弹出终止四六和弦",
+          "knowledge": ["cadential-64.spelling"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major", "minor"],
+            "numerals": ["V64"]
+          },
+          "promptZh": "在 {key} 中弹出终止四六和弦 {numeral}：低音 sol，上方为低音上方的六度音和四度音，并重复低音",
+          "checksZh": ["低音为 sol", "上方含低音上方六度与四度的音", "有一个声部重复低音"],
+          "difficulty": ["key-accidentals", "minor"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "inverted-v7s",
+      "title": "Prolonging Tonic at Phrase Beginnings with V⁶ and Inverted V⁷s",
+      "titleZh": "在乐句开头用 V6 与转位属七和弦延长主和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/inverted-v7s/",
+      "summaryZh": "乐句开头常延长主和弦以确立调性，最常见的方法是在主和弦之间插入 V6 或转位的 V7。本章按低音线总结四种三和弦长度的主和弦延长进行，并说明 V43 中七音上行的例外。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "inverted-v7s.prolongation",
+          "title": "Prolongation",
+          "titleZh": "延长",
+          "type": "concept",
+          "statementZh": "延长指一个和声的作用持续超过一个和弦。乐句开头通常延长主和弦以确立调性，可以保持或重复主和弦，但更有意思的做法是在主和弦之间插入别的和弦。主和弦仍占主导，是因为它位于更强的拍或超拍上，并至少以原位出现一次，而中间的 V7 处于较弱的转位。",
+          "terms": ["prolongation", "tonic prolongation"],
+          "requires": ["intro-to-harmony.phrase-model"]
+        },
+        {
+          "id": "inverted-v7s.three-chord-prolongations",
+          "title": "Traits of common tonic prolongations",
+          "titleZh": "常见主和弦延长的共同特点",
+          "type": "rule",
+          "statementZh": "本章的主和弦延长都是三个和弦：首尾为 I 或 I6，中间为 V6 或转位的 V7，其活跃音按属七和弦的倾向解决。把几个这样的进行连起来，可以在乐句开头较长时间地延长主和弦。",
+          "requires": [
+            "inverted-v7s.prolongation",
+            "strengthening-endings-with-v7.active-note-tendencies",
+            "inversion"
+          ],
+          "data": {
+            "length": 3,
+            "outer": ["I", "I6"],
+            "middle": ["V6", "V65", "V43", "V42"]
+          }
+        },
+        {
+          "id": "inverted-v7s.bass-line-progressions",
+          "title": "Tonic-prolongation bass lines",
+          "titleZh": "主和弦延长的低音线",
+          "type": "pattern",
+          "statementZh": "低音 do–ti–do 配 I–V65–I（也可用较少见的 I–V6–I），因为低音 ti 必须解决到 do；低音 do–fa–mi 配 I–V42–I6，因为低音 fa 是和弦七音，必须下行到 mi。低音 re 可以进到 mi 或 do，所以 do–re–mi 配 I–V43–I6（最常见），do–re–do 配 I–V43–I（较少见）。",
+          "requires": ["inverted-v7s.three-chord-prolongations"],
+          "data": {
+            "patterns": [
+              {
+                "bass": ["1", "7", "1"],
+                "numerals": ["I", "V65", "I"]
+              },
+              {
+                "bass": ["1", "7", "1"],
+                "numerals": ["I", "V6", "I"]
+              },
+              {
+                "bass": ["1", "2", "3"],
+                "numerals": ["I", "V43", "I6"]
+              },
+              {
+                "bass": ["1", "2", "1"],
+                "numerals": ["I", "V43", "I"]
+              },
+              {
+                "bass": ["1", "4", "3"],
+                "numerals": ["I", "V42", "I6"]
+              }
+            ],
+            "lessCommon": [
+              ["I", "V6", "I"],
+              ["I", "V43", "I"]
+            ]
+          }
+        },
+        {
+          "id": "inverted-v7s.v43-rising-seventh",
+          "title": "Exception: rising chordal seventh in V43",
+          "titleZh": "例外：V43 中七音上行",
+          "type": "rule",
+          "statementZh": "七音 fa 必须下行解决的规则有一个例外：在 I–V43–I6 中，若某个上方声部唱 mi–fa–sol（3̂–4̂–5̂），与低音 do–re–mi 构成平行十度，fa 可以上行到 sol。",
+          "requires": ["inverted-v7s.bass-line-progressions"],
+          "data": {
+            "numerals": ["I", "V43", "I6"],
+            "bass": ["1", "2", "3"],
+            "upper": ["3", "4", "5"],
+            "intervalWithBass": "parallel tenths"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "inverted-v7s.write-tonic-prolongations",
+          "titleZh": "四声部写作主和弦延长",
+          "knowledge": ["inverted-v7s.bass-line-progressions", "inverted-v7s.v43-rising-seventh"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "V65", "I"],
+              ["I", "V6", "I"],
+              ["I", "V43", "I6"],
+              ["I", "V43", "I"],
+              ["I", "V42", "I6"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}",
+          "checksZh": [
+            "低音线与进行对应",
+            "导音 ti 解决到 do，七音 fa 下行到 mi（V43 与低音构成平行十度时可上行到 sol）",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": ["V42 的低音 fa 没有下行到 mi", "V65 中的导音没有解决到 do"],
+          "difficulty": ["inversion", "key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "inverted-v7s.harmonize-bass",
+          "titleZh": "为主和弦延长的低音配和声",
+          "knowledge": ["inverted-v7s.bass-line-progressions"],
+          "task": "complete",
+          "stimulus": ["notation"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "V65", "I"],
+              ["I", "V43", "I6"],
+              ["I", "V43", "I"],
+              ["I", "V42", "I6"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "给定 {key} 中的低音 {bass}，用主和弦与转位属七和弦为它配和声，并用四声部弹出",
+          "checksZh": [
+            "每个低音上的和弦与低音线对应（do–ti–do 配 I–V65–I，do–re–mi 配 I–V43–I6，do–re–do 配 I–V43–I，do–fa–mi 配 I–V42–I6）",
+            "活跃音正确解决"
+          ],
+          "commonErrorsZh": ["在低音 mi 上用 iii 代替 I6"],
+          "difficulty": ["inversion", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "inverted-v7s.dictate-bass",
+          "titleZh": "听写主和弦延长的低音线",
+          "knowledge": ["inverted-v7s.bass-line-progressions"],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [
+              ["1", "7", "1"],
+              ["1", "2", "3"],
+              ["1", "2", "1"],
+              ["1", "4", "3"]
+            ],
+            "register": "bass"
+          },
+          "promptZh": "听 {key} 中的一个主和弦延长进行，弹出它的低音线",
+          "checksZh": ["低音的音级与顺序正确"],
+          "difficulty": ["key-accidentals"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "performing-harmonic-analysis-using-the-phrase-model",
+      "title": "Performing Harmonic Analysis Using the Phrase Model",
+      "titleZh": "运用乐句模式进行和声分析",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/performing-harmonic-analysis-using-the-phrase-model/",
+      "summaryZh": "给出快速和声分析的步骤：先听出乐句结尾并分析终止式，再向前找强前属，最后从乐句开头借助低音线分析主和弦延长。每个乐句标一组 Tb–PD–D–Te 来显示乐句模式。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "performing-harmonic-analysis-using-the-phrase-model.analysis-steps",
+          "title": "Steps for harmonic analysis",
+          "titleZh": "和声分析的步骤",
+          "type": "procedure",
+          "statementZh": "第一步靠聆听找出乐句结尾：新乐句开始或开头材料再现，说明前一乐句刚结束，目标感通常由终止式标示。第二步分析结尾的终止式及其和声，第三步从终止向前找强前属。第四步回到乐句开头，凭主和弦延长的知识和低音线推测和声，再核对每个低音上方的和弦音加以验证。",
+          "requires": ["intro-to-harmony.hearing-cadences", "inverted-v7s.bass-line-progressions"],
+          "data": {
+            "order": ["phrase ending", "cadence", "strong predominant", "phrase beginning"]
+          }
+        },
+        {
+          "id": "performing-harmonic-analysis-using-the-phrase-model.bass-cues",
+          "title": "Bass-line cues at the cadence",
+          "titleZh": "终止处的低音线索",
+          "type": "rule",
+          "statementZh": "半终止的乐句结束在 V 上，低音为 sol；正格终止以 V(7)–I 结束，低音为 sol–do，并要留意常在终止处出现的终止四六。终止前强前属的低音通常是 fa，也可能是 re。",
+          "requires": ["cadential-64.definition", "strong-predominants.fa-in-the-bass"],
+          "data": {
+            "HC": {
+              "final": "V",
+              "bass": ["5"]
+            },
+            "AC": {
+              "numerals": ["V7", "I"],
+              "bass": ["5", "1"]
+            },
+            "strongPDBass": ["4", "2"]
+          }
+        },
+        {
+          "id": "performing-harmonic-analysis-using-the-phrase-model.phrase-model-labels",
+          "title": "Phrase-model labels Tb–PD–D–Te",
+          "titleZh": "乐句模式标记 Tb–PD–D–Te",
+          "type": "rule",
+          "statementZh": "每个乐句只标一组 Tb–PD–D–Te（开头主、前属、属、结尾主）：D 标在终止的属和弦上，正格终止时 Te 标在终止的主和弦上，半终止则省略 Te。PD 标在紧接终止属和弦之前的强前属中最先出现的那个（从左往右读），Tb 标在乐句开头的主和弦上；少数乐句会推迟或省略开头的主和弦，这在浪漫派音乐中较多。",
+          "terms": [
+            "tonic beginning (Tb)",
+            "predominant (PD)",
+            "dominant (D)",
+            "tonic ending (Te)"
+          ],
+          "requires": ["intro-to-harmony.phrase-model"],
+          "data": {
+            "labels": ["Tb", "PD", "D", "Te"],
+            "setsPerPhrase": 1,
+            "omitAtHC": "Te"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "performing-harmonic-analysis-using-the-phrase-model.label-phrase-model",
+          "titleZh": "标出乐句模式",
+          "knowledge": ["performing-harmonic-analysis-using-the-phrase-model.phrase-model-labels"],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "V65", "I", "ii6", "V", "I"],
+              ["I", "V42", "I6", "IV", "V64", "V7", "I"],
+              ["I", "V43", "I6", "ii6", "V"],
+              ["I", "V65", "I", "IV", "ii6", "V", "I"]
+            ],
+            "voicing": "satb",
+            "labels": ["Tb PD D Te", "Tb PD D Te", "Tb PD D", "Tb PD D Te"]
+          },
+          "promptZh": "按乐句模式写出这个乐句依次经过的功能区（如 Tb PD D Te）。",
+          "checksZh": [
+            "每个乐句只有一组标记",
+            "PD 标在终止属和弦之前最先出现的强前属上",
+            "D 标在终止的属和弦（含终止四六）上",
+            "半终止不标 Te"
+          ],
+          "commonErrorsZh": [
+            "IV–ii6–V 中把 PD 标在 ii6 而不是 IV 上",
+            "把乐句开头延长中的 V65 或 V43 标成 D"
+          ],
+          "difficulty": ["length", "inversion"],
+          "level": 3
+        },
+        {
+          "id": "performing-harmonic-analysis-using-the-phrase-model.roman-analysis",
+          "titleZh": "为乐句写罗马数字分析",
+          "knowledge": [
+            "performing-harmonic-analysis-using-the-phrase-model.analysis-steps",
+            "performing-harmonic-analysis-using-the-phrase-model.bass-cues"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "V65", "I", "ii6", "V", "I"],
+              ["I", "V42", "I6", "IV", "V64", "V7", "I"],
+              ["I", "V43", "I6", "ii6", "V"],
+              ["I", "V65", "I", "IV", "ii6", "V", "I"]
+            ],
+            "voicing": "satb"
+          },
+          "promptZh": "为这个 {key} 乐句的每个和弦写出罗马数字级数和转位记号",
+          "checksZh": ["每个和弦的级数与转位记号正确", "终止四六记为 V64 而不是 I64"],
+          "commonErrorsZh": ["把终止四六记为 I64"],
+          "difficulty": ["length", "inversion"],
+          "level": 3
+        },
+        {
+          "id": "performing-harmonic-analysis-using-the-phrase-model.dictate-bass",
+          "titleZh": "听写乐句的低音线",
+          "knowledge": ["performing-harmonic-analysis-using-the-phrase-model.bass-cues"],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [
+              ["1", "7", "1", "4", "5", "1"],
+              ["1", "4", "3", "4", "5", "1"],
+              ["1", "2", "3", "4", "5"],
+              ["1", "7", "1", "4", "4", "5", "1"]
+            ],
+            "register": "bass"
+          },
+          "promptZh": "听 {key} 中的一个乐句，弹出它的低音线",
+          "checksZh": ["低音的音级与顺序正确"],
+          "difficulty": ["length", "key-accidentals"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "leading-tone-chord",
+      "title": "Prolongation at Phrase Beginnings using the Leading-Tone Chord",
+      "titleZh": "在乐句开头用导和弦延长主和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/leading-tone-chord/",
+      "summaryZh": "导和弦 viio6、viio7 及其转位可以按低音音级替代 V6 和转位 V7 来延长主和弦。大调中导七和弦常把七音降低成为减七和弦，小调须升高导音；使用半减七和弦 viiø7 时要防止 re 与 la 之间的平行五度。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "leading-tone-chord.triad-in-first-inversion",
+          "title": "Leading-tone triad in first inversion",
+          "titleZh": "导三和弦只用第一转位",
+          "type": "rule",
+          "statementZh": "导三和弦总是以第一转位 viio6 出现，因为其他位置会与低音形成作曲家通常回避的不协和。",
+          "terms": ["leading-tone chord"],
+          "requires": ["triads", "inversion"],
+          "data": {
+            "numerals": ["viio6"]
+          }
+        },
+        {
+          "id": "leading-tone-chord.raised-ti-in-minor",
+          "title": "Raising the leading tone in minor",
+          "titleZh": "小调导和弦要升高导音",
+          "type": "rule",
+          "statementZh": "小调中构建导和弦要用升高的导音 ti，而不是 te。",
+          "requires": ["minor-scales"],
+          "data": {
+            "mode": "minor",
+            "root": "#7"
+          }
+        },
+        {
+          "id": "leading-tone-chord.seventh-chord-quality",
+          "title": "Fully diminished vs. half-diminished leading-tone seventh",
+          "titleZh": "减七与半减七导七和弦",
+          "type": "rule",
+          "statementZh": "大调中不经变化的导七和弦是半减七和弦（如 C 大调 B–D–F–A）。作曲家更偏好减七和弦的音响，因此大调中几乎总是把七音降低半音成为减七和弦（C 大调 B–D–F–Ab）；两者都可用，但 viio7 远比 viiø7 常见。",
+          "terms": ["fully diminished seventh chord", "half-diminished seventh chord"],
+          "requires": ["seventh-chords"],
+          "data": {
+            "mode": "major",
+            "unaltered": "half-diminished-7",
+            "preferred": "diminished-7",
+            "loweredSeventh": "b6",
+            "example": {
+              "key": "C major",
+              "viiø7": ["B", "D", "F", "A"],
+              "viio7": ["B", "D", "F", "Ab"]
+            }
+          }
+        },
+        {
+          "id": "leading-tone-chord.substitution-by-bass",
+          "title": "Substituting the leading-tone chord for V(7)",
+          "titleZh": "按低音用导和弦替代属和弦",
+          "type": "rule",
+          "statementZh": "导和弦可按低音音级替代属和弦：低音 ti 时 viio7 可代替 V65 或 V6；低音 re 时 viio65 或 viio6 可代替 V43；低音 fa 时 viio43 可代替 V42。声部写作仍按常规，活跃音按倾向解决。",
+          "requires": ["inverted-v7s.bass-line-progressions"],
+          "data": {
+            "substitutions": [
+              {
+                "bassSolfege": "ti",
+                "dominant": ["V65", "V6"],
+                "leadingTone": ["viio7"]
+              },
+              {
+                "bassSolfege": "re",
+                "dominant": ["V43"],
+                "leadingTone": ["viio65", "viio6"]
+              },
+              {
+                "bassSolfege": "fa",
+                "dominant": ["V42"],
+                "leadingTone": ["viio43"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "leading-tone-chord.dominant-function-tendencies",
+          "title": "Tendencies of active notes in dominant-function chords",
+          "titleZh": "属功能和弦中活跃音的倾向",
+          "type": "rule",
+          "statementZh": "属功能和弦中的活跃音：ti 到 do，re 到 do，fa 到 mi/me；导七和弦还多了一个活跃音 le/la（6̂），它下行到 sol（5̂）。",
+          "requires": ["strengthening-endings-with-v7.active-note-tendencies"],
+          "data": {
+            "tendencies": {
+              "major": {
+                "7": "1",
+                "2": "1",
+                "4": "3",
+                "b6": "5",
+                "6": "5"
+              },
+              "minor": {
+                "#7": "1",
+                "2": "1",
+                "4": "3",
+                "6": "5"
+              }
+            }
+          }
+        },
+        {
+          "id": "leading-tone-chord.viio42",
+          "title": "viio42",
+          "titleZh": "viio42（导七和弦第三转位）",
+          "type": "rule",
+          "statementZh": "viio42 的低音是 le，不属于 V7，因此没有对应的 V7 转位。它很少见，因为 le 到 sol 的解决发生在低音；低音到 sol 时通常配属和弦，所以 viio42 进到终止四六（V64）。",
+          "requires": [
+            "leading-tone-chord.dominant-function-tendencies",
+            "cadential-64.definition"
+          ],
+          "data": {
+            "numerals": ["viio42", "V64"],
+            "bass": {
+              "major": ["b6", "5"],
+              "minor": ["6", "5"]
+            }
+          }
+        },
+        {
+          "id": "leading-tone-chord.half-diminished-parallels",
+          "title": "Avoiding parallel fifths with viiø7",
+          "titleZh": "viiø7 避免平行五度",
+          "type": "rule",
+          "statementZh": "viiø7 的 re 与 la 之间是纯五度，解决时容易产生平行五度；使用 viiø7 及其转位时，让 re 位于 la 之上即可避免。viiø65 的 re 在低音，无法做到这一点，建议改用 viio65。",
+          "requires": ["leading-tone-chord.seventh-chord-quality"],
+          "data": {
+            "mode": "major",
+            "numerals": ["viiø7"],
+            "perfectFifth": ["2", "6"],
+            "keepAbove": "2",
+            "replace": {
+              "viiø65": "viio65"
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "leading-tone-chord.write-prolongations-major",
+          "titleZh": "用导和弦延长主和弦（大调）",
+          "knowledge": [
+            "leading-tone-chord.substitution-by-bass",
+            "leading-tone-chord.seventh-chord-quality",
+            "leading-tone-chord.dominant-function-tendencies",
+            "leading-tone-chord.half-diminished-parallels"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "viio7", "I"],
+              ["I", "viio6", "I6"],
+              ["I", "viio65", "I6"],
+              ["I", "viio43", "I6"],
+              ["I", "viiø7", "I"],
+              ["I", "viiø43", "I6"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}",
+          "checksZh": [
+            "导和弦的低音与对应的属和弦相同",
+            "viio7 的七音为降低的 le",
+            "ti 到 do、re 到 do、fa 到 mi、le/la 到 sol",
+            "使用 viiø7 时 re 在 la 之上，无平行五度、平行八度"
+          ],
+          "commonErrorsZh": [
+            "大调 viio7 中没有把 la 降为 le",
+            "viiø7 中 la 在 re 之上，解决时形成平行五度"
+          ],
+          "difficulty": ["inversion", "chromatic", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "leading-tone-chord.write-prolongations-minor",
+          "titleZh": "用导和弦延长主和弦（小调）",
+          "knowledge": [
+            "leading-tone-chord.substitution-by-bass",
+            "leading-tone-chord.raised-ti-in-minor",
+            "leading-tone-chord.dominant-function-tendencies"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["i", "viio7", "i"],
+              ["i", "viio6", "i6"],
+              ["i", "viio65", "i6"],
+              ["i", "viio43", "i6"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}",
+          "checksZh": ["导和弦使用升高的导音 ti", "活跃音按倾向解决", "无平行五度、平行八度"],
+          "commonErrorsZh": ["用 te 构建导和弦"],
+          "difficulty": ["inversion", "key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "leading-tone-chord.spell-leading-tone-chords",
+          "titleZh": "弹出导和弦及其转位",
+          "knowledge": [
+            "leading-tone-chord.triad-in-first-inversion",
+            "leading-tone-chord.raised-ti-in-minor",
+            "leading-tone-chord.seventh-chord-quality",
+            "leading-tone-chord.viio42"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major", "minor"],
+            "numerals": ["viio6", "viio7", "viio65", "viio43", "viio42"]
+          },
+          "promptZh": "在 {key} 中弹出 {numeral}",
+          "checksZh": [
+            "和弦为减三或减七和弦（大调含降低的 le，小调含升高的 ti）",
+            "低音符合所要求的转位"
+          ],
+          "difficulty": ["key-accidentals", "minor", "inversion", "seventh"],
+          "level": 3
+        },
+        {
+          "id": "leading-tone-chord.hear-seventh-quality",
+          "titleZh": "听辨减七与半减七和弦",
+          "knowledge": ["leading-tone-chord.seventh-chord-quality"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "chord",
+          "params": {
+            "qualities": ["diminished-7", "half-diminished-7"],
+            "inversions": [0],
+            "ask": "quality"
+          },
+          "promptZh": "听这个导七和弦，判断它是减七和弦（viio7）还是半减七和弦（viiø7）",
+          "checksZh": ["选出的性质与播放的和弦一致"],
+          "difficulty": ["quality-rarity"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "64-chords-as-prolongations",
+      "title": "6/4 Chords as Forms of Prolongation",
+      "titleZh": "作为延长手段的四六和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/64-chords-as-prolongations/",
+      "summaryZh": "除终止四六外，四六和弦还有经过四六、辅助四六和琶音四六三类。分析中遇到四六和弦必须先判断类型再标记：经过四六两侧和弦功能相同，辅助四六低音不动、两侧和弦相同，琶音四六通常不必标出。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "64-chords-as-prolongations.six-four-types",
+          "title": "Identifying the type of 6/4 chord",
+          "titleZh": "判断四六和弦的类型",
+          "type": "rule",
+          "statementZh": "四六和弦含有与低音构成的四度不协和，因此有特定用法，分为终止、经过、辅助和琶音四类。分析中遇到四六和弦必须先判断类型，因为类型决定标记，单写罗马数字不够；前三类要标出，琶音四六通常不标。",
+          "terms": [
+            "6/4 chord",
+            "cadential 6/4",
+            "passing 6/4",
+            "neighbor 6/4",
+            "arpeggiating 6/4"
+          ],
+          "requires": ["cadential-64.definition"],
+          "data": {
+            "types": ["cadential", "passing", "neighbor", "arpeggiating"],
+            "labeled": ["cadential", "passing", "neighbor"]
+          }
+        },
+        {
+          "id": "64-chords-as-prolongations.passing-64",
+          "title": "Passing 6/4 (pass. 6/4)",
+          "titleZh": "经过四六和弦",
+          "type": "rule",
+          "statementZh": "经过四六（pass.6/4）是为低音经过音配的四六和弦，多用于延长主或前属；它两侧的和弦功能必须相同（如 IV6–pass.6/4–ii6 可以，IV6–pass.6/4–I 不行），进行也可以倒过来用（如 I6–pass.6/4–I）。写作时低音为三音级进，四六和弦取低音上方六度与四度并重复低音。女高音应级进而不是保持，内声部尽量少动。",
+          "terms": ["passing 6/4 (pass. 6/4)"],
+          "requires": [
+            "64-chords-as-prolongations.six-four-types",
+            "embellishing-tones.passing-tone"
+          ],
+          "data": {
+            "patterns": [
+              {
+                "bass": ["1", "2", "3"],
+                "labels": ["I", "pass.64", "I6"]
+              },
+              {
+                "bass": ["3", "2", "1"],
+                "labels": ["I6", "pass.64", "I"]
+              },
+              {
+                "bass": ["6", "5", "4"],
+                "labels": ["IV6", "pass.64", "ii6"],
+                "numerals": ["IV6", "I64", "ii6"]
+              }
+            ],
+            "outerFunctions": "same"
+          }
+        },
+        {
+          "id": "64-chords-as-prolongations.neighbor-64",
+          "title": "Neighbor 6/4 (n. 6/4)",
+          "titleZh": "辅助四六和弦",
+          "type": "rule",
+          "statementZh": "辅助四六（n.6/4，又称持续四六）的低音保持不动，上方两个声部作上辅助音运动（低音上方 5–6–5 与 3–4–3），两侧是相同的原位和弦，多用于延长 I 或 V；分析时在被延长的和弦下写 5–6–5 与 3–4–3。写作时低音为 do–do–do 或 sol–sol–sol，四六和弦重复低音。女高音可用上辅助线或保持音，且保持音比终止四六和经过四六中更常见。",
+          "terms": ["neighbor 6/4 (n. 6/4)", "pedal 6/4"],
+          "requires": [
+            "64-chords-as-prolongations.six-four-types",
+            "embellishing-tones.neighbor-tone"
+          ],
+          "data": {
+            "patterns": [
+              {
+                "bass": ["1", "1", "1"],
+                "numerals": ["I", "IV64", "I"]
+              },
+              {
+                "bass": ["5", "5", "5"],
+                "numerals": ["V", "I64", "V"]
+              }
+            ],
+            "figures": ["5-6-5", "3-4-3"]
+          }
+        },
+        {
+          "id": "64-chords-as-prolongations.arpeggiating-64",
+          "title": "Arpeggiating 6/4 (arp. 6/4)",
+          "titleZh": "琶音四六和弦",
+          "type": "rule",
+          "statementZh": "琶音四六是低音跳到和弦五音、上方声部仍保持该和弦时形成的四六和弦，常见于结尾的低音琶音或圆舞曲式伴奏，可以延长任何和声。分析中通常不必标出，直接标该和弦即可（如 I）。",
+          "terms": ["arpeggiating 6/4 (arp. 6/4)"],
+          "requires": ["64-chords-as-prolongations.six-four-types"],
+          "data": {
+            "bassLeapsTo": "chord fifth",
+            "labeled": false
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "64-chords-as-prolongations.identify-64-type",
+          "titleZh": "判断四六和弦的类型",
+          "knowledge": [
+            "64-chords-as-prolongations.six-four-types",
+            "64-chords-as-prolongations.passing-64",
+            "64-chords-as-prolongations.neighbor-64"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["ii6", "V64", "V", "I"],
+              ["IV", "V64", "V7", "I"],
+              ["IV6", "I64", "ii6", "V"],
+              ["I", "IV64", "I"],
+              ["V", "I64", "V", "I"]
+            ],
+            "voicing": "satb",
+            "labels": ["终止四六", "终止四六", "经过四六", "辅助四六", "辅助四六"]
+          },
+          "promptZh": "判断这个进行中的四六和弦属于哪一类：终止四六、经过四六还是辅助四六",
+          "checksZh": ["根据低音（终止处的 sol、经过音或保持音）、两侧和弦的功能以及拍位判断类型"],
+          "commonErrorsZh": ["把 V–I64–V 中的辅助四六当成终止四六", "看到 I64 的拼写就标成主和弦"],
+          "difficulty": ["inversion", "length"],
+          "level": 3
+        },
+        {
+          "id": "64-chords-as-prolongations.write-prolongational-64",
+          "titleZh": "四声部写作经过四六与辅助四六",
+          "knowledge": [
+            "64-chords-as-prolongations.passing-64",
+            "64-chords-as-prolongations.neighbor-64"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "IV64", "I"],
+              ["V", "I64", "V"],
+              ["IV6", "I64", "ii6"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}，其中的四六和弦为辅助四六或经过四六",
+          "checksZh": [
+            "四六和弦重复低音",
+            "辅助四六的低音不动，两个上方声部作上辅助音",
+            "经过四六的低音级进、女高音级进",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": ["经过四六的女高音写成保持音", "辅助四六中改变了低音"],
+          "difficulty": ["inversion", "voice-leading"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "plagal-motion",
+      "title": "Plagal Motion as a Form of Prolongation",
+      "titleZh": "作为延长手段的变格进行",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/plagal-motion/",
+      "summaryZh": "IV 进到 I 的变格进行可以在正格终止之后或乐句开头延长主和弦，分析时写成 (IV) 以区别于作前属的 IV。本书用“变格进行”而不是“变格终止”，因为在 18、19 世纪音乐中它多用于延长而不是结束乐句。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "plagal-motion.plagal-iv",
+          "title": "Plagal (IV) prolonging tonic",
+          "titleZh": "延长主和弦的变格 (IV)",
+          "type": "rule",
+          "statementZh": "IV 进到 I 时若不是作前属而是延长主和弦，就构成变格进行，分析时把这个 IV 写成 (IV)，以区别于更常见的前属 IV。变格进行最常出现在两处：正格终止之后，或乐句开头（代替更常见的以属功能和弦延长主和弦的方式）。",
+          "terms": ["plagal motion", "plagal (IV)"],
+          "requires": ["inverted-v7s.prolongation", "intro-to-harmony.harmonic-function"],
+          "data": {
+            "labels": ["(IV)", "I"],
+            "numerals": ["IV", "I"],
+            "locations": ["after authentic cadence", "phrase beginning"]
+          }
+        },
+        {
+          "id": "plagal-motion.motion-not-cadence",
+          "title": "Plagal motion versus plagal cadence",
+          "titleZh": "变格进行与变格终止",
+          "type": "concept",
+          "statementZh": "本书用“变格进行”而不用“变格终止”，以保留终止式标示乐句结尾的定义。在 18 世纪古典音乐中，(IV)–I 更常是正格终止之后或乐句开头的主和弦延长；真正以 (IV)–I 结束乐句的情况存在，但较少。",
+          "terms": ["plagal cadence", "plagal motion"],
+          "requires": ["plagal-motion.plagal-iv", "intro-to-harmony.cadence"]
+        },
+        {
+          "id": "plagal-motion.after-authentic-cadence",
+          "title": "Writing plagal motion after an authentic cadence",
+          "titleZh": "正格终止之后的变格进行",
+          "type": "rule",
+          "statementZh": "正格终止之后的变格进行通常 I 与 (IV) 都用原位，此时不易出现平行。写作要点：两个和弦都写完整（不省五音），重复低音，上方声部都以级进或保持音进行；女高音最常保持在 do 上。",
+          "requires": ["plagal-motion.plagal-iv"],
+          "data": {
+            "numerals": ["I", "IV", "I"],
+            "labels": ["I", "(IV)", "I"],
+            "bass": ["1", "4", "1"],
+            "soprano": ["1", "1", "1"],
+            "doubling": "bass",
+            "complete": true
+          }
+        },
+        {
+          "id": "plagal-motion.phrase-beginning",
+          "title": "Writing plagal motion at a phrase beginning",
+          "titleZh": "乐句开头的变格进行",
+          "type": "rule",
+          "statementZh": "乐句开头的 (IV) 也可以进到 I6，此时要注意 (IV) 与 I6 之间的平行八度。不过乐句开头出现低音 fa–mi 时，首选仍是 V42–I6 而不是 (IV)–I6，因为用转位 V7 延长主和弦要常见得多。",
+          "requires": ["plagal-motion.plagal-iv", "inverted-v7s.bass-line-progressions"],
+          "data": {
+            "numerals": ["I", "IV", "I6"],
+            "labels": ["I", "(IV)", "I6"],
+            "bass": ["1", "4", "3"],
+            "preferred": ["I", "V42", "I6"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "plagal-motion.write-plagal-motion",
+          "titleZh": "四声部写作变格进行",
+          "knowledge": ["plagal-motion.after-authentic-cadence", "plagal-motion.phrase-beginning"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["V", "I", "IV", "I"],
+              ["V7", "I", "IV", "I"],
+              ["I", "IV", "I"],
+              ["I", "IV", "I6"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}，其中的 IV 是延长主和弦的 (IV)",
+          "checksZh": [
+            "原位的 I 与 (IV) 和弦完整并重复低音",
+            "上方声部以级进或保持音进行",
+            "(IV) 进到 I6 时无平行八度"
+          ],
+          "commonErrorsZh": ["省略了 I 或 (IV) 的五音", "(IV)–I6 中某个上方声部与低音形成平行八度"],
+          "difficulty": ["inversion", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "plagal-motion.plagal-or-predominant",
+          "titleZh": "区分变格 (IV) 与前属 IV",
+          "knowledge": ["plagal-motion.plagal-iv", "plagal-motion.motion-not-cadence"],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "IV", "I"],
+              ["I", "IV", "V", "I"],
+              ["V", "I", "IV", "I"],
+              ["I", "IV", "ii6", "V", "I"]
+            ],
+            "voicing": "satb",
+            "labels": ["变格（IV）", "前属 IV", "变格（IV）", "前属 IV"]
+          },
+          "promptZh": "这个进行中的 IV 是延长主和弦的变格 (IV)，还是走向属和弦的前属？",
+          "checksZh": ["IV 回到 I 时判为变格 (IV)，走向属和弦时判为前属"],
+          "commonErrorsZh": ["把所有 IV–I 都称为变格终止"],
+          "difficulty": ["length"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "la-in-the-bass",
+      "title": "La (6̂) in the Bass at Beginnings, Middles, and Endings",
+      "titleZh": "乐句开头、中部与结尾的低音 la（6̂）",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/la-in-the-bass/",
+      "summaryZh": "低音 la 通常由 vi 或 IV6 配和声：乐句开头用 I–IV6–V65–I 或 I–(IV6)–I6 延长主和弦；乐句中部用于阻碍进行 V(7)–vi，或以 vi 连接主与强前属；乐句结尾可构成小调的弗里几亚半终止 iv6–V，或代替 fa 作终止前的前属。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "la-in-the-bass.harmonizations",
+          "title": "Harmonizing la in the bass",
+          "titleZh": "低音 la 的配和声",
+          "type": "rule",
+          "statementZh": "低音 la（6̂）通常配 vi 或 IV6，在乐句开头、中部和结尾各有典型的进行。",
+          "requires": ["inverted-v7s.bass-line-progressions"],
+          "data": {
+            "bassDegree": "6",
+            "numerals": ["vi", "IV6"]
+          }
+        },
+        {
+          "id": "la-in-the-bass.iv6-predominant-at-beginning",
+          "title": "IV6 as a predominant in I–IV6–V65–I",
+          "titleZh": "乐句开头作前属的 IV6",
+          "type": "rule",
+          "statementZh": "乐句开头可用 I–IV6–V65–I 延长主和弦，其中 IV6 作前属；写作时（尤其 IV6 进到 V6 时）容易出现平行和重复导音，用 V65 代替 V6、选用女高音 do–do–re–do 或 mi–mi–fa–mi 都有帮助，但仍须仔细检查。在小调中低音 le–ti 会形成增二度，因此此进行在小调很少见，偶尔出现时会把 le 升为 la。",
+          "requires": ["la-in-the-bass.harmonizations"],
+          "data": {
+            "numerals": ["I", "IV6", "V65", "I"],
+            "bass": {
+              "major": ["1", "6", "7", "1"],
+              "minor": ["1", "#6", "#7", "1"]
+            },
+            "sopranos": [
+              ["1", "1", "2", "1"],
+              ["3", "3", "4", "3"]
+            ],
+            "rareInMinor": true
+          }
+        },
+        {
+          "id": "la-in-the-bass.plagal-iv6-at-beginning",
+          "title": "Plagal (IV6) in I–IV6–I6",
+          "titleZh": "乐句开头的变格 (IV6)",
+          "type": "rule",
+          "statementZh": "乐句开头也可用 I–(IV6)–I6 延长主和弦：低音总是向下琶音 do–la–mi，女高音最常用 mi–fa–sol，其他声部以级进或保持音进行。",
+          "requires": ["la-in-the-bass.harmonizations", "plagal-motion.plagal-iv"],
+          "data": {
+            "numerals": ["I", "IV6", "I6"],
+            "labels": ["I", "(IV6)", "I6"],
+            "bass": ["1", "6", "3"],
+            "bassDirection": "down",
+            "soprano": ["3", "4", "5"]
+          }
+        },
+        {
+          "id": "la-in-the-bass.deceptive-motion",
+          "title": "Deceptive motion",
+          "titleZh": "阻碍进行",
+          "type": "rule",
+          "statementZh": "V 让人期待终止却进到一个非主和弦，称为阻碍进行，最常见的是 V(7)–vi（低音 sol–la），较少见的是用 IV6 为 la 配和声。写作 V(7)–vi 时，导音照常 ti 到 do，其余上方声部都与低音反向（向下）进行以避免平行。本书称“阻碍进行”而不称“阻碍终止”，因为这个进行是在回避终止而不是构成终止。",
+          "terms": ["deceptive motion", "deceptive cadence"],
+          "requires": ["la-in-the-bass.harmonizations", "intro-to-harmony.cadence"],
+          "data": {
+            "progressions": [
+              ["V", "vi"],
+              ["V7", "vi"],
+              ["V", "IV6"]
+            ],
+            "bass": ["5", "6"],
+            "mostCommon": ["V", "vi"]
+          }
+        },
+        {
+          "id": "la-in-the-bass.vi-connecting-t-and-pd",
+          "title": "vi as a weak predominant",
+          "titleZh": "作弱前属的 vi",
+          "type": "rule",
+          "statementZh": "乐句中部的 la 可配 vi（或 IV6），以低音琶音 do–la–fa（1̂–6̂–4̂）把主功能区连到强前属区；上方声部以级进或保持音进行即可。乐句模式分析中 PD 标在终止前第一个强前属上，而不是 vi 上。",
+          "requires": [
+            "la-in-the-bass.harmonizations",
+            "performing-harmonic-analysis-using-the-phrase-model.phrase-model-labels"
+          ],
+          "data": {
+            "bass": ["1", "6", "4"],
+            "progressions": [
+              ["I", "vi", "IV"],
+              ["I", "vi", "ii6"]
+            ]
+          }
+        },
+        {
+          "id": "la-in-the-bass.phrygian-half-cadence",
+          "title": "Phrygian half cadence (PHC)",
+          "titleZh": "弗里几亚半终止",
+          "type": "rule",
+          "statementZh": "弗里几亚半终止（PHC）只出现在小调，进行为 iv6–V，因低音 le–sol 的半音类似弗里几亚调式中 ra–do 的半音而得名。为避免平行和 le–ti 的增二度，iv6 中应重复 do；它常由 i 进入，女高音为 me–fa–sol。",
+          "terms": ["phrygian half cadence (PHC)"],
+          "requires": ["intro-to-harmony.half-cadence"],
+          "data": {
+            "mode": "minor",
+            "numerals": ["i", "iv6", "V"],
+            "bass": ["1", "6", "5"],
+            "soprano": ["3", "4", "5"],
+            "iv6Doubling": "1"
+          }
+        },
+        {
+          "id": "la-in-the-bass.la-as-predominant-stand-in",
+          "title": "La harmonized with a predominant at a cadence",
+          "titleZh": "终止前代替 fa 的低音 la",
+          "type": "rule",
+          "statementZh": "终止前也可以由低音 la 配前属（通常为 vi 或 IV6），直接进到终止的属和弦，而不出现低音 fa。这比低音 fa 配强前属少见得多。",
+          "requires": ["strong-predominants.fa-in-the-bass"],
+          "data": {
+            "bass": ["6", "5"],
+            "progressions": [
+              ["vi", "V"],
+              ["IV6", "V"]
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "la-in-the-bass.write-la-progressions",
+          "titleZh": "四声部写作低音 la 的进行",
+          "knowledge": [
+            "la-in-the-bass.iv6-predominant-at-beginning",
+            "la-in-the-bass.plagal-iv6-at-beginning",
+            "la-in-the-bass.deceptive-motion",
+            "la-in-the-bass.vi-connecting-t-and-pd"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "IV6", "V65", "I"],
+              ["I", "IV6", "I6"],
+              ["I", "V", "vi"],
+              ["I", "V7", "vi"],
+              ["I", "vi", "IV", "V"],
+              ["I", "vi", "ii6", "V"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}，低音为 {bass}",
+          "checksZh": [
+            "低音 la 配 vi 或 IV6",
+            "阻碍进行中 ti 到 do，其余上方声部下行",
+            "I–(IV6)–I6 的低音向下琶音",
+            "不重复导音，无平行五度、平行八度"
+          ],
+          "commonErrorsZh": [
+            "IV6 进到 V6 或 V65 时重复导音",
+            "V–vi 中上方声部与低音同向上行，形成平行五度或平行八度"
+          ],
+          "difficulty": ["length", "inversion", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "la-in-the-bass.write-phrygian-half-cadence",
+          "titleZh": "四声部写作弗里几亚半终止",
+          "knowledge": ["la-in-the-bass.phrygian-half-cadence"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [["i", "iv6", "V"]],
+            "voicing": "satb",
+            "checkVoiceLeading": true,
+            "sopranos": [["3", "4", "5"]]
+          },
+          "promptZh": "在 {key} 中用四声部弹奏弗里几亚半终止 {progression}，女高音为 {soprano}",
+          "checksZh": [
+            "低音为 do–le–sol",
+            "iv6 中重复 do",
+            "V 使用升高的导音 ti",
+            "无 le–ti 增二度，无平行五度、平行八度"
+          ],
+          "commonErrorsZh": ["iv6 中重复 le 或 fa，导致平行或增二度"],
+          "difficulty": ["key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "la-in-the-bass.identify-deceptive-motion",
+          "titleZh": "听辨阻碍进行",
+          "knowledge": ["la-in-the-bass.deceptive-motion"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "IV", "V", "I"],
+              ["I", "IV", "V", "vi"],
+              ["I", "ii6", "V7", "vi"],
+              ["I", "ii6", "V7", "I"]
+            ],
+            "voicing": "satb",
+            "labels": ["正格终止", "阻碍进行", "阻碍进行", "正格终止"]
+          },
+          "promptZh": "听这个进行：属和弦之后是进到 I（正格终止），还是进到 vi（阻碍进行）？",
+          "checksZh": ["判断与播放的最后一个和弦一致"],
+          "difficulty": ["length"],
+          "level": 3
+        },
+        {
+          "id": "la-in-the-bass.dictate-la-bass",
+          "titleZh": "听写含 la 的低音线",
+          "knowledge": [
+            "la-in-the-bass.iv6-predominant-at-beginning",
+            "la-in-the-bass.plagal-iv6-at-beginning",
+            "la-in-the-bass.deceptive-motion",
+            "la-in-the-bass.vi-connecting-t-and-pd"
+          ],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [
+              ["1", "6", "7", "1"],
+              ["1", "6", "3"],
+              ["1", "5", "6"],
+              ["1", "6", "4", "5"]
+            ],
+            "register": "bass"
+          },
+          "promptZh": "听 {key} 中的一个进行，弹出它的低音线",
+          "checksZh": ["低音的音级、顺序与方向正确"],
+          "difficulty": ["leaps", "key-accidentals"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "the-mediant",
+      "title": "The Mediant Harmonizing Mi (3̂) in the Bass",
+      "titleZh": "为低音 mi（3̂）配和声的中音和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/the-mediant/",
+      "summaryZh": "iii（小调 III）是弱前属，通常在 I 之后为上方声部下行的 ti（小调 te）配和声，再经强前属走向 V。它多用原位，不能当作 I6 的替代，而且并不常用。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "the-mediant.weak-predominant",
+          "title": "iii as a weak predominant",
+          "titleZh": "作弱前属的 iii",
+          "type": "rule",
+          "statementZh": "iii（小调 III）是弱前属，通常经过强前属再进到 V，一般用原位。它在古典音乐中不常见，应少用。",
+          "requires": ["intro-to-harmony.harmonic-function"],
+          "data": {
+            "progressions": [
+              ["I", "iii", "IV", "V"],
+              ["I", "iii", "ii6", "V"]
+            ],
+            "position": "root"
+          }
+        },
+        {
+          "id": "the-mediant.descending-ti",
+          "title": "iii harmonizing a descending ti",
+          "titleZh": "iii 为下行的 ti 配和声",
+          "type": "rule",
+          "statementZh": "iii 只用于一种较特定的情况：在 I 之后，为上方声部下行的 ti（小调为 te）配和声。iii 进到前属时，ti 继续下行到 la（小调 te 下行到 le）。",
+          "requires": ["the-mediant.weak-predominant"],
+          "data": {
+            "numerals": ["I", "iii", "IV"],
+            "upper": ["1", "7", "6"]
+          }
+        },
+        {
+          "id": "the-mediant.minor-mediant",
+          "title": "III in minor",
+          "titleZh": "小调的 III",
+          "type": "rule",
+          "statementZh": "小调的 III 使用 te 而不是 ti，因此是大三和弦而不是增三和弦。小调中 III 不宜直接进到 V，因为 te 与 V 中的 ti 紧接出现不符合古典风格。",
+          "requires": ["the-mediant.weak-predominant", "minor-scales"],
+          "data": {
+            "mode": "minor",
+            "numeral": "III",
+            "uses": "7",
+            "avoid": ["III", "V"]
+          }
+        },
+        {
+          "id": "the-mediant.not-a-substitute-for-i6",
+          "title": "iii is not a substitute for I6",
+          "titleZh": "iii 不能替代 I6",
+          "type": "rule",
+          "statementZh": "低音 mi 最常配 I6；iii 不是 I6 的替代，低音 do–re–mi 应配 I–V43–I6，而不用 I–V43–iii。因为 iii 与 vi 一样是弱前属，V 进到 iii 不符合风格规范。",
+          "requires": ["the-mediant.weak-predominant", "inverted-v7s.bass-line-progressions"],
+          "data": {
+            "numerals": ["I", "V43", "I6"],
+            "avoid": ["I", "V43", "iii"]
+          }
+        },
+        {
+          "id": "the-mediant.iii-to-v",
+          "title": "iii moving directly to V",
+          "titleZh": "iii 直接进到 V",
+          "type": "rule",
+          "statementZh": "在大调中，iii 也可以在低音琶音 do–mi–sol 中直接进到 V，即 I–iii–V；这在小调中不适用。",
+          "requires": ["the-mediant.weak-predominant"],
+          "data": {
+            "mode": "major",
+            "numerals": ["I", "iii", "V"],
+            "bass": ["1", "3", "5"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "the-mediant.write-iii-major",
+          "titleZh": "四声部写作 iii（大调）",
+          "knowledge": [
+            "the-mediant.weak-predominant",
+            "the-mediant.descending-ti",
+            "the-mediant.iii-to-v"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "iii", "IV", "V"],
+              ["I", "iii", "ii6", "V"],
+              ["I", "iii", "V"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true,
+            "sopranos": [
+              ["1", "7", "6", "5"],
+              ["1", "7", "6", "5"],
+              ["1", "7", "7"]
+            ]
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}，女高音为 {soprano}",
+          "checksZh": [
+            "iii 为原位",
+            "上方声部 do–ti 下行，iii 进到前属时 ti 继续下行到 la",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": ["iii 中的 ti 上行解决到 do"],
+          "difficulty": ["length", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "the-mediant.write-iii-minor",
+          "titleZh": "四声部写作 III（小调）",
+          "knowledge": ["the-mediant.minor-mediant", "the-mediant.descending-ti"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["i", "III", "iv", "V"],
+              ["i", "III", "iio6", "V"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}",
+          "checksZh": [
+            "III 使用 te，为大三和弦",
+            "te 下行到 le",
+            "III 经前属再到 V，V 使用升高的导音 ti"
+          ],
+          "commonErrorsZh": ["III 中用了 ti，变成增三和弦"],
+          "difficulty": ["key-accidentals", "voice-leading"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "predominant-seventh-chords",
+      "title": "Predominant Seventh Chords",
+      "titleZh": "前属七和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/predominant-seventh-chords/",
+      "summaryZh": "给前属和弦加七音可以加强它走向属和弦的动力。最常见的是 ii7 及其转位（ii65 最常见），IV7、vi7 次之，iii7 最少；七音以级进或同音进入，并级进下行解决。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "predominant-seventh-chords.seventh-treatment",
+          "title": "Treatment of the chordal seventh in predominant sevenths",
+          "titleZh": "前属七和弦七音的处理",
+          "type": "rule",
+          "statementZh": "给前属和弦加七音可以加强它走向属和弦的动力，ii 最常加七音，IV、vi 较少。前属七和弦的七音通常以级进或同音进入，并级进下行解决。",
+          "terms": ["predominant seventh chord", "chordal seventh"],
+          "requires": ["seventh-chords", "strong-predominants.fa-in-the-bass"],
+          "data": {
+            "approach": ["step", "common tone"],
+            "resolution": "step down"
+          }
+        },
+        {
+          "id": "predominant-seventh-chords.ii7-inversions",
+          "title": "Inversions of ii7 by commonality",
+          "titleZh": "ii7 各转位的常见程度",
+          "type": "rule",
+          "statementZh": "ii7 各位置按常见程度依次为 ii65（最常见）、ii7、ii42、ii43（最少见）。ii65 常代替 ii6 出现在乐句结尾；ii43 较少见，出现时通常在乐句结尾代替强前属。",
+          "requires": ["predominant-seventh-chords.seventh-treatment", "inversion"],
+          "data": {
+            "frequencyOrder": ["ii65", "ii7", "ii42", "ii43"],
+            "progressions": [
+              ["ii65", "V", "I"],
+              ["ii43", "V", "I"]
+            ]
+          }
+        },
+        {
+          "id": "predominant-seventh-chords.root-position-ii7",
+          "title": "Writing with root-position ii7",
+          "titleZh": "原位 ii7 的写法",
+          "type": "rule",
+          "statementZh": "原位 ii7 通常在乐句结尾附近。它前面常是主和弦，用 I6 比用 I 更能避免平行；ii7 进到 V7 时，两个和弦中须有一个为不完整和弦，以免产生声部进行问题。",
+          "requires": [
+            "predominant-seventh-chords.seventh-treatment",
+            "strengthening-endings-with-v7.incomplete-v7"
+          ],
+          "data": {
+            "progressions": [
+              ["I6", "ii7", "V", "I"],
+              ["I6", "ii7", "V7", "I"]
+            ],
+            "ii7ToV7": "one chord incomplete"
+          }
+        },
+        {
+          "id": "predominant-seventh-chords.ii42-tonic-expansion",
+          "title": "ii42 expanding tonic",
+          "titleZh": "ii42 延长主和弦",
+          "type": "pattern",
+          "statementZh": "ii42 通常在乐句开头延长主和弦，进行为 I–ii42–V65–I；按常规写法和七音处理即可。",
+          "requires": [
+            "predominant-seventh-chords.seventh-treatment",
+            "inverted-v7s.three-chord-prolongations"
+          ],
+          "data": {
+            "numerals": ["I", "ii42", "V65", "I"],
+            "bass": ["1", "1", "7", "1"]
+          }
+        },
+        {
+          "id": "predominant-seventh-chords.other-predominant-sevenths",
+          "title": "IV7, vi7 and iii7",
+          "titleZh": "IV7、vi7 与 iii7",
+          "type": "rule",
+          "statementZh": "IV7、vi7、iii7 远不如 ii7 常见，其中 IV7 和 vi7 比 iii7 常见。IV7 与 vi7 一般用原位；vi7 只用来把主功能区连到强前属区，不用于阻碍进行（V7–vi7 不常见）。",
+          "requires": [
+            "predominant-seventh-chords.seventh-treatment",
+            "la-in-the-bass.vi-connecting-t-and-pd"
+          ],
+          "data": {
+            "rootPosition": ["IV7", "vi7"],
+            "rarest": "iii7",
+            "avoid": ["V7", "vi7"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "predominant-seventh-chords.write-ii7",
+          "titleZh": "四声部写作 ii7 及其转位",
+          "knowledge": [
+            "predominant-seventh-chords.seventh-treatment",
+            "predominant-seventh-chords.ii7-inversions",
+            "predominant-seventh-chords.root-position-ii7",
+            "predominant-seventh-chords.ii42-tonic-expansion"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "ii65", "V", "I"],
+              ["I6", "ii7", "V", "I"],
+              ["I6", "ii7", "V7", "I"],
+              ["I", "ii42", "V65", "I"],
+              ["I", "ii43", "V", "I"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}",
+          "checksZh": [
+            "七音以级进或同音进入，并级进下行解决",
+            "主和弦进到原位 ii7 时用 I6",
+            "ii7 进到 V7 时其中一个和弦不完整",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": ["七音跳进进入或没有下行解决", "ii7 与 V7 都写完整，导致声部进行问题"],
+          "difficulty": ["inversion", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "predominant-seventh-chords.write-iv7-vi7",
+          "titleZh": "四声部写作 IV7 与 vi7",
+          "knowledge": [
+            "predominant-seventh-chords.seventh-treatment",
+            "predominant-seventh-chords.other-predominant-sevenths"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "IV7", "V", "I"],
+              ["I", "vi7", "IV", "V", "I"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}",
+          "checksZh": [
+            "IV7 与 vi7 为原位",
+            "七音以级进或同音进入，并级进下行解决",
+            "无平行五度、平行八度"
+          ],
+          "difficulty": ["length", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "predominant-seventh-chords.spell-predominant-sevenths",
+          "titleZh": "弹出前属七和弦",
+          "knowledge": [
+            "predominant-seventh-chords.ii7-inversions",
+            "predominant-seventh-chords.other-predominant-sevenths"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major"],
+            "numerals": ["ii7", "ii65", "ii43", "ii42", "IV7", "vi7", "iii7"]
+          },
+          "promptZh": "在 {key} 中弹出 {numeral}",
+          "checksZh": ["和弦音正确", "低音符合所要求的转位"],
+          "difficulty": ["key-accidentals", "inversion", "seventh"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "diatonic-sequences",
+      "title": "Diatonic Sequences in Middles",
+      "titleZh": "乐句中部的自然音模进",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/diatonic-sequences/",
+      "summaryZh": "模进是被重复并移位的模式，初次陈述称为模型，之后的重复称为复本。常见的自然音模进有下行五度（五度循环）、下行三度（帕赫贝尔）与上行 5–6（上行级进）；写作时先写好模型，再按相同的排列和音程模式复制。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "diatonic-sequences.sequence",
+          "title": "Sequence, model and copy",
+          "titleZh": "模进、模型与复本",
+          "type": "concept",
+          "statementZh": "模进是被重复并移位的模式：初次陈述称为模型（model），之后的重复称为复本（copy）。模型通常由两个和弦加一条旋律构成，和弦与旋律一起移位；只有旋律或只有和声移位时，分别称为旋律模进或和声模进，单说“模进”通常指两者都参与。",
+          "terms": ["sequence", "model", "copy", "melodic sequence", "harmonic sequence"]
+        },
+        {
+          "id": "diatonic-sequences.model-length",
+          "title": "Finding the model",
+          "titleZh": "确定模型",
+          "type": "rule",
+          "statementZh": "分析模进时，模型通常应包含不止一个和弦，最常见的是两个；初学者常把太短的片段当作模型。",
+          "requires": ["diatonic-sequences.sequence"],
+          "data": {
+            "usualModelChords": 2
+          }
+        },
+        {
+          "id": "diatonic-sequences.categories",
+          "title": "Ascending and descending sequences",
+          "titleZh": "上行模进与下行模进",
+          "type": "concept",
+          "statementZh": "模进分为下行与上行两大类，其中特别常见的几种有专名，本书各给两个名称，其他命名方式也存在。没有专名的模进可直接标为“上行模进”或“下行模进”。",
+          "terms": ["ascending sequence", "descending sequence"],
+          "requires": ["diatonic-sequences.sequence"],
+          "data": {
+            "descending": ["descending fifths", "descending thirds"],
+            "ascending": ["ascending 5-6"]
+          }
+        },
+        {
+          "id": "diatonic-sequences.descending-fifths",
+          "title": "Descending fifths (circle-of-fifths)",
+          "titleZh": "下行五度模进（五度循环）",
+          "type": "pattern",
+          "statementZh": "下行五度模进的两和弦模型每次下移一级，相邻和弦的根音下行五度（或上行四度，以免音域过宽）。可以全用三和弦、全用七和弦或每隔一个和弦加七音，可以全用原位，也可以原位与第一转位交替。",
+          "terms": ["descending fifths sequence", "circle-of-fifths sequence"],
+          "requires": ["diatonic-sequences.sequence"],
+          "data": {
+            "progressions": [
+              ["I", "IV", "viio", "iii", "vi", "ii", "V", "I"],
+              ["i", "iv", "VII", "III", "VI", "iio", "V", "i"]
+            ],
+            "modelTransposition": "down a step",
+            "rootMotion": ["down a fifth", "up a fourth"]
+          }
+        },
+        {
+          "id": "diatonic-sequences.descending-thirds",
+          "title": "Descending thirds (Pachelbel)",
+          "titleZh": "下行三度模进（帕赫贝尔模进）",
+          "type": "pattern",
+          "statementZh": "下行三度模进的两和弦模型每次下移三度，又因帕赫贝尔《D 大调卡农》而称帕赫贝尔模进。常见写法是全用原位和弦，或原位与第一转位交替。",
+          "terms": ["descending thirds sequence", "Pachelbel sequence"],
+          "requires": ["diatonic-sequences.sequence"],
+          "data": {
+            "progressions": [
+              ["I", "V", "vi", "iii", "IV", "I"],
+              ["I", "V6", "vi", "iii6", "IV", "I6"]
+            ],
+            "modelTransposition": "down a third",
+            "alternatingBass": ["1", "7", "6", "5", "4", "3"]
+          }
+        },
+        {
+          "id": "diatonic-sequences.ascending-5-6",
+          "title": "Ascending 5–6 (ascending step)",
+          "titleZh": "上行 5–6 模进（上行级进模进）",
+          "type": "pattern",
+          "statementZh": "上行 5–6 模进用上方声部的 5–6 技术（低音上方五度的声部进到六度）延长单个和弦，从而模拟两和弦模型，然后整体上移一级。每个“6”可以标成新的和弦，但本书倾向少用罗马数字。",
+          "terms": ["ascending 5-6 sequence", "ascending step sequence", "5-6 technique"],
+          "requires": ["diatonic-sequences.sequence", "figured-bass"],
+          "data": {
+            "progressions": [["I", "vi6", "ii", "viio6", "iii", "I6", "IV"]],
+            "bass": ["1", "1", "2", "2", "3", "3", "4"],
+            "upperFigures": ["5", "6"],
+            "modelTransposition": "up a step"
+          }
+        },
+        {
+          "id": "diatonic-sequences.writing-sequences",
+          "title": "Writing sequences",
+          "titleZh": "模进的写法",
+          "type": "procedure",
+          "statementZh": "先按常规写好模型，女高音宜平稳少跳进，因为模型中的错误会被复制到所有复本。再写第一个复本的第一个和弦，排列与模型第一个和弦完全相同（模型中三音在女高音，复本中也必须如此），然后把各声部的音程模式照搬到结尾，并核对最后一个和弦的排列是否与模型中对应的和弦一致。小调中只有属功能和弦解决到主和弦时才升高导音。",
+          "requires": ["diatonic-sequences.sequence", "chords-in-satb-style"],
+          "data": {
+            "steps": [
+              "write the model",
+              "write the first chord of copy 1 with the model's spacing",
+              "copy each voice's interval pattern"
+            ],
+            "minorLeadingTone": "raise only when a dominant-function chord resolves to tonic"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "diatonic-sequences.complete-sequence-major",
+          "titleZh": "按模型写完自然音模进（大调）",
+          "knowledge": [
+            "diatonic-sequences.writing-sequences",
+            "diatonic-sequences.descending-fifths",
+            "diatonic-sequences.descending-thirds",
+            "diatonic-sequences.ascending-5-6"
+          ],
+          "task": "complete",
+          "stimulus": ["notation"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "IV", "viio", "iii", "vi", "ii", "V", "I"],
+              ["I", "V", "vi", "iii", "IV", "I"],
+              ["I", "V6", "vi", "iii6", "IV", "I6"],
+              ["I", "vi6", "ii", "viio6", "iii", "I6", "IV"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "谱上给出了模型的四声部写法，请在 {key} 中按同样的声部进行弹完整个模进 {progression}",
+          "checksZh": [
+            "每个复本的第一个和弦排列与模型的第一个和弦相同",
+            "各声部的音程模式与模型一致",
+            "和弦按模进类型移位（下移一级、下移三度或上移一级）",
+            "模型本身无平行五度、平行八度"
+          ],
+          "commonErrorsZh": [
+            "复本的排列与模型不同，因而不再是模进",
+            "模型中的错误被复制到所有复本"
+          ],
+          "difficulty": ["length", "inversion", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "diatonic-sequences.complete-sequence-minor",
+          "titleZh": "按模型写完下行五度模进（小调）",
+          "knowledge": [
+            "diatonic-sequences.writing-sequences",
+            "diatonic-sequences.descending-fifths"
+          ],
+          "task": "complete",
+          "stimulus": ["notation"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [["i", "iv", "VII", "III", "VI", "iio", "V", "i"]],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "谱上给出了模型的四声部写法，请在 {key} 中按同样的声部进行弹完整个模进 {progression}",
+          "checksZh": [
+            "复本与模型的排列和音程模式一致",
+            "VII 使用 te，只有结尾 V 到 i 时才升高导音"
+          ],
+          "commonErrorsZh": ["在模进中途的 VII 上也升高导音"],
+          "difficulty": ["length", "key-accidentals", "voice-leading"],
+          "level": 3
+        },
+        {
+          "id": "diatonic-sequences.identify-sequence",
+          "titleZh": "辨认模进类型",
+          "knowledge": [
+            "diatonic-sequences.model-length",
+            "diatonic-sequences.descending-fifths",
+            "diatonic-sequences.descending-thirds",
+            "diatonic-sequences.ascending-5-6"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "IV", "viio", "iii", "vi", "ii", "V", "I"],
+              ["I", "V", "vi", "iii", "IV", "I"],
+              ["I", "vi6", "ii", "viio6", "iii", "I6", "IV"]
+            ],
+            "voicing": "satb",
+            "labels": ["下行五度", "下行三度", "上行 5–6"]
+          },
+          "promptZh": "判断这段模进的类型：下行五度、下行三度，还是上行 5–6？",
+          "checksZh": ["根据两和弦模型的移位方向与距离判断类型"],
+          "commonErrorsZh": ["把单个和弦当作模型"],
+          "difficulty": ["length"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "tonicization",
+      "title": "Tonicization",
+      "titleZh": "离调",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/tonicization/",
+      "summaryZh": "离调用来自临时调的副属和弦 V(7)/x 或副导和弦 viio(7)/x，使非主和弦暂时听起来像主和弦。本章讲副和弦的标记、分析、拼写与解决，指出除 viio 与 iio 外各级大小三和弦都可被离调，并把副属和弦看作同根自然音和弦的变化形式。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "tonicization.tonicization",
+          "title": "Tonicization and applied chords",
+          "titleZh": "离调与副和弦",
+          "type": "concept",
+          "statementZh": "离调是让非主和弦暂时听起来像主和弦，靠的是从临时调借来的副和弦：副属和弦 V(7) 与副导和弦 viio(7)。副和弦几乎总带变音记号，尤其是升高音高的变音。",
+          "terms": [
+            "tonicization",
+            "applied chord",
+            "secondary dominant",
+            "secondary leading-tone chord"
+          ],
+          "requires": [
+            "intro-to-harmony.harmonic-function",
+            "leading-tone-chord.seventh-chord-quality"
+          ]
+        },
+        {
+          "id": "tonicization.slash-notation",
+          "title": "Labeling applied chords with a slash",
+          "titleZh": "副和弦的斜线标记",
+          "type": "rule",
+          "statementZh": "副和弦用斜线标记：斜线前是该和弦在临时调中的级数，斜线后是被离调的和弦在主调中的级数。英文从左往右读，斜线读作 of，如 V/ii 读作 five of two（中文可读作“ii 级的 V”）。",
+          "requires": ["tonicization.tonicization", "roman-numerals"],
+          "data": {
+            "examples": ["V/ii", "V65/V", "viio7/V"]
+          }
+        },
+        {
+          "id": "tonicization.analyzing-applied-chords",
+          "title": "Steps for analyzing tonicization",
+          "titleZh": "分析离调的步骤",
+          "type": "procedure",
+          "statementZh": "遇到变音时，先判断它是和弦音还是和弦外音（后者按和弦外音标记）。若是和弦音，看和弦性质：大三和弦或属七和弦标为 V(7)/x，减三和弦或减七和弦标为 viio(7)/x（半减七和弦 viiø7/x 较少见）。x 的求法是：找出该和弦在哪个调中是 V 或 viio，再写出该调主和弦在主调中的级数。",
+          "requires": ["tonicization.slash-notation", "embellishing-tones.three-note-gesture"],
+          "data": {
+            "qualityToNumeral": {
+              "major": "V",
+              "dominant-7": "V7",
+              "diminished": "viio",
+              "diminished-7": "viio7",
+              "half-diminished-7": "viiø7"
+            }
+          }
+        },
+        {
+          "id": "tonicization.spelling-applied-chords",
+          "title": "Spelling applied chords",
+          "titleZh": "副和弦的拼写",
+          "type": "procedure",
+          "statementZh": "先确定被离调和弦的根音，把它当作临时调的主音，再在这个调中拼出 V7 或 viio7。例如 C 大调中 V7/V 为 D–F#–A–C，viio7/V 为 F#–A–C–Eb。",
+          "requires": ["tonicization.slash-notation", "seventh-chords"],
+          "data": {
+            "key": "C major",
+            "chords": {
+              "V7/V": ["D", "F#", "A", "C"],
+              "viio7/V": ["F#", "A", "C", "Eb"]
+            }
+          }
+        },
+        {
+          "id": "tonicization.resolving-applied-chords",
+          "title": "Resolving applied chords",
+          "titleZh": "副和弦的解决",
+          "type": "rule",
+          "statementZh": "副和弦的导音（副导音）和七音（副七音）按临时调中的规律解决，写作时要在临时调中考虑倾向音，并检查变音记号（小调尤须注意）。例外：被离调的和弦本身是七和弦时（如 D7–G7–C），副导音可以半音下行进入下一个和弦的七音，形成 F#–F–E 的半音线条。",
+          "terms": ["secondary leading tone", "secondary seventh"],
+          "requires": [
+            "tonicization.spelling-applied-chords",
+            "strengthening-endings-with-v7.active-note-tendencies"
+          ],
+          "data": {
+            "exception": {
+              "key": "C major",
+              "chords": ["D7", "G7", "C"],
+              "line": ["F#", "F", "E"]
+            }
+          }
+        },
+        {
+          "id": "tonicization.tonicizable-chords",
+          "title": "Which chords can be tonicized",
+          "titleZh": "可被离调的和弦",
+          "type": "rule",
+          "statementZh": "任何大三或小三和弦都可以被离调，减三和弦与增三和弦不行，因为不存在减调或增调，所以除 viio 与 iio 外各级和弦都可被离调。被离调的频率与和弦本身的常见程度相关：V 与强前属常被离调，vi 也较常见，iii 与小调的 VII 很少被离调。",
+          "requires": ["tonicization.tonicization"],
+          "data": {
+            "major": ["ii", "iii", "IV", "V", "vi"],
+            "minor": ["III", "iv", "V", "VI", "VII"],
+            "never": ["viio", "iio"],
+            "rarely": ["iii", "VII"]
+          }
+        },
+        {
+          "id": "tonicization.tonicized-deceptive-motion",
+          "title": "Tonicized deceptive motion",
+          "titleZh": "离调的阻碍进行",
+          "type": "pattern",
+          "statementZh": "离调可以用来突出阻碍进行：属和弦之后先进到 viio7/vi，再到 vi，使预期中主和弦的缺席更加明显。",
+          "requires": ["tonicization.tonicization", "la-in-the-bass.deceptive-motion"],
+          "data": {
+            "numerals": ["V", "viio7/vi", "vi"]
+          }
+        },
+        {
+          "id": "tonicization.altered-diatonic-chords",
+          "title": "Secondary dominants as altered diatonic chords",
+          "titleZh": "副属和弦是变化的自然音和弦",
+          "type": "concept",
+          "statementZh": "副和弦也可看作与它同根的自然音和弦的变化形式。例如 C 大调的 ii7–V–I（Dm7–G–C）把 fa 升为 fi，得到 D7–G–C，即 V7/V–V–I；把主三和弦加上 te 得到 V7/IV，升高 do 并加上 te 得到 viio7/ii。",
+          "requires": ["tonicization.spelling-applied-chords"],
+          "data": {
+            "sameRoot": {
+              "I": "V7/IV",
+              "ii": "V/V",
+              "iii": "V/vi",
+              "vi": "V/ii",
+              "viio": "V/iii"
+            },
+            "example": {
+              "key": "C major",
+              "diatonic": ["Dm7", "G", "C"],
+              "altered": ["D7", "G", "C"],
+              "numerals": ["V7/V", "V", "I"]
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "tonicization.spell-applied-to-v",
+          "titleZh": "弹出属和弦的副和弦",
+          "knowledge": ["tonicization.spelling-applied-chords"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major", "minor"],
+            "numerals": ["V/V", "V7/V", "V65/V", "V43/V", "V42/V", "viio7/V", "viiø7/V"]
+          },
+          "promptZh": "在 {key} 中弹出 {numeral}",
+          "checksZh": [
+            "根音与和弦性质正确（V 为大三或属七，viio7 为减七，viiø7 为半减七）",
+            "临时调的导音已升高",
+            "低音符合所要求的转位"
+          ],
+          "commonErrorsZh": [
+            "忘记升高临时调的导音（如 C 大调 V7/V 中的 F#）",
+            "小调中忘记还原临时调需要的音（如 c 小调 viio7/V 中的 A）"
+          ],
+          "difficulty": ["key-accidentals", "minor", "inversion", "chromatic", "seventh"],
+          "level": 4
+        },
+        {
+          "id": "tonicization.spell-other-applied",
+          "titleZh": "弹出其他和弦的副和弦",
+          "knowledge": ["tonicization.spelling-applied-chords", "tonicization.tonicizable-chords"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major"],
+            "numerals": ["V/ii", "V7/ii", "V/iii", "V7/IV", "V/vi", "V7/vi", "viio7/ii", "viio7/vi"]
+          },
+          "promptZh": "在 {key} 中弹出 {numeral}",
+          "checksZh": ["以被离调和弦的根音为临时主音，拼出的 V(7) 或 viio7 正确"],
+          "difficulty": ["key-accidentals", "chromatic", "seventh"],
+          "level": 4
+        },
+        {
+          "id": "tonicization.play-tonicizations",
+          "titleZh": "四声部写作离调进行",
+          "knowledge": [
+            "tonicization.resolving-applied-chords",
+            "tonicization.tonicized-deceptive-motion"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "V65/V", "V", "I"],
+              ["I", "viio7/V", "V64", "V7", "I"],
+              ["I", "V7/IV", "IV", "V", "I"],
+              ["I", "V7/ii", "ii", "V", "I"],
+              ["I", "V", "viio7/vi", "vi"],
+              ["I", "V7/vi", "vi", "ii6", "V", "I"]
+            ],
+            "voicing": "satb",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四声部弹奏 {progression}",
+          "checksZh": [
+            "副导音上行解决到被离调和弦的根音",
+            "副七音级进下行",
+            "无平行五度、平行八度"
+          ],
+          "commonErrorsZh": ["副导音没有解决", "在主调而不是临时调中思考倾向音"],
+          "difficulty": ["chromatic", "voice-leading", "length"],
+          "level": 4
+        },
+        {
+          "id": "tonicization.label-applied-chords",
+          "titleZh": "分析副和弦",
+          "knowledge": ["tonicization.analyzing-applied-chords", "tonicization.slash-notation"],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "V7/V", "V", "I"],
+              ["I", "viio7/ii", "ii", "V", "I"],
+              ["I", "V7/IV", "IV", "V7", "I"],
+              ["I", "V", "V7/vi", "vi"]
+            ],
+            "voicing": "satb"
+          },
+          "promptZh": "为这段 {key} 进行中的每个和弦写出罗马数字，包括副和弦",
+          "checksZh": ["根据变音和弦的性质选择 V(7) 或 viio(7)", "斜线后的被离调和弦正确"],
+          "commonErrorsZh": [
+            "把副和弦根音所在的级数（如 ii）写在斜线后，而不是被离调和弦的级数（如 V）"
+          ],
+          "difficulty": ["chromatic", "length"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "extended-tonicization-and-modulation-to-closely-related-keys",
+      "title": "Extended Tonicization and Modulation to Closely Related Keys",
+      "titleZh": "扩展离调与近关系调转调",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/extended-tonicization-and-modulation-to-closely-related-keys/",
+      "summaryZh": "转调是较长时间的主音改变，可以直接突然地进入新调，也可以经共同和弦较隐蔽地转入。本章讲近关系调的求法、共同和弦的选择与转调乐句的写法，并把介于离调与转调之间的段落称为扩展离调。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.modulation",
+          "title": "Modulation and how to spot it",
+          "titleZh": "转调及其辨认",
+          "type": "concept",
+          "statementZh": "转调是较长时间的主音改变（有时称“换调”），而离调只是暂时的。终止式确立调性，所以先找出终止式就能知道新调在哪里出现；同一个变音记号反复出现提示可能转调，此时应寻找确认新调的终止式。",
+          "terms": ["modulation", "key change"],
+          "requires": ["tonicization.tonicization", "intro-to-harmony.cadence"]
+        },
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.direct-modulation",
+          "title": "Direct (phrase) modulation",
+          "titleZh": "直接转调",
+          "type": "rule",
+          "statementZh": "直接转调是不经准备、直接进入新调，常发生在乐句交界处，因此也称乐句转调。分析时只需标出新调，然后继续分析。",
+          "terms": ["direct modulation", "phrase modulation"],
+          "requires": ["extended-tonicization-and-modulation-to-closely-related-keys.modulation"]
+        },
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.pivot-chord",
+          "title": "Pivot chord modulation",
+          "titleZh": "共同和弦转调",
+          "type": "rule",
+          "statementZh": "共同和弦（pivot chord）是同时属于原调和新调的自然音和弦，用上下两个罗马数字标记，上为原调级数、下为新调级数（如“iv7 变为 ii7”）。找共同和弦可以先在原调中分析，直到解释不通，再退回一个和弦试作共同和弦，不行就再退一个。",
+          "terms": ["pivot chord", "pivot chord modulation"],
+          "requires": ["extended-tonicization-and-modulation-to-closely-related-keys.modulation"],
+          "data": {
+            "example": {
+              "oldKey": "iv7",
+              "newKey": "ii7"
+            }
+          }
+        },
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.choosing-pivots",
+          "title": "Choosing the best pivot",
+          "titleZh": "选择最佳共同和弦",
+          "type": "rule",
+          "statementZh": "有多个可能的共同和弦时，最好选在两个调中都是前属的和弦，因为随后通常就是 V；其次是原调的主和弦成为新调的前属（如 I 变为 IV）。涉及属和弦的分析通常不好，例如“V 变为 I”意味着同一个和弦既不稳定又非常稳定。",
+          "requires": [
+            "extended-tonicization-and-modulation-to-closely-related-keys.pivot-chord",
+            "intro-to-harmony.harmonic-function"
+          ],
+          "data": {
+            "ranking": [
+              {
+                "old": "PD",
+                "new": "PD"
+              },
+              {
+                "old": "T",
+                "new": "PD"
+              }
+            ],
+            "avoid": "D"
+          }
+        },
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.closely-related-keys",
+          "title": "Closely related keys",
+          "titleZh": "近关系调",
+          "type": "rule",
+          "statementZh": "调号相差不超过一个升降号的调是近关系调，它们共有许多和弦。求法：画两行三列的表，上行中间写主调，右边写多一个升号（或少一个降号）的调，左边写多一个降号（或少一个升号）的调，下行写各自的关系大小调。这些调的主和弦正好是主调中所有的大小三和弦（大调 I、ii、iii、IV、V、vi，小调 i、III、iv、v、VI、VII）。",
+          "terms": ["closely related keys", "circle of fifths"],
+          "requires": ["major-scales", "minor-scales"],
+          "data": {
+            "tonicTriads": {
+              "major": ["I", "ii", "iii", "IV", "V", "vi"],
+              "minor": ["i", "III", "iv", "v", "VI", "VII"]
+            },
+            "example": {
+              "home": "F major",
+              "keys": ["Bb major", "F major", "C major", "G minor", "D minor", "A minor"]
+            }
+          }
+        },
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.common-destinations",
+          "title": "Most common modulations",
+          "titleZh": "最常见的转调方向",
+          "type": "rule",
+          "statementZh": "虽然可以转到任何调，但大调最常转到 V 与 vi（如 C 到 G、C 到 a），小调最常转到 III 与 v（如 c 到 Eb、c 到 g）。",
+          "requires": [
+            "extended-tonicization-and-modulation-to-closely-related-keys.closely-related-keys"
+          ],
+          "data": {
+            "major": ["V", "vi"],
+            "minor": ["III", "v"]
+          }
+        },
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.writing-modulations",
+          "title": "Writing a pivot chord modulation",
+          "titleZh": "写作共同和弦转调",
+          "type": "procedure",
+          "statementZh": "列两栏，左栏写原调所有三和弦，右栏写新调所有三和弦，两栏中相同的就是可用的共同和弦，优先选两调中都是前属的。写转调乐句时先用常规的主和弦延长确立原调，经共同和弦后不要太快终止；可以先在新调用阻碍进行回避终止，再完成终止。",
+          "requires": [
+            "extended-tonicization-and-modulation-to-closely-related-keys.choosing-pivots",
+            "la-in-the-bass.deceptive-motion"
+          ],
+          "data": {
+            "example": {
+              "from": "D minor",
+              "to": "F major",
+              "bestPivots": [
+                ["iv", "ii"],
+                ["VI", "IV"]
+              ]
+            }
+          }
+        },
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.extended-tonicization",
+          "title": "Tonicization versus modulation; extended tonicization",
+          "titleZh": "离调、转调与扩展离调",
+          "type": "rule",
+          "statementZh": "离调与转调是同一连续谱的两端：段落越长、新调确立越强（由终止式确认并在终止后继续），越接近转调，不同听者的判断可能不同。长于两个和弦、却没有终止式确认新调的段落称为扩展离调，分析时在整段下方加括线并写上被离调和弦在主调中的级数（如 ii），段内按临时调分析。若发现短时间内反复写 x/ii、y/ii，或级数在主调中不再合乎功能而随后的终止仍在主调，通常就是扩展离调。",
+          "terms": ["extended tonicization"],
+          "requires": [
+            "tonicization.slash-notation",
+            "extended-tonicization-and-modulation-to-closely-related-keys.modulation"
+          ],
+          "data": {
+            "bracketLabelExample": "ii"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.closely-related-major",
+          "titleZh": "弹出大调的近关系调主和弦",
+          "knowledge": [
+            "extended-tonicization-and-modulation-to-closely-related-keys.closely-related-keys"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [["ii", "iii", "IV", "V", "vi"]],
+            "voicing": "any"
+          },
+          "promptZh": "依次弹出 {key} 所有近关系调的主三和弦",
+          "checksZh": ["每个和弦都是一个近关系调的主三和弦", "大三、小三和弦的性质正确"],
+          "commonErrorsZh": ["漏掉 iii 或 ii 对应的小调"],
+          "difficulty": ["key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.closely-related-minor",
+          "titleZh": "弹出小调的近关系调主和弦",
+          "knowledge": [
+            "extended-tonicization-and-modulation-to-closely-related-keys.closely-related-keys"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [["III", "iv", "v", "VI", "VII"]],
+            "voicing": "any"
+          },
+          "promptZh": "依次弹出 {key} 所有近关系调的主三和弦",
+          "checksZh": ["每个和弦都是一个近关系调的主三和弦", "v 为小三和弦，VII 用 te"],
+          "commonErrorsZh": ["把 v 弹成含升高导音的大三和弦 V"],
+          "difficulty": ["key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.find-pivot",
+          "titleZh": "寻找共同和弦",
+          "knowledge": [
+            "extended-tonicization-and-modulation-to-closely-related-keys.writing-modulations",
+            "extended-tonicization-and-modulation-to-closely-related-keys.choosing-pivots"
+          ],
+          "task": "identify",
+          "stimulus": ["text"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "给定原调与一个近关系调，列出两调共有的三和弦，并写出最佳共同和弦（格式：原调级数 = 新调级数）",
+          "checksZh": ["所列和弦在两个调中都是自然音和弦", "最佳共同和弦在两个调中都是前属"],
+          "commonErrorsZh": ["选择 V 变为 I 这类涉及属和弦的共同和弦"],
+          "difficulty": ["key-accidentals", "minor-keys"],
+          "level": 4
+        },
+        {
+          "id": "extended-tonicization-and-modulation-to-closely-related-keys.play-modulating-phrase",
+          "titleZh": "弹奏共同和弦转调乐句",
+          "knowledge": [
+            "extended-tonicization-and-modulation-to-closely-related-keys.writing-modulations",
+            "extended-tonicization-and-modulation-to-closely-related-keys.common-destinations"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": null,
+          "promptZh": "从给定的大调转到它的属调或关系小调：先延长主和弦确立原调，经共同和弦进入新调，再以正格终止确认新调",
+          "checksZh": [
+            "原调先被确立",
+            "共同和弦在两个调中都是自然音和弦",
+            "新调以 V(7)–I 正格终止确认"
+          ],
+          "commonErrorsZh": ["共同和弦之后立刻终止，新调来不及确立"],
+          "difficulty": ["length", "key-accidentals"],
+          "level": 4
+        }
+      ]
+    }
+  ]
+}

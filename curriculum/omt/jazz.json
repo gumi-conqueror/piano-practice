@@ -1,0 +1,1779 @@
+{
+  "id": "jazz",
+  "title": "Jazz",
+  "titleZh": "爵士乐",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/jazz/",
+  "chapters": [
+    {
+      "id": "swing-rhythms",
+      "title": "Swing Rhythms",
+      "titleZh": "摇摆节奏",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/swing-rhythms/",
+      "summaryZh": "介绍爵士乐最具代表性的两种节奏——摇摆八分音符与后拍，并说明切分是对拍子层级感的破坏及其常见做法。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "swing-rhythms.swing-eighths",
+          "title": "Swing eighths",
+          "titleZh": "摇摆八分音符",
+          "type": "rule",
+          "statementZh": "摇摆八分音符记谱时写成普通的均分八分音符，演奏时却前长后短，近似三连音节奏，前一个约为后一个的两倍长（约 2:1）。爵士乐谱不把它写成三连音，演奏者默认要“摇摆”。",
+          "terms": ["swing eighths", "straight eighths"],
+          "requires": ["notating-rhythm", "other-rhythmic-essentials"],
+          "data": {
+            "notated": ["8", "8"],
+            "ratio": [2, 1]
+          }
+        },
+        {
+          "id": "swing-rhythms.swing-ratio",
+          "title": "Variable swing ratio",
+          "titleZh": "摇摆比例因速度而异",
+          "type": "rule",
+          "statementZh": "用三连音解释的 2:1 只是近似，实际的摇摆比例因曲目和演奏者而不同。一般来说，速度越快越接近均分，速度越慢摇摆越明显。",
+          "requires": ["swing-rhythms.swing-eighths"]
+        },
+        {
+          "id": "swing-rhythms.backbeat",
+          "title": "Backbeat",
+          "titleZh": "后拍",
+          "type": "rule",
+          "statementZh": "后拍是在四拍子中把重音放在第二、四拍，与古典音乐通常重读第一、三拍相反。第一拍在爵士乐中仍然重要：和弦变化与和弦根音通常落在第一拍，只是它未必最响。",
+          "terms": ["backbeat"],
+          "requires": ["simple-meter-and-time-signatures"],
+          "data": {
+            "meter": "4/4",
+            "accents": [2, 4]
+          }
+        },
+        {
+          "id": "swing-rhythms.swing-drum-beat",
+          "title": "Standard swing drum beat",
+          "titleZh": "标准摇摆鼓点",
+          "type": "pattern",
+          "statementZh": "标准摇摆鼓点由两层组成：闭合的踩镲在第二、四拍奏出后拍，叮叮镲奏摇摆八分音符。爵士鼓点变化很多且多为即兴，但大多数都含有这两种成分。",
+          "terms": ["ride cymbal", "hi-hat"],
+          "requires": ["swing-rhythms.backbeat"],
+          "data": {
+            "meter": "4/4",
+            "hihat": [2, 4],
+            "pulse": {
+              "ride": "8"
+            },
+            "swing": true
+          }
+        },
+        {
+          "id": "swing-rhythms.metric-hierarchy",
+          "title": "Metric hierarchy in 4/4",
+          "titleZh": "4/4 拍的拍点层级",
+          "type": "concept",
+          "statementZh": "4/4 拍中第一拍最重要，第三拍次之，第二、四拍最不重要。和弦变化、转调等重要事件多发生在第一拍，也可能在第三拍，很少落在第二或第四拍。",
+          "requires": ["simple-meter-and-time-signatures"],
+          "data": {
+            "meter": "4/4",
+            "strongToWeak": [[1], [3], [2, 4]]
+          }
+        },
+        {
+          "id": "swing-rhythms.syncopation",
+          "title": "Syncopation",
+          "titleZh": "切分",
+          "type": "concept",
+          "statementZh": "切分是以某种方式破坏拍子的层级感。爵士乐中常见的做法有：后拍重音；重读一对八分音符中的第二个（弱位）八分音符；用休止和连线避开强拍，例如旋律乐句不从强拍开始。",
+          "terms": ["syncopation"],
+          "requires": ["swing-rhythms.metric-hierarchy"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "swing-rhythms.tap-swing-eighths",
+          "titleZh": "敲击摇摆八分音符",
+          "knowledge": ["swing-rhythms.swing-eighths"],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["4/4"],
+            "values": ["q", "8"],
+            "features": ["swing"],
+            "bars": 2
+          },
+          "promptZh": "以 {tempo} 的速度按摇摆感敲出这 {bars} 小节节奏：成对的八分音符前长后短。",
+          "checksZh": ["每个起音的拍位正确", "成对八分音符的时值比例接近 2:1，而不是均分"],
+          "commonErrorsZh": ["把八分音符敲成均分", "摇摆过度，敲成附点八分加十六分（约 3:1）"],
+          "difficulty": ["subdivision"],
+          "level": 2
+        },
+        {
+          "id": "swing-rhythms.tap-backbeat",
+          "titleZh": "跟着音乐敲后拍",
+          "knowledge": ["swing-rhythms.backbeat", "swing-rhythms.swing-drum-beat"],
+          "task": "tap",
+          "stimulus": ["audio"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "promptZh": "听一段 4/4 拍的摇摆伴奏，只在每小节第二、四拍上敲击。",
+          "checksZh": ["敲击落在第二、四拍", "第一、三拍上没有敲击", "速度稳定"],
+          "commonErrorsZh": ["不自觉地敲到第一、三拍"],
+          "difficulty": [],
+          "level": 2,
+          "params": {
+            "meters": ["4/4"],
+            "patterns": [["rq", "q", "rq", "q", "rq", "q", "rq", "q"]]
+          }
+        },
+        {
+          "id": "swing-rhythms.dictate-syncopation",
+          "titleZh": "切分节奏听敲",
+          "knowledge": ["swing-rhythms.syncopation", "swing-rhythms.swing-eighths"],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["4/4"],
+            "values": ["q", "8"],
+            "features": ["syncopation", "ties", "rests", "swing"],
+            "bars": 2
+          },
+          "promptZh": "听一段 {bars} 小节、带切分的摇摆节奏，然后把它敲出来。",
+          "checksZh": ["起音位置与原节奏一致", "弱位八分音符和连线造成的切分没有被拉回强拍"],
+          "difficulty": ["syncopation", "ties"],
+          "level": 3
+        },
+        {
+          "id": "swing-rhythms.explain-syncopation",
+          "titleZh": "分析切分手法",
+          "knowledge": ["swing-rhythms.syncopation"],
+          "task": "analyze",
+          "stimulus": ["notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这段节奏中的切分主要靠什么造成：重音、休止还是连线？",
+          "checksZh": ["正确指出造成切分的手法", "能指出哪个强拍被避开或被弱化"],
+          "difficulty": ["mixed-devices"],
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "chord-symbols",
+      "title": "Chord Symbols",
+      "titleZh": "和弦符号",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chord-symbols/",
+      "summaryZh": "讲解爵士乐和弦符号的组成与默认规则：三和弦与七和弦的写法、斜线低音、延伸音及其变化、add 与 sus 和弦，并对比和弦符号（绝对标记）与罗马数字（相对标记）。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "chord-symbols.components",
+          "title": "Components of a chord symbol",
+          "titleZh": "和弦符号的组成",
+          "type": "concept",
+          "statementZh": "和弦符号写明四项信息：三和弦的根音、三和弦的性质、三和弦之外的延伸音，以及不是根音时的低音。它常见于只记旋律和和弦符号的爵士主旋律谱（lead sheet），因此也叫 lead sheet 符号。",
+          "terms": ["chord symbol", "lead sheet symbol", "lead sheet"],
+          "requires": ["triads", "seventh-chords"]
+        },
+        {
+          "id": "chord-symbols.default-qualities",
+          "title": "Default qualities",
+          "titleZh": "默认性质",
+          "type": "rule",
+          "statementZh": "和弦符号不涉及调，未另加说明时：三和弦默认为大三和弦；所加的七度默认为小七度；其他延伸音和加音默认为大或纯音程（九度、十三度为大，十一度为纯）。",
+          "requires": ["intervals"],
+          "data": {
+            "triad": "major",
+            "seventh": "m7",
+            "ninth": "M9",
+            "eleventh": "P11",
+            "thirteenth": "M13"
+          }
+        },
+        {
+          "id": "chord-symbols.triad-symbols",
+          "title": "Triad symbols",
+          "titleZh": "三和弦的写法",
+          "type": "term",
+          "statementZh": "以 C 为根音：只写 C 为大三和弦；Cmi（或 Cm、C-）为小三和弦；Co（或 Cdim、Cm(♭5)、Cm(-5)）为减三和弦；C+（或 Caug）为增三和弦。书中优先用每组的第一种写法，并建议自己只固定用一种。",
+          "requires": ["chord-symbols.default-qualities"],
+          "data": {
+            "root": "C",
+            "symbols": {
+              "major": ["C"],
+              "minor": ["Cmi", "Cm", "C-"],
+              "diminished": ["Co", "Cdim", "Cm(b5)", "Cm(-5)"],
+              "augmented": ["C+", "Caug"]
+            }
+          }
+        },
+        {
+          "id": "chord-symbols.seventh-symbols",
+          "title": "Seventh-chord symbols",
+          "titleZh": "七和弦的写法",
+          "type": "term",
+          "statementZh": "七度用写在根音后的数字 7 表示，单独的 7 指小七度，所以 C7 是属七和弦。以 C 为根音：Cma7（Cmaj7、C∆7）为大七和弦，Cmi7（Cm7、C-7）为小七和弦，Cø7（Cm7♭5、C-7♭5）为半减七和弦，Co7 为减七和弦。",
+          "requires": ["chord-symbols.default-qualities"],
+          "data": {
+            "root": "C",
+            "symbols": {
+              "dominant-7": ["C7"],
+              "major-7": ["Cma7", "Cmaj7", "C∆7"],
+              "minor-7": ["Cmi7", "Cm7", "C-7"],
+              "half-diminished-7": ["Cø7", "Cm7b5", "C-7b5"],
+              "diminished-7": ["Co7"]
+            }
+          }
+        },
+        {
+          "id": "chord-symbols.slash-bass",
+          "title": "Bass notes",
+          "titleZh": "斜线低音",
+          "type": "rule",
+          "statementZh": "爵士乐和流行音乐的低音通常是和弦根音，所以和弦符号默认表示原位。低音不是根音时，在斜线后写低音音名，如 C/E 是 C 大三和弦配低音 E；斜线后的低音不必是和弦音，如 C/F♯。",
+          "requires": ["inversion"],
+          "data": {
+            "examples": {
+              "C/E": {
+                "chord": ["C", "E", "G"],
+                "bass": "E"
+              },
+              "C/F#": {
+                "chord": ["C", "E", "G"],
+                "bass": "F#"
+              }
+            }
+          }
+        },
+        {
+          "id": "chord-symbols.extensions",
+          "title": "Extensions",
+          "titleZh": "延伸音",
+          "type": "rule",
+          "statementZh": "在七和弦上继续叠三度得到九度、十一度和十三度延伸音，例如 C13 包含 C、E、G、B♭、D、F、A。写出一个延伸音即隐含其下所有延伸音（十一和弦含七、九、十一度），但实际演奏通常不全部弹出。延伸音用复音程命名，因为它们通常排在其他和弦音的上方。",
+          "terms": ["extension", "ninth", "eleventh", "thirteenth"],
+          "requires": ["chord-symbols.default-qualities"],
+          "data": {
+            "C13": ["C", "E", "G", "Bb", "D", "F", "A"],
+            "implies": {
+              "9": ["7"],
+              "11": ["7", "9"],
+              "13": ["7", "9", "11"]
+            }
+          }
+        },
+        {
+          "id": "chord-symbols.altered-extensions",
+          "title": "Altered extensions",
+          "titleZh": "变化延伸音",
+          "type": "rule",
+          "statementZh": "延伸音的变化用升降号表示（另一种体系用 +/−，本书用升降号），含义是把默认音程升高或降低半音：♯11 即“升高十一度”，♭9 即“降低九度”，结果不一定是带升降号的音。为清楚起见，变化延伸音之前总要写出 7，并常加括号，如 C7(♯11) 用 F♯ 代替 F。",
+          "terms": ["alteration"],
+          "requires": ["chord-symbols.extensions"],
+          "data": {
+            "C7(#11)": ["C", "E", "G", "Bb", "F#"],
+            "C7(b9)": ["C", "E", "G", "Bb", "Db"]
+          }
+        },
+        {
+          "id": "chord-symbols.add-and-six",
+          "title": "Added notes and sixth chords",
+          "titleZh": "加音和弦与六和弦",
+          "type": "rule",
+          "statementZh": "add 表示加入一个音但不隐含七度：Cadd9 为 C–E–G–D（加音在三和弦上方），Cadd2 为 C–D–E–G（加音在三和弦内部），而 C9 隐含小七度。加六度直接写 6，如 C6 为 C–E–G–A；同时加六度和九度写作 C6/9。",
+          "terms": ["add", "added sixth"],
+          "requires": ["chord-symbols.extensions"],
+          "data": {
+            "Cadd9": ["C", "E", "G", "D"],
+            "Cadd2": ["C", "D", "E", "G"],
+            "C9": ["C", "E", "G", "Bb", "D"],
+            "C6": ["C", "E", "G", "A"],
+            "C6/9": ["C", "E", "G", "A", "D"]
+          }
+        },
+        {
+          "id": "chord-symbols.sus",
+          "title": "Suspended chords",
+          "titleZh": "挂留和弦",
+          "type": "rule",
+          "statementZh": "sus 表示用另一个音替换三音，默认换成根音上方纯四度（Csus 为 C–F–G），sus2 则换成大二度（Csus2 为 C–D–G）。七和弦或延伸和弦加挂留时，sus 写在数字之后，如 C7sus。sus 和弦后常接同根音的非挂留和弦，但这并非必须。",
+          "terms": ["suspended chord", "sus", "sus2"],
+          "requires": ["chord-symbols.default-qualities"],
+          "data": {
+            "Csus": ["C", "F", "G"],
+            "Csus2": ["C", "D", "G"],
+            "C7sus": ["C", "F", "G", "Bb"]
+          }
+        },
+        {
+          "id": "chord-symbols.absolute-vs-relative",
+          "title": "Chord symbols vs. Roman numerals",
+          "titleZh": "和弦符号与罗马数字",
+          "type": "concept",
+          "statementZh": "和弦符号是绝对标记，直接指明弹哪些音而与调无关；罗马数字是相对于调的分析性标记。和弦符号的目的是让演奏者尽快弹对音，所以同一组音可以有不同写法，例如 C/A♭ 往往比 A♭ma7(♯5) 更易读，选择取决于语境。",
+          "requires": ["roman-numerals"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "chord-symbols.play-triad-symbols",
+          "titleZh": "按符号弹三和弦",
+          "knowledge": [
+            "chord-symbols.triad-symbols",
+            "chord-symbols.default-qualities",
+            "chord-symbols.slash-bass"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "chord",
+          "params": {
+            "qualities": ["major", "minor", "diminished", "augmented"],
+            "inversions": [0, 1, 2],
+            "ask": "build"
+          },
+          "promptZh": "弹出和弦符号 {symbol} 表示的三和弦；有斜线时，把斜线后的音放在最低声部。",
+          "checksZh": [
+            "根音与三和弦性质正确",
+            "没有斜线时根音在最低声部",
+            "有斜线时斜线后的音在最低声部"
+          ],
+          "commonErrorsZh": [
+            "把只写根音的符号弹成小三和弦",
+            "把 C+ 与 Co 混淆",
+            "忽略斜线，仍弹原位"
+          ],
+          "difficulty": ["quality-rarity", "inversion", "accidentals"],
+          "level": 2
+        },
+        {
+          "id": "chord-symbols.play-seventh-symbols",
+          "titleZh": "按符号弹七和弦",
+          "knowledge": ["chord-symbols.seventh-symbols", "chord-symbols.default-qualities"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "chord",
+          "params": {
+            "qualities": ["dominant-7", "major-7", "minor-7", "half-diminished-7", "diminished-7"],
+            "inversions": [0],
+            "ask": "build"
+          },
+          "promptZh": "弹出和弦符号 {symbol} 表示的七和弦。",
+          "checksZh": ["四个和弦音齐全", "七和弦性质正确", "单独的 7 弹成小七度"],
+          "commonErrorsZh": ["把 C7 弹成大七和弦", "把 Cø7 与 Co7 混淆"],
+          "difficulty": ["quality-rarity", "accidentals", "seventh"],
+          "level": 3
+        },
+        {
+          "id": "chord-symbols.name-symbol",
+          "titleZh": "写出和弦符号",
+          "knowledge": [
+            "chord-symbols.triad-symbols",
+            "chord-symbols.seventh-symbols",
+            "chord-symbols.slash-bass"
+          ],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": "chord",
+          "params": {
+            "qualities": [
+              "major",
+              "minor",
+              "diminished",
+              "augmented",
+              "dominant-7",
+              "major-7",
+              "minor-7",
+              "half-diminished-7",
+              "diminished-7"
+            ],
+            "inversions": [0, 1],
+            "ask": "symbol"
+          },
+          "promptZh": "写出这个和弦的和弦符号（低音不是根音时用斜线标出）。",
+          "checksZh": ["根音与性质写对", "非根音低音用斜线标出"],
+          "difficulty": ["quality-rarity", "inversion", "seventh"],
+          "level": 3
+        },
+        {
+          "id": "chord-symbols.play-extended-symbols",
+          "titleZh": "弹延伸、加音与挂留和弦",
+          "knowledge": [
+            "chord-symbols.extensions",
+            "chord-symbols.altered-extensions",
+            "chord-symbols.add-and-six",
+            "chord-symbols.sus"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": null,
+          "promptZh": "弹出带延伸音、加音或挂留的和弦符号所表示的全部音（如 C9、C7(♯11)、Cadd9、C6/9、C7sus）。",
+          "checksZh": [
+            "包含符号隐含的全部和弦音",
+            "变化延伸音相对默认音程升高或降低半音",
+            "add 与 6 和弦不加七度",
+            "sus 和弦不含三音"
+          ],
+          "commonErrorsZh": ["给 Cadd9 加了 B♭", "把 ♯11 理解为音名本身带升号"],
+          "difficulty": ["extensions", "alterations"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "jazz-voicings",
+      "title": "Jazz Voicings",
+      "titleZh": "爵士和弦排列",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/jazz-voicings/",
+      "summaryZh": "讨论如何把和弦符号排列成地道的爵士织体：按泛音列安排间距、延伸音放高声部、重复与省略哪些音、平滑声部进行，以及 3–7 两声部和加入九音—十三音的三声部范式。书中强调这些是风格指南而非硬性规则。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "jazz-voicings.spacing",
+          "title": "Spacing and the harmonic series",
+          "titleZh": "仿照泛音列的间距",
+          "type": "rule",
+          "statementZh": "排列和弦时模仿泛音列：低音区音程宽，高音区音程窄。低音区排得很密会显得浑浊，即使是协和和弦；高音区间距过大则使最高音孤立突出（有时这正是想要的效果）。",
+          "terms": ["harmonic series", "spacing"],
+          "requires": ["chord-symbols"]
+        },
+        {
+          "id": "jazz-voicings.extensions-high",
+          "title": "Extensions in upper voices",
+          "titleZh": "延伸音放在高声部",
+          "type": "rule",
+          "statementZh": "延伸音应放在织体的高声部。十三度要排在七音之上，否则听起来就是六度。",
+          "requires": ["chord-symbols.extensions"]
+        },
+        {
+          "id": "jazz-voicings.doubling",
+          "title": "Doubling",
+          "titleZh": "重复音",
+          "type": "rule",
+          "statementZh": "需要重复某个音时，较稳妥的是重复低音；另一个好选择是重复和弦根音，即使根音不在低音。",
+          "terms": ["doubling"]
+        },
+        {
+          "id": "jazz-voicings.omission",
+          "title": "Omitting chord members",
+          "titleZh": "省略和弦音",
+          "type": "rule",
+          "statementZh": "最常省略的是五音，省略后音响几乎不变；七音和根音很少省略。若乐队中有低音手奏根音，其他声部可以有意省略根音。",
+          "data": {
+            "omitFirst": ["5"],
+            "rarelyOmit": ["1", "7"]
+          }
+        },
+        {
+          "id": "jazz-voicings.lazy-voice-leading",
+          "title": "Smooth (lazy) voice leading",
+          "titleZh": "平滑（“懒惰”）声部进行",
+          "type": "rule",
+          "statementZh": "换和弦时各声部应尽量少动（低音常跳进，不在此限）：最好保留共同音，其次是半音或全音级进，再次是三度跳进。大跳应少用且要有理由，在同一和弦内部跳进最自然。",
+          "terms": ["smooth voice leading"],
+          "data": {
+            "preference": ["common-tone", "step", "third", "leap"]
+          }
+        },
+        {
+          "id": "jazz-voicings.three-seven",
+          "title": "The 3–7 voice-leading paradigm",
+          "titleZh": "3–7 声部进行范式",
+          "type": "pattern",
+          "statementZh": "低音奏根音、上方只有两个声部时，通常用和弦的三音和七音（省略五音）。根音相距五度的两个和弦之间，两个声部在三音与七音之间交叉互换；根音相距二度时两声部平行进行，各自保持三音或七音。这样上方两声部之间只出现四度和五度。",
+          "terms": ["3–7 voice leading paradigm"],
+          "requires": ["jazz-voicings.omission", "jazz-voicings.lazy-voice-leading"],
+          "data": {
+            "bass": ["1"],
+            "upper": ["3", "7"],
+            "fifthRelated": {
+              "voiceA": ["3", "7"],
+              "voiceB": ["7", "3"]
+            },
+            "stepRelated": {
+              "voiceA": ["3", "3"],
+              "voiceB": ["7", "7"]
+            },
+            "upperIntervalSizes": [4, 5],
+            "example": {
+              "mode": "major",
+              "numerals": ["ii7", "V7", "I7"],
+              "qualities": ["minor-7", "dominant-7", "major-7"],
+              "guideTones": {
+                "voiceA": ["4", "4", "3"],
+                "voiceB": ["1", "7", "7"]
+              }
+            }
+          }
+        },
+        {
+          "id": "jazz-voicings.three-upper-voices",
+          "title": "Three upper voices with extensions",
+          "titleZh": "加入延伸音的三声部排列",
+          "type": "pattern",
+          "statementZh": "上方需要第三个声部时，与其加五音，更地道的做法是继续省略五音，在 3–7 两声部之上加一条在九音与十三音之间交替的线条。延伸音先试用调内音，听起来别扭再尝试升高或降低，用耳朵判断。",
+          "requires": ["jazz-voicings.three-seven", "jazz-voicings.extensions-high"],
+          "data": {
+            "upperMembers": [
+              ["3", "7", "9"],
+              ["7", "3", "13"]
+            ],
+            "example": {
+              "key": "C",
+              "symbols": ["Dm7", "G7", "Cmaj7"],
+              "bass": ["D3", "G2", "C3"],
+              "upper": [
+                ["F4", "C5", "E5"],
+                ["F4", "B4", "E5"],
+                ["E4", "B4", "D5"]
+              ],
+              "members": [
+                ["3", "7", "9"],
+                ["7", "3", "13"],
+                ["3", "7", "9"]
+              ]
+            }
+          }
+        },
+        {
+          "id": "jazz-voicings.guidelines",
+          "title": "Guidelines versus rules",
+          "titleZh": "指南而非规则",
+          "type": "concept",
+          "statementZh": "本章原则大多是爵士风格中最常见做法的指南，而不是必须遵守的规则。可以不遵循，但应当是为了特定效果而有意为之。"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "jazz-voicings.guide-tone-lines",
+          "titleZh": "弹奏 3–7 声部线",
+          "knowledge": ["jazz-voicings.three-seven"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [
+              ["4", "4", "3"],
+              ["1", "7", "7"]
+            ],
+            "register": "melody"
+          },
+          "promptZh": "在 {key} 中，把 ii7–V7–Ima7 的一条 3–7 声部线 {solfege} 弹出来，每个和弦一个音。",
+          "checksZh": ["音高与级数线一致", "每个音都是对应和弦的三音或七音"],
+          "commonErrorsZh": ["在 V7 上弹了根音或五音", "在 V7 到 I 之间跳进，而不是保持或级进"],
+          "difficulty": ["key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "jazz-voicings.voice-three-seven",
+          "titleZh": "3–7 排列弹奏和弦进行",
+          "knowledge": [
+            "jazz-voicings.three-seven",
+            "jazz-voicings.omission",
+            "jazz-voicings.lazy-voice-leading"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": null,
+          "promptZh": "左手弹根音，右手只用三音和七音，弹奏一串和弦符号（如 Dm7–G7–Cmaj7 或 C7–F7），右手尽量少动。",
+          "checksZh": [
+            "左手为每个和弦的根音",
+            "右手每个和弦只含三音和七音",
+            "五度关系的和弦间三音与七音交替，二度关系时平行进行"
+          ],
+          "commonErrorsZh": ["右手加入五音", "五度关系时让同一声部一直弹三音，造成大跳"],
+          "difficulty": ["length", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "jazz-voicings.voice-three-upper",
+          "titleZh": "三声部延伸音排列",
+          "knowledge": [
+            "jazz-voicings.three-upper-voices",
+            "jazz-voicings.extensions-high",
+            "jazz-voicings.spacing"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": null,
+          "promptZh": "在 3–7 两声部之上加一条九音与十三音交替的高声部，左手弹根音，弹奏一个 ii–V–I。",
+          "checksZh": [
+            "下方两声部为三音和七音",
+            "高声部为九音或十三音，并保持或级进",
+            "五音被省略",
+            "延伸音位于七音之上"
+          ],
+          "commonErrorsZh": ["把十三度排在七音之下，听起来成了六度"],
+          "difficulty": ["extensions", "key-accidentals"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "ii-v-i",
+      "title": "ii–V–I",
+      "titleZh": "ii–V–I 进行",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/ii-v-i/",
+      "summaryZh": "介绍爵士乐最重要的进行 ii–V–I：大小调中的和弦性质、作为图式的变化形式、副 ii–V 与 McClimon 的“ii–V 空间”，以及以 ii–V 为基础的回转进行。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "ii-v-i.prototype",
+          "title": "ii–V–I in major and minor",
+          "titleZh": "大小调的 ii–V–I",
+          "type": "pattern",
+          "statementZh": "ii–V–I 三个和弦的根音依次下行五度，常出现在终止处，也是全曲的基本构件。大调中为 ii7–V7–Ima7（小七、属七、大七），小调中为 iiø7–V7–i7（半减七、属七、小七）；V 在大小调中都是属七和弦。",
+          "terms": ["ii–V–I"],
+          "requires": ["seventh-chords", "roman-numerals", "chord-symbols"],
+          "data": {
+            "major": {
+              "mode": "major",
+              "numerals": ["ii7", "V7", "I7"],
+              "qualities": ["minor-7", "dominant-7", "major-7"]
+            },
+            "minor": {
+              "mode": "minor",
+              "numerals": ["iiø7", "V7", "i7"],
+              "qualities": ["half-diminished-7", "dominant-7", "minor-7"]
+            },
+            "rootMotion": "descending fifths"
+          }
+        },
+        {
+          "id": "ii-v-i.recognition",
+          "title": "Recognizing ii–V–I",
+          "titleZh": "识别 ii–V–I",
+          "type": "rule",
+          "statementZh": "识别 ii–V–I 要同时看根音下行五度和特有的性质序列：大调 mi7–7–ma7，小调 ø7–7–mi7。这一组合非常有辨识度，因此不解决到 I 的不完整 ii–V 也能被认出。",
+          "requires": ["ii-v-i.prototype"]
+        },
+        {
+          "id": "ii-v-i.schema-variants",
+          "title": "ii–V–I as a schema",
+          "titleZh": "作为图式的 ii–V–I",
+          "type": "pattern",
+          "statementZh": "ii–V–I 是一种图式，局部变化后仍能被认出：大七和弦的 I 可换成六和弦（如 C6）；V 可以升高五音（增三和弦加小七度）或降低五音。",
+          "terms": ["schema"],
+          "requires": ["ii-v-i.prototype", "chord-symbols.add-and-six"],
+          "data": {
+            "variants": [
+              {
+                "chord": "I",
+                "replace": "major-7",
+                "with": "added sixth"
+              },
+              {
+                "chord": "V",
+                "alter": "#5"
+              },
+              {
+                "chord": "V",
+                "alter": "b5"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ii-v-i.applied-ii-v",
+          "title": "Applied ii–Vs",
+          "titleZh": "副 ii–V",
+          "type": "rule",
+          "statementZh": "因为 ii–V–I 在爵士乐中无处不在，不仅有副属和弦，还有副 ii 和弦：整组 ii–V–I 可以移到其他调上去离调某个和弦。性质与根音关系的联想极强，ii–V 即使不解决也能产生 ii–V 的效果。",
+          "terms": ["applied ii–V"],
+          "requires": ["ii-v-i.prototype", "tonicization"],
+          "data": {
+            "example": {
+              "piece": "Afternoon in Paris",
+              "key": "C",
+              "tonicized": ["bVII", "bVI", "I"]
+            }
+          }
+        },
+        {
+          "id": "ii-v-i.ii-v-space",
+          "title": "McClimon's ii–V space",
+          "titleZh": "McClimon 的 ii–V 空间",
+          "type": "concept",
+          "statementZh": "McClimon 的“ii–V 空间”把各调的 ii–V–I 按五度圈排列，并用箭头表示根音关系和性质变化：大七降低七音变成属七，属七降低三音变成小七。把 Ima7 依次这样改成小七和弦，它就成了下方大二度调的 ii7，从而促成下行全音的转调。",
+          "terms": ["ii–V space"],
+          "requires": ["ii-v-i.applied-ii-v"],
+          "data": {
+            "transformations": [
+              {
+                "from": "major-7",
+                "to": "dominant-7",
+                "change": "lower the seventh"
+              },
+              {
+                "from": "dominant-7",
+                "to": "minor-7",
+                "change": "lower the third"
+              }
+            ],
+            "result": "Ima7 becomes ii7 of the key a whole step lower"
+          }
+        },
+        {
+          "id": "ii-v-i.turnaround",
+          "title": "Turnarounds",
+          "titleZh": "回转进行",
+          "type": "pattern",
+          "statementZh": "回转进行（turnaround）用来循环回到原来的主和弦，典型形式为 I–vi–ii–V–I。vi 可换成同根音的 V7/ii；还可以在 V7/ii 前加上它的 ii（ii/ii），让 ii 被自己的 ii–V 离调。",
+          "terms": ["turnaround"],
+          "requires": ["ii-v-i.applied-ii-v"],
+          "data": {
+            "mode": "major",
+            "numerals": ["I", "vi", "ii", "V", "I"],
+            "variants": [
+              {
+                "mode": "major",
+                "numerals": ["I", "V7/ii", "ii7", "V7", "I"]
+              }
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ii-v-i.play-major",
+          "titleZh": "弹大调 ii–V–I",
+          "knowledge": ["ii-v-i.prototype"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [["ii7", "V7", "I7"]],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 ii7–V7–Ima7。",
+          "checksZh": ["根音依次为 2、5、1 级", "和弦性质依次为小七、属七、大七"],
+          "commonErrorsZh": ["把 Ima7 弹成属七和弦", "把 ii7 弹成大三和弦性质"],
+          "difficulty": ["key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "ii-v-i.play-minor",
+          "titleZh": "弹小调 ii–V–i",
+          "knowledge": ["ii-v-i.prototype"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [["iiø7", "V7", "i7"]],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 iiø7–V7–i7。",
+          "checksZh": ["iiø7 为半减七和弦", "V7 为属七和弦，含导音", "i7 为小七和弦"],
+          "commonErrorsZh": ["把 iiø7 弹成小七和弦", "V7 没有升高导音"],
+          "difficulty": ["key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "ii-v-i.play-applied",
+          "titleZh": "弹回转进行与副 ii–V",
+          "knowledge": ["ii-v-i.turnaround", "ii-v-i.applied-ii-v"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "vi7", "ii7", "V7", "I"],
+              ["I", "V7/ii", "ii7", "V7", "I"],
+              ["ii7/V", "V7/V", "V7", "I"],
+              ["ii7/IV", "V7/IV", "IV"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}。",
+          "checksZh": ["每个和弦的根音与性质正确", "副 ii–V 指向正确的目标和弦"],
+          "commonErrorsZh": ["副 ii 弹成大三和弦性质", "V7/ii 忘记升高三音"],
+          "difficulty": ["chromatic", "length", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "ii-v-i.find-ii-v",
+          "titleZh": "在和弦序列中找出 ii–V",
+          "knowledge": ["ii-v-i.recognition", "ii-v-i.applied-ii-v"],
+          "task": "analyze",
+          "stimulus": ["text"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "在一段主旋律谱的和弦符号中标出所有 ii–V（及 ii–V–I），并写出各自指向的调。",
+          "checksZh": [
+            "找出所有根音下行五度且性质为 mi7–7 或 ø7–7 的和弦对",
+            "目标调判断正确",
+            "不解决的 ii–V 也被标出"
+          ],
+          "commonErrorsZh": ["只看根音不看性质", "漏掉不解决的 ii–V"],
+          "difficulty": ["chromatic", "length"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "jazz-embellishing-chords",
+      "title": "Embellishing Chords",
+      "titleZh": "装饰和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/jazz-embellishing-chords/",
+      "summaryZh": "以 Ellington《Mood Indigo》开头几小节为例，介绍演奏者向原有进行中加入装饰和弦的三种常见方式：副属七、副 ii7 和共同音减七和弦（CTo7），以及相应的和声节奏调整与谱面写法。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "jazz-embellishing-chords.harmonic-rhythm",
+          "title": "Making room for an added chord",
+          "titleZh": "为新和弦调整和声节奏",
+          "type": "rule",
+          "statementZh": "向进行中加入装饰和弦必须改变和声节奏：把原有和弦的时值切开，让出一部分给新和弦。具体如何切分取决于旋律。",
+          "terms": ["embellishing chord", "harmonic rhythm"]
+        },
+        {
+          "id": "jazz-embellishing-chords.applied-v7",
+          "title": "Embellishing with an applied V7",
+          "titleZh": "插入副属七和弦",
+          "type": "rule",
+          "statementZh": "进行中的任何和弦之前都可以插入指向它的副属七和弦来装饰它。例如《Mood Indigo》的 B♭–C7–Cmi7–F7–B♭ 中，把开头 B♭ 的后两拍换成 G7，就得到 C7 的属和弦。",
+          "requires": ["tonicization"],
+          "data": {
+            "original": {
+              "symbols": ["Bb", "C7", "Cm7", "F7", "Bb"],
+              "mode": "major",
+              "numerals": ["I", "V7/V", "ii7", "V7", "I"]
+            },
+            "embellished": {
+              "symbols": ["Bb", "G7", "C7", "Cm7", "F7", "Bb"],
+              "mode": "major",
+              "numerals": ["I", "V7/ii", "V7/V", "ii7", "V7", "I"]
+            }
+          }
+        },
+        {
+          "id": "jazz-embellishing-chords.applied-ii7",
+          "title": "Embellishing with an applied ii7",
+          "titleZh": "插入副 ii7 和弦",
+          "type": "rule",
+          "statementZh": "属性质和弦之前可以加上位于其上方纯五度的小七（或半减七）和弦，形成 ii–V。例如把《Mood Indigo》中 C7 的前半段换成 Gmi7，构成指向 F 的临时 ii–V，随后又接另一个 ii–V。",
+          "requires": ["ii-v-i.applied-ii-v"],
+          "data": {
+            "embellished": {
+              "symbols": ["Bb", "Gm7", "C7", "Cm7", "F7", "Bb"],
+              "mode": "major",
+              "numerals": ["I", "ii7/V", "V7/V", "ii7", "V7", "I"]
+            }
+          }
+        },
+        {
+          "id": "jazz-embellishing-chords.cto7",
+          "title": "Common-tone diminished seventh chords",
+          "titleZh": "共同音减七和弦",
+          "type": "rule",
+          "statementZh": "共同音减七和弦（CTo7）是由辅助音运动产生的声部进行和弦：保留被装饰和弦的根音作为共同音，其余声部级进到含有该音的减七和弦，再回到原和弦。它可以插在被延长和弦的中间，也可以跳过原和弦的第一次出现而直接从 CTo7 开始。",
+          "terms": ["common-tone diminished seventh chord", "CTo7"],
+          "requires": ["common-tone-chords"],
+          "data": {
+            "commonTone": "root",
+            "example": {
+              "chord": ["C", "E", "G"],
+              "cto7": ["D#", "F#", "A", "C"]
+            }
+          }
+        },
+        {
+          "id": "jazz-embellishing-chords.cto7-labeling",
+          "title": "Labeling CTo7 chords",
+          "titleZh": "CTo7 的标记",
+          "type": "rule",
+          "statementZh": "分析中 CTo7 不给独立的罗马数字，表示它不影响乐句的和声进行，只是用半音辅助音装饰前后的和弦。它也常不写进和弦符号，而由演奏者即兴加入。",
+          "requires": ["jazz-embellishing-chords.cto7"]
+        },
+        {
+          "id": "jazz-embellishing-chords.lead-sheet",
+          "title": "Embellishing chords in a lead sheet",
+          "titleZh": "主旋律谱中的装饰和弦",
+          "type": "concept",
+          "statementZh": "装饰和弦在主旋律谱中有三种呈现方式：完全不写，由演奏者即兴加入；直接写进和弦符号；作为可选和声写在括号里。",
+          "terms": ["lead sheet"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "jazz-embellishing-chords.insert-applied",
+          "titleZh": "插入副属七或副 ii7",
+          "knowledge": [
+            "jazz-embellishing-chords.applied-v7",
+            "jazz-embellishing-chords.applied-ii7",
+            "jazz-embellishing-chords.harmonic-rhythm"
+          ],
+          "task": "complete",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "V7/ii", "V7/V", "ii7", "V7", "I"],
+              ["I", "ii7/V", "V7/V", "ii7", "V7", "I"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "原进行是 I–V7/V–ii7–V7–I。在 {key} 中于 V7/V 之前插入一个装饰和弦，弹出 {progression}。",
+          "checksZh": [
+            "插入的和弦根音与性质正确（V7/ii 为属七，ii7/V 为小七）",
+            "原有和弦保持不变"
+          ],
+          "commonErrorsZh": ["把副 ii7 弹成属七", "插入的和弦根音不在目标和弦上方纯五度"],
+          "difficulty": ["chromatic", "length", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "jazz-embellishing-chords.play-cto7",
+          "titleZh": "弹奏共同音减七和弦",
+          "knowledge": ["jazz-embellishing-chords.cto7"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [["I", "CTo7", "I"]],
+            "voicing": "keyboard",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 I–CTo7–I：主和弦根音保持不动，其他声部级进到减七和弦再回来。",
+          "checksZh": ["CTo7 为减七和弦且包含主和弦根音", "根音作为共同音保持", "其余声部都是级进"],
+          "commonErrorsZh": ["选了不含根音的减七和弦", "声部跳进而不是级进"],
+          "difficulty": ["chromatic", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "jazz-embellishing-chords.identify-embellishments",
+          "titleZh": "辨认装饰和弦",
+          "knowledge": [
+            "jazz-embellishing-chords.applied-v7",
+            "jazz-embellishing-chords.applied-ii7",
+            "jazz-embellishing-chords.cto7",
+            "jazz-embellishing-chords.lead-sheet"
+          ],
+          "task": "analyze",
+          "stimulus": ["text", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "对照原曲的和弦进行，标出演奏版本中新加入的和弦，并说明它是副属七、副 ii7 还是 CTo7。",
+          "checksZh": ["找出所有新加入的和弦", "类型判断正确"],
+          "difficulty": ["chromatic", "length"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "substitutions",
+      "title": "Substitutions",
+      "titleZh": "和弦替换",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/substitutions/",
+      "summaryZh": "以回转进行为例介绍爵士乐的三种和弦替换：用同根音的副属七替换、调式混合替换（ii7→iiø7、V7→V7♭9）和三全音替代，以及替换在主旋律谱中的写法。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "substitutions.applied-substitution",
+          "title": "Applied chords as substitutions",
+          "titleZh": "用副属和弦替换",
+          "type": "rule",
+          "statementZh": "根音按五度进行时，可以把前一个和弦换成同根音的属七和弦，使它成为后一个和弦的副属和弦。回转进行中每个和弦都与下一个相距五度，因此常变成一串副属七：I–V7/ii–V7/V–V7–I。",
+          "requires": ["tonicization", "ii-v-i.turnaround"],
+          "data": {
+            "from": {
+              "mode": "major",
+              "numerals": ["I", "vi7", "ii7", "V7", "I"]
+            },
+            "to": {
+              "mode": "major",
+              "numerals": ["I", "V7/ii", "V7/V", "V7", "I"]
+            }
+          }
+        },
+        {
+          "id": "substitutions.mixture",
+          "title": "Mode mixture as substitution",
+          "titleZh": "调式混合替换",
+          "type": "rule",
+          "statementZh": "调式混合指在大调中借用同主音小调的和弦（反之较少）。作为即兴替换时，把调内和弦换成它的小调形式只改变色彩、不改变功能；被变化的音是 la（6 级）变成 le（降 6 级）时效果最好。",
+          "terms": ["mode mixture"],
+          "requires": ["modal-mixture"]
+        },
+        {
+          "id": "substitutions.jazz-mixture-chords",
+          "title": "Common jazz mixture substitutions",
+          "titleZh": "爵士乐常见的混合替换",
+          "type": "pattern",
+          "statementZh": "爵士乐最常见的混合替换是把 ii7 换成 iiø7，以及给 V7 加上 ♭9，二者都把 la 换成 le。以 C 大调为例：Dmi7（D–F–A–C）变成 Dø7（D–F–A♭–C），G7 变成 G7(♭9)，加入 A♭。",
+          "requires": ["substitutions.mixture", "chord-symbols.altered-extensions"],
+          "data": {
+            "key": "C",
+            "degreeChange": ["6", "b6"],
+            "substitutions": [
+              {
+                "from": {
+                  "numeral": "ii7",
+                  "pitches": ["D", "F", "A", "C"]
+                },
+                "to": {
+                  "numeral": "iiø7",
+                  "pitches": ["D", "F", "Ab", "C"]
+                }
+              },
+              {
+                "from": {
+                  "symbol": "G7",
+                  "pitches": ["G", "B", "D", "F"]
+                },
+                "to": {
+                  "symbol": "G7(b9)",
+                  "pitches": ["G", "B", "D", "F", "Ab"]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "substitutions.tritone-sub",
+          "title": "Tritone substitution",
+          "titleZh": "三全音替代",
+          "type": "rule",
+          "statementZh": "三全音替代把一个属七和弦（调内的或副属的）换成根音相距三全音的另一个属七和弦，两者共享同一个三全音：一方的三音和七音正是另一方的七音和三音。它最适合用在 V7 解决到 I 时，替代和弦的根音下行小二度解决，这也是辨认三全音替代最可靠的线索。",
+          "terms": ["tritone substitution", "tritone sub"],
+          "requires": ["seventh-chords"],
+          "data": {
+            "rootDistanceSemitones": 6,
+            "example": {
+              "original": "G7",
+              "substitute": "Db7",
+              "sharedTritone": ["B", "F"],
+              "resolution": {
+                "bass": ["Db", "C"]
+              }
+            },
+            "mode": "major",
+            "numerals": ["ii7", "bII7", "I"],
+            "qualities": ["minor-7", "dominant-7", "major"]
+          }
+        },
+        {
+          "id": "substitutions.tritone-turnaround",
+          "title": "Tritone substitutions in the turnaround",
+          "titleZh": "回转进行中的三全音替代",
+          "type": "pattern",
+          "statementZh": "回转进行可以先（在概念上）把各和弦换成同根音的副属七，再对其中任意属七做三全音替代。最常见的是隔一个和弦替代一个，得到半音下行的低音和平滑的声部进行。",
+          "requires": ["substitutions.applied-substitution", "substitutions.tritone-sub"],
+          "data": {
+            "key": "C",
+            "allDominants": ["C", "A7", "D7", "G7", "C"],
+            "alternateSubs": ["C", "Eb7", "D7", "Db7", "C"],
+            "bass": ["C", "Eb", "D", "Db", "C"]
+          }
+        },
+        {
+          "id": "substitutions.lead-sheet",
+          "title": "Substitutions in a lead sheet",
+          "titleZh": "主旋律谱中的替换",
+          "type": "concept",
+          "statementZh": "替换在主旋律谱中可能完全不写而由演奏者即兴使用，也可能直接写进和弦符号，或作为可选和声写在括号中。",
+          "terms": ["lead sheet"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "substitutions.play-applied-chain",
+          "titleZh": "副属七链替换",
+          "knowledge": ["substitutions.applied-substitution"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [["I", "V7/ii", "V7/V", "V7", "I"]],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中把回转进行 I–vi–ii–V–I 的 vi、ii 换成同根音的属七，弹出 {progression}。",
+          "checksZh": ["vi 与 ii 换成了同根音的属七和弦", "根音仍按五度下行"],
+          "commonErrorsZh": ["换和弦时改变了根音", "只把七音改了而三音没有升高"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "substitutions.play-mixture",
+          "titleZh": "混合替换 iiø7",
+          "knowledge": ["substitutions.jazz-mixture-chords"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["ii7", "V7", "I"],
+              ["iiø7", "V7", "I"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}，比较 ii7 与借自小调的 iiø7 的色彩。",
+          "checksZh": ["iiø7 含降 6 级（le）", "其他和弦不变"],
+          "commonErrorsZh": ["降低了 ii 的根音或三音，而不是 6 级"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "substitutions.play-tritone-sub",
+          "titleZh": "三全音替代",
+          "knowledge": ["substitutions.tritone-sub", "substitutions.tritone-turnaround"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["ii7", "bII7", "I"],
+              ["I", "bIII7", "II7", "bII7", "I"]
+            ],
+            "voicing": "any",
+            "style": "blues"
+          },
+          "promptZh": "在 {key} 中弹奏使用三全音替代的进行 {progression}（大写七和弦均为属七和弦）。",
+          "checksZh": [
+            "替代和弦都是属七和弦",
+            "♭II7 的根音下行小二度解决到 I",
+            "♭II7 与原来的 V7 共享三全音"
+          ],
+          "commonErrorsZh": ["把 ♭II7 弹成大七和弦", "替代和弦放在纯五度而不是三全音的位置"],
+          "difficulty": ["chromatic", "length", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "substitutions.identify-substitution",
+          "titleZh": "辨认替换类型",
+          "knowledge": [
+            "substitutions.applied-substitution",
+            "substitutions.jazz-mixture-chords",
+            "substitutions.tritone-sub",
+            "substitutions.lead-sheet"
+          ],
+          "task": "identify",
+          "stimulus": ["text", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "对照原来的进行，判断被替换的和弦属于哪种替换：同根音副属七、调式混合还是三全音替代。",
+          "checksZh": ["替换类型判断正确", "能指出依据（同根音、le、或根音下行小二度解决）"],
+          "difficulty": ["chromatic"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "chord-scale-theory",
+      "title": "Chord-Scale Theory",
+      "titleZh": "和弦—音阶理论",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chord-scale-theory/",
+      "summaryZh": "介绍把和弦与音阶对应起来的即兴方法：十三和弦与七音调式的关系、ii–V–I 的三种基本对应、大调各级七和弦与调式的对应，以及按罗马数字功能选音阶的原则和该理论的局限。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "chord-scale-theory.parent-scale",
+          "title": "Chords and parent scales",
+          "titleZh": "和弦与母音阶",
+          "type": "concept",
+          "statementZh": "和弦—音阶理论认为每个和弦都来自一个母音阶，进行中的每个和弦都可以用相关的音阶来“着色”。把十三和弦的七个音重新排成音阶就得到一个七音调式，例如 Dmi13 与 D 多利亚调式的音完全相同。",
+          "terms": ["Chord-Scale Theory", "parent scale"],
+          "requires": [
+            "intro-to-diatonic-modes-and-the-chromatic-scale",
+            "chord-symbols.extensions"
+          ],
+          "data": {
+            "example": {
+              "chord": "Dm13",
+              "pitches": ["D", "F", "A", "C", "E", "G", "B"],
+              "scale": "D dorian"
+            }
+          }
+        },
+        {
+          "id": "chord-scale-theory.basic-three",
+          "title": "Basic chord-scale relationships",
+          "titleZh": "三种基本对应",
+          "type": "rule",
+          "statementZh": "因为 ii–V–I 极为常见，最先教的是三种对应：小七和弦配多利亚，属七和弦配混合利底亚，大七和弦配伊奥尼亚。在 C 大调的 ii–V–I 中即 Dmi7 = D 多利亚，G7 = G 混合利底亚，Cma7 = C 伊奥尼亚。",
+          "requires": ["chord-scale-theory.parent-scale", "ii-v-i.prototype"],
+          "data": {
+            "minor-7": "dorian",
+            "dominant-7": "mixolydian",
+            "major-7": "ionian"
+          }
+        },
+        {
+          "id": "chord-scale-theory.numerals-to-modes",
+          "title": "Roman numerals and mode numbers",
+          "titleZh": "级数与调式序号",
+          "type": "rule",
+          "statementZh": "大调中和弦的级数对应调式的序号：Ima7 配伊奥尼亚，ii7 配多利亚，iii7 配弗里吉亚，IVma7 配利底亚，V7 配混合利底亚，vi7 配爱奥利亚，viiø7 配洛克里亚。",
+          "requires": ["chord-scale-theory.parent-scale"],
+          "data": {
+            "byDegree": [
+              {
+                "degree": "1",
+                "quality": "major-7",
+                "mode": "ionian"
+              },
+              {
+                "degree": "2",
+                "quality": "minor-7",
+                "mode": "dorian"
+              },
+              {
+                "degree": "3",
+                "quality": "minor-7",
+                "mode": "phrygian"
+              },
+              {
+                "degree": "4",
+                "quality": "major-7",
+                "mode": "lydian"
+              },
+              {
+                "degree": "5",
+                "quality": "dominant-7",
+                "mode": "mixolydian"
+              },
+              {
+                "degree": "6",
+                "quality": "minor-7",
+                "mode": "aeolian"
+              },
+              {
+                "degree": "7",
+                "quality": "half-diminished-7",
+                "mode": "locrian"
+              }
+            ]
+          }
+        },
+        {
+          "id": "chord-scale-theory.by-quality",
+          "title": "Chord-scale choices by quality",
+          "titleZh": "按和弦性质归纳的音阶选择",
+          "type": "rule",
+          "statementZh": "按和弦性质归纳上述对应：小七和弦可用多利亚、弗里吉亚或爱奥利亚；大七和弦可用伊奥尼亚或利底亚；属七和弦用混合利底亚；半减七和弦用洛克里亚。",
+          "requires": ["chord-scale-theory.numerals-to-modes"],
+          "data": {
+            "minor-7": ["dorian", "phrygian", "aeolian"],
+            "major-7": ["ionian", "lydian"],
+            "dominant-7": ["mixolydian"],
+            "half-diminished-7": ["locrian"]
+          }
+        },
+        {
+          "id": "chord-scale-theory.function-first",
+          "title": "Chord-scales are not key centers",
+          "titleZh": "和弦音阶不是调中心",
+          "type": "rule",
+          "statementZh": "和弦—音阶并不是调中心，换和弦不等于转调。应先用罗马数字分析确定调与和弦功能再选音阶：同为小七和弦，ii 用多利亚、vi 用爱奥利亚；同为大七和弦，I 用伊奥尼亚、IV 用利底亚。",
+          "requires": ["chord-scale-theory.numerals-to-modes"]
+        },
+        {
+          "id": "chord-scale-theory.chord-tones-on-beats",
+          "title": "Chord tones on downbeats",
+          "titleZh": "强拍放和弦音",
+          "type": "rule",
+          "statementZh": "即兴时把和弦音放在强拍上，旋律就能把和声暗示出来。七音调式可看作四音七和弦加上三个经过音（2、4、6 级）或延伸音（九、十一、十三度）。",
+          "requires": ["chord-scale-theory.basic-three"],
+          "data": {
+            "chordTones": ["1", "3", "5", "7"],
+            "passingOrExtensions": ["2", "4", "6"]
+          }
+        },
+        {
+          "id": "chord-scale-theory.limitations",
+          "title": "Limitations of Chord-Scale Theory",
+          "titleZh": "和弦—音阶理论的局限",
+          "type": "concept",
+          "statementZh": "书中列出的局限有：忽视和弦之间的声部进行，容易把每个和弦当成新调；不涵盖比博普和布鲁斯常用的辅助音、经过音、副导音和蓝调音；把 1960 年代的调式观念套用到 1920–50 年代的曲目上是时代错位；偏重视觉与理性，不能代替扒带、背曲、跟录音即兴和合奏等口传学习方式。",
+          "requires": ["chord-scale-theory.parent-scale"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "chord-scale-theory.play-basic-scales",
+          "titleZh": "弹三种基本和弦音阶",
+          "knowledge": ["chord-scale-theory.basic-three"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": ["dorian", "mixolydian", "ionian"],
+            "direction": ["ascending"],
+            "ask": "scale"
+          },
+          "promptZh": "弹出和弦音阶 {scale}（上行），并想一想它配哪种七和弦。",
+          "checksZh": ["音阶各音正确", "从根音开始上行一个八度"],
+          "commonErrorsZh": ["混合利底亚弹成了还原 7 级", "多利亚弹成了降 6 级"],
+          "difficulty": ["key-accidentals", "scale-type"],
+          "level": 4
+        },
+        {
+          "id": "chord-scale-theory.play-diatonic-scales",
+          "titleZh": "弹各级和弦的调式音阶",
+          "knowledge": ["chord-scale-theory.numerals-to-modes", "chord-scale-theory.by-quality"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": ["ionian", "dorian", "phrygian", "lydian", "mixolydian", "aeolian", "locrian"],
+            "direction": ["ascending"],
+            "ask": "scale"
+          },
+          "promptZh": "弹出 {tonic} {type}（上行）。",
+          "checksZh": ["调式各音正确", "使用的是母大调的音"],
+          "difficulty": ["key-accidentals", "scale-type"],
+          "level": 4
+        },
+        {
+          "id": "chord-scale-theory.choose-scale",
+          "titleZh": "为进行中的和弦选择音阶",
+          "knowledge": [
+            "chord-scale-theory.function-first",
+            "chord-scale-theory.by-quality",
+            "chord-scale-theory.numerals-to-modes"
+          ],
+          "task": "identify",
+          "stimulus": ["text"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "在给出的和弦进行中，为指定的和弦选出最合适的和弦音阶，并写出它在调中的级数。",
+          "checksZh": ["依据罗马数字功能而不只是和弦性质来选择", "能区分 ii 与 vi、I 与 IV"],
+          "commonErrorsZh": ["所有小七和弦都选多利亚", "所有大七和弦都选伊奥尼亚"],
+          "difficulty": ["key-accidentals", "same-quality-chords"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "blues-harmony",
+      "title": "Blues Harmony",
+      "titleZh": "布鲁斯和声",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-harmony/",
+      "summaryZh": "说明布鲁斯和声与调性/爵士和声的区别，介绍作为图式的十二小节布鲁斯及其声部进行，以及十六小节布鲁斯、小调布鲁斯和爵士布鲁斯等常见变体。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "blues-harmony.differences",
+          "title": "How blues harmony differs",
+          "titleZh": "布鲁斯和声的特点",
+          "type": "rule",
+          "statementZh": "布鲁斯起源与爵士乐不同，很多调性与爵士和声的常规在布鲁斯中不成立：属七性质的和弦可以担任任何功能（主、属或下属）；结构性收束靠变格终止而不是正格终止；大三度和小三度可自由混用，甚至同时出现（和弦符号中有时写成带 ♯9 的属七和弦）。",
+          "terms": ["blues"],
+          "requires": ["intro-to-harmony", "plagal-motion"]
+        },
+        {
+          "id": "blues-harmony.twelve-bar",
+          "title": "The 12-bar blues",
+          "titleZh": "十二小节布鲁斯",
+          "type": "pattern",
+          "statementZh": "十二小节布鲁斯由三个通常各四小节的乐句组成：第一句全是主和弦 I；第二句两小节 IV、两小节 I；第三句 V、IV 各一小节，再接两小节 I。最基本的形式中所有和弦都是属七和弦，因而不属于同一个调。",
+          "terms": ["12-bar blues"],
+          "requires": ["blues-harmony.differences"],
+          "data": {
+            "mode": "major",
+            "quality": "dominant-7",
+            "phrases": [4, 4, 4],
+            "bars": [
+              ["I7"],
+              ["I7"],
+              ["I7"],
+              ["I7"],
+              ["IV7"],
+              ["IV7"],
+              ["I7"],
+              ["I7"],
+              ["V7"],
+              ["IV7"],
+              ["I7"],
+              ["I7"]
+            ]
+          }
+        },
+        {
+          "id": "blues-harmony.variants",
+          "title": "Common 12-bar variants",
+          "titleZh": "十二小节布鲁斯的常见变化",
+          "type": "pattern",
+          "statementZh": "布鲁斯是一种图式，原型可以有很多变化而仍算布鲁斯。最常见的变化是第 2 小节进到 IV、第 3 小节再回到 I；另一种是在最后一两小节加入回转进行，简单的只是一个 V7，复杂的可以是完整的 III–VI–II–V。",
+          "requires": ["blues-harmony.twelve-bar"],
+          "data": {
+            "quickChange": {
+              "bar": 2,
+              "numerals": ["IV7"]
+            },
+            "turnaround": {
+              "simple": ["V7"],
+              "extended": ["III", "VI", "II", "V"]
+            }
+          }
+        },
+        {
+          "id": "blues-harmony.voice-leading",
+          "title": "Voice leading in the blues",
+          "titleZh": "布鲁斯的声部进行",
+          "type": "rule",
+          "statementZh": "十二小节布鲁斯的根音都按五度或二度进行，因此弹和声的乐器常把各和弦的三音和七音连起来，得到全程级进的平滑声部进行。",
+          "requires": ["blues-harmony.twelve-bar", "jazz-voicings.three-seven"],
+          "data": {
+            "mode": "major",
+            "guideTones": {
+              "chords": ["I7", "IV7", "I7", "V7", "IV7", "I7"],
+              "voiceA": ["3", "b3", "3", "4", "b3", "3"],
+              "voiceB": ["b7", "6", "b7", "7", "6", "b7"]
+            }
+          }
+        },
+        {
+          "id": "blues-harmony.sixteen-bar",
+          "title": "The 16-bar blues",
+          "titleZh": "十六小节布鲁斯",
+          "type": "pattern",
+          "statementZh": "十六小节布鲁斯由四个四小节乐句组成，通常是两遍主和弦乐句，再接下属乐句和属乐句；最后一句可以有也可以没有回转进行。它不如十二小节布鲁斯常见，但在布鲁斯摇滚中较多。",
+          "terms": ["16-bar blues"],
+          "requires": ["blues-harmony.twelve-bar"],
+          "data": {
+            "mode": "major",
+            "quality": "dominant-7",
+            "phrases": [4, 4, 4, 4],
+            "bars": [
+              ["I7"],
+              ["I7"],
+              ["I7"],
+              ["I7"],
+              ["I7"],
+              ["I7"],
+              ["I7"],
+              ["I7"],
+              ["IV7"],
+              ["IV7"],
+              ["I7"],
+              ["I7"],
+              ["V7"],
+              ["IV7"],
+              ["I7"],
+              ["I7"]
+            ]
+          }
+        },
+        {
+          "id": "blues-harmony.minor-blues",
+          "title": "Minor blues",
+          "titleZh": "小调布鲁斯",
+          "type": "pattern",
+          "statementZh": "布鲁斯通常是“大调”的，即主和弦带大三度（但许多音在大调音阶之外）。小调布鲁斯中 i 和 iv 是小七和弦，V 仍是属七；由于从大三和弦性质的 V 到小 iv 显得泄气，第三句通常用 ii–V–i 代替 V–IV–I。",
+          "terms": ["minor blues"],
+          "requires": ["blues-harmony.twelve-bar", "ii-v-i.prototype"],
+          "data": {
+            "mode": "minor",
+            "bars": [
+              ["i7"],
+              ["i7"],
+              ["i7"],
+              ["i7"],
+              ["iv7"],
+              ["iv7"],
+              ["i7"],
+              ["i7"],
+              ["iiø7"],
+              ["V7"],
+              ["i7"],
+              ["i7"]
+            ]
+          }
+        },
+        {
+          "id": "blues-harmony.jazz-blues",
+          "title": "Jazz blues",
+          "titleZh": "爵士布鲁斯",
+          "type": "pattern",
+          "statementZh": "爵士布鲁斯在十二小节框架中加入 ii–V，以减少对变格终止的依赖：第 8 小节不再停在主和弦上，而是加入指向第 9 小节 ii 的副 ii–V；第三句的 V–IV–I 换成 ii–V–I。它把布鲁斯的语言（非 V 级的属七、变格解决）与爵士的 ii–V 和回转进行结合在一起。",
+          "terms": ["jazz blues"],
+          "requires": ["blues-harmony.twelve-bar", "ii-v-i.applied-ii-v"],
+          "data": {
+            "mode": "major",
+            "changes": [
+              {
+                "bar": 8,
+                "add": "applied ii–V",
+                "target": "ii"
+              },
+              {
+                "bars": [9, 10, 11],
+                "replace": ["V7", "IV7", "I7"],
+                "with": ["ii7", "V7", "I7"]
+              }
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "blues-harmony.play-blues-forms",
+          "titleZh": "弹十二小节与十六小节布鲁斯",
+          "knowledge": [
+            "blues-harmony.twelve-bar",
+            "blues-harmony.variants",
+            "blues-harmony.sixteen-bar"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I7", "I7", "I7", "I7", "IV7", "IV7", "I7", "I7", "V7", "IV7", "I7", "I7"],
+              ["I7", "IV7", "I7", "I7", "IV7", "IV7", "I7", "I7", "V7", "IV7", "I7", "V7"],
+              [
+                "I7",
+                "I7",
+                "I7",
+                "I7",
+                "I7",
+                "I7",
+                "I7",
+                "I7",
+                "IV7",
+                "IV7",
+                "I7",
+                "I7",
+                "V7",
+                "IV7",
+                "I7",
+                "I7"
+              ]
+            ],
+            "voicing": "any",
+            "style": "blues"
+          },
+          "promptZh": "在 {key} 中每小节弹一个和弦，弹奏布鲁斯 {progression}；所有和弦都是属七和弦。",
+          "checksZh": ["和弦顺序与小节数正确", "I7、IV7、V7 都弹成属七和弦"],
+          "commonErrorsZh": ["把 I7 或 IV7 弹成大七和弦", "第三句把 V 与 IV 的顺序弄反"],
+          "difficulty": ["length", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "blues-harmony.play-minor-blues",
+          "titleZh": "弹小调布鲁斯",
+          "knowledge": ["blues-harmony.minor-blues"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["i7", "i7", "i7", "i7", "iv7", "iv7", "i7", "i7", "iiø7", "V7", "i7", "i7"]
+            ],
+            "voicing": "any",
+            "style": "blues"
+          },
+          "promptZh": "在 {key} 中每小节弹一个和弦，弹奏小调布鲁斯 {progression}。",
+          "checksZh": ["i7 与 iv7 为小七和弦", "V7 为属七和弦", "第三句为 ii–V–i"],
+          "commonErrorsZh": ["把 i7 弹成属七和弦", "V7 没有升高导音"],
+          "difficulty": ["length", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "blues-harmony.guide-tone-blues",
+          "titleZh": "弹布鲁斯的 3–7 声部线",
+          "knowledge": ["blues-harmony.voice-leading"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [
+              ["3", "b3", "3", "4", "b3", "3"],
+              ["b7", "6", "b7", "7", "6", "b7"]
+            ],
+            "register": "melody"
+          },
+          "promptZh": "在 {key} 中，沿十二小节布鲁斯的换和弦顺序（I7–IV7–I7–V7–IV7–I7）弹出这条三音—七音声部线：{solfege}。",
+          "checksZh": ["音高与级数线一致", "每个音都是当时和弦的三音或七音", "全程级进或保持"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "blues-harmony.identify-blues-form",
+          "titleZh": "辨认布鲁斯类型",
+          "knowledge": [
+            "blues-harmony.variants",
+            "blues-harmony.sixteen-bar",
+            "blues-harmony.minor-blues",
+            "blues-harmony.jazz-blues"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "text"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "判断这首曲子用的是基本十二小节、十六小节、小调还是爵士布鲁斯，并指出它与基本形式的不同之处。",
+          "checksZh": ["布鲁斯类型判断正确", "指出至少一处与原型不同的和弦"],
+          "difficulty": ["variation-count"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "blues-melodies-and-the-blues-scale",
+      "title": "Blues Melodies and the Blues Scale",
+      "titleZh": "布鲁斯旋律与布鲁斯音阶",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-melodies-and-the-blues-scale/",
+      "summaryZh": "以 Bessie Smith 演唱的《Gulf Coast Blues》为例，介绍布鲁斯歌词与旋律的 aab 结构和呼应，以及布鲁斯音阶、蓝调音和由旋转得到的大调布鲁斯音阶。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "blues-melodies-and-the-blues-scale.aab",
+          "title": "aab lyric structure",
+          "titleZh": "aab 歌词结构",
+          "type": "pattern",
+          "statementZh": "十二小节布鲁斯的三个四小节乐句常配 aab 结构的歌词：第一行唱出后重复一次（可略有改动），第三行形成对比。旋律也常随歌词采用 aab，但并非总是如此。",
+          "terms": ["aab"],
+          "requires": ["blues-harmony"]
+        },
+        {
+          "id": "blues-melodies-and-the-blues-scale.call-and-response",
+          "title": "Call-and-response",
+          "titleZh": "呼应",
+          "type": "concept",
+          "statementZh": "布鲁斯旋律常留出较长的空白，形成呼应：带歌词的人声旋律是“呼”，器乐填充是“应”。例如《Gulf Coast Blues》中每句 a 歌词都只在乐句的前两小节内唱完。",
+          "terms": ["call-and-response"],
+          "requires": ["blues-melodies-and-the-blues-scale.aab"]
+        },
+        {
+          "id": "blues-melodies-and-the-blues-scale.blues-scale",
+          "title": "The blues scale",
+          "titleZh": "布鲁斯音阶",
+          "type": "rule",
+          "statementZh": "布鲁斯音阶相当于小调五声音阶加上一个通向 sol 的半音经过音：do–me–fa–fi–sol–te（1–♭3–4–♯4–5–♭7）。它是为初学即兴的人概括布鲁斯旋律习惯而设的音阶。",
+          "terms": ["blues scale"],
+          "requires": ["pentatonic-harmony"],
+          "data": {
+            "mode": "major",
+            "degrees": ["1", "b3", "4", "#4", "5", "b7"],
+            "semitones": [0, 3, 5, 6, 7, 10],
+            "solfege": ["do", "me", "fa", "fi", "sol", "te"]
+          }
+        },
+        {
+          "id": "blues-melodies-and-the-blues-scale.blue-notes",
+          "title": "Clashes and blue notes",
+          "titleZh": "音级冲突与蓝调音",
+          "type": "concept",
+          "statementZh": "布鲁斯音阶在大调和小调布鲁斯中都使用，即使与和声冲突。与大调布鲁斯的 I、IV、V 大三和弦同时出现时，mi/me（3/♭3）和 ti/te（7/♭7）的冲突尤其明显，常产生介于降音与还原音之间的蓝调音。",
+          "terms": ["blue note"],
+          "requires": ["blues-melodies-and-the-blues-scale.blues-scale", "blues-harmony.twelve-bar"]
+        },
+        {
+          "id": "blues-melodies-and-the-blues-scale.major-blues-scale",
+          "title": "The major blues scale",
+          "titleZh": "大调布鲁斯音阶",
+          "type": "rule",
+          "statementZh": "把布鲁斯音阶从第二个音（me）开始旋转，就得到其关系大调的“大调布鲁斯音阶”：do–re–ri–mi–sol–la（1–2–♯2–3–5–6）。它与大三和弦的冲突较小，适合用在大调布鲁斯的大三和弦上，但在这些和弦上使用带 ♭3、♭7 的布鲁斯音阶同样很常见。",
+          "requires": ["blues-melodies-and-the-blues-scale.blues-scale"],
+          "data": {
+            "mode": "major",
+            "degrees": ["1", "2", "#2", "3", "5", "6"],
+            "semitones": [0, 2, 3, 4, 7, 9],
+            "solfege": ["do", "re", "ri", "mi", "sol", "la"],
+            "rotationOf": "blues",
+            "startsOnDegreeOfBlues": "b3"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "blues-melodies-and-the-blues-scale.play-blues-scale",
+          "titleZh": "弹布鲁斯音阶",
+          "knowledge": ["blues-melodies-and-the-blues-scale.blues-scale"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": ["blues"],
+            "direction": ["ascending", "descending"],
+            "ask": "scale"
+          },
+          "promptZh": "弹出 {tonic} 布鲁斯音阶（{direction}）。",
+          "checksZh": ["音级为 1–♭3–4–♯4–5–♭7", "包含 ♯4 半音经过音"],
+          "commonErrorsZh": ["漏掉 ♯4", "把 ♭3 弹成还原 3"],
+          "difficulty": ["key-accidentals", "direction"],
+          "level": 3
+        },
+        {
+          "id": "blues-melodies-and-the-blues-scale.play-major-blues-scale",
+          "titleZh": "弹大调布鲁斯音阶",
+          "knowledge": ["blues-melodies-and-the-blues-scale.major-blues-scale"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [["1", "2", "#2", "3", "5", "6"]],
+            "register": "melody"
+          },
+          "promptZh": "以 {tonic} 为主音弹出大调布鲁斯音阶（上行）。",
+          "checksZh": ["音级为 1–2–♯2–3–5–6", "音高与调一致"],
+          "commonErrorsZh": ["把 ♯2 写成或弹成别的音", "多弹了 4 级或 7 级"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 3
+        },
+        {
+          "id": "blues-melodies-and-the-blues-scale.call-response-improv",
+          "titleZh": "布鲁斯音阶呼应即兴",
+          "knowledge": [
+            "blues-melodies-and-the-blues-scale.call-and-response",
+            "blues-melodies-and-the-blues-scale.blues-scale",
+            "blues-melodies-and-the-blues-scale.aab"
+          ],
+          "task": "play",
+          "stimulus": ["audio"],
+          "response": "keyboard-sequence",
+          "engine": null,
+          "promptZh": "在十二小节布鲁斯伴奏上用布鲁斯音阶即兴：每个乐句的前两小节奏出“呼”，后两小节留空或奏出短小的“应”，三句按 aab 安排。",
+          "checksZh": [
+            "只用布鲁斯音阶的音",
+            "每句前两小节为呼、后两小节为应",
+            "前两句旋律相同或相近，第三句对比"
+          ],
+          "difficulty": ["tempo", "improvisation"],
+          "level": 4
+        }
+      ]
+    }
+  ]
+}

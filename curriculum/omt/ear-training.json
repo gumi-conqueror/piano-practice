@@ -1,0 +1,545 @@
+{
+  "id": "ear-training",
+  "title": "Ear Training Appendix",
+  "titleZh": "视唱练耳附录",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/ear-training/",
+  "chapters": [
+    {
+      "id": "the-basics-of-sight-singing-and-dictation",
+      "title": "The Basics of Sight-Singing and Dictation",
+      "titleZh": "视唱与听写基础",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/the-basics-of-sight-singing-and-dictation/",
+      "summaryZh": "视唱是唱出从未听过或见过的旋律，视读节奏是数出陌生的节奏，听写是把听到的节奏、旋律等转写成五线谱。本章介绍视唱与视读的练习策略、节奏听写的点格与斜线记法、旋律听写的轮廓线与唱名，以及原记谱法（protonotation）。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "the-basics-of-sight-singing-and-dictation.definitions",
+          "title": "Sight-singing, sight-counting and dictation",
+          "titleZh": "视唱、视读节奏与听写",
+          "type": "term",
+          "statementZh": "视唱是唱出从未听过或见过的音乐，视读节奏（sight-counting）是数出从未听过或见过的节奏。听写是把从未见过、奏过或唱过的节奏、旋律、和弦进行等声音转写成五线谱。",
+          "terms": ["sight-singing", "sight-counting", "dictation"]
+        },
+        {
+          "id": "the-basics-of-sight-singing-and-dictation.sight-counting-strategies",
+          "title": "Strategies for sight-counting",
+          "titleZh": "视读节奏的方法",
+          "type": "procedure",
+          "statementZh": "视读节奏时使用固定的节奏唱名系统（本书以美国标准数拍法为主），不要把拍数写在谱上。先看拍号，弄清每小节几拍、以什么音符为一拍；边指挥或拍稳定的拍子边数，有困难时用节拍器、放慢速度或把节奏拆成小段练习。",
+          "terms": ["rhythmic solmization", "American standard counting"],
+          "requires": ["simple-meter-and-time-signatures"]
+        },
+        {
+          "id": "the-basics-of-sight-singing-and-dictation.sight-singing-strategies",
+          "title": "Strategies for sight-singing",
+          "titleZh": "视唱的方法",
+          "type": "procedure",
+          "statementZh": "视唱时坚持使用一种旋律唱名系统（音级数字或唱名），不要把唱名写在谱上。先看谱号、拍号和调号，再看旋律的轮廓（上行、下行或同音）；边指挥或拍拍子边唱，节奏有困难时去掉音高单练节奏，音高有困难时用统一的节奏单练音高。",
+          "terms": ["melodic solmization", "solfège", "scale degrees", "contour"],
+          "requires": ["major-scales", "minor-scales"]
+        },
+        {
+          "id": "the-basics-of-sight-singing-and-dictation.rhythmic-dictation",
+          "title": "Rhythmic dictation with dot grids and slash notation",
+          "titleZh": "用点格与斜线记法做节奏听写",
+          "type": "procedure",
+          "statementZh": "节奏听写可先画点格，用点表示拍与小节。再在点格上用斜线表示发音、横线表示延续、圆圈表示休止（斜线记法），最后转写成五线谱；听写时指挥或拍打有助于判断音是否落在拍上、拍上是否有休止。",
+          "terms": ["dot grid", "slash notation"],
+          "requires": ["the-basics-of-sight-singing-and-dictation.definitions"],
+          "data": {
+            "symbols": {
+              "attack": "/",
+              "sustain": "-",
+              "rest": "o"
+            }
+          }
+        },
+        {
+          "id": "the-basics-of-sight-singing-and-dictation.melodic-dictation",
+          "title": "Melodic dictation with contour lines and solmization",
+          "titleZh": "用轮廓线与唱名做旋律听写",
+          "type": "procedure",
+          "statementZh": "旋律听写先记下节奏，再加上音高：可用轮廓线标出每个音上行、下行或同音，用星号等符号标出跳进，或直接写下听到的唱名。最后把轮廓线和唱名转写成五线谱。",
+          "terms": ["contour lines"],
+          "requires": ["the-basics-of-sight-singing-and-dictation.rhythmic-dictation"],
+          "data": {
+            "order": ["rhythm", "contour or solmization", "staff notation"]
+          }
+        },
+        {
+          "id": "the-basics-of-sight-singing-and-dictation.protonotation",
+          "title": "Protonotation",
+          "titleZh": "原记谱法",
+          "type": "concept",
+          "statementZh": "原记谱法（protonotation，取自 Karpinski 的教材）只记录基本的音高和节奏，不含拍的时值和调的信息。网格中强拍用长竖线、弱拍用短竖线，四拍子的第三拍用中等长度的竖线；横线表示时值，音高用首调唱名（也可用音级数字）表示，箭头表示跳进方向，没有横线处为休止（确定的休止可画 X）。",
+          "terms": ["protonotation", "moveable-do solfège"],
+          "requires": ["the-basics-of-sight-singing-and-dictation.definitions"],
+          "data": {
+            "beatLines": {
+              "duple": ["long", "short"],
+              "triple": ["long", "short", "short"],
+              "quadruple": ["long", "short", "medium", "short"]
+            }
+          }
+        },
+        {
+          "id": "the-basics-of-sight-singing-and-dictation.protonotation-to-staff",
+          "title": "Converting protonotation to staff notation",
+          "titleZh": "把原记谱转成五线谱",
+          "type": "procedure",
+          "statementZh": "已知谱号、主音以及拍的时值（或拍号下方的数字），就能把原记谱转成五线谱：写谱号，按主音和调式写调号，按拍单位和网格的拍子类型写拍号，长竖线变成小节线，再按音区、唱名和主音写出音高，按拍单位换算时值（例如两拍长的音，以四分音符为一拍时是二分音符，以二分音符为一拍时是全音符）。若这些信息没有给定，同一段原记谱可以写成不同谱号、调和拍号的版本。",
+          "requires": ["the-basics-of-sight-singing-and-dictation.protonotation", "clefs"],
+          "data": {
+            "conversions": [
+              {
+                "beatUnit": "q",
+                "beats": 2,
+                "value": "h"
+              },
+              {
+                "beatUnit": "h",
+                "beats": 2,
+                "value": "w"
+              }
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "the-basics-of-sight-singing-and-dictation.sight-count",
+          "titleZh": "视读节奏",
+          "knowledge": ["the-basics-of-sight-singing-and-dictation.sight-counting-strategies"],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["2/4", "3/4", "4/4"],
+            "values": ["h", "q", "8"],
+            "features": ["rests"],
+            "bars": 4
+          },
+          "promptZh": "先看拍号 {meter}，再按稳定的拍子视读这 {bars} 小节节奏，并在键盘上敲出来",
+          "checksZh": ["每个发音的起始时间与谱面节奏一致", "休止处不发音", "速度稳定"],
+          "commonErrorsZh": ["长音没有保持足够的拍数", "休止处提前进入"],
+          "difficulty": ["subdivision"],
+          "level": 1
+        },
+        {
+          "id": "the-basics-of-sight-singing-and-dictation.dictate-rhythm",
+          "titleZh": "节奏听写",
+          "knowledge": ["the-basics-of-sight-singing-and-dictation.rhythmic-dictation"],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["4/4"],
+            "values": ["h", "q", "8"],
+            "features": ["rests"],
+            "bars": 4
+          },
+          "promptZh": "听一段 {bars} 小节、{meter} 拍的节奏（可先画点格并用斜线记法记下），然后在键盘上敲出来",
+          "checksZh": ["发音的数量与起始时间正确", "延续音与休止的位置正确"],
+          "difficulty": ["subdivision"],
+          "level": 1
+        },
+        {
+          "id": "the-basics-of-sight-singing-and-dictation.sight-sing",
+          "titleZh": "视唱后弹奏核对",
+          "knowledge": ["the-basics-of-sight-singing-and-dictation.sight-singing-strategies"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-sequence",
+          "engine": "melody",
+          "params": {
+            "rhythm": ["quarter", "mixed"],
+            "range": ["five", "octave"],
+            "interval": ["step", "third"]
+          },
+          "promptZh": "先用唱名视唱这条 {key} 旋律，再在键盘上弹出来核对",
+          "checksZh": ["音高与谱面一致", "节奏与谱面一致"],
+          "commonErrorsZh": ["旋律方向唱反"],
+          "difficulty": ["range", "leaps", "rhythm"],
+          "level": 2
+        },
+        {
+          "id": "the-basics-of-sight-singing-and-dictation.dictate-melody",
+          "titleZh": "旋律听写",
+          "knowledge": ["the-basics-of-sight-singing-and-dictation.melodic-dictation"],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-sequence",
+          "engine": "melody",
+          "params": {
+            "rhythm": ["quarter", "mixed"],
+            "range": ["five", "octave"],
+            "interval": ["step", "third"]
+          },
+          "promptZh": "听一条 {key} 短旋律（先记节奏，再用轮廓线或唱名记音高），然后在键盘上弹出来",
+          "checksZh": ["音高与顺序正确", "节奏正确"],
+          "commonErrorsZh": ["把级进听成跳进，或把跳进的方向弄反"],
+          "difficulty": ["range", "leaps", "rhythm"],
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "examples-for-sight-counting-and-sight-singing",
+      "title": "Examples for Sight-counting and Sight-singing: Level 1",
+      "titleZh": "视读节奏与视唱练习：第一级",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/examples-for-sight-counting-and-sight-singing/",
+      "summaryZh": "按难度递进的单拍子节奏与旋律练习，拍单位为四分音符或八分音符，依次为二拍子、四拍子、三拍子，逐步加入拍的分割、弱起和占满整小节的附点时值。旋律为大调和小调中的级进旋律，并有二声部节奏与旋律。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "examples-for-sight-counting-and-sight-singing.simple-meter",
+          "title": "Simple meter and time signatures",
+          "titleZh": "单拍子与拍号",
+          "type": "rule",
+          "statementZh": "单拍子的一拍分为两份，再细分为四份；拍号上方数字表示每小节的拍数，下方数字表示作为一拍的音符。本级以四分音符或八分音符为一拍，节奏中只出现一层拍的分割。",
+          "terms": ["simple meter", "beat unit", "beat division"],
+          "requires": ["simple-meter-and-time-signatures"],
+          "data": {
+            "beatUnits": ["q", "8"],
+            "beatDivision": 2,
+            "beatSubdivision": 4
+          }
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing.level-1-sequence",
+          "title": "Progression of Level 1 exercises",
+          "titleZh": "第一级练习的递进顺序",
+          "type": "concept",
+          "statementZh": "第 1 节为单二拍子（前四条以四分音符为一拍，后四条以八分音符为一拍）；第 2 节为单四拍子，加入拍的分割和 C 拍号；第 3 节为单三拍子，加入弱起和占满整小节的附点时值，旋律也可从 3 级或 5 级开始。每节都有单声部节奏、大调与小调旋律，以及二声部节奏与旋律。",
+          "requires": ["examples-for-sight-counting-and-sight-singing.simple-meter"],
+          "data": {
+            "sections": [
+              {
+                "section": 1,
+                "meter": "simple duple",
+                "meters": ["2/4", "2/8"]
+              },
+              {
+                "section": 2,
+                "meter": "simple quadruple",
+                "adds": ["beat division", "common time"]
+              },
+              {
+                "section": 3,
+                "meter": "simple triple",
+                "adds": [
+                  "anacrusis",
+                  "dotted values filling a full measure",
+                  "melodies starting on 3 or 5"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing.anacrusis",
+          "title": "Anacrusis (pickup)",
+          "titleZh": "弱起",
+          "type": "term",
+          "statementZh": "弱起（anacrusis，又称 pickup）是出现在第一个完整小节之前的音。本级从第 3 节开始出现弱起。",
+          "terms": ["anacrusis", "pickup note"]
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing.stepwise-melodies",
+          "title": "Stepwise melodies in Level 1",
+          "titleZh": "第一级的级进旋律",
+          "type": "rule",
+          "statementZh": "本级旋律只用级进，写在高音谱号或低音谱号上，调号不超过四个升降号，音域不超过一个八度（可以低于主音，即变格音域）。旋律起初都从主音开始，第 3 节起也可以从 3 级或 5 级开始。",
+          "terms": ["stepwise motion", "plagal range"],
+          "requires": ["major-scales", "minor-scales"],
+          "data": {
+            "motion": "step",
+            "clefs": ["treble", "bass"],
+            "maxAccidentals": 4,
+            "maxRange": "octave",
+            "startDegrees": ["1", "3", "5"]
+          }
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing.minor-forms",
+          "title": "Forms of minor in the upper tetrachord",
+          "titleZh": "小调各形式的上方四音列",
+          "type": "rule",
+          "statementZh": "第 1 节的小调旋律是同一条旋律分别用不同形式的小调写成；各形式小调在上方四音列（6、7 级）有各自的变音模式。",
+          "terms": ["natural minor", "harmonic minor", "melodic minor", "upper tetrachord"],
+          "requires": ["minor-scales"],
+          "data": {
+            "mode": "minor",
+            "upperTetrachords": {
+              "natural-minor": ["5", "6", "7", "1"],
+              "harmonic-minor": ["5", "6", "#7", "1"],
+              "melodic-minor": ["5", "#6", "#7", "1"]
+            }
+          }
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing.practice-methods",
+          "title": "Practicing one- and two-part exercises",
+          "titleZh": "单声部与二声部练习的方法",
+          "type": "procedure",
+          "statementZh": "二声部节奏可以数一个声部、拍另一个声部，然后交换；拍延长音时双手合拢直到音结束，再次拍击或遇到休止时才分开。二声部旋律可以二人合唱，或一人在非管乐器上奏一个声部、唱另一个声部，然后交换；练习时可用节拍器、放慢速度、一次练一个声部或分段练习，并尽量边指挥边练。",
+          "terms": ["two-part rhythm", "two-part melody"],
+          "requires": ["the-basics-of-sight-singing-and-dictation.sight-counting-strategies"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "examples-for-sight-counting-and-sight-singing.sight-count-simple-meter",
+          "titleZh": "单拍子节奏视读",
+          "knowledge": [
+            "examples-for-sight-counting-and-sight-singing.simple-meter",
+            "examples-for-sight-counting-and-sight-singing.practice-methods"
+          ],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["2/4", "3/4", "4/4"],
+            "values": ["h", "q", "8"],
+            "features": ["rests"],
+            "bars": 4
+          },
+          "promptZh": "边打拍子边视读这 {bars} 小节、{meter} 拍的节奏，并在键盘上敲出来",
+          "checksZh": ["每个发音的起始时间正确", "休止处不发音", "速度稳定"],
+          "difficulty": ["subdivision"],
+          "level": 1
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing.sight-sing-stepwise",
+          "titleZh": "级进旋律视唱",
+          "knowledge": ["examples-for-sight-counting-and-sight-singing.stepwise-melodies"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-sequence",
+          "engine": "melody",
+          "params": {
+            "rhythm": ["quarter", "mixed"],
+            "range": ["octave"],
+            "interval": ["step"]
+          },
+          "promptZh": "先用唱名视唱这条 {key} 级进旋律，再在键盘上弹出来核对",
+          "checksZh": ["音高与谱面一致", "节奏与谱面一致"],
+          "difficulty": ["range", "rhythm"],
+          "level": 2
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing.minor-tetrachords",
+          "titleZh": "视唱小调的上方四音列",
+          "knowledge": ["examples-for-sight-counting-and-sight-singing.minor-forms"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 4,
+            "patterns": [
+              ["5", "6", "7", "1"],
+              ["5", "6", "#7", "1"],
+              ["5", "#6", "#7", "1"],
+              ["1", "7", "6", "5"]
+            ],
+            "register": "melody"
+          },
+          "promptZh": "先视唱谱上 {key} 的上方四音列 {solfege}，再在键盘上弹出来核对（注意 6、7 级的变音）",
+          "checksZh": ["6、7 级的变音与所给的小调形式一致"],
+          "commonErrorsZh": ["和声小调中忘记升高 7 级", "旋律小调上行时只升高了 7 级"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 2
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing.dictate-stepwise-melody",
+          "titleZh": "级进旋律听写",
+          "knowledge": ["examples-for-sight-counting-and-sight-singing.stepwise-melodies"],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-sequence",
+          "engine": "melody",
+          "params": {
+            "rhythm": ["quarter"],
+            "range": ["five", "octave"],
+            "interval": ["step"]
+          },
+          "promptZh": "听一条 {key} 级进短旋律，然后在键盘上弹出来",
+          "checksZh": ["音高与顺序正确"],
+          "difficulty": ["range"],
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "examples-for-sight-counting-and-sight-singing-level-2",
+      "title": "Examples for Sight-counting and Sight-singing: Level 2",
+      "titleZh": "视读节奏与视唱练习：第二级",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/examples-for-sight-counting-and-sight-singing-level-2/",
+      "summaryZh": "在第一级的拍号与拍单位基础上，加入短于一整小节的附点时值、小节内与跨小节线的连线，以及力度和奏法记号。旋律加入主三和弦内的三度、四度跳进，最后加入五度和八度跳进。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "examples-for-sight-counting-and-sight-singing-level-2.dotted-values",
+          "title": "Dotted values shorter than a measure",
+          "titleZh": "短于一小节的附点时值",
+          "type": "rule",
+          "statementZh": "附点使音符的时值增加一半。第二级不增加新的拍单位、拍号或拍的分割，但从第 4 节起加入时值短于一整小节的附点音符。",
+          "terms": ["dotted rhythm"],
+          "requires": [
+            "notating-rhythm",
+            "examples-for-sight-counting-and-sight-singing.simple-meter"
+          ],
+          "data": {
+            "dotAddsFraction": 0.5,
+            "fromSection": 4
+          }
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing-level-2.ties",
+          "title": "Ties",
+          "titleZh": "连线",
+          "type": "rule",
+          "statementZh": "连线连接两个或多个同音高的音符，被连接的后一个音不再重新发音。第 5 节的连线在小节之内，第 6 节的连线跨越小节线。",
+          "terms": ["tie"],
+          "requires": ["notating-rhythm"],
+          "data": {
+            "rearticulate": false,
+            "bySection": {
+              "5": "within the measure",
+              "6": "across the barline"
+            }
+          }
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing-level-2.tonic-triad-leaps",
+          "title": "Leaps within the tonic triad",
+          "titleZh": "主三和弦内的跳进",
+          "type": "rule",
+          "statementZh": "第二级旋律的跳进都在主三和弦的音之间：第 4、5 节为三度与四度跳进（第 5 节更频繁），第 6 节加入五度与八度跳进。其余进行仍为级进，大调与小调都有。",
+          "terms": ["leap", "tonic triad"],
+          "requires": ["triads", "examples-for-sight-counting-and-sight-singing.stepwise-melodies"],
+          "data": {
+            "leapDegrees": ["1", "3", "5"],
+            "leapSizesBySection": {
+              "4": [3, 4],
+              "5": [3, 4],
+              "6": [5, 8]
+            }
+          }
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing-level-2.expressive-markings",
+          "title": "Dynamics and articulations",
+          "titleZh": "力度与奏法记号",
+          "type": "concept",
+          "statementZh": "第二级要求视读和视唱时表现谱面记号：第 4 节起有力度记号以及渐强、渐弱，第 5 节起有奏法记号。",
+          "terms": ["dynamics", "crescendo", "decrescendo", "articulation"],
+          "requires": ["other-aspects-of-notation"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "examples-for-sight-counting-and-sight-singing-level-2.sight-count-dots-ties",
+          "titleZh": "含附点与连线的节奏视读",
+          "knowledge": [
+            "examples-for-sight-counting-and-sight-singing-level-2.dotted-values",
+            "examples-for-sight-counting-and-sight-singing-level-2.ties"
+          ],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["2/4", "3/4", "4/4"],
+            "values": ["h", "q", "8", "h.", "q."],
+            "features": ["dots", "ties", "rests"],
+            "bars": 4
+          },
+          "promptZh": "边打拍子边视读这 {bars} 小节、{meter} 拍的节奏（含附点与连线），并在键盘上敲出来",
+          "checksZh": ["每个发音的起始时间正确", "被连线连接的音不重新敲击", "速度稳定"],
+          "commonErrorsZh": ["连线后的音又敲了一次", "附点音符时值不足"],
+          "difficulty": ["ties", "subdivision"],
+          "level": 1
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing-level-2.sight-sing-triad-leaps",
+          "titleZh": "含主三和弦跳进的旋律视唱",
+          "knowledge": ["examples-for-sight-counting-and-sight-singing-level-2.tonic-triad-leaps"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major", "minor"],
+            "maxAccidentals": 4,
+            "patterns": [
+              ["1", "3", "5", "3", "1"],
+              ["1", "2", "3", "1", "5"],
+              ["1", "5", "3", "2", "1"],
+              ["3", "1", "2", "3", "5"],
+              ["5", "4", "3", "5", "1"]
+            ],
+            "register": "melody"
+          },
+          "promptZh": "先用唱名视唱这条 {key} 旋律（跳进都在主三和弦音之间），再在键盘上弹出来核对",
+          "checksZh": ["音高与谱面一致", "节奏与谱面一致"],
+          "difficulty": ["leaps", "key-accidentals"],
+          "level": 2
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing-level-2.dictate-triad-leaps",
+          "titleZh": "主三和弦跳进听写",
+          "knowledge": ["examples-for-sight-counting-and-sight-singing-level-2.tonic-triad-leaps"],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major", "minor"],
+            "maxAccidentals": 4,
+            "patterns": [
+              ["1", "3", "5", "3", "1"],
+              ["1", "2", "3", "1", "5"],
+              ["1", "5", "3", "2", "1"],
+              ["3", "1", "2", "3", "5"],
+              ["5", "4", "3", "5", "1"]
+            ],
+            "register": "melody"
+          },
+          "promptZh": "听 {key} 中一条含主三和弦跳进的短旋律，然后在键盘上弹出来",
+          "checksZh": ["音级与顺序正确", "跳进的方向正确"],
+          "commonErrorsZh": ["把四度跳进 sol–do 听成五度"],
+          "difficulty": ["leaps", "key-accidentals"],
+          "level": 2
+        },
+        {
+          "id": "examples-for-sight-counting-and-sight-singing-level-2.dictate-rhythm-ties",
+          "titleZh": "含附点与连线的节奏听写",
+          "knowledge": [
+            "examples-for-sight-counting-and-sight-singing-level-2.dotted-values",
+            "examples-for-sight-counting-and-sight-singing-level-2.ties"
+          ],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["2/4", "3/4", "4/4"],
+            "values": ["h", "q", "8", "q."],
+            "features": ["dots", "ties"],
+            "bars": 2
+          },
+          "promptZh": "听一段 {bars} 小节、{meter} 拍的节奏（含附点或连线），然后在键盘上敲出来",
+          "checksZh": ["发音的数量与起始时间正确", "连线后的音没有重新发音"],
+          "difficulty": ["ties", "subdivision"],
+          "level": 1
+        }
+      ]
+    }
+  ]
+}

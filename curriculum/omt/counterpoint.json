@@ -1,0 +1,3604 @@
+{
+  "id": "counterpoint",
+  "title": "Counterpoint and Galant Schemas",
+  "titleZh": "对位与加朗特图式",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/counterpoint/",
+  "chapters": [
+    {
+      "id": "species-counterpoint",
+      "title": "Introduction to Species Counterpoint",
+      "titleZh": "类别对位导论",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/species-counterpoint/",
+      "summaryZh": "介绍依据 Fux《艺术津梁》的类别对位方法，以及各类对位通用的基础：完全协和、不完全协和与不协和的划分，四种两声部进行，定旋律的写法，以及旋律与和声写作的通用规则。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "species-counterpoint.species-method",
+          "title": "Species counterpoint",
+          "titleZh": "类别对位方法",
+          "type": "concept",
+          "statementZh": "类别对位是按固定顺序逐类练习写旋律、再把旋律结合起来的方法，每一类只引入一两个新问题；本书各章紧密依据 Fux《艺术津梁》（1725）第一部分的两声部五类对位。它不针对某一特定风格，而是练习在平稳独立的声部、音响融合、多样性和朝向目标的运动之间取得平衡。",
+          "terms": ["species counterpoint", "Gradus ad Parnassum", "tonal fusion"],
+          "data": {
+            "source": "Fux, Gradus ad Parnassum (1725), Part I",
+            "voices": 2,
+            "species": [1, 2, 3, 4, 5],
+            "traits": [
+              "smooth independent lines",
+              "tonal fusion",
+              "variety",
+              "goal-directed motion"
+            ]
+          }
+        },
+        {
+          "id": "species-counterpoint.consonance-categories",
+          "title": "Perfect consonances, imperfect consonances, and dissonances",
+          "titleZh": "完全协和、不完全协和与不协和",
+          "type": "rule",
+          "statementZh": "对位中把音程分为三类：完全协和音程是纯一度、纯五度、纯八度；不完全协和音程是大、小三度和大、小六度；不协和音程是所有二度、所有七度以及所有增、减音程。复合音程与对应的单音程同类（如十二度即复合五度）。",
+          "terms": ["perfect consonance", "imperfect consonance", "dissonance"],
+          "requires": ["intervals"],
+          "data": {
+            "perfectConsonances": ["P1", "P5", "P8"],
+            "imperfectConsonances": ["m3", "M3", "m6", "M6"],
+            "dissonances": ["m2", "M2", "m7", "M7"],
+            "dissonantQualities": ["A", "d"],
+            "compoundEquivalent": true
+          }
+        },
+        {
+          "id": "species-counterpoint.perfect-fourth",
+          "title": "The elusive perfect fourth",
+          "titleZh": "纯四度的特殊地位",
+          "type": "rule",
+          "statementZh": "纯四度若与最低声部构成则算不协和，若在两个上方声部之间则算协和。本书的类别对位只写两声部，所有四度都涉及最低声部，因此一律按不协和处理。",
+          "terms": ["perfect fourth"],
+          "data": {
+            "interval": "P4",
+            "withLowestVoice": "dissonant",
+            "betweenUpperVoices": "consonant",
+            "inTwoVoiceSpecies": "dissonant"
+          }
+        },
+        {
+          "id": "species-counterpoint.motion-types",
+          "title": "Types of motion",
+          "titleZh": "两声部的四种进行",
+          "type": "term",
+          "statementZh": "反向进行：两声部朝相反方向移动；同向进行：两声部朝同一方向移动；平行进行：两声部同向移动相同的距离，使起止音程同类（如平行三度）；斜向进行：一个声部移动，另一个保持原音。",
+          "terms": ["contrary motion", "similar motion", "parallel motion", "oblique motion"],
+          "data": {
+            "motionTypes": {
+              "contrary": {
+                "directions": "opposite"
+              },
+              "similar": {
+                "directions": "same"
+              },
+              "parallel": {
+                "directions": "same",
+                "sameIntervalType": true
+              },
+              "oblique": {
+                "stationaryVoices": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "species-counterpoint.cantus-firmus-frame",
+          "title": "Composing a cantus firmus: frame",
+          "titleZh": "定旋律的基本框架",
+          "type": "rule",
+          "statementZh": "定旋律约 8–16 个音，全部为全音符，以 1 级开始并以 1 级结束，以级进进入末音（通常 2–1，有时 7–1）。音域（最低音到最高音）不超过十度，通常小于八度；只有一个最高点且通常只出现一次，从开头经最高点到结尾的轮廓清晰平滑。",
+          "terms": ["cantus firmus", "climax"],
+          "data": {
+            "length": [8, 16],
+            "durations": ["w"],
+            "firstDegree": "1",
+            "lastDegree": "1",
+            "penultimateDegrees": ["2", "7"],
+            "usualPenultimateDegree": "2",
+            "maxRange": 10,
+            "usualRangeUnder": 8,
+            "climaxCount": 1
+          }
+        },
+        {
+          "id": "species-counterpoint.cantus-firmus-motion",
+          "title": "Composing a cantus firmus: melodic motion",
+          "titleZh": "定旋律的旋律进行",
+          "type": "rule",
+          "statementZh": "定旋律以级进为主，也有一些（多为小的）跳进；相邻两音之间都须是旋律协和音程，且不重复“动机”或套路。四度及以上的跳进之后要反向级进；连续跳进不超过两次，且不得同向连续跳进（F 调式定旋律中勾勒协和三和弦的两次下行跳进除外）。导音要进行到主音，在需要升高第七级的小调性质调式中也要用导音。",
+          "terms": ["leading tone"],
+          "requires": ["species-counterpoint.forbidden-leaps"],
+          "data": {
+            "motion": "mostly stepwise",
+            "melodicIntervals": "consonant",
+            "leapRecovery": {
+              "minLeap": 4,
+              "then": "step",
+              "direction": "opposite"
+            },
+            "maxConsecutiveLeaps": 2,
+            "sameDirectionConsecutiveLeaps": "forbidden",
+            "exception": "F-mode cantus firmus: consecutive descending leaps outlining a consonant triad",
+            "leadingTone": {
+              "resolvesTo": "1",
+              "raiseSeventhIn": ["minor", "dorian", "mixolydian", "aeolian"]
+            },
+            "repeatedMotives": "avoid"
+          }
+        },
+        {
+          "id": "species-counterpoint.melodic-tendencies",
+          "title": "Melodic tendencies",
+          "titleZh": "旋律的一般倾向（Huron）",
+          "type": "concept",
+          "statementZh": "Huron（2006）归纳了西方旋律的五种倾向：音高邻近（级进多于跳进、小跳多于大跳）、级进下行多于上行、进行方向多半延续而少改变、极端音区的音向中间回归，以及前半句上行到最高点、后半句下行的旋律拱形。",
+          "terms": [
+            "pitch proximity",
+            "step declination",
+            "step inertia",
+            "melodic regression",
+            "melodic arch"
+          ],
+          "data": {
+            "tendencies": [
+              "pitch proximity",
+              "step declination",
+              "step inertia",
+              "melodic regression",
+              "melodic arch"
+            ]
+          }
+        },
+        {
+          "id": "species-counterpoint.melodic-limits",
+          "title": "Melodic writing: repetition and leaps",
+          "titleZh": "旋律写作：重复与跳进的限制",
+          "type": "rule",
+          "statementZh": "每条练习都以级进进入最后的八度或同度，构成 clausula vera。应限制：同一音连续重复、整条旋律中同一音多次出现、连续跳进（三度或以上的音程接连出现，应以级进隔开）、短距离内跳进过多，以及连续使用相同度数的音程（即使具体音程不同，如大二度和小二度）。",
+          "terms": ["clausula vera"],
+          "data": {
+            "approachFinal": "step",
+            "limit": [
+              "consecutive repeated notes",
+              "non-consecutive repeated notes",
+              "consecutive leaps",
+              "many leaps in a short span",
+              "consecutive repeated generic intervals"
+            ],
+            "leapMinSize": 3
+          }
+        },
+        {
+          "id": "species-counterpoint.melodic-climax",
+          "title": "Controlling the melodic climax",
+          "titleZh": "控制旋律最高点",
+          "type": "rule",
+          "statementZh": "每个声部应恰有一个唯一的最高点，不要以最高点结束，最好以跳进到达最高点。两个声部不要同时到达各自的最高点。",
+          "terms": ["climax"],
+          "data": {
+            "climaxCount": 1,
+            "endOnClimax": false,
+            "approachClimaxBy": "leap (preferred)",
+            "simultaneousClimaxes": false
+          }
+        },
+        {
+          "id": "species-counterpoint.forbidden-leaps",
+          "title": "Melodic leaps and outlines to avoid",
+          "titleZh": "应避免的旋律跳进与轮廓",
+          "type": "rule",
+          "statementZh": "避免以下旋律跳进：增音程、减音程、任何七度、任何六度（上行小六度或可例外）以及大于八度的音程。也避免用相继的音勾勒出增音程、减音程或七度。",
+          "terms": ["melodic outline"],
+          "data": {
+            "avoidLeaps": {
+              "qualities": ["A", "d"],
+              "sizes": [6, 7],
+              "largerThan": "P8"
+            },
+            "possibleException": {
+              "interval": "m6",
+              "direction": "ascending"
+            },
+            "avoidOutlining": {
+              "qualities": ["A", "d"],
+              "sizes": [7]
+            }
+          }
+        },
+        {
+          "id": "species-counterpoint.harmonic-frame",
+          "title": "Harmonic writing: first and last intervals, spacing",
+          "titleZh": "和声写作：首尾音程与声部间距",
+          "type": "rule",
+          "statementZh": "第一个音程应为纯一度、纯五度或纯八度，最后一个音程应为纯一度或纯八度（不用五度）。两声部间距最大为十二度（复合五度），多数时候不超过八度；避免名义上的上声部低于下声部的“交叠”。",
+          "data": {
+            "firstIntervals": ["P1", "P5", "P8"],
+            "lastIntervals": ["P1", "P8"],
+            "maxSpacing": "P12",
+            "usualMaxSpacing": "P8",
+            "upperBelowLower": "avoid"
+          }
+        },
+        {
+          "id": "species-counterpoint.parallel-and-direct-perfects",
+          "title": "Parallel and direct fifths and octaves",
+          "titleZh": "平行与直接五度、八度",
+          "type": "rule",
+          "statementZh": "必须避免平行八度和平行五度：两声部相距八度（或纯五度），同向移动相同音程后仍相距八度（或纯五度）。还应尽量避免直接五度和直接八度（两声部从任意音程同向进入纯五度或八度），以及首尾以外的同度。",
+          "terms": ["parallel fifths", "parallel octaves", "direct fifths", "direct octaves"],
+          "data": {
+            "forbidden": ["parallel P5", "parallel P8"],
+            "avoid": ["direct P5", "direct P8", "unison except first and last"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "species-counterpoint.classify-interval",
+          "titleZh": "判断音程的协和类别",
+          "knowledge": [
+            "species-counterpoint.consonance-categories",
+            "species-counterpoint.perfect-fourth"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": "interval",
+          "params": {
+            "form": ["harmonic"],
+            "qualities": ["P", "M", "m", "A", "d"],
+            "sizes": [1, 2, 3, 4, 5, 6, 7, 8, 10, 12],
+            "ask": "consonance"
+          },
+          "promptZh": "{given} 与另一个音构成一个和声音程。按两声部对位的分类，它是完全协和、不完全协和还是不协和？",
+          "checksZh": [
+            "纯一度、纯五度、纯八度及其复合音程判为完全协和",
+            "大小三度、大小六度及其复合音程判为不完全协和",
+            "二度、七度、所有增减音程以及纯四度判为不协和"
+          ],
+          "commonErrorsZh": [
+            "把纯四度判为协和",
+            "把增四度或减五度当作完全协和",
+            "把十度、十二度等复合音程归错类"
+          ],
+          "difficulty": ["quality-rarity", "compound"],
+          "level": 2
+        },
+        {
+          "id": "species-counterpoint.identify-motion",
+          "titleZh": "判断两声部的进行类型",
+          "knowledge": ["species-counterpoint.motion-types"],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "两个相邻的二声部音程之间是哪种进行：反向、同向、平行还是斜向？",
+          "checksZh": [
+            "两声部方向相反判为反向进行",
+            "同向且起止音程同类判为平行进行",
+            "同向但音程类型改变判为同向进行",
+            "一个声部保持不动判为斜向进行"
+          ],
+          "commonErrorsZh": ["把音程类型改变的同向进行误判为平行进行"],
+          "difficulty": ["同向与平行的区分", "复合音程"],
+          "level": 3
+        },
+        {
+          "id": "species-counterpoint.write-cantus-firmus",
+          "titleZh": "写一条定旋律",
+          "knowledge": [
+            "species-counterpoint.cantus-firmus-frame",
+            "species-counterpoint.cantus-firmus-motion",
+            "species-counterpoint.melodic-limits",
+            "species-counterpoint.melodic-climax",
+            "species-counterpoint.forbidden-leaps"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": null,
+          "promptZh": "在指定的调式中写一条由 8–16 个全音符组成的定旋律，并在键盘上依次弹出。",
+          "checksZh": [
+            "音数在 8–16 之间，以 1 级开始并以 1 级结束",
+            "以级进（2–1 或 7–1）进入末音，导音进行到主音",
+            "音域不超过十度，最高点唯一且不在结尾",
+            "四度及以上跳进后反向级进；连续跳进不超过两次，且不同向连续跳进",
+            "相邻音都是旋律协和音程：无增减音程、七度、六度（上行小六度或可例外）和超过八度的跳进"
+          ],
+          "commonErrorsZh": [
+            "最高点出现两次",
+            "大跳后继续同向进行",
+            "用相继的音勾勒出三全音或七度"
+          ],
+          "difficulty": ["调式", "长度"],
+          "level": 3
+        },
+        {
+          "id": "species-counterpoint.find-cantus-errors",
+          "titleZh": "定旋律纠错",
+          "knowledge": [
+            "species-counterpoint.cantus-firmus-frame",
+            "species-counterpoint.cantus-firmus-motion",
+            "species-counterpoint.melodic-limits",
+            "species-counterpoint.forbidden-leaps"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "找出这条定旋律中不符合规则的地方，并写出违反的规则。",
+          "checksZh": [
+            "指出开头、结尾或进入末音方式的错误",
+            "指出音域过大或最高点不唯一",
+            "指出禁止的跳进、勾勒轮廓和缺少反向级进的大跳",
+            "指出过多的重复音和连续跳进"
+          ],
+          "difficulty": ["错误数量", "错误的隐蔽程度"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "first-species-counterpoint",
+      "title": "First-Species Counterpoint",
+      "titleZh": "第一类对位",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/first-species-counterpoint/",
+      "summaryZh": "第一类对位是一对一的全音符对位：在定旋律上方或下方写一条新声部，学习如何开始、如何以 clausula vera 结束，以及如何保持两声部独立。所有和声音程都须协和，禁止连续的同种完全协和音程。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "first-species-counterpoint.one-against-one",
+          "title": "First-species texture (1:1)",
+          "titleZh": "一对一的节奏关系",
+          "type": "rule",
+          "statementZh": "第一类对位在定旋律上方或下方写一条新声部，定旋律的每个音对应对位声部的一个音，两声部都是全音符，没有节奏变化，因此也称“一对一”对位。对位声部本身也应是一条具有定旋律品质的旋律：以级进为主、偶尔跳进，禁止三全音和七度的旋律跳进。",
+          "terms": ["first species", "counterpoint", "one-against-one", "simultaneity"],
+          "requires": ["species-counterpoint.cantus-firmus-motion"],
+          "data": {
+            "species": 1,
+            "ratio": "1:1",
+            "durations": ["w"],
+            "voicePositions": ["above", "below"],
+            "forbiddenLeaps": ["A4", "d5", "m7", "M7"]
+          }
+        },
+        {
+          "id": "first-species-counterpoint.harmonic-intervals",
+          "title": "Harmonic intervals in first species",
+          "titleZh": "第一类的和声音程",
+          "type": "rule",
+          "statementZh": "两声部之间的所有音程都必须协和；同度只用于第一个和最后一个音程，因为它过于稳定，适合作目标而不宜在中途出现，也会削弱声部独立。除首尾外应优先用不完全协和音程，并让音程种类富于变化。",
+          "requires": ["species-counterpoint.consonance-categories"],
+          "data": {
+            "allowed": ["P1", "m3", "M3", "P5", "m6", "M6", "P8"],
+            "compoundEquivalent": true,
+            "unisonOnlyAt": ["first", "last"],
+            "interiorPreference": "imperfect"
+          }
+        },
+        {
+          "id": "first-species-counterpoint.beginning",
+          "title": "Beginning a first-species counterpoint",
+          "titleZh": "第一类的开头",
+          "type": "rule",
+          "statementZh": "开头必须是完全协和音程。对位在上方时首音为 1 级或 5 级（与定旋律成纯一度、纯五度或纯八度）；在下方时首音必须是调式主音 1 级（纯一度或纯八度），因为 5 级会形成不协和的四度，4 级虽成纯五度却容易让人把 fa–do 误听为 do–sol。",
+          "data": {
+            "start": {
+              "above": {
+                "degrees": ["1", "5"],
+                "intervals": ["P1", "P5", "P8"]
+              },
+              "below": {
+                "degrees": ["1"],
+                "intervals": ["P1", "P8"]
+              }
+            }
+          }
+        },
+        {
+          "id": "first-species-counterpoint.clausula-vera",
+          "title": "Ending with the clausula vera",
+          "titleZh": "以 clausula vera 结束",
+          "type": "rule",
+          "statementZh": "对位的末音必须是 1 级（与定旋律成纯一度或纯八度），并以反向级进进入：定旋律以 2–1 结束时，对位最后两音为 7–1（ti–do）；定旋律以 7–1 结束时，对位为 2–1。因此倒数第二个音程是三度或六度，这一终止公式称为 clausula vera。",
+          "terms": ["clausula vera"],
+          "data": {
+            "end": {
+              "degree": "1",
+              "intervals": ["P1", "P8"],
+              "approach": "contrary stepwise",
+              "penultimateByCantus": {
+                "2": "7",
+                "7": "2"
+              },
+              "penultimateIntervalSizes": [3, 6],
+              "raiseSeventhIn": ["minor", "dorian", "mixolydian", "aeolian"]
+            }
+          }
+        },
+        {
+          "id": "first-species-counterpoint.no-consecutive-perfects",
+          "title": "No consecutive perfect consonances of the same size",
+          "titleZh": "禁止连续的同种完全协和",
+          "type": "rule",
+          "statementZh": "不得连续使用两个大小相同的完全协和音程（P5–P5 或 P8–P8），复合音程也算在内（P5–P12 等同 P5–P5）。不同的完全协和相连（如 P8–P5）可以，但最好在每个完全协和之后接不完全协和。",
+          "terms": ["parallel fifths", "parallel octaves"],
+          "data": {
+            "forbiddenSuccessions": [
+              ["P5", "P5"],
+              ["P8", "P8"]
+            ],
+            "compoundEquivalent": true,
+            "allowedSuccessions": [
+              ["P8", "P5"],
+              ["P5", "P8"]
+            ],
+            "preferAfterPerfect": "imperfect"
+          }
+        },
+        {
+          "id": "first-species-counterpoint.similar-motion-limits",
+          "title": "Limiting similar and parallel motion",
+          "titleZh": "限制同向与平行进行",
+          "type": "rule",
+          "statementZh": "同一种不完全协和音程连续使用不得超过三次（如不能连用四个三度）。绝不以同向进行进入完全协和音程（即直接五度、直接八度），也要避免同向进行与跳进（尤其大跳）同时出现。",
+          "terms": ["direct fifths", "direct octaves"],
+          "data": {
+            "maxSameImperfectInRow": 3,
+            "intoPerfectForbiddenMotion": ["similar", "parallel"],
+            "avoid": "similar motion combined with leaps (especially large leaps)"
+          }
+        },
+        {
+          "id": "first-species-counterpoint.motion-variety",
+          "title": "Varying the types of motion",
+          "titleZh": "进行类型的多样化",
+          "type": "rule",
+          "statementZh": "相邻音程之间的进行类型应有变化，争取每种都用到（斜向进行或可不用）。反向进行最能保持多样性和声部独立，应尽量优先使用。",
+          "requires": ["species-counterpoint.motion-types"],
+          "data": {
+            "prefer": "contrary",
+            "aimToUse": ["contrary", "similar", "parallel"],
+            "optional": ["oblique"]
+          }
+        },
+        {
+          "id": "first-species-counterpoint.independence",
+          "title": "Independence of the lines",
+          "titleZh": "声部的独立性",
+          "type": "rule",
+          "statementZh": "对位声部与定旋律各有唯一的最高点，且两者不能同时出现。对位声部最多允许一次重复（同音或连线），最好完全不重复；避免声部交叉，也避免声部超越，即一个声部越过另一声部的前一个音（如上声部唱 E4 后，下声部下一小节不能唱 F4）。",
+          "terms": ["voice crossing", "voice overlap"],
+          "data": {
+            "climaxesCoincide": false,
+            "maxRepeatedNotes": 1,
+            "voiceCrossing": "avoid",
+            "voiceOverlap": "avoid"
+          }
+        },
+        {
+          "id": "first-species-counterpoint.spacing",
+          "title": "Distance between the voices",
+          "titleZh": "声部间距",
+          "type": "rule",
+          "statementZh": "定旋律与对位之间任何时刻都不得超过纯十二度。一般尽量保持在八度以内，只在不得已时短暂地（一两个音）超过十度。",
+          "data": {
+            "maxInterval": "P12",
+            "usualMaxInterval": "P8",
+            "beyondTenth": {
+              "maxNotes": 2
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "first-species-counterpoint.write",
+          "titleZh": "写第一类对位",
+          "knowledge": [
+            "first-species-counterpoint.one-against-one",
+            "first-species-counterpoint.harmonic-intervals",
+            "first-species-counterpoint.beginning",
+            "first-species-counterpoint.clausula-vera",
+            "first-species-counterpoint.no-consecutive-perfects",
+            "first-species-counterpoint.similar-motion-limits",
+            "first-species-counterpoint.independence",
+            "first-species-counterpoint.spacing"
+          ],
+          "task": "complete",
+          "stimulus": ["notation", "audio"],
+          "response": "keyboard-sequence",
+          "engine": "counterpoint",
+          "params": {
+            "species": [1],
+            "voice": ["above", "below"],
+            "modes": ["dorian", "phrygian", "mixolydian", "aeolian", "major"]
+          },
+          "promptZh": "定旋律：{cantus}（{key}）。在定旋律{voice}写一条第一类对位（全音符，一对一），并在键盘上依次弹出对位声部。",
+          "checksZh": [
+            "对位音数与定旋律相同，全部为全音符",
+            "首个音程为完全协和：对位在上方时首音为 1 级或 5 级，在下方时为 1 级",
+            "所有音程协和；同度只出现在首尾；中间以不完全协和为主",
+            "没有连续两个同种完全协和（含复合音程），也没有以同向进行进入的五度或八度",
+            "同一种不完全协和连续不超过三次",
+            "无声部交叉和超越；间距不超过十二度",
+            "对位声部无三全音和七度跳进；最高点唯一且不与定旋律的最高点同时出现",
+            "以反向级进的 clausula vera 结束，末音为 1 级（需要时升高导音）"
+          ],
+          "commonErrorsZh": [
+            "对位在下方时以 5 级开始，与定旋律形成四度",
+            "没有发现 P5–P12 这类复合形式的连续五度",
+            "以同向进行进入八度（直接八度）",
+            "在中途使用同度",
+            "连续四个三度或六度"
+          ],
+          "difficulty": ["length"],
+          "level": 3
+        },
+        {
+          "id": "first-species-counterpoint.judge-succession",
+          "titleZh": "判断相邻音程的连接",
+          "knowledge": [
+            "first-species-counterpoint.harmonic-intervals",
+            "first-species-counterpoint.no-consecutive-perfects",
+            "first-species-counterpoint.similar-motion-limits"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这两个相邻的和声音程（连同两声部的进行方向）在第一类对位中是否允许？若不允许，指出原因。",
+          "checksZh": [
+            "连续两个同种完全协和（含 P5–P12 等复合形式）判为不允许",
+            "以同向进行进入纯五度或八度判为不允许",
+            "不同的完全协和以反向或斜向进行相连判为允许",
+            "中途出现不协和音程或同度判为不允许"
+          ],
+          "difficulty": ["复合音程", "同向与平行的区分"],
+          "level": 3
+        },
+        {
+          "id": "first-species-counterpoint.find-errors",
+          "titleZh": "第一类对位纠错",
+          "knowledge": [
+            "first-species-counterpoint.beginning",
+            "first-species-counterpoint.clausula-vera",
+            "first-species-counterpoint.no-consecutive-perfects",
+            "first-species-counterpoint.similar-motion-limits",
+            "first-species-counterpoint.independence",
+            "first-species-counterpoint.spacing"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "标出这段第一类对位中的所有错误，并写明违反了哪条规则。",
+          "checksZh": [
+            "找出所有连续或直接的五度、八度",
+            "找出错误的开头和结尾",
+            "找出声部交叉、超越与过大的间距",
+            "找出最高点重合与过多的重复音"
+          ],
+          "difficulty": ["错误数量", "复合音程中的连续五八度"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "second-species-counterpoint",
+      "title": "Second-Species Counterpoint",
+      "titleZh": "第二类对位",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/second-species-counterpoint/",
+      "summaryZh": "第二类对位以二分音符对全音符（2:1），引入强拍与弱拍的区分和弱拍上的经过性不协和。强拍一律协和；弱拍可以协和或不协和，不协和只能是级进经过音，协和弱拍则有七种常见型。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "second-species-counterpoint.two-against-one",
+          "title": "Second-species rhythm (2:1)",
+          "titleZh": "二对一的节奏框架",
+          "type": "rule",
+          "statementZh": "对位声部以二分音符对定旋律的全音符，由此区分强拍与弱拍，并引入经过性的不协和。第一小节可以是两个二分音符，或二分休止加一个二分音符（后者更易听出节奏型、也更好写，通常更可取）；倒数第二小节可以是一个全音符或两个二分音符，末小节为全音符。",
+          "terms": ["second species", "strong beat", "weak beat"],
+          "data": {
+            "species": 2,
+            "ratio": "2:1",
+            "durations": ["h"],
+            "firstBar": [
+              ["h", "h"],
+              ["h-rest", "h"]
+            ],
+            "preferredFirstBar": ["h-rest", "h"],
+            "penultimateBar": [["w"], ["h", "h"]],
+            "finalBar": ["w"]
+          }
+        },
+        {
+          "id": "second-species-counterpoint.line",
+          "title": "The second-species line",
+          "titleZh": "第二类的旋律线",
+          "type": "rule",
+          "statementZh": "对位声部要可唱、轮廓好、只有一个最高点，并比第一类更以级进为主。必须跳进时，尽量在小节内从强拍跳到弱拍，而不是越过小节线从弱拍跳到强拍；通常还应有一两个低于总最高点的次高点。",
+          "terms": ["secondary climax"],
+          "data": {
+            "motion": "predominantly stepwise",
+            "preferredLeap": "strong beat to weak beat within the bar",
+            "climaxCount": 1,
+            "secondaryClimaxes": [1, 2]
+          }
+        },
+        {
+          "id": "second-species-counterpoint.beginning-ending",
+          "title": "Beginning and ending in second species",
+          "titleZh": "第二类的开头与结尾",
+          "type": "rule",
+          "statementZh": "开头同第一类：对位在上方以 1 级或 5 级开始，在下方以 1 级开始（无论是否先有休止）。结尾用 clausula vera：末音为 1 级；定旋律为 2 级时对位的倒数第二个音为 7 级，为 7 级时则为 2 级，这一进行可以从倒数第二小节的强拍或弱拍开始。",
+          "requires": [
+            "first-species-counterpoint.beginning",
+            "first-species-counterpoint.clausula-vera"
+          ],
+          "data": {
+            "start": {
+              "above": {
+                "degrees": ["1", "5"]
+              },
+              "below": {
+                "degrees": ["1"]
+              }
+            },
+            "end": {
+              "degree": "1",
+              "penultimateByCantus": {
+                "2": "7",
+                "7": "2"
+              },
+              "penultimateNoteBeat": ["strong", "weak"],
+              "raiseSeventhIn": ["minor", "dorian", "mixolydian", "aeolian"]
+            }
+          }
+        },
+        {
+          "id": "second-species-counterpoint.strong-beats",
+          "title": "Strong beats",
+          "titleZh": "强拍",
+          "type": "rule",
+          "statementZh": "强拍（下拍）一律协和，优先用三度、六度而非五度、八度，并避免同度。从弱拍越过小节线到强拍时两个声部同时移动，须遵守第一类规则，例如弱拍为纯五度时下一个强拍不能再是纯五度。",
+          "data": {
+            "strongBeat": {
+              "consonant": true,
+              "avoid": ["P1"],
+              "prefer": "imperfect"
+            },
+            "weakToStrong": "first-species rules"
+          }
+        },
+        {
+          "id": "second-species-counterpoint.downbeat-to-downbeat",
+          "title": "Progressions from downbeat to downbeat",
+          "titleZh": "强拍到强拍的连接",
+          "type": "rule",
+          "statementZh": "相邻两小节不能以同一个纯音程开始，以同一种不完全协和开始的小节连续不超过三个。对位声部相邻两个强拍之间不能构成不协和旋律音程（例外：强拍到弱拍跳八度后反向级进，因而与前一强拍成七度，是可以的）；相邻强拍之间的直接（隐伏）五度、八度效果很弱，可以使用。",
+          "data": {
+            "samePerfectOnConsecutiveDownbeats": "forbidden",
+            "maxSameImperfectDownbeatsInRow": 3,
+            "dissonantMelodicIntervalBetweenDownbeats": "forbidden",
+            "exception": "octave leap strong to weak, then step in the opposite direction (seventh between downbeats)",
+            "directPerfectsBetweenDownbeats": "allowed"
+          }
+        },
+        {
+          "id": "second-species-counterpoint.weak-beats",
+          "title": "Weak beats",
+          "titleZh": "弱拍",
+          "type": "rule",
+          "statementZh": "弱拍可以协和也可以不协和，两者混用最能带来多样性。弱拍上若出于良好对位的需要可以用同度；弱拍上的任何不协和都必须符合不协和经过音的模式。",
+          "data": {
+            "weakBeat": {
+              "consonance": "allowed",
+              "dissonance": "passing tone only",
+              "unison": "allowed when necessary"
+            }
+          }
+        },
+        {
+          "id": "second-species-counterpoint.dissonant-passing-tone",
+          "title": "Dissonant passing tones (weak beats only)",
+          "titleZh": "不协和经过音",
+          "type": "rule",
+          "statementZh": "第二类中所有不协和都是弱拍上的经过音：对位声部从一个协和强拍级进经过到另一个协和强拍，两强拍相距三度，经过音居中。因此不能跳进进入或离开不协和音，不能在不协和音上改变方向，强拍上也不能有不协和。",
+          "terms": ["dissonant passing tone"],
+          "data": {
+            "beat": "weak",
+            "offsets": [
+              [0, 1, 2],
+              [0, -1, -2]
+            ],
+            "consonant": [1, 3],
+            "dissonant": [2],
+            "downbeatOutline": 3
+          }
+        },
+        {
+          "id": "second-species-counterpoint.consonant-passing-figures",
+          "title": "Consonant weak beats: consonant passing tone, substitution, skipped passing tone",
+          "titleZh": "协和弱拍：协和经过音、替代、跳越经过音",
+          "type": "pattern",
+          "statementZh": "协和经过音与不协和经过音同型（两强拍相距三度、两次同向级进），但三个音都与定旋律协和，经过音必为六度或纯五度。替代：两强拍同样相距三度，但先跳四度再反向级进；跳越经过音：两强拍相距四度，弱拍音把它分成一个三度和一个级进（同方向）。三种型的每个音都须与定旋律协和。",
+          "terms": ["consonant passing tone", "substitution", "skipped passing tone"],
+          "data": {
+            "patterns": {
+              "consonant passing tone": {
+                "offsets": [
+                  [0, 1, 2],
+                  [0, -1, -2]
+                ],
+                "weakBeatIntervalSizes": [5, 6]
+              },
+              "substitution": {
+                "offsets": [
+                  [0, 3, 2],
+                  [0, -3, -2]
+                ]
+              },
+              "skipped passing tone": {
+                "offsets": [
+                  [0, 2, 3],
+                  [0, -2, -3],
+                  [0, 1, 3],
+                  [0, -1, -3]
+                ]
+              }
+            },
+            "allNotesConsonant": true
+          }
+        },
+        {
+          "id": "second-species-counterpoint.consonant-leap-figures",
+          "title": "Consonant weak beats: interval subdivision, change of register, delay of melodic progression, consonant neighbor tone",
+          "titleZh": "协和弱拍：音程分割、换音区、旋律进行的延迟、协和辅助音",
+          "type": "pattern",
+          "statementZh": "音程分割：两强拍相距五度或六度，用两次同向的协和跳进分开（五度＝三度＋三度，六度＝三度＋四度或四度＋三度）；换音区：强拍到弱拍大跳纯五度、六度或八度后反向级进，应少用。旋律进行的延迟：两强拍相距一级，先跳三度再反向级进；协和辅助音：级进离开后回到原音，强拍为五度时辅助音成六度，反之亦然。",
+          "terms": [
+            "interval subdivision",
+            "change of register",
+            "delay of melodic progression",
+            "consonant neighbor tone"
+          ],
+          "data": {
+            "patterns": {
+              "interval subdivision": {
+                "offsets": [
+                  [0, 2, 4],
+                  [0, -2, -4],
+                  [0, 2, 5],
+                  [0, -2, -5],
+                  [0, 3, 5],
+                  [0, -3, -5]
+                ]
+              },
+              "change of register": {
+                "leapSizes": [5, 6, 8],
+                "offsets": [
+                  [0, 4, 3],
+                  [0, -4, -3],
+                  [0, 5, 4],
+                  [0, -5, -4],
+                  [0, 7, 6],
+                  [0, -7, -6]
+                ],
+                "frequency": "infrequent"
+              },
+              "delay of melodic progression": {
+                "offsets": [
+                  [0, 2, 1],
+                  [0, -2, -1]
+                ]
+              },
+              "consonant neighbor tone": {
+                "offsets": [
+                  [0, 1, 0],
+                  [0, -1, 0]
+                ],
+                "intervalSizePairs": [
+                  [5, 6],
+                  [6, 5]
+                ]
+              }
+            },
+            "allNotesConsonant": true
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "second-species-counterpoint.write",
+          "titleZh": "写第二类对位",
+          "knowledge": [
+            "second-species-counterpoint.two-against-one",
+            "second-species-counterpoint.line",
+            "second-species-counterpoint.beginning-ending",
+            "second-species-counterpoint.strong-beats",
+            "second-species-counterpoint.downbeat-to-downbeat",
+            "second-species-counterpoint.weak-beats",
+            "second-species-counterpoint.dissonant-passing-tone",
+            "second-species-counterpoint.consonant-passing-figures",
+            "second-species-counterpoint.consonant-leap-figures"
+          ],
+          "task": "complete",
+          "stimulus": ["notation", "audio"],
+          "response": "keyboard-sequence",
+          "engine": "counterpoint",
+          "params": {
+            "species": [2],
+            "voice": ["above", "below"],
+            "modes": ["dorian", "phrygian", "mixolydian", "aeolian", "major"]
+          },
+          "promptZh": "定旋律：{cantus}（{key}）。在定旋律{voice}写一条第二类对位（二分音符对全音符），并在键盘上依次弹出对位声部。",
+          "checksZh": [
+            "第一小节为两个二分音符或二分休止加二分音符；对位在上方时首音为 1 级或 5 级，在下方时为 1 级",
+            "强拍全部协和，避免同度，以三度、六度为主",
+            "弱拍不协和只能是级进经过音：两强拍相距三度，不跳进进出，不在不协和音上改变方向",
+            "弱拍到强拍遵守第一类规则；相邻两小节不以同一纯音程开始",
+            "以同一种不完全协和开始的小节连续不超过三个；相邻强拍之间不构成不协和旋律音程",
+            "协和弱拍符合七种常见型之一",
+            "以 clausula vera 结束，末音为全音符 1 级"
+          ],
+          "commonErrorsZh": [
+            "弱拍不协和以跳进进入或离开",
+            "在不协和经过音上改变方向",
+            "弱拍为纯五度、下一强拍又是纯五度",
+            "相邻强拍的旋律构成三全音等不协和音程"
+          ],
+          "difficulty": ["length"],
+          "level": 3
+        },
+        {
+          "id": "second-species-counterpoint.name-weak-beat-figure",
+          "titleZh": "说出弱拍音的类型",
+          "knowledge": [
+            "second-species-counterpoint.dissonant-passing-tone",
+            "second-species-counterpoint.consonant-passing-figures",
+            "second-species-counterpoint.consonant-leap-figures"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这一小节的弱拍音属于哪种型：不协和经过音、协和经过音、替代、跳越经过音、音程分割、换音区、旋律进行的延迟，还是协和辅助音？",
+          "checksZh": [
+            "根据两强拍之间的旋律音程（同音、级进、三度、四度、五度或六度）缩小范围",
+            "根据弱拍音的进入与离开方式（级进或跳进、同向或反向）确定型",
+            "检查弱拍音与定旋律是否协和，以区分协和与不协和经过音"
+          ],
+          "difficulty": ["对位在上方或下方", "相似型的区分（如替代与旋律进行的延迟）"],
+          "level": 3
+        },
+        {
+          "id": "second-species-counterpoint.find-errors",
+          "titleZh": "第二类对位纠错",
+          "knowledge": [
+            "second-species-counterpoint.strong-beats",
+            "second-species-counterpoint.downbeat-to-downbeat",
+            "second-species-counterpoint.dissonant-passing-tone",
+            "second-species-counterpoint.beginning-ending"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "标出这段第二类对位中的错误，并写明违反了哪条规则。",
+          "checksZh": [
+            "找出强拍上的不协和与处理不当的弱拍不协和",
+            "找出强拍之间和越过小节线的连续五度、八度",
+            "找出不符合任何常见型的弱拍音",
+            "找出错误的开头与结尾"
+          ],
+          "difficulty": ["错误数量", "错误的隐蔽程度"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "third-species-counterpoint",
+      "title": "Third-Species Counterpoint",
+      "titleZh": "第三类对位",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/third-species-counterpoint/",
+      "summaryZh": "第三类对位以四分音符对全音符（4:1），区分强拍（第 1 拍）、次强拍（第 3 拍）和弱拍（第 2、4 拍）。不协和可出现在第 2–4 拍，类型有经过音、辅助音、双辅助音和换音（nota cambiata）。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "third-species-counterpoint.four-against-one",
+          "title": "Third-species rhythm (4:1)",
+          "titleZh": "四对一的节奏框架",
+          "type": "rule",
+          "statementZh": "对位声部以四分音符对定旋律的全音符，每小节分为强拍（第 1 拍）、次强拍（第 3 拍）和弱拍（第 2、4 拍）。第一小节可以是四个四分音符，或四分休止加三个四分音符；末音为全音符。",
+          "terms": ["third species"],
+          "data": {
+            "species": 3,
+            "ratio": "4:1",
+            "durations": ["q"],
+            "beatStrength": {
+              "1": "strong",
+              "2": "weak",
+              "3": "medium",
+              "4": "weak"
+            },
+            "firstBar": [
+              ["q", "q", "q", "q"],
+              ["q-rest", "q", "q", "q"]
+            ],
+            "finalBar": ["w"]
+          }
+        },
+        {
+          "id": "third-species-counterpoint.beginning-ending",
+          "title": "Beginning and ending in third species",
+          "titleZh": "第三类的开头与结尾",
+          "type": "rule",
+          "statementZh": "对位在上方以 1 级或 5 级开始，在下方以 1 级开始。结尾为 clausula vera：末音是全音符的 1 级；倒数第二个音（倒数第二小节的最后一个四分音符）在定旋律为 2 级时用 7 级，为 7 级时用 2 级。",
+          "data": {
+            "start": {
+              "above": {
+                "degrees": ["1", "5"]
+              },
+              "below": {
+                "degrees": ["1"]
+              }
+            },
+            "end": {
+              "degree": "1",
+              "duration": "w",
+              "penultimateByCantus": {
+                "2": "7",
+                "7": "2"
+              },
+              "penultimatePosition": "beat 4 of the penultimate bar",
+              "raiseSeventhIn": ["minor", "dorian", "mixolydian", "aeolian"]
+            }
+          }
+        },
+        {
+          "id": "third-species-counterpoint.line",
+          "title": "The third-species line",
+          "titleZh": "第三类的旋律线",
+          "type": "rule",
+          "statementZh": "对位声部应可唱、轮廓好，只有一个最高点且不与定旋律的最高点同时出现，并比第一类更以级进为主。必须跳进时最好在小节内，而不是越过小节线；通常还应有一两个次高点。",
+          "data": {
+            "climaxCount": 1,
+            "climaxCoincidesWithCantus": false,
+            "motion": "predominantly stepwise",
+            "preferredLeap": "within the bar",
+            "secondaryClimaxes": [1, 2]
+          }
+        },
+        {
+          "id": "third-species-counterpoint.strong-beats",
+          "title": "Strong beats and downbeat progressions",
+          "titleZh": "强拍及强拍间的连接",
+          "type": "rule",
+          "statementZh": "强拍一律协和且不用同度，优先用不完全协和；从第 4 拍到下一强拍须遵守第一类规则。强拍到强拍的连接遵循第二类原则（相邻强拍间的直接五度、八度允许）：不得连续三个小节以同一纯音程开始（连续两个可以），以同一种不完全协和开始的小节不超过三个，相邻强拍的音不能构成不协和旋律音程。",
+          "requires": ["second-species-counterpoint.downbeat-to-downbeat"],
+          "data": {
+            "strongBeat": {
+              "consonant": true,
+              "forbidden": ["P1"],
+              "prefer": "imperfect"
+            },
+            "beat4ToDownbeat": "first-species rules",
+            "maxSamePerfectDownbeatsInRow": 2,
+            "maxSameImperfectDownbeatsInRow": 3,
+            "dissonantMelodicIntervalBetweenDownbeats": "forbidden",
+            "directPerfectsBetweenDownbeats": "allowed"
+          }
+        },
+        {
+          "id": "third-species-counterpoint.fifths-octaves-before-downbeat",
+          "title": "Fifths and octaves before a downbeat",
+          "titleZh": "强拍之前的五度与八度",
+          "type": "rule",
+          "statementZh": "若某个强拍为纯五度，前一小节的第 3、4 拍都不能是五度；若某个强拍为八度，前一小节的第 2、3、4 拍都不能是八度。中间多加一两个音并不能消除平行五度、八度的不良效果。",
+          "data": {
+            "P5": {
+              "forbiddenOnPreviousBarBeats": [3, 4]
+            },
+            "P8": {
+              "forbiddenOnPreviousBarBeats": [2, 3, 4]
+            }
+          }
+        },
+        {
+          "id": "third-species-counterpoint.other-beats",
+          "title": "Beats 2–4 and consonant motion",
+          "titleZh": "第 2–4 拍与协和音的进出",
+          "type": "rule",
+          "statementZh": "第 2–4 拍应混用协和与不协和；必要时弱拍上可用同度。协和音可以自由地以级进进出，也可以从另一个协和音跳进而来，但所有旋律跳进都须是旋律协和音程，大跳之后要反向级进。",
+          "data": {
+            "beats": [2, 3, 4],
+            "mix": ["consonance", "dissonance"],
+            "unisonOnWeakBeats": "allowed when necessary",
+            "leaps": {
+              "between": "consonances",
+              "melodicInterval": "consonant",
+              "afterLargeLeap": "step in the opposite direction"
+            }
+          }
+        },
+        {
+          "id": "third-species-counterpoint.passing-and-neighbor-tones",
+          "title": "Dissonant passing tones and neighbor tones",
+          "titleZh": "不协和经过音与辅助音",
+          "type": "rule",
+          "statementZh": "不协和可出现在第 2、3 或 4 拍，前后都以级进连接（双辅助音和换音除外）。经过音以级进填充一个三度，前后两音须与定旋律协和；可以连续两个不协和经过音（P4–d5 或 d5–P4），只要不落在强拍且同方向级进。辅助音从一个协和音级进离开再回到它（如 6–7–6），放在弱拍（第 2 或第 4 拍）最平稳。",
+          "terms": ["dissonant passing tone", "dissonant neighbor tone"],
+          "data": {
+            "dissonanceBeats": [2, 3, 4],
+            "approach": "step",
+            "leave": "step",
+            "patterns": {
+              "passing tone": {
+                "offsets": [
+                  [0, 1, 2],
+                  [0, -1, -2]
+                ],
+                "consonant": [1, 3],
+                "dissonant": [2]
+              },
+              "two passing tones": {
+                "offsets": [
+                  [0, 1, 2, 3],
+                  [0, -1, -2, -3]
+                ],
+                "consonant": [1, 4],
+                "dissonant": [2, 3],
+                "intervalPairs": [
+                  ["P4", "d5"],
+                  ["d5", "P4"]
+                ]
+              },
+              "neighbor tone": {
+                "offsets": [
+                  [0, 1, 0],
+                  [0, -1, 0]
+                ],
+                "consonant": [1, 3],
+                "dissonant": [2],
+                "preferredBeats": [2, 4]
+              }
+            }
+          }
+        },
+        {
+          "id": "third-species-counterpoint.double-neighbor",
+          "title": "Double neighbor",
+          "titleZh": "双辅助音",
+          "type": "pattern",
+          "statementZh": "双辅助音：第 1 拍与第 4 拍是同一个音，第 2、3 拍分别是它上方和下方相邻的音（如 C–D–B–C 或 C–B–D–C），两者都不协和，但因都以级进装饰原音，中间的跳进不太影响平滑。第 3 拍到第 4 拍的方向要与第 4 拍到下一强拍的方向相同，且越过小节线时为级进。",
+          "terms": ["double neighbor"],
+          "data": {
+            "offsets": [
+              [0, 1, -1, 0, 1],
+              [0, -1, 1, 0, -1]
+            ],
+            "positions": ["beat 1", "beat 2", "beat 3", "beat 4", "next downbeat"],
+            "consonant": [1, 4, 5],
+            "dissonant": [2, 3]
+          }
+        },
+        {
+          "id": "third-species-counterpoint.nota-cambiata",
+          "title": "Nota cambiata (changing tone)",
+          "titleZh": "换音（nota cambiata）",
+          "type": "pattern",
+          "statementZh": "换音是从一个强拍到下一个强拍的五音型，整体只进行一级（向下或向上）：第 1、3、5 个音与定旋律协和，第 2 个音不协和并跳进到第 3 个音，再连续级进回到与第 2 个音相同的音高。这是少见的从不协和音跳出的情形，因被级进包围、整体只进行一级而可以接受。",
+          "terms": ["nota cambiata", "changing tone"],
+          "data": {
+            "offsets": [
+              [0, -1, -3, -2, -1],
+              [0, 1, 3, 2, 1]
+            ],
+            "positions": ["beat 1", "beat 2", "beat 3", "beat 4", "next downbeat"],
+            "consonant": [1, 3, 5],
+            "dissonant": [2],
+            "netMotion": "one step",
+            "secondNoteEqualsFifth": true
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "third-species-counterpoint.write",
+          "titleZh": "写第三类对位",
+          "knowledge": [
+            "third-species-counterpoint.four-against-one",
+            "third-species-counterpoint.beginning-ending",
+            "third-species-counterpoint.line",
+            "third-species-counterpoint.strong-beats",
+            "third-species-counterpoint.fifths-octaves-before-downbeat",
+            "third-species-counterpoint.other-beats",
+            "third-species-counterpoint.passing-and-neighbor-tones",
+            "third-species-counterpoint.double-neighbor",
+            "third-species-counterpoint.nota-cambiata"
+          ],
+          "task": "complete",
+          "stimulus": ["notation", "audio"],
+          "response": "keyboard-sequence",
+          "engine": "counterpoint",
+          "params": {
+            "species": [3],
+            "voice": ["above", "below"],
+            "modes": ["dorian", "phrygian", "mixolydian", "aeolian", "major"]
+          },
+          "promptZh": "定旋律：{cantus}（{key}）。在定旋律{voice}写一条第三类对位（四分音符对全音符），并在键盘上依次弹出对位声部。",
+          "checksZh": [
+            "第一小节为四个四分音符或四分休止加三个四分音符；首音符合上方 1 或 5 级、下方 1 级的规定",
+            "强拍协和且不用同度，以不完全协和为主；第 4 拍到下一强拍遵守第一类规则",
+            "不协和只在第 2–4 拍，且为经过音、辅助音、双辅助音或换音",
+            "强拍为纯五度时前一小节第 3、4 拍不是五度；强拍为八度时前一小节第 2–4 拍不是八度",
+            "不连续三个小节以同一纯音程开始；以同一种不完全协和开始的小节不超过三个；相邻强拍不构成不协和旋律音程",
+            "倒数第二个音为 7 级或 2 级，末音为全音符 1 级"
+          ],
+          "commonErrorsZh": [
+            "把不协和辅助音放在强拍",
+            "从不协和音跳出（换音以外）",
+            "第 3 拍的五度接下一强拍的五度",
+            "双辅助音之后改变方向，或越过小节线时跳进"
+          ],
+          "difficulty": ["length"],
+          "level": 4
+        },
+        {
+          "id": "third-species-counterpoint.identify-dissonance",
+          "titleZh": "说出不协和音的类型",
+          "knowledge": [
+            "third-species-counterpoint.passing-and-neighbor-tones",
+            "third-species-counterpoint.double-neighbor",
+            "third-species-counterpoint.nota-cambiata"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "标出的不协和音属于哪一种：经过音、辅助音、双辅助音，还是换音（nota cambiata）？",
+          "checksZh": [
+            "经过音：前后同方向级进，填充一个三度",
+            "辅助音：级进离开后回到原音",
+            "双辅助音：第 1、4 拍同音，第 2、3 拍是它上下两个相邻音",
+            "换音：五音型，第 2 个音不协和并跳进，最后级进回到与它相同的音高"
+          ],
+          "difficulty": ["上行与下行形式", "连续两个不协和经过音"],
+          "level": 4
+        },
+        {
+          "id": "third-species-counterpoint.find-errors",
+          "titleZh": "第三类对位纠错",
+          "knowledge": [
+            "third-species-counterpoint.strong-beats",
+            "third-species-counterpoint.fifths-octaves-before-downbeat",
+            "third-species-counterpoint.passing-and-neighbor-tones",
+            "third-species-counterpoint.beginning-ending"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "标出这段第三类对位中的错误，并写明违反了哪条规则。",
+          "checksZh": [
+            "找出强拍上的不协和与同度",
+            "找出强拍前第 2–4 拍造成的五度、八度问题",
+            "找出以跳进进出或处理不当的不协和音",
+            "找出错误的开头与结尾"
+          ],
+          "difficulty": ["错误数量", "错误的隐蔽程度"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "fourth-species-counterpoint",
+      "title": "Fourth-Species Counterpoint",
+      "titleZh": "第四类对位",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/fourth-species-counterpoint/",
+      "summaryZh": "第四类对位中两声部每小节各动一次，但对位声部错后半小节，弱拍音以连线延续到下一强拍，从而产生延留音。延留音须在弱拍协和预备、在强拍形成不协和，再在下一弱拍向下级进解决到协和。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "fourth-species-counterpoint.syncopated-line",
+          "title": "Fourth-species rhythm (tied half notes)",
+          "titleZh": "切分的节奏框架",
+          "type": "rule",
+          "statementZh": "对位声部和定旋律每小节都只移动一次，但两者错开一个二分音符：对位写成二分音符，每个弱拍音用连线延续到下一个强拍，所以纯粹的第四类中两声部始终是斜向进行。第四类总是以二分休止开始，末小节为全音符。",
+          "terms": ["fourth species", "syncopation", "tie"],
+          "data": {
+            "species": 4,
+            "ratio": "1:1, offset by a half note",
+            "durations": ["h"],
+            "tie": "weak beat to the next strong beat",
+            "motion": "oblique",
+            "firstBar": ["h-rest", "h"],
+            "finalBar": ["w"]
+          }
+        },
+        {
+          "id": "fourth-species-counterpoint.suspension",
+          "title": "The suspension",
+          "titleZh": "延留音的三个部分",
+          "type": "rule",
+          "statementZh": "延留音是落在强拍上的重音不协和，前后都必须是协和音。预备：弱拍上与定旋律协和的音，用连线连到延留音（同一音高）；延留：强拍上与定旋律不协和的这个音；解决：下一弱拍上比它低一级、与定旋律协和的音。",
+          "terms": ["suspension", "preparation", "resolution", "accented dissonance"],
+          "data": {
+            "preparation": {
+              "beat": "weak",
+              "harmonic": "consonant",
+              "tiedTo": "suspension"
+            },
+            "suspension": {
+              "beat": "strong",
+              "harmonic": "dissonant",
+              "samePitchAsPreparation": true
+            },
+            "resolution": {
+              "beat": "weak",
+              "harmonic": "consonant",
+              "offset": -1
+            }
+          }
+        },
+        {
+          "id": "fourth-species-counterpoint.suspension-types",
+          "title": "Types of suspensions",
+          "titleZh": "延留音的类型",
+          "type": "rule",
+          "statementZh": "延留音按延留音和解决音与定旋律所成的音程命名，如 7–6。对位在定旋律上方时，可用的不协和延留只有 7–6、4–3 和 9–8（2–1），其中解决到不完全协和的 7–6、4–3 更好；在下方时主要用 2–3。5–6 之类的进行不算不协和延留，因为被延留的音本身协和。",
+          "terms": ["7–6 suspension", "4–3 suspension", "9–8 suspension", "2–3 suspension"],
+          "data": {
+            "above": ["7-6", "4-3", "9-8"],
+            "preferredAbove": ["7-6", "4-3"],
+            "below": ["2-3"],
+            "notDissonant": ["5-6"]
+          }
+        },
+        {
+          "id": "fourth-species-counterpoint.suspension-successions",
+          "title": "Using suspensions in succession",
+          "titleZh": "延留音的连续使用",
+          "type": "rule",
+          "statementZh": "第四类的节奏使听者把弱拍当作主要的协和点，所以按解决音程套用第一类规则：7–6、4–3（上方）或 2–3、5–6（下方）可以多用，但同一种连续不超过三次。不得连续两次使用 9–8、6–5 或 4–5，并避免任何在相邻弱拍上形成两个五度或两个八度的写法（after-beat fifths/octaves）。",
+          "terms": ["after-beat fifths", "after-beat octaves"],
+          "data": {
+            "maxSameInRow": {
+              "types": ["7-6", "4-3", "2-3", "5-6"],
+              "max": 3
+            },
+            "notTwiceInRow": ["9-8", "6-5", "4-5"],
+            "consecutiveWeakBeatPerfects": {
+              "forbidden": ["P5", "P8"]
+            }
+          }
+        },
+        {
+          "id": "fourth-species-counterpoint.line-and-alternatives",
+          "title": "The fourth-species line",
+          "titleZh": "第四类的旋律线与替代办法",
+          "type": "rule",
+          "statementZh": "应尽可能使用不协和延留音，因此旋律以下行级进为主，不必强求最高点和轮廓，只要平稳可唱、预备与解决正确即可。无法使用不协和延留时，仍尽量从弱拍连到强拍（协和延留），或从强拍的协和音向上跳到弱拍的协和音；整条旋律需要一两次上行跳进来抵消下行解决，保持在可唱的音域内。",
+          "terms": ["consonant suspension"],
+          "data": {
+            "priority": [
+              "dissonant suspension",
+              "consonant tie",
+              "upward leap from a downbeat consonance to a weak-beat consonance"
+            ],
+            "upwardLeapsNeeded": [1, 2]
+          }
+        },
+        {
+          "id": "fourth-species-counterpoint.breaking-species",
+          "title": "Breaking species",
+          "titleZh": "打破类别",
+          "type": "rule",
+          "statementZh": "若既不能写不协和延留，也不能用协和的连线型，可以暂时打破类别，按第二类的原则写，并尽快恢复第四类的连线。每条练习最好只打破一次，且只持续一两个小节。",
+          "terms": ["breaking species"],
+          "requires": ["second-species-counterpoint"],
+          "data": {
+            "fallback": "second-species rules",
+            "maxBreaksPerExercise": 1,
+            "maxBars": 2
+          }
+        },
+        {
+          "id": "fourth-species-counterpoint.beginning-ending",
+          "title": "Beginning and ending in fourth species",
+          "titleZh": "第四类的开头与结尾",
+          "type": "rule",
+          "statementZh": "以二分休止开始，对位在上方时首音为 1 级或 5 级，在下方时为 1 级。结尾只有一种：定旋律必须以 2–1 结束（不用以 7–1 结束的定旋律）；对位倒数第二小节为 1–7，其中 1 级从前一小节延留而来，在上方构成 7–6、在下方构成 2–3 延留，末小节为全音符 1 级。",
+          "data": {
+            "start": {
+              "rest": "h",
+              "above": {
+                "degrees": ["1", "5"]
+              },
+              "below": {
+                "degrees": ["1"]
+              }
+            },
+            "cantusEnding": ["2", "1"],
+            "penultimateBar": ["1", "7"],
+            "finalSuspension": {
+              "above": "7-6",
+              "below": "2-3"
+            },
+            "end": {
+              "degree": "1",
+              "duration": "w"
+            },
+            "raiseSeventhIn": ["minor", "dorian", "mixolydian", "aeolian"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "fourth-species-counterpoint.write",
+          "titleZh": "写第四类对位",
+          "knowledge": [
+            "fourth-species-counterpoint.syncopated-line",
+            "fourth-species-counterpoint.suspension",
+            "fourth-species-counterpoint.suspension-types",
+            "fourth-species-counterpoint.suspension-successions",
+            "fourth-species-counterpoint.line-and-alternatives",
+            "fourth-species-counterpoint.breaking-species",
+            "fourth-species-counterpoint.beginning-ending"
+          ],
+          "task": "complete",
+          "stimulus": ["notation", "audio"],
+          "response": "keyboard-sequence",
+          "engine": "counterpoint",
+          "params": {
+            "species": [4],
+            "voice": ["above", "below"],
+            "modes": ["dorian", "phrygian", "mixolydian", "aeolian", "major"]
+          },
+          "promptZh": "定旋律（以 2–1 结束）：{cantus}（{key}）。在定旋律{voice}写一条第四类对位（二分音符，弱拍连到下一强拍），尽量多用不协和延留音，并在键盘上依次弹出对位声部。",
+          "checksZh": [
+            "以二分休止开始；对位在上方时首音为 1 级或 5 级，在下方时为 1 级",
+            "弱拍音以连线延续到下一强拍",
+            "强拍上的每个不协和都是延留音：前一弱拍协和预备、同音延留，并在下一弱拍向下级进到协和",
+            "上方只用 7–6、4–3、9–8 不协和延留，下方以 2–3 为主",
+            "同一种延留连续不超过三次；不连续两次使用 9–8、6–5 或 4–5；相邻弱拍不形成连续的五度或八度",
+            "打破类别最多一次、持续一两个小节，期间遵守第二类规则",
+            "结尾：倒数第二小节为 1–7，在上方构成 7–6、在下方构成 2–3 延留，末小节为全音符 1 级"
+          ],
+          "commonErrorsZh": [
+            "延留音向上解决或跳进离开",
+            "预备音与定旋律不协和",
+            "连续两个 9–8 延留，在弱拍上形成连续八度",
+            "结尾的 1 级没有从前一小节延留而来"
+          ],
+          "difficulty": ["length"],
+          "level": 4
+        },
+        {
+          "id": "fourth-species-counterpoint.identify-suspension",
+          "titleZh": "说出延留音的类型",
+          "knowledge": [
+            "fourth-species-counterpoint.suspension",
+            "fourth-species-counterpoint.suspension-types"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这个延留音是哪一种：7–6、4–3、9–8 还是 2–3？它是否是不协和延留？",
+          "checksZh": [
+            "按延留音和解决音与定旋律所成的音程命名",
+            "确认延留音不协和，而预备音与解决音都协和",
+            "区分对位在上方（7–6、4–3、9–8）与在下方（2–3）的情形"
+          ],
+          "difficulty": ["复合音程", "对位在上方或下方"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "fifth-species-counterpoint",
+      "title": "Fifth-Species Counterpoint",
+      "titleZh": "第五类对位",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/fifth-species-counterpoint/",
+      "summaryZh": "第五类对位把前四类的手法（全音符、二分音符、四分音符和延留音）自由组合，并加入先现音等装饰和成对的八分音符，开始接近真实的音乐。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "fifth-species-counterpoint.combining-species",
+          "title": "Combining the species",
+          "titleZh": "各类手法的组合",
+          "type": "rule",
+          "statementZh": "第五类的对位声部可以几乎以任意顺序和组合使用全音符（第一类）、二分音符（第二类）、四分音符（第三类）和延留音（第四类），并加入少量装饰。难点在于不仅要平衡各种协和音程，还要平衡各种对位类型。",
+          "terms": ["fifth species"],
+          "requires": [
+            "first-species-counterpoint",
+            "second-species-counterpoint",
+            "third-species-counterpoint",
+            "fourth-species-counterpoint"
+          ],
+          "data": {
+            "species": 5,
+            "durations": ["w", "h", "q", "8"],
+            "combines": [1, 2, 3, 4]
+          }
+        },
+        {
+          "id": "fifth-species-counterpoint.beginning-ending",
+          "title": "Beginning and ending in fifth species",
+          "titleZh": "第五类的开头与结尾",
+          "type": "rule",
+          "statementZh": "和前几类一样，首尾小节要处理好完全协和音程并减少运动：以完全协和音程开始，以 clausula vera 结束。",
+          "data": {
+            "firstIntervals": ["P1", "P5", "P8"],
+            "end": "clausula vera",
+            "firstAndLastBars": "reduced motion"
+          }
+        },
+        {
+          "id": "fifth-species-counterpoint.eighth-notes",
+          "title": "Eighth notes",
+          "titleZh": "八分音符",
+          "type": "rule",
+          "statementZh": "第五类首次出现八分音符，Fux 只在两种情形使用：延留音的“先现音加回音”装饰，以及一对经过性的八分音符。八分音符总是成对出现，并处在弱位置，占据小节的第二或第四个四分音符。",
+          "terms": ["anticipation", "eighth notes"],
+          "data": {
+            "duration": "8",
+            "groupSize": 2,
+            "positions": ["quarter 2", "quarter 4"],
+            "uses": ["anticipation with turn", "pair of passing eighth notes"]
+          }
+        },
+        {
+          "id": "fifth-species-counterpoint.embellished-suspensions",
+          "title": "Embellishing suspensions",
+          "titleZh": "装饰延留音",
+          "type": "pattern",
+          "statementZh": "第五类可以用常见装饰（如先现音）来装点第四类的延留音，例如一串 7–6 延留。若把每小节的第一个音延长为二分音符、去掉装饰，就又回到未装饰的第四类延留。",
+          "terms": ["embellished suspension"],
+          "requires": ["fourth-species-counterpoint.suspension"],
+          "data": {
+            "example": "chain of 7-6 suspensions",
+            "reduction": "sustain the first note of each bar as a half note",
+            "embellishments": ["anticipation", "anticipation with turn"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "fifth-species-counterpoint.write",
+          "titleZh": "写第五类对位",
+          "knowledge": [
+            "fifth-species-counterpoint.combining-species",
+            "fifth-species-counterpoint.beginning-ending",
+            "fifth-species-counterpoint.eighth-notes",
+            "fifth-species-counterpoint.embellished-suspensions"
+          ],
+          "task": "complete",
+          "stimulus": ["notation", "audio"],
+          "response": "keyboard-sequence",
+          "engine": "counterpoint",
+          "params": {
+            "species": [5],
+            "voice": ["above", "below"],
+            "modes": ["dorian", "phrygian", "mixolydian", "aeolian", "major"]
+          },
+          "promptZh": "定旋律：{cantus}（{key}）。在定旋律{voice}写一条第五类对位，自由组合全音符、二分音符、四分音符和延留音，并在键盘上依次弹出对位声部。",
+          "checksZh": [
+            "以完全协和开始，以 clausula vera 结束，首尾小节运动较少",
+            "各段节奏分别符合第一至第四类中对应的规则",
+            "八分音符成对出现，只占小节的第二或第四个四分音符",
+            "延留音（包括装饰过的）都有协和预备，并向下级进解决到协和"
+          ],
+          "commonErrorsZh": [
+            "八分音符单独出现或落在强位置",
+            "节奏类型变化过少或过于零碎",
+            "装饰掩盖了延留音缺少预备或解决错误"
+          ],
+          "difficulty": ["length"],
+          "level": 4
+        },
+        {
+          "id": "fifth-species-counterpoint.reduce-embellished-suspension",
+          "titleZh": "还原装饰延留音",
+          "knowledge": [
+            "fifth-species-counterpoint.embellished-suspensions",
+            "fourth-species-counterpoint.suspension"
+          ],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-sequence",
+          "engine": null,
+          "promptZh": "看这串装饰过的 7–6 延留音，弹出去掉装饰后的第四类形式（把每小节的第一个音延长为二分音符）。",
+          "checksZh": [
+            "每小节第一个音保持为二分音符，并与前一小节的预备音相连",
+            "延留音与解决音和原谱的骨干一致",
+            "去掉了先现音、回音和经过性八分音符"
+          ],
+          "difficulty": ["装饰的种类", "八分音符"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "gradus-ad-parnassum-exercises",
+      "title": "Gradus ad Parnassum Exercises",
+      "titleZh": "《艺术津梁》练习",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/gradus-ad-parnassum-exercises/",
+      "summaryZh": "本章以可编辑文件提供 Fux《艺术津梁》全部的定旋律练习（两声部、三声部、四声部），列出每题的类别、调式主音和定旋律所在声部，并给出 Fux 为各调式主音使用的定旋律。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "gradus-ad-parnassum-exercises.collection",
+          "title": "The Gradus ad Parnassum exercise collection",
+          "titleZh": "《艺术津梁》练习的组成",
+          "type": "concept",
+          "statementZh": "《艺术津梁》的练习分为三部分：两声部 46 题、三声部 44 题、四声部 32 题。本书为每部分提供四种文件：只含定旋律的练习、Fux 的解答、标出对位声部每个音与定旋律所成音程的注释版，以及汇集全部不同定旋律的版本。",
+          "terms": ["Exercises", "Solutions", "Annotations", "Distinct"],
+          "data": {
+            "sections": {
+              "two voices": 46,
+              "three voices": 44,
+              "four voices": 32
+            },
+            "files": ["exercises", "solutions", "annotations", "distinct"]
+          }
+        },
+        {
+          "id": "gradus-ad-parnassum-exercises.fux-cantus-firmi",
+          "title": "Fux's cantus firmi",
+          "titleZh": "Fux 的定旋律",
+          "type": "pattern",
+          "statementZh": "Fux 基本上为每个调式主音只用一条定旋律（D、E、F、G、A 各一条，C 有两种写法），贯穿各类对位，并分别放在下声部或上声部。这些定旋律都以 2–1 的级进进入末音，因此也都适用于第四类。",
+          "terms": ["modal final"],
+          "requires": ["species-counterpoint.cantus-firmus-frame"],
+          "data": {
+            "cantusFirmi": [
+              {
+                "final": "D",
+                "pitches": ["D4", "F4", "E4", "D4", "G4", "F4", "A4", "G4", "F4", "E4", "D4"],
+                "usesInPartI": 10
+              },
+              {
+                "final": "E",
+                "pitches": ["E4", "C4", "D4", "C4", "A3", "A4", "G4", "E4", "F4", "E4"],
+                "usesInPartI": 10
+              },
+              {
+                "final": "F",
+                "pitches": ["F3", "G3", "A3", "F3", "D3", "E3", "F3", "C4", "A3", "F3", "G3", "F3"],
+                "usesInPartI": 10,
+                "variant": "fig. 13 starts an octave higher (F4)"
+              },
+              {
+                "final": "G",
+                "pitches": [
+                  "G3",
+                  "C4",
+                  "B3",
+                  "G3",
+                  "C4",
+                  "E4",
+                  "D4",
+                  "G4",
+                  "E4",
+                  "C4",
+                  "D4",
+                  "B3",
+                  "A3",
+                  "G3"
+                ],
+                "usesInPartI": 6
+              },
+              {
+                "final": "A",
+                "pitches": ["A3", "C4", "B3", "D4", "C4", "E4", "F4", "E4", "D4", "C4", "B3", "A3"],
+                "usesInPartI": 6,
+                "variant": "fig. 42 lacks the first D (A3-C4-B3-C4-E4 ...)"
+              },
+              {
+                "final": "C",
+                "pitches": ["C4", "E4", "F4", "G4", "E4", "A4", "G4", "E4", "F4", "E4", "D4", "C4"],
+                "usesInPartI": 2
+              },
+              {
+                "final": "C",
+                "pitches": ["C4", "D4", "F4", "E4", "G4", "E4", "F4", "E4", "D4", "C4"],
+                "usesInPartI": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "gradus-ad-parnassum-exercises.part-one-plan",
+          "title": "Part I (two voices): species and modal finals",
+          "titleZh": "两声部部分的类别与调式安排",
+          "type": "concept",
+          "statementZh": "两声部部分按类别依次练习，每个调式主音的定旋律各在下声部和上声部出现一次：第一类用 D、E、F、G、A；第二类和第五类再加上 C；第三类和第四类只用 D、E、F。",
+          "data": {
+            "finalsBySpecies": {
+              "1": ["D", "E", "F", "G", "A"],
+              "2": ["D", "E", "F", "G", "A", "C"],
+              "3": ["D", "E", "F"],
+              "4": ["D", "E", "F"],
+              "5": ["D", "E", "F", "G", "A", "C"]
+            },
+            "cantusPositions": ["lower", "upper"],
+            "total": 46
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "gradus-ad-parnassum-exercises.solve-fux-exercise",
+          "titleZh": "完成 Fux 的对位练习",
+          "knowledge": [
+            "gradus-ad-parnassum-exercises.fux-cantus-firmi",
+            "gradus-ad-parnassum-exercises.part-one-plan"
+          ],
+          "task": "complete",
+          "stimulus": ["notation", "audio"],
+          "response": "keyboard-sequence",
+          "engine": "counterpoint",
+          "params": {
+            "species": [1, 2, 3, 4, 5],
+            "voice": ["above", "below"],
+            "modes": ["dorian", "phrygian", "mixolydian", "aeolian", "major"]
+          },
+          "promptZh": "定旋律：{cantus}（{key}）。按 Fux 的练习方式，在定旋律{voice}写一条第 {species} 类对位，并在键盘上依次弹出对位声部。",
+          "checksZh": ["符合所选类别的全部规则", "以完全协和开始，以 clausula vera 结束于 1 级"],
+          "difficulty": ["species", "length"],
+          "level": 4
+        },
+        {
+          "id": "gradus-ad-parnassum-exercises.annotate-intervals",
+          "titleZh": "为 Fux 的解答标注音程",
+          "knowledge": ["gradus-ad-parnassum-exercises.collection"],
+          "task": "analyze",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "在 Fux 的一个解答中，标出对位声部每个音与定旋律所成的音程度数，并据此说明各音的处理是否合乎该类别的规则。",
+          "checksZh": ["每个音程度数正确（复合音程可写作单音程）", "能指出不协和音及其处理方式"],
+          "difficulty": ["类别", "复合音程"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "16th-century-contrapuntal-style",
+      "title": "16th-Century Contrapuntal Style",
+      "titleZh": "16 世纪对位风格",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/16th-century-contrapuntal-style/",
+      "summaryZh": "16 世纪（尤其帕莱斯特里那风格）的模仿复调与类别对位相关但并不相同。本章给出补全部分总谱时的经验法则，涉及模仿、旋律、节奏与节拍、歌词配置、织体以及声部间的音程关系（和声）。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "16th-century-contrapuntal-style.point-of-imitation",
+          "title": "Imitation and points of imitation",
+          "titleZh": "模仿与模仿点",
+          "type": "term",
+          "statementZh": "模仿指两个或更多声部先后以相同（或变化的）旋律进入，常用于乐章或大段落的开头以及引入新的一句歌词时，可视为后来赋格的前身。前后两个模仿点常常重叠，后面的模仿点通常比第一个处理得更自由。",
+          "terms": ["imitation", "point of imitation"],
+          "data": {
+            "typicalPlaces": ["start of a movement", "start of a large section", "new line of text"]
+          }
+        },
+        {
+          "id": "16th-century-contrapuntal-style.imitation-guidelines",
+          "title": "Guidelines for completing imitation",
+          "titleZh": "写模仿的要点",
+          "type": "rule",
+          "statementZh": "段落或乐章开头时，模仿声部之间的主要对应音程通常是完全协和音程，之后也可以用其他音程。模仿要放在节拍上相当的位置（强拍对强拍、弱拍对弱拍），相继进入的声部要有足够的重叠，模仿点越短，进入间隔也应越短；至少保留模仿点开头的节奏以及特征音程与轮廓。",
+          "data": {
+            "usualEntryInterval": "perfect consonance",
+            "metricPosition": "equivalent (strong to strong, weak to weak)",
+            "entryOverlap": "required",
+            "preserve": ["rhythm", "distinctive intervals", "contour"]
+          }
+        },
+        {
+          "id": "16th-century-contrapuntal-style.melodic-intervals",
+          "title": "Melodic intervals",
+          "titleZh": "旋律音程",
+          "type": "rule",
+          "statementZh": "二度、三度、四度、五度和八度都可以使用；上行小六度相当常用（帕莱斯特里那的弥撒中有 814 次），上行大六度较少（54 次），下行六度极少（下行小六度 7 次，下行大六度仅 1 次）。避免七度和三全音，也不要用相继的跳进或旋律片段的最高、最低音勾勒出这些音程。",
+          "data": {
+            "allowed": ["m2", "M2", "m3", "M3", "P4", "P5", "P8"],
+            "sixthsInPalestrinaMasses": {
+              "m6 ascending": 814,
+              "M6 ascending": 54,
+              "m6 descending": 7,
+              "M6 descending": 1
+            },
+            "avoid": ["m7", "M7", "A4", "d5"],
+            "avoidOutlining": ["sevenths", "tritones"]
+          }
+        },
+        {
+          "id": "16th-century-contrapuntal-style.leaps-and-contour",
+          "title": "Leaps and contour",
+          "titleZh": "跳进与旋律轮廓",
+          "type": "rule",
+          "statementZh": "一般避免同方向的连续跳进；若使用，较大的跳进放在下面（上行时在前，下行时在后）。大跳之后（往往之前也是）要反向进行，这与“填补空缺”和向音域中部回归有关；避免像分解和弦那样勾勒三和弦，旋律多呈拱形。",
+          "terms": ["gap-fill", "arch shape"],
+          "data": {
+            "sameDirectionLeaps": "generally avoid",
+            "ifSameDirection": {
+              "ascending": "larger leap first",
+              "descending": "larger leap second"
+            },
+            "afterLargeLeap": "opposite direction",
+            "avoid": "outlining triads",
+            "contour": "arch"
+          }
+        },
+        {
+          "id": "16th-century-contrapuntal-style.lines-and-range",
+          "title": "Motion between and within parts; range",
+          "titleZh": "声部进行与音域",
+          "type": "rule",
+          "statementZh": "声部之间以反向进行为主，避免过多平行进行（即使是允许的音程；福布尔东的连续平行六和弦是例外），声部内部以级进为主。多数声部以级进进入终止音，从下方进入时升高导音（弗里几亚调式除外）。常见建议是每个声部限于一个八度（调式的正格或变格音域），实际上多约为 14 个半音，极少超过十二度，可把十二度作为上限。",
+          "terms": ["fauxbourdon"],
+          "data": {
+            "betweenParts": "contrary motion predominates",
+            "withinParts": "conjunct motion predominates",
+            "approachFinal": "step (most parts)",
+            "raiseLeadingToneFromBelow": {
+              "except": ["phrygian"]
+            },
+            "range": {
+              "recommended": "P8 (authentic or plagal range of the mode)",
+              "typicalSemitones": 14,
+              "max": "P12"
+            }
+          }
+        },
+        {
+          "id": "16th-century-contrapuntal-style.rhythm-and-meter",
+          "title": "Rhythm and meter",
+          "titleZh": "节奏与节拍",
+          "type": "rule",
+          "statementZh": "原谱没有小节线，现代版的小节线是编者所加，编者也可能把音值缩短。旋律常以较慢的节奏开始（也常以此结束）；四分音符（半个 tactus）的运动应从弱位置开始（第 2 或第 4 拍，或附点节奏中的拍间）；连线把长音连到短音，而不是反过来；少见的三拍子中节奏多分为 2+1 而非 1+2。",
+          "terms": ["tactus"],
+          "data": {
+            "quarterMotionStartsOn": ["beat 2", "beat 4", "between beats (dotted rhythm)"],
+            "ties": "long to short",
+            "tripleMeterDivision": "2+1",
+            "startAndEnd": "slower motion"
+          }
+        },
+        {
+          "id": "16th-century-contrapuntal-style.text-setting",
+          "title": "Text setting",
+          "titleZh": "歌词配置",
+          "type": "rule",
+          "statementZh": "把重读音节放在强拍上，乐句跟随歌词。每个音节通常至少占一拍（二分音符）；附点节奏中的短音（四分音符）常可单独配一个音节；紧接在四分音符运动之后换音节的情况很少。",
+          "data": {
+            "stressedSyllables": "strong beats",
+            "minDurationPerSyllable": "h",
+            "exception": "the short note of a dotted rhythm may take its own syllable",
+            "syllableChangeRightAfterQuarterMotion": "rare"
+          }
+        },
+        {
+          "id": "16th-century-contrapuntal-style.mass-textures",
+          "title": "Textures in Mass settings",
+          "titleZh": "弥撒各乐章的织体",
+          "type": "concept",
+          "statementZh": "粗略地说，弥撒中 Kyrie、Sanctus、Benedictus 和 Agnus Dei 通常为模仿织体，Gloria、Credo 和 Hosanna 可以较为主调化，Credo 在重要处尤常用主调。Magnificat 是较自由的体裁，对模仿点的处理更灵活。",
+          "terms": ["Mass", "Magnificat"],
+          "data": {
+            "usuallyImitative": ["Kyrie", "Sanctus", "Benedictus", "Agnus Dei"],
+            "mayBeHomophonic": ["Gloria", "Credo", "Hosanna"]
+          }
+        },
+        {
+          "id": "16th-century-contrapuntal-style.parallels",
+          "title": "Parallel and direct fifths and octaves",
+          "titleZh": "平行与直接五度、八度",
+          "type": "rule",
+          "statementZh": "和后来的风格一样要避免平行五度和平行八度，但与后来不同的是，含减五度的平行五度也要避免。直接五度、八度原则上避免，但在终止处或其他声部有明显反向进行时较常见。",
+          "data": {
+            "forbiddenParallels": ["P5", "P8"],
+            "includingDiminishedFifth": true,
+            "direct": "avoid in principle; more common at cadences or when other parts move strongly in contrary motion"
+          }
+        },
+        {
+          "id": "16th-century-contrapuntal-style.diminished-triad",
+          "title": "The diminished triad",
+          "titleZh": "减三和弦",
+          "type": "rule",
+          "statementZh": "帕莱斯特里那并不少用减三和弦，多为第一转位，在多声部中低音为 2–1 的终止处尤其有用。按常规的声部进行解决：re–do（2–1）、ti–do（7–1）、fa–mi（4–3）。",
+          "data": {
+            "usualInversion": 1,
+            "resolutionsInMajor": {
+              "2": "1",
+              "7": "1",
+              "4": "3"
+            },
+            "useCase": "cadence with 2-1 in the bass"
+          }
+        },
+        {
+          "id": "16th-century-contrapuntal-style.dissonance-treatment",
+          "title": "Dissonance types and treatment",
+          "titleZh": "不协和音的类型与处理",
+          "type": "rule",
+          "statementZh": "延留音为弱拍预备、强拍延留、弱拍向下级进解决；7–6、4–3 的不协和在上声部，2–3（7–6 的转位）的不协和在下声部，五度到六度的斜向进行虽非延留也很常见。经过音和辅助音属于四分音符层次的“非本质”不协和；换音一般为 do–ti–sol–la（8–7–5–6），是唯一以跳进离开的不协和。",
+          "terms": ["inessential dissonance", "nota cambiata"],
+          "requires": [
+            "fourth-species-counterpoint.suspension",
+            "third-species-counterpoint.nota-cambiata"
+          ],
+          "data": {
+            "suspensions": {
+              "dissonanceInUpperVoice": ["7-6", "4-3"],
+              "dissonanceInLowerVoice": ["2-3"]
+            },
+            "commonObliqueMotion": "5-6",
+            "inessential": {
+              "types": ["passing tone", "neighbor tone"],
+              "level": "q"
+            },
+            "cambiata": {
+              "solfege": ["do", "ti", "sol", "la"],
+              "offsets": [0, -1, -3, -2]
+            }
+          }
+        },
+        {
+          "id": "16th-century-contrapuntal-style.final-chord",
+          "title": "The final chord",
+          "titleZh": "结束和弦",
+          "type": "rule",
+          "statementZh": "结束和弦为空五度或大三和弦（皮卡迪三度）。在结束和弦中加入三度约始于 1500 年，16 世纪下半叶已相当普遍；帕莱斯特里那的弥撒中约 85% 的结束和弦是大三和弦。",
+          "terms": ["Picardy third"],
+          "data": {
+            "finalSonorities": ["bare fifth", "major triad"],
+            "palestrinaMassesMajorShare": 0.85
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "16th-century-contrapuntal-style.complete-imitation",
+          "titleZh": "补全模仿段落",
+          "knowledge": [
+            "16th-century-contrapuntal-style.point-of-imitation",
+            "16th-century-contrapuntal-style.imitation-guidelines",
+            "16th-century-contrapuntal-style.melodic-intervals",
+            "16th-century-contrapuntal-style.rhythm-and-meter",
+            "16th-century-contrapuntal-style.parallels"
+          ],
+          "task": "complete",
+          "stimulus": ["notation"],
+          "response": "keyboard-sequence",
+          "engine": null,
+          "promptZh": "根据已给的声部补全缺失的段落：找出模仿点，以合适的音程、在节拍相当的位置写出模仿进入，并在键盘上弹出补写的声部。",
+          "checksZh": [
+            "模仿保留了模仿点开头的节奏和特征音程",
+            "进入位置与原声部的节拍强弱相当，并与前一进入有足够重叠",
+            "无平行五度、八度（包括含减五度的平行五度），旋律音程与跳进符合风格",
+            "四分音符运动从弱位置开始，连线由长音连到短音"
+          ],
+          "difficulty": ["声部数量", "模仿点的长度", "与下一个模仿点的重叠"],
+          "level": 5
+        },
+        {
+          "id": "16th-century-contrapuntal-style.judge-melodic-interval",
+          "titleZh": "判断旋律音程在风格中的地位",
+          "knowledge": [
+            "16th-century-contrapuntal-style.melodic-intervals",
+            "species-counterpoint.forbidden-leaps"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "params": {},
+          "promptZh": "看（听）从 {given} 开始的这个旋律音程，判断它在帕莱斯特里那风格中属于：可用、少用、极少，还是应避免？",
+          "checksZh": [
+            "二度、三度、纯四度、纯五度、纯八度以及上行小六度判为可用",
+            "上行大六度判为少用，下行六度判为极少",
+            "七度、三全音及其他增减音程判为应避免"
+          ],
+          "commonErrorsZh": ["把上行小六度当作禁止", "认为下行六度和上行六度一样常用"],
+          "difficulty": [],
+          "level": 4
+        },
+        {
+          "id": "16th-century-contrapuntal-style.check-line",
+          "titleZh": "检查一条声部的风格",
+          "knowledge": [
+            "16th-century-contrapuntal-style.melodic-intervals",
+            "16th-century-contrapuntal-style.leaps-and-contour",
+            "16th-century-contrapuntal-style.lines-and-range",
+            "16th-century-contrapuntal-style.rhythm-and-meter",
+            "16th-century-contrapuntal-style.text-setting"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "标出这条声部中不符合 16 世纪风格的地方：旋律音程与跳进、音域、节奏位置与连线、歌词配置。",
+          "checksZh": [
+            "指出七度、三全音及其勾勒，以及处理不当的大跳和同向连续跳进",
+            "指出超过十二度的音域",
+            "指出从强位置开始的四分音符运动和由短音连到长音的连线",
+            "指出与音节重音不符或音节过密的配词"
+          ],
+          "difficulty": ["错误数量", "歌词配置"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "high-baroque-fugal-exposition",
+      "title": "High Baroque Fugal Exposition",
+      "titleZh": "巴洛克盛期的赋格呈示部",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/high-baroque-fugal-exposition/",
+      "summaryZh": "按巴赫、亨德尔一代的“巴洛克盛期”技法，讲解如何由给定主题写出赋格呈示部：声部进入的结构、主题的结构与性格、真答题与调性答题、对题（含八度可转位的对题）、自由对位与连接，并以巴赫 c 小调赋格 BWV 847 为例。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "high-baroque-fugal-exposition.basic-terms",
+          "title": "Subject, answer, countersubject, exposition, voices",
+          "titleZh": "主题、答题、对题、呈示部与声部",
+          "type": "term",
+          "statementZh": "主题是构成赋格旋律基础并反复出现的短小曲调；答题是主题的移位，有时略作改动；对题是与主题或答题同时出现并与之互补的旋律线；呈示部是赋格的第一部分，各声部依次以主题或答题进入（不同于奏鸣曲式中的呈示部）。声部指各条独立的对位线条，数目不一定等于演奏者人数（一位键盘演奏者可奏三至六个声部），四声部时由高到低称为 S、A、T、B。",
+          "terms": ["subject", "answer", "countersubject", "exposition", "voices", "SATB"],
+          "data": {
+            "fourVoiceNames": ["S", "A", "T", "B"]
+          }
+        },
+        {
+          "id": "high-baroque-fugal-exposition.voice-entries",
+          "title": "Structure of voice entries",
+          "titleZh": "声部进入的结构",
+          "type": "rule",
+          "statementZh": "第一个声部奏主题，第二个声部以答题进入时第一个声部继续奏对题，第三个声部再奏主题时第一个声部转入不一定再出现的自由对位，依此类推。声部按进入先后编号，新进入的声部应是当时的最高或最低声部，所以内声部很少最后进入；超出声部数目的进入称为“多余进入”。",
+          "terms": ["free counterpoint", "redundant entry"],
+          "data": {
+            "entrySequence": ["subject", "answer", "subject", "answer"],
+            "firstVoiceContinues": ["subject", "countersubject", "free counterpoint"],
+            "newEntryMustBe": ["highest", "lowest"],
+            "fourVoiceOrders": ["SATB", "BTAS", "ASTB", "ATSB", "ATBS", "TBAS", "TABS", "TASB"]
+          }
+        },
+        {
+          "id": "high-baroque-fugal-exposition.subject-structure",
+          "title": "Subject structure and character",
+          "titleZh": "主题的结构与性格",
+          "type": "concept",
+          "statementZh": "主题常可分为三部分：开头的头部动机（Kopfmotiv）、可含模进或马达节奏的展衍（Fortspinnung），以及终止。性格上有托卡塔风格（马达节奏、常带半音、节奏位置可能不规则）和利切卡尔风格（源自素歌与经文歌传统，缓慢、古风，大量使用延留音）。",
+          "terms": ["Kopfmotiv", "Fortspinnung", "toccata style", "ricercar"],
+          "data": {
+            "parts": ["Kopfmotiv", "Fortspinnung", "cadence"],
+            "characters": ["toccata", "ricercar"]
+          }
+        },
+        {
+          "id": "high-baroque-fugal-exposition.real-answer",
+          "title": "Real answer",
+          "titleZh": "真答题",
+          "type": "rule",
+          "statementZh": "真答题把主题原样移到高纯五度（或低纯四度），音与音之间的度数关系全部保持不变。",
+          "terms": ["real answer"],
+          "data": {
+            "transposition": ["P5 up", "P4 down"],
+            "genericIntervalsPreserved": true
+          }
+        },
+        {
+          "id": "high-baroque-fugal-exposition.tonal-answer",
+          "title": "Tonal answer",
+          "titleZh": "调性答题",
+          "type": "rule",
+          "statementZh": "主题若以 5 级开始或在开头突出 5 级，答题中这个 5 级不移成 2 级，而改成 1 级；开头有其他 V–I 暗示时同样把主题中突出的属音答为主音，因此 T→D 往往变成 D→T，反之亦然。主题若转调，就把它分成两个乐句、各按所在调调整，主题结尾转到属调时答题须转回主调。所有情况下都只作最少的调整，使答题与主题尽量相像且旋律合理。",
+          "terms": ["tonal answer"],
+          "requires": ["high-baroque-fugal-exposition.real-answer"],
+          "data": {
+            "triggers": [
+              "subject starts on 5 or stresses 5 at the outset",
+              "other V-I suggestion at the start",
+              "modulating subject"
+            ],
+            "realDegreeMap": {
+              "1": "5",
+              "5": "2"
+            },
+            "tonalDegreeMap": {
+              "1": "5",
+              "5": "1"
+            },
+            "functionSwap": {
+              "T": "D",
+              "D": "T"
+            },
+            "subjectEndsInDominant": "answer modulates back to the tonic"
+          }
+        },
+        {
+          "id": "high-baroque-fugal-exposition.invertible-countersubject",
+          "title": "Countersubject invertible at the octave",
+          "titleZh": "八度可转位的对题",
+          "type": "rule",
+          "statementZh": "若希望对题在主题上方或下方都能成立（八度可转位），应避免五度，因为五度转位后成为四度；只用同度/八度、三度/六度，构成七和弦时也可用二度/七度，把五度留给自由声部去补全和弦。同理避免 4–3 延留（转位成 5–6 后首音不再不协和），改用互为转位的 7–6 和 2–3。",
+          "terms": ["invertible counterpoint"],
+          "data": {
+            "invertsTo": {
+              "1": 8,
+              "2": 7,
+              "3": 6,
+              "4": 5,
+              "5": 4,
+              "6": 3,
+              "7": 2,
+              "8": 1
+            },
+            "avoidIntervalSizes": [5],
+            "useIntervalSizes": [1, 8, 3, 6, 2, 7],
+            "avoidSuspensions": ["4-3"],
+            "useSuspensions": ["7-6", "2-3"]
+          }
+        },
+        {
+          "id": "high-baroque-fugal-exposition.countersubject-method",
+          "title": "Writing a countersubject",
+          "titleZh": "对题的写法",
+          "type": "procedure",
+          "statementZh": "先找出主题的骨干（未装饰的形式），把它当作一条调性的定旋律写出骨干对题，并同时草拟配主题和配答题的两个版本；对题首次出现在二声部中，要用两个声部勾勒出清楚的三和弦或七和弦。再加以装饰：保持与主题一致的性格，让节奏互补（一个声部动时另一个停），只在主题与答题不同之处相应地改动对题。",
+          "terms": ["skeletal countersubject"],
+          "requires": ["species-counterpoint"],
+          "data": {
+            "steps": [
+              "find the skeletal subject",
+              "write a skeletal countersubject against both subject and answer",
+              "outline clear harmonies with two voices",
+              "embellish: same character, complementary rhythm, change only where the answer differs"
+            ]
+          }
+        },
+        {
+          "id": "high-baroque-fugal-exposition.links",
+          "title": "Links",
+          "titleZh": "连接",
+          "type": "concept",
+          "statementZh": "呈示部的主题、答题进入之间可以插入长短不一的连接，常以主题中的动机作模进。连接可用来转换和声、重设音区、改变乐句长度，或让下一次进入与头部动机无缝衔接；但各声部进入的节拍位置必须相同（如主题以弱起开始，呈示部中所有进入都应弱起）。",
+          "terms": ["link"],
+          "data": {
+            "purposes": [
+              "change harmony",
+              "change register",
+              "vary phrase lengths",
+              "dovetail entries"
+            ],
+            "entriesAtEquivalentMetricPositions": true
+          }
+        },
+        {
+          "id": "high-baroque-fugal-exposition.bwv-847",
+          "title": "Example: Fugue in C minor, BWV 847",
+          "titleZh": "实例：巴赫 c 小调赋格 BWV 847",
+          "type": "concept",
+          "statementZh": "《平均律键盘曲集》第一卷 c 小调赋格（BWV 847）的呈示部为第 1–8 小节，有两个固定对题（CS1、CS2），答题是调性答题。第 2、3 次进入之间的连接（第 5–6 小节）和第 9 小节开始的插部，都建立在主题动机的模进处理上。",
+          "terms": ["episode"],
+          "data": {
+            "work": "BWV 847",
+            "expositionBars": [1, 8],
+            "regularCountersubjects": 2,
+            "answer": "tonal",
+            "linkBars": [5, 6],
+            "episodeStartBar": 9
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "high-baroque-fugal-exposition.answer-type",
+          "titleZh": "判断答题类型",
+          "knowledge": [
+            "high-baroque-fugal-exposition.real-answer",
+            "high-baroque-fugal-exposition.tonal-answer"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这个主题应配真答题还是调性答题？说明理由（是否以 5 级开始或在开头突出 5 级、开头有无 V–I 暗示、是否转调）。",
+          "checksZh": [
+            "主题以 5 级开始或在开头突出 5 级、开头有 V–I 暗示或主题转调时，判为调性答题",
+            "否则判为真答题"
+          ],
+          "difficulty": ["5 级是否突出", "主题是否转调"],
+          "level": 4
+        },
+        {
+          "id": "high-baroque-fugal-exposition.write-answer",
+          "titleZh": "为主题写答题",
+          "knowledge": [
+            "high-baroque-fugal-exposition.real-answer",
+            "high-baroque-fugal-exposition.tonal-answer"
+          ],
+          "task": "complete",
+          "stimulus": ["notation"],
+          "response": "keyboard-sequence",
+          "engine": null,
+          "promptZh": "为给定的主题写出答题并在键盘上弹出：能用真答题时整体移高纯五度，需要时按调性答题作最少的调整。",
+          "checksZh": [
+            "真答题与主题的度数关系完全一致",
+            "调性答题中开头的 5 级答为 1 级，属音与主音互换，其余部分尽量保持移高五度",
+            "答题的节奏与主题相同"
+          ],
+          "difficulty": ["调性调整的位置", "转调的主题"],
+          "level": 5
+        },
+        {
+          "id": "high-baroque-fugal-exposition.entry-order",
+          "titleZh": "判断声部进入顺序",
+          "knowledge": ["high-baroque-fugal-exposition.voice-entries"],
+          "task": "identify",
+          "stimulus": ["text"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "四声部赋格中，下列哪种声部进入顺序符合“新进入的声部须是当时最高或最低的声部”的原则？",
+          "checksZh": [
+            "每次进入的声部都高于或低于所有已进入的声部",
+            "符合的顺序只有 SATB、BTAS、ASTB、ATSB、ATBS、TBAS、TABS、TASB 八种"
+          ],
+          "difficulty": ["从内声部开始的顺序"],
+          "level": 4
+        },
+        {
+          "id": "high-baroque-fugal-exposition.analyze-exposition",
+          "titleZh": "分析赋格呈示部",
+          "knowledge": [
+            "high-baroque-fugal-exposition.basic-terms",
+            "high-baroque-fugal-exposition.voice-entries",
+            "high-baroque-fugal-exposition.links",
+            "high-baroque-fugal-exposition.bwv-847"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "在一首赋格中标出声部数目、各声部的进入（主题或答题）、对题、连接，以及呈示部结束的位置。",
+          "checksZh": [
+            "声部数目与进入顺序正确",
+            "主题与答题区分正确，并说明答题是真答题还是调性答题",
+            "标出对题与连接；呈示部结束位置在所有声部都已以主题或答题进入之后"
+          ],
+          "difficulty": ["声部数目", "多余进入"],
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "ground-bass",
+      "title": "Ground Bass",
+      "titleZh": "固定低音",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/ground-bass/",
+      "summaryZh": "固定低音作品建立在整曲反复的低音线上。本章区分固定音型、固定低音与恰空/帕萨卡利亚，并以珀塞尔 G 小调奏鸣曲（Z 807）为例，说明如何通过重新配和声（离调）、上方声部的模仿和节奏变化在反复中求变化。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "ground-bass.ostinato-terms",
+          "title": "Ostinato, ground bass, chaconne and passacaglia",
+          "titleZh": "固定音型、固定低音、恰空与帕萨卡利亚",
+          "type": "term",
+          "statementZh": "固定音型（ostinato）是在长段落或整部作品中于某一声部不断反复的任何音型；固定低音是低音线反复的一种固定音型，这类作品本身也可称为固定低音。恰空和帕萨卡利亚是巴洛克固定低音的子类，都是三拍子；三者层层包含，反过来则不成立。",
+          "terms": ["ostinato", "ground bass", "chaconne", "passacaglia"],
+          "data": {
+            "hierarchy": ["ostinato", "ground bass", "chaconne / passacaglia"],
+            "chaconneAndPassacagliaMeter": "triple"
+          }
+        },
+        {
+          "id": "ground-bass.reharmonization",
+          "title": "Multiple harmonizations of a given bass",
+          "titleZh": "同一低音的多种和声",
+          "type": "procedure",
+          "statementZh": "反复的低音容易使和声停滞，作曲家便为同一低音配上不同的和声，以转到或暗示其他调。做法是对低音中的单个音程作不同解释；本书的低音和声“速查表”按低音音程（小二度到三全音，上行与下行）列出各种可能。",
+          "terms": ["re-harmonization"],
+          "requires": ["tonicization"],
+          "data": {
+            "organizedBy": "bass interval",
+            "intervals": "m2 to tritone",
+            "directions": ["ascending", "descending"]
+          }
+        },
+        {
+          "id": "ground-bass.disguised-seams",
+          "title": "Avoiding the perfect cadence between iterations",
+          "titleZh": "淡化两次反复之间的接缝",
+          "type": "pattern",
+          "statementZh": "珀塞尔常在一次固定低音的结束、下一次的开始处避免又一个 G 小调完全终止，用更含蓄的接缝把两次反复连起来，同时改变和声与乐句节奏。例如第 16、106 小节用 V42/v–v6，大致把主、属功能倒置；第 26、86 小节则用 F 大调的 viio6–I（以 G 为低音的减三和弦）。",
+          "data": {
+            "examples": [
+              {
+                "bars": [16, 106],
+                "key": "G minor",
+                "numerals": ["V42/v", "v6"]
+              },
+              {
+                "bars": [26, 86],
+                "key": "F major",
+                "numerals": ["viio6", "I"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "ground-bass.purcell-tonicizations",
+          "title": "Tonicizations in Purcell's Sonata in G minor (Z 807)",
+          "titleZh": "珀塞尔 G 小调奏鸣曲（Z 807）中的离调",
+          "type": "concept",
+          "statementZh": "这首作品几乎始终在 G 小调，但沿途离调到 d 小调、F 大调、降 B 大调、c 小调和降 E 大调（即主调的 v、VII、III、iv、VI），例如第 17 小节的 d 小调、第 27 小节的 F 大调和第 28 小节的降 B 大调。",
+          "data": {
+            "home": "G minor",
+            "tonicizations": [
+              {
+                "bar": 17,
+                "key": "D minor"
+              },
+              {
+                "bar": 27,
+                "key": "F major"
+              },
+              {
+                "bar": 28,
+                "key": "Bb major"
+              },
+              {
+                "bar": 33,
+                "key": "C minor"
+              },
+              {
+                "bar": 78,
+                "key": "Eb major"
+              },
+              {
+                "bar": 87,
+                "key": "F major"
+              },
+              {
+                "bar": 88,
+                "key": "Eb major"
+              },
+              {
+                "bar": 93,
+                "key": "C minor"
+              },
+              {
+                "bar": 107,
+                "key": "D minor"
+              },
+              {
+                "bar": 117,
+                "key": "F major"
+              },
+              {
+                "bar": 131,
+                "key": "C minor"
+              },
+              {
+                "bar": 133,
+                "key": "C minor"
+              },
+              {
+                "bar": 158,
+                "key": "Eb major"
+              },
+              {
+                "bar": 163,
+                "key": "Eb major"
+              }
+            ],
+            "numeralOfKey": {
+              "D minor": "v",
+              "F major": "VII",
+              "Bb major": "III",
+              "C minor": "iv",
+              "Eb major": "VI"
+            }
+          }
+        },
+        {
+          "id": "ground-bass.five-six-ambiguity",
+          "title": "5–6 motion and harmonic ambiguity",
+          "titleZh": "5–6 进行造成的和声模糊",
+          "type": "concept",
+          "statementZh": "珀塞尔在旋律声部中大量使用 5–6 进行（如第 1、12 小节），使人难以确定五度音还是六度音才是和声音、和声在哪里变化，从而增加了层次。这也为第 71 小节起的 7–6 延留音模进作了铺垫。",
+          "data": {
+            "bars": [1, 12],
+            "setsUp": {
+              "pattern": "sequence of 7-6 suspensions",
+              "fromBar": 71
+            }
+          }
+        },
+        {
+          "id": "ground-bass.dux-and-comes",
+          "title": "Imitation: dux and comes",
+          "titleZh": "模仿：dux 与 comes",
+          "type": "term",
+          "statementZh": "乐谱上的 D、C 标记分别代表 dux（先导）和 comes（跟随），例如第一小提琴在第 1 小节开始的旋律由第二小提琴在第 3 小节模仿。模仿通常在小节中相同的位置开始，因而进入间隔为三拍或六拍，偶尔也有更紧凑的模仿；几乎每次固定低音反复都伴随新的模仿关系。",
+          "terms": ["dux", "comes"],
+          "data": {
+            "entryGapsInBeats": [3, 6],
+            "specialCases": [
+              {
+                "bars": [196, 201],
+                "type": "double imitation, then imitated with parts swapped"
+              },
+              {
+                "bars": [99, 102],
+                "type": "violin 2 imitates the ground itself"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ground-bass.rhythmic-variation",
+          "title": "Varying rhythm and meter",
+          "titleZh": "节奏与节拍的变化",
+          "type": "concept",
+          "statementZh": "珀塞尔不断改变节奏层次：连续八分音符（第 36 小节）、十六分音符（第 81、146 小节）、切分（第 126 小节）、附点节奏（第 136 小节），甚至在第 166–185 小节改为复拍子。这类变化通常（但不总是）与固定低音新一次反复的开始重合，是巴洛克固定低音和变奏类作品的常用手法。",
+          "data": {
+            "changes": [
+              {
+                "bars": [36],
+                "type": "continuous eighth notes"
+              },
+              {
+                "bars": [81, 146],
+                "type": "sixteenth notes"
+              },
+              {
+                "bars": [126],
+                "type": "syncopation"
+              },
+              {
+                "bars": [136],
+                "type": "dotted rhythms"
+              },
+              {
+                "bars": [166, 185],
+                "type": "compound meter"
+              }
+            ],
+            "usuallyAt": "start of a new iteration of the ground"
+          }
+        },
+        {
+          "id": "ground-bass.composing-steps",
+          "title": "Composing over a ground bass",
+          "titleZh": "在固定低音上创作的步骤",
+          "type": "procedure",
+          "statementZh": "先为固定低音写一个以自然音为主的简单柱式和声作为原型，并遵守良好的声部进行；再写几种替代和声，包括离调，以及给第一个音重新配和声以改变听上去的乐句长度。然后写与低音相配、能在另一声部模仿的旋律声部，最后把最好的想法组合成一首有整体走向的作品（例如六次反复，首尾两次简单而相似）。",
+          "requires": ["chords-in-satb-style"],
+          "data": {
+            "steps": [
+              "diatonic block-chord prototype",
+              "alternative harmonizations with tonicizations",
+              "imitative upper parts",
+              "combine with an overall trajectory"
+            ],
+            "suggestedIterations": 6
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ground-bass.block-chord-harmonization",
+          "titleZh": "为固定低音配柱式和声",
+          "knowledge": ["ground-bass.composing-steps"],
+          "task": "complete",
+          "stimulus": ["notation"],
+          "response": "keyboard-progression",
+          "engine": null,
+          "promptZh": "为模板中的固定低音弹出一个以自然音为主的柱式和声（每个低音配一个和弦），注意声部进行。",
+          "checksZh": [
+            "每个和弦都以所给的音为低音",
+            "以自然音和弦为主，一次反复的结尾有终止",
+            "无平行五度、八度"
+          ],
+          "difficulty": ["低音长度", "调性"],
+          "level": 4
+        },
+        {
+          "id": "ground-bass.reharmonize",
+          "titleZh": "重新配和声",
+          "knowledge": ["ground-bass.reharmonization", "ground-bass.disguised-seams"],
+          "task": "complete",
+          "stimulus": ["notation"],
+          "response": "keyboard-progression",
+          "engine": null,
+          "promptZh": "为同一固定低音换一种和声：至少离调到一个近关系调，并让某次反复的开头不再落在主调的完全终止上。",
+          "checksZh": [
+            "低音保持不变",
+            "至少有一处对近关系调的离调",
+            "两次反复之间的接缝避免了主调的完全终止",
+            "声部进行无平行五度、八度"
+          ],
+          "difficulty": ["离调的数量", "接缝的处理"],
+          "level": 5
+        },
+        {
+          "id": "ground-bass.analyze-purcell",
+          "titleZh": "分析珀塞尔的固定低音作品",
+          "knowledge": [
+            "ground-bass.purcell-tonicizations",
+            "ground-bass.disguised-seams",
+            "ground-bass.dux-and-comes",
+            "ground-bass.rhythmic-variation"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "在珀塞尔 G 小调奏鸣曲（Z 807）的乐谱中标出：离调的调与小节、两次反复之间接缝处的和声，以及模仿中的 dux 与 comes。",
+          "checksZh": [
+            "离调的调与小节与书中列表一致",
+            "接缝处的和声（如 V42/v–v6、F 大调的 viio6–I）标注正确",
+            "正确标出先导与跟随声部及其进入间隔"
+          ],
+          "difficulty": ["作品长度", "离调的隐蔽程度"],
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "galant-schemas",
+      "title": "Galant Schemas",
+      "titleZh": "加兰特图式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas/",
+      "summaryZh": "图式是 18 世纪作曲家和即兴演奏者学习并用来创作的“常备乐句”，由若干阶段的外声部音级、数字低音和强弱拍构成，并有典型位置（开篇、延续、终止）。本章以开篇的迈耶图式、作为回应的普林纳图式及其转调形式为例。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "galant-schemas.schema",
+          "title": "Schema",
+          "titleZh": "图式",
+          "type": "concept",
+          "statementZh": "图式是加兰特风格中作为旋律、和声与节拍骨架的“常备乐句”，18 世纪的作曲家和即兴演奏者学习并用它们来创作。这个词有三层含义：原型（理想化的常见模式）、范例（与原型相似的具体片段）和理论（对常见音乐事件的解释）；把具体片段看作原型的一个版本，有助于理解它在乐段中的作用。",
+          "terms": ["schema", "prototype", "exemplar", "galant style"]
+        },
+        {
+          "id": "galant-schemas.schema-description",
+          "title": "Describing a schema",
+          "titleZh": "图式的描述方式",
+          "type": "concept",
+          "statementZh": "一个图式由两个或更多“阶段”组成，每个阶段记录上方旋律和低音的音级、用数字低音表示的和声，以及落在强拍（S）还是弱拍（W）。图式还按在作品中的典型位置区分：开篇（opening gambit）、延续和终止，另有终止后的类型。",
+          "terms": ["stage", "opening gambit", "continuation", "cadence", "post-cadential"],
+          "requires": ["figured-bass"],
+          "data": {
+            "stageFeatures": [
+              "melody scale degree",
+              "bass scale degree",
+              "figures",
+              "meter (S or W)"
+            ],
+            "positions": ["opening", "continuation", "cadence", "post-cadential"]
+          }
+        },
+        {
+          "id": "galant-schemas.meyer",
+          "title": "Meyer",
+          "titleZh": "迈耶图式（Meyer）",
+          "type": "pattern",
+          "statementZh": "迈耶是四阶段的开篇图式：旋律 1–7–4–3，低音 1–2–7–1，数字 5/3、4/3、6/5、5/3（I–V43–V65–I），节拍为弱–强–弱–强，首尾为主和弦、中间两阶段为非主和弦。它可以拆成从 I 到 V 的开启部分（1–7 配 1–2）和从 V 回到 I 的收束部分（4–3 配 7–1）。",
+          "terms": ["Meyer"],
+          "data": {
+            "position": "opening",
+            "modes": ["major"],
+            "meter": ["W", "S", "W", "S"],
+            "upper": ["1", "7", "4", "3"],
+            "bass": ["1", "2", "7", "1"],
+            "figures": ["5/3", "4/3", "6/5", "5/3"],
+            "numerals": ["I", "V43", "V65", "I"],
+            "parts": [
+              {
+                "upper": ["1", "7"],
+                "bass": ["1", "2"],
+                "numerals": ["I", "V43"]
+              },
+              {
+                "upper": ["4", "3"],
+                "bass": ["7", "1"],
+                "numerals": ["V65", "I"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "galant-schemas.opening-schema-family",
+          "title": "Meyer-like opening schemas",
+          "titleZh": "与迈耶同类的开篇图式",
+          "type": "concept",
+          "statementZh": "Pastorella、Jupiter 和 Aprile 都与迈耶相似：从主和弦开始，离开两个阶段，最后回到主和弦，是开篇主题第一个乐句的原型。这类图式的低音与和声不如旋律固定：中间两个阶段都可以是属和声，第二阶段也常配下属功能和声。",
+          "requires": ["galant-schemas.meyer"],
+          "data": {
+            "members": ["Meyer", "Pastorella", "Jupiter", "Aprile"],
+            "stageFunctions": ["tonic", "away from tonic", "away from tonic", "tonic"]
+          }
+        },
+        {
+          "id": "galant-schemas.meyer-placement",
+          "title": "The Meyer within a theme",
+          "titleZh": "迈耶图式在主题中的位置",
+          "type": "rule",
+          "statementZh": "迈耶的每个阶段各占一小节时，常出现在开篇主题的呈示部分或前乐句中；若每小节有两个阶段，迈耶可以构成一个基本乐思，后面接上普林纳之类的收束姿态。",
+          "requires": ["galant-schemas.meyer", "phrase-archetypes-unique-forms"],
+          "data": {
+            "oneStagePerBar": ["presentation", "antecedent"],
+            "twoStagesPerBar": "basic idea, followed by a closing gesture such as the Prinner"
+          }
+        },
+        {
+          "id": "galant-schemas.prinner",
+          "title": "Prinner",
+          "titleZh": "普林纳图式（Prinner）",
+          "type": "pattern",
+          "statementZh": "普林纳是对开篇图式的典型回应：低音 4–3–2–1，旋律通常与低音成平行十度 6–5–4–3（小调中为 le 和 me），节拍为强–弱–强–弱。低音 4 和 1 上配 5/3 和弦，3 和 2 上配 6/3 和弦（IV–I6–viio6–I），第三阶段常有 7–6 延留。",
+          "terms": ["Prinner", "parallel tenths"],
+          "data": {
+            "position": "answer/process/transition",
+            "modes": ["major", "minor"],
+            "meter": ["S", "W", "S", "W"],
+            "upper": ["6", "5", "4", "3"],
+            "bass": ["4", "3", "2", "1"],
+            "figures": ["5", "6", "7-6", "5"],
+            "numerals": ["IV", "I6", "viio6", "I"],
+            "numeralsMode": "major",
+            "upperToBass": "parallel tenths"
+          }
+        },
+        {
+          "id": "galant-schemas.modulating-prinner",
+          "title": "Modulating Prinner",
+          "titleZh": "转调普林纳",
+          "type": "pattern",
+          "statementZh": "转调普林纳把普林纳移高五度，用来从主调转到属调：低音 1–7–6–5（do–ti–la–sol），旋律 3–2–1–7，数字 5/3、6、7–♯6、5/3，节拍强–弱–强–弱。在主调中为 I–V6–viio6/V–V，在属调中为 IV–I6–viio6–I，第一阶段仍可看作属调的 IV。",
+          "terms": ["Modulating Prinner"],
+          "requires": ["galant-schemas.prinner"],
+          "data": {
+            "position": "answer/process/transition",
+            "modes": ["major"],
+            "meter": ["S", "W", "S", "W"],
+            "upper": ["3", "2", "1", "7"],
+            "bass": ["1", "7", "6", "5"],
+            "figures": ["5/3", "6", "7-#6", "5/3"],
+            "numerals": ["I", "V6", "viio6/V", "V"],
+            "numeralsInDominant": ["IV", "I6", "viio6", "I"]
+          }
+        },
+        {
+          "id": "galant-schemas.practice",
+          "title": "Practicing schemas",
+          "titleZh": "图式的练习方法",
+          "type": "procedure",
+          "statementZh": "先在多个调上弹奏这些图式，再加以背记（在空白音阶上写出、凭记忆弹出），然后即兴加入回音、经过音等装饰。熟练后按图式的常见位置和顺序把它们拼成完整的作品，并用特征节奏、旋律装饰、阿尔贝蒂低音等伴奏型和织体变化把骨架掩盖起来。",
+          "terms": ["partimenti", "Alberti bass"],
+          "data": {
+            "steps": [
+              "play in many keys",
+              "memorize (write out, play from memory)",
+              "improvise embellishments",
+              "assemble full pieces from templates"
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "galant-schemas.play-bass-lines",
+          "titleZh": "弹奏图式低音",
+          "knowledge": [
+            "galant-schemas.meyer",
+            "galant-schemas.prinner",
+            "galant-schemas.modulating-prinner"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [
+              ["1", "2", "7", "1"],
+              ["4", "3", "2", "1"],
+              ["1", "7", "6", "5"]
+            ],
+            "register": "bass"
+          },
+          "promptZh": "在 {key} 中弹出这条图式低音：{pattern}（{solfege}）。",
+          "checksZh": ["每个音的音级与所给音级一致", "音落在低音音区"],
+          "difficulty": ["key-accidentals"],
+          "level": 3
+        },
+        {
+          "id": "galant-schemas.play-melodies",
+          "titleZh": "弹奏图式旋律",
+          "knowledge": [
+            "galant-schemas.meyer",
+            "galant-schemas.prinner",
+            "galant-schemas.modulating-prinner"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [
+              ["1", "7", "4", "3"],
+              ["6", "5", "4", "3"],
+              ["3", "2", "1", "7"]
+            ],
+            "register": "melody"
+          },
+          "promptZh": "在 {key} 中弹出这条图式旋律：{pattern}（{solfege}）。",
+          "checksZh": ["每个音的音级与所给音级一致", "音落在旋律音区"],
+          "difficulty": ["key-accidentals"],
+          "level": 3
+        },
+        {
+          "id": "galant-schemas.play-harmonized",
+          "titleZh": "弹奏图式的和声",
+          "knowledge": [
+            "galant-schemas.meyer",
+            "galant-schemas.prinner",
+            "galant-schemas.modulating-prinner"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "V43", "V65", "I"],
+              ["IV", "I6", "viio6", "I"],
+              ["I", "V6", "viio6/V", "V"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true,
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中以键盘式排列（左手低音、右手三个上方声部）弹出这个图式的和声：{progression}。",
+          "checksZh": [
+            "每个和弦的音与罗马数字及转位一致",
+            "低音依次为图式的低音音级",
+            "声部进行平稳，无平行五度、八度"
+          ],
+          "difficulty": ["key-accidentals", "inversion", "chromatic"],
+          "level": 4
+        },
+        {
+          "id": "galant-schemas.identify-schema",
+          "titleZh": "辨认图式",
+          "knowledge": [
+            "galant-schemas.meyer",
+            "galant-schemas.prinner",
+            "galant-schemas.modulating-prinner"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听（看）这段外声部骨架，判断它是迈耶、普林纳还是转调普林纳。",
+          "checksZh": [
+            "迈耶：旋律 1–7–4–3，低音 1–2–7–1",
+            "普林纳：旋律 6–5–4–3，低音 4–3–2–1",
+            "转调普林纳：旋律 3–2–1–7，低音 1–7–6–5"
+          ],
+          "difficulty": ["装饰的多少", "调性"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "galant-schemas-summary",
+      "title": "Galant Schemas – Summary",
+      "titleZh": "加兰特图式一览",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "summaryZh": "以表格汇总主要的加兰特图式，按典型位置分为开篇、回应/过程/过渡、终止前、终止和终止后五类，逐一列出各阶段的旋律与低音音级、数字低音、强弱拍和罗马数字。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "galant-schemas-summary.schema-positions",
+          "title": "Schemas by position",
+          "titleZh": "按位置划分的图式",
+          "type": "concept",
+          "statementZh": "按在作品中的典型位置，图式分为五类：开篇（Romanesca、Do–Re–Mi、Sol–Fa–Mi、Meyer、Aprile、Jupiter、Pastorella）；回应/过程/过渡（Prinner、转调 Prinner、Fonte、Monte、Ponte）；终止前（Fenaroli、Indugio、阻碍终止、规避终止、Passo Indietro、Comma、汇聚终止）；终止（Cadenza Semplice、Cadenza Composta、Cadenza Doppia）；终止后（Quiescenza）。",
+          "terms": [
+            "opening",
+            "answer/process/transition",
+            "pre-cadential",
+            "cadence",
+            "post-cadential"
+          ],
+          "requires": ["galant-schemas.schema-description"],
+          "data": {
+            "opening": [
+              "Romanesca",
+              "Do-Re-Mi",
+              "Sol-Fa-Mi",
+              "Meyer",
+              "Aprile",
+              "Jupiter",
+              "Pastorella"
+            ],
+            "answer/process/transition": [
+              "Prinner",
+              "Modulating Prinner",
+              "Fonte",
+              "Monte",
+              "Ponte"
+            ],
+            "pre-cadential": [
+              "Fenaroli",
+              "Indugio",
+              "Deceptive Cadence",
+              "Evaded Cadence",
+              "Passo Indietro",
+              "Comma",
+              "Converging Cadence"
+            ],
+            "cadence": ["Cadenza Semplice", "Cadenza Composta", "Cadenza Doppia"],
+            "post-cadential": ["Quiescenza"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.romanesca",
+          "title": "Romanesca",
+          "titleZh": "罗马内斯卡（Romanesca）",
+          "type": "pattern",
+          "statementZh": "罗马内斯卡是开篇图式：低音 1–7–6–3 下行，旋律 1–5–1–1，数字 5、6、5、6（I–V6–vi–I6），节拍强–弱–强–弱。",
+          "terms": ["Romanesca"],
+          "data": {
+            "position": "opening",
+            "modes": ["major"],
+            "meter": ["S", "W", "S", "W"],
+            "upper": ["1", "5", "1", "1"],
+            "bass": ["1", "7", "6", "3"],
+            "figures": ["5", "6", "5", "6"],
+            "numerals": ["I", "V6", "vi", "I6"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.do-re-mi",
+          "title": "Do–Re–Mi",
+          "titleZh": "Do–Re–Mi 图式",
+          "type": "pattern",
+          "statementZh": "Do–Re–Mi 是三阶段的开篇图式：旋律 1–2–3，低音 1–7–1，数字 5、6、5（I–V6–I），节拍强–弱–强。它由一问一答两部分组成：Do–Re（I–V）提问、Re–Mi（V–I）回答；把中间阶段重复一次即成四阶段形式。",
+          "terms": ["Do–Re–Mi"],
+          "data": {
+            "position": "opening",
+            "modes": ["major"],
+            "meter": ["S", "W", "S"],
+            "upper": ["1", "2", "3"],
+            "bass": ["1", "7", "1"],
+            "figures": ["5", "6", "5"],
+            "numerals": ["I", "V6", "I"],
+            "parts": [
+              {
+                "upper": ["1", "2"],
+                "bass": ["1", "7"],
+                "numerals": ["I", "V6"]
+              },
+              {
+                "upper": ["2", "3"],
+                "bass": ["7", "1"],
+                "numerals": ["V6", "I"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.sol-fa-mi",
+          "title": "Sol–Fa–Mi",
+          "titleZh": "Sol–Fa–Mi 图式",
+          "type": "pattern",
+          "statementZh": "Sol–Fa–Mi 是开篇图式：旋律 5–4–4–3，低音 1–2–7–1，数字 5、5、6/5、5（I–ii–V65–I），节拍弱–强–弱–强。它由 Sol–Fa（I–ii）与 Fa–Mi（V–I）两部分组成；第二阶段也可改配 6 和弦（viio6）。",
+          "terms": ["Sol–Fa–Mi"],
+          "data": {
+            "position": "opening",
+            "modes": ["major"],
+            "meter": ["W", "S", "W", "S"],
+            "upper": ["5", "4", "4", "3"],
+            "bass": ["1", "2", "7", "1"],
+            "figures": ["5", "5", "6/5", "5"],
+            "numerals": ["I", "ii", "V65", "I"],
+            "variant": {
+              "figures": ["5", "6", "6/5", "5"],
+              "numerals": ["I", "viio6", "V65", "I"]
+            }
+          }
+        },
+        {
+          "id": "galant-schemas-summary.aprile",
+          "title": "Aprile",
+          "titleZh": "阿普里莱图式（Aprile）",
+          "type": "pattern",
+          "statementZh": "阿普里莱是开篇图式：旋律 1–7–2–1，低音 1–2–7–1，数字 5、6/4/3、6/5、5（I–V43–V65–I），节拍强–弱–强–弱。它的低音与和声和迈耶相同，旋律与节拍位置不同。",
+          "terms": ["Aprile"],
+          "requires": ["galant-schemas.meyer"],
+          "data": {
+            "position": "opening",
+            "modes": ["major"],
+            "meter": ["S", "W", "S", "W"],
+            "upper": ["1", "7", "2", "1"],
+            "bass": ["1", "2", "7", "1"],
+            "figures": ["5", "6/4/3", "6/5", "5"],
+            "numerals": ["I", "V43", "V65", "I"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.jupiter",
+          "title": "Jupiter",
+          "titleZh": "朱庇特图式（Jupiter）",
+          "type": "pattern",
+          "statementZh": "朱庇特是开篇图式：旋律 1–2–4–3，低音 1–7–5–1，数字 5、6、5、5（I–V6–V–I），节拍强–弱–强–弱。",
+          "terms": ["Jupiter"],
+          "data": {
+            "position": "opening",
+            "modes": ["major"],
+            "meter": ["S", "W", "S", "W"],
+            "upper": ["1", "2", "4", "3"],
+            "bass": ["1", "7", "5", "1"],
+            "figures": ["5", "6", "5", "5"],
+            "numerals": ["I", "V6", "V", "I"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.pastorella",
+          "title": "Pastorella",
+          "titleZh": "帕斯托雷拉图式（Pastorella）",
+          "type": "pattern",
+          "statementZh": "帕斯托雷拉是开篇图式：旋律 3–2–4–3，低音 1–5–5–1，数字 5、5、7、5（I–V–V7–I），节拍强–弱–强–弱。",
+          "terms": ["Pastorella"],
+          "data": {
+            "position": "opening",
+            "modes": ["major"],
+            "meter": ["S", "W", "S", "W"],
+            "upper": ["3", "2", "4", "3"],
+            "bass": ["1", "5", "5", "1"],
+            "figures": ["5", "5", "7", "5"],
+            "numerals": ["I", "V", "V7", "I"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.prinner-with-dominant",
+          "title": "Prinner and Modulating Prinner with an added dominant",
+          "titleZh": "插入属和弦的普林纳",
+          "type": "pattern",
+          "statementZh": "普林纳和转调普林纳都可以在最后阶段前插入一个原位属和弦。普林纳由此变为低音 4–3–2–5–1、旋律 6–5–4–4–3（IV–I6–viio6–V7–I）；转调普林纳变为低音 1–7–6–2–5、旋律 3–2–1–1–7（I–V6–viio6/V–V7/V–V）。",
+          "requires": ["galant-schemas.prinner", "galant-schemas.modulating-prinner"],
+          "data": {
+            "position": "answer/process/transition",
+            "modes": ["major"],
+            "variants": [
+              {
+                "name": "Prinner with root-position dominant",
+                "meter": ["S", "W", "S", "W", "S"],
+                "upper": ["6", "5", "4", "4", "3"],
+                "bass": ["4", "3", "2", "5", "1"],
+                "figures": ["5", "6", "7-6", "7", "5"],
+                "numerals": ["IV", "I6", "viio6", "V7", "I"]
+              },
+              {
+                "name": "Modulating Prinner with V/V",
+                "meter": ["S", "W", "S", "W", "S"],
+                "upper": ["3", "2", "1", "1", "7"],
+                "bass": ["1", "7", "6", "2", "5"],
+                "figures": ["5", "6", "7-#6", "7/#", "5"],
+                "numerals": ["I", "V6", "viio6/V", "V7/V", "V"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.fonte",
+          "title": "Fonte",
+          "titleZh": "方特图式（Fonte）",
+          "type": "pattern",
+          "statementZh": "方特是回应/过程/过渡类图式：低音 ♯1–2–7–1（di–re–ti–do），旋律 5–4–4–3，数字 6/5、5、6/5、5（V65/ii–ii–V65–I），节拍弱–强–弱–强。它与迈耶和五度循环关系密切：先离调到 ii（小调），再到低一个全音的主调，两个模块都是 4–3 配 7–1 的 V65–I。",
+          "terms": ["Fonte"],
+          "data": {
+            "position": "answer/process/transition",
+            "modes": ["major"],
+            "meter": ["W", "S", "W", "S"],
+            "upper": ["5", "4", "4", "3"],
+            "bass": ["#1", "2", "7", "1"],
+            "figures": ["6/5", "5", "6/5", "5"],
+            "numerals": ["V65/ii", "ii", "V65", "I"],
+            "module": {
+              "upper": ["4", "3"],
+              "bass": ["7", "1"],
+              "figures": ["6/5", "5/3"]
+            },
+            "sequence": "module repeated a step lower"
+          }
+        },
+        {
+          "id": "galant-schemas-summary.monte",
+          "title": "Monte",
+          "titleZh": "蒙特图式（Monte）",
+          "type": "pattern",
+          "statementZh": "蒙特是回应/过程/过渡类图式：低音 3–4–♯4–5（mi–fa–fi–sol），旋律 1–♭7、6、2–1、7（第 1、3 阶段各有两个音），数字 6/5、5、6/5、5（V65/IV–IV–V65/V–V），节拍弱–强–弱–强。和方特一样，它以一个模块作模进、经过两次离调，但先到 IV 再到 V，每个模块都是 V65–I。",
+          "terms": ["Monte"],
+          "data": {
+            "position": "answer/process/transition",
+            "modes": ["major"],
+            "meter": ["W", "S", "W", "S"],
+            "upper": ["1", "b7", "6", "2", "1", "7"],
+            "upperByStage": [["1", "b7"], ["6"], ["2", "1"], ["7"]],
+            "bass": ["3", "4", "#4", "5"],
+            "figures": ["6/5", "5", "6/5", "5"],
+            "numerals": ["V65/IV", "IV", "V65/V", "V"],
+            "module": {
+              "upper": ["5", "4", "3"],
+              "bass": ["7", "1"],
+              "figures": ["6/5", "5"]
+            },
+            "sequence": "module repeated a step higher"
+          }
+        },
+        {
+          "id": "galant-schemas-summary.ponte",
+          "title": "Ponte",
+          "titleZh": "蓬特图式（Ponte）",
+          "type": "pattern",
+          "statementZh": "蓬特是回应/过程/过渡类图式：低音三个阶段都停在 5 级，旋律 5–7–2，数字 5、7、7（V–V7–V7），节拍强–弱–强，即在属音上延长属和声。",
+          "terms": ["Ponte"],
+          "data": {
+            "position": "answer/process/transition",
+            "modes": ["major"],
+            "meter": ["S", "W", "S"],
+            "upper": ["5", "7", "2"],
+            "bass": ["5", "5", "5"],
+            "figures": ["5", "7", "7"],
+            "numerals": ["V", "V7", "V7"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.fenaroli",
+          "title": "Fenaroli",
+          "titleZh": "费纳罗利图式（Fenaroli）",
+          "type": "pattern",
+          "statementZh": "费纳罗利是终止前图式：旋律 4–3–7–1，低音 7–1–2–3，节拍强–弱–强–弱，和声在属与主之间交替（V–I–V–I）。",
+          "terms": ["Fenaroli"],
+          "data": {
+            "position": "pre-cadential",
+            "modes": ["major"],
+            "meter": ["S", "W", "S", "W"],
+            "upper": ["4", "3", "7", "1"],
+            "bass": ["7", "1", "2", "3"],
+            "figures": ["6/5", "5", "6/5", "6"],
+            "functions": ["V", "I", "V", "I"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.indugio",
+          "title": "Indugio",
+          "titleZh": "因杜焦图式（Indugio）",
+          "type": "pattern",
+          "statementZh": "因杜焦是终止前图式：低音在 4 级上停留三个阶段，再经 ♯4 到 5（4–4–4–♯4–5），旋律 2–4–6–1–7，前四个阶段的数字都是 6/5，节拍强–弱–强–弱–强。书中把前三个阶段标为 IV、第四阶段标为 V/V，最后到 V，并指出它与汇聚终止相对应。",
+          "terms": ["Indugio"],
+          "requires": ["galant-schemas-summary.converging-cadence"],
+          "data": {
+            "position": "pre-cadential",
+            "modes": ["major"],
+            "meter": ["S", "W", "S", "W", "S"],
+            "upper": ["2", "4", "6", "1", "7"],
+            "bass": ["4", "4", "4", "#4", "5"],
+            "figures": ["6/5", "6/5", "6/5", "6/5", "5"],
+            "functions": ["IV", "IV", "IV", "V/V", "V"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.deceptive-cadence",
+          "title": "Deceptive Cadence",
+          "titleZh": "阻碍终止图式",
+          "type": "pattern",
+          "statementZh": "阻碍终止是终止前图式：旋律 1–2–2–1，低音 3–4–5–6，数字 6、6/5、5、5（I6–ii65–V–vi），节拍弱–强–弱–强。",
+          "terms": ["deceptive cadence"],
+          "data": {
+            "position": "pre-cadential",
+            "modes": ["major"],
+            "meter": ["W", "S", "W", "S"],
+            "upper": ["1", "2", "2", "1"],
+            "bass": ["3", "4", "5", "6"],
+            "figures": ["6", "6/5", "5", "5"],
+            "numerals": ["I6", "ii65", "V", "vi"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.evaded-cadence",
+          "title": "Evaded Cadence",
+          "titleZh": "规避终止图式",
+          "type": "pattern",
+          "statementZh": "规避终止是终止前图式：旋律 1–2–2–1，低音 3–4–5–3，数字 6、6/5、5、6（I6–ii65–V–I6），节拍弱–强–弱–强；低音最后不落到 1 级，而是回到 3 级。",
+          "terms": ["evaded cadence"],
+          "data": {
+            "position": "pre-cadential",
+            "modes": ["major"],
+            "meter": ["W", "S", "W", "S"],
+            "upper": ["1", "2", "2", "1"],
+            "bass": ["3", "4", "5", "3"],
+            "figures": ["6", "6/5", "5", "6"],
+            "numerals": ["I6", "ii65", "V", "I6"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.passo-indietro",
+          "title": "Passo Indietro",
+          "titleZh": "Passo Indietro（后退一步）",
+          "type": "pattern",
+          "statementZh": "Passo Indietro 是两阶段的终止前图式：旋律 7–1，低音 4–3，数字 6/4/2、6（V42–I6），节拍强–弱。书中说它实质上就是普林纳的前两个阶段，字面意思是“后退一步”，常出现在重要的终止之前。",
+          "terms": ["Passo Indietro"],
+          "requires": ["galant-schemas.prinner"],
+          "data": {
+            "position": "pre-cadential",
+            "modes": ["major"],
+            "meter": ["S", "W"],
+            "upper": ["7", "1"],
+            "bass": ["4", "3"],
+            "figures": ["6/4/2", "6"],
+            "numerals": ["V42", "I6"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.comma",
+          "title": "Comma",
+          "titleZh": "逗号图式（Comma）",
+          "type": "pattern",
+          "statementZh": "Comma 是两阶段的终止前图式：旋律 4–3，低音 7–1，数字 6/5、5（V65–I），节拍弱–强。",
+          "terms": ["Comma"],
+          "data": {
+            "position": "pre-cadential",
+            "modes": ["major"],
+            "meter": ["W", "S"],
+            "upper": ["4", "3"],
+            "bass": ["7", "1"],
+            "figures": ["6/5", "5"],
+            "numerals": ["V65", "I"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.converging-cadence",
+          "title": "Converging Cadence",
+          "titleZh": "汇聚终止",
+          "type": "pattern",
+          "statementZh": "汇聚终止是终止前图式：旋律 3–2–1–7，低音 3–4–♯4–5，数字 6、6/5、6/5、5（I6–ii65–V65/V–V），节拍弱–强–弱–强，停在属和弦上。因低音 4–♯4–5 也称 fa–fi–sol 半终止，与因杜焦相对应。",
+          "terms": ["converging cadence", "fa–fi–sol half cadence"],
+          "data": {
+            "position": "pre-cadential",
+            "modes": ["major"],
+            "meter": ["W", "S", "W", "S"],
+            "upper": ["3", "2", "1", "7"],
+            "bass": ["3", "4", "#4", "5"],
+            "figures": ["6", "6/5", "6/5", "5"],
+            "numerals": ["I6", "ii65", "V65/V", "V"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.cadenza-semplice",
+          "title": "Cadenza Semplice",
+          "titleZh": "简单终止（Cadenza Semplice）",
+          "type": "pattern",
+          "statementZh": "简单终止是终止图式：旋律 1–2–2–1，低音 3–4–5–1，数字 6、6/5、5、5（I6–ii65–V–I），节拍弱–强–弱–强。",
+          "terms": ["Cadenza Semplice"],
+          "data": {
+            "position": "cadence",
+            "modes": ["major"],
+            "meter": ["W", "S", "W", "S"],
+            "upper": ["1", "2", "2", "1"],
+            "bass": ["3", "4", "5", "1"],
+            "figures": ["6", "6/5", "5", "5"],
+            "numerals": ["I6", "ii65", "V", "I"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.cadenza-composta",
+          "title": "Cadenza Composta",
+          "titleZh": "复合终止（Cadenza Composta）",
+          "type": "pattern",
+          "statementZh": "复合终止是终止图式：旋律 1–2–3–2–1，低音 3–4–5–5–1，数字 6、6/5、6/4、7、5（I6–ii65–V64–V7–I，其中 V64 为终止四六和弦），节拍弱–强–强–弱–强。",
+          "terms": ["Cadenza Composta"],
+          "requires": ["cadential-64"],
+          "data": {
+            "position": "cadence",
+            "modes": ["major"],
+            "meter": ["W", "S", "S", "W", "S"],
+            "upper": ["1", "2", "3", "2", "1"],
+            "bass": ["3", "4", "5", "5", "1"],
+            "figures": ["6", "6/5", "6/4", "7", "5"],
+            "numerals": ["I6", "ii65", "V64", "V7", "I"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.cadenza-doppia",
+          "title": "Cadenza Doppia",
+          "titleZh": "双重终止（Cadenza Doppia）",
+          "type": "pattern",
+          "statementZh": "双重终止是终止图式：低音在 5 级上停留四个阶段后到 1 级（5–5–5–5–1），旋律 4–3–2–2–1，数字 5、6/4、4、3、5，节拍强–弱–强–弱–强，即属和声延长后进入主和弦。",
+          "terms": ["Cadenza Doppia"],
+          "data": {
+            "position": "cadence",
+            "modes": ["major"],
+            "meter": ["S", "W", "S", "W", "S"],
+            "upper": ["4", "3", "2", "2", "1"],
+            "bass": ["5", "5", "5", "5", "1"],
+            "figures": ["5", "6/4", "4", "3", "5"],
+            "functions": ["V", "V", "V", "V", "I"]
+          }
+        },
+        {
+          "id": "galant-schemas-summary.quiescenza",
+          "title": "Quiescenza",
+          "titleZh": "Quiescenza（终止后图式）",
+          "type": "pattern",
+          "statementZh": "Quiescenza 是终止后图式：低音始终停在主音上（1–1–1–1），旋律 ♭7–6–7–1（te–la–ti–do），数字 ♭7、6/4、7/4/2、5，节拍弱–强–弱–强。",
+          "terms": ["Quiescenza"],
+          "data": {
+            "position": "post-cadential",
+            "modes": ["major"],
+            "meter": ["W", "S", "W", "S"],
+            "upper": ["b7", "6", "7", "1"],
+            "bass": ["1", "1", "1", "1"],
+            "figures": ["b7", "6/4", "7/4/2", "5"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "galant-schemas-summary.play-bass-lines",
+          "titleZh": "弹奏各图式的低音",
+          "knowledge": [
+            "galant-schemas-summary.romanesca",
+            "galant-schemas-summary.do-re-mi",
+            "galant-schemas-summary.sol-fa-mi",
+            "galant-schemas-summary.aprile",
+            "galant-schemas-summary.jupiter",
+            "galant-schemas-summary.pastorella",
+            "galant-schemas-summary.prinner-with-dominant",
+            "galant-schemas-summary.fonte",
+            "galant-schemas-summary.monte",
+            "galant-schemas-summary.fenaroli",
+            "galant-schemas-summary.indugio",
+            "galant-schemas-summary.deceptive-cadence",
+            "galant-schemas-summary.evaded-cadence",
+            "galant-schemas-summary.passo-indietro",
+            "galant-schemas-summary.comma",
+            "galant-schemas-summary.converging-cadence",
+            "galant-schemas-summary.cadenza-semplice",
+            "galant-schemas-summary.cadenza-composta"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [
+              ["1", "7", "6", "3"],
+              ["1", "7", "1"],
+              ["1", "2", "7", "1"],
+              ["1", "7", "5", "1"],
+              ["1", "5", "5", "1"],
+              ["4", "3", "2", "5", "1"],
+              ["1", "7", "6", "2", "5"],
+              ["#1", "2", "7", "1"],
+              ["3", "4", "#4", "5"],
+              ["7", "1", "2", "3"],
+              ["4", "4", "4", "#4", "5"],
+              ["3", "4", "5", "6"],
+              ["3", "4", "5", "3"],
+              ["4", "3"],
+              ["7", "1"],
+              ["3", "4", "5", "1"],
+              ["3", "4", "5", "5", "1"]
+            ],
+            "register": "bass"
+          },
+          "promptZh": "在 {key} 中弹出这条图式低音：{pattern}（{solfege}）。",
+          "checksZh": ["每个音的音级（包括升高的 1 级和 4 级）与所给音级一致", "音落在低音音区"],
+          "difficulty": ["length", "chromatic", "leaps"],
+          "level": 3
+        },
+        {
+          "id": "galant-schemas-summary.play-melodies",
+          "titleZh": "弹奏各图式的旋律",
+          "knowledge": [
+            "galant-schemas-summary.romanesca",
+            "galant-schemas-summary.do-re-mi",
+            "galant-schemas-summary.sol-fa-mi",
+            "galant-schemas-summary.aprile",
+            "galant-schemas-summary.jupiter",
+            "galant-schemas-summary.pastorella",
+            "galant-schemas-summary.prinner-with-dominant",
+            "galant-schemas-summary.monte",
+            "galant-schemas-summary.ponte",
+            "galant-schemas-summary.fenaroli",
+            "galant-schemas-summary.indugio",
+            "galant-schemas-summary.deceptive-cadence",
+            "galant-schemas-summary.passo-indietro",
+            "galant-schemas-summary.comma",
+            "galant-schemas-summary.converging-cadence",
+            "galant-schemas-summary.cadenza-composta",
+            "galant-schemas-summary.cadenza-doppia",
+            "galant-schemas-summary.quiescenza"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [
+              ["1", "5", "1", "1"],
+              ["1", "2", "3"],
+              ["5", "4", "4", "3"],
+              ["1", "7", "2", "1"],
+              ["1", "2", "4", "3"],
+              ["3", "2", "4", "3"],
+              ["6", "5", "4", "4", "3"],
+              ["3", "2", "1", "1", "7"],
+              ["1", "b7", "6", "2", "1", "7"],
+              ["5", "7", "2"],
+              ["4", "3", "7", "1"],
+              ["2", "4", "6", "1", "7"],
+              ["1", "2", "2", "1"],
+              ["7", "1"],
+              ["4", "3"],
+              ["3", "2", "1", "7"],
+              ["1", "2", "3", "2", "1"],
+              ["4", "3", "2", "2", "1"],
+              ["b7", "6", "7", "1"]
+            ],
+            "register": "melody"
+          },
+          "promptZh": "在 {key} 中弹出这条图式旋律：{pattern}（{solfege}）。",
+          "checksZh": ["每个音的音级（包括降低的 7 级）与所给音级一致", "音落在旋律音区"],
+          "difficulty": ["length", "chromatic", "leaps"],
+          "level": 3
+        },
+        {
+          "id": "galant-schemas-summary.play-harmonized",
+          "titleZh": "弹奏各图式的和声",
+          "knowledge": [
+            "galant-schemas-summary.romanesca",
+            "galant-schemas-summary.do-re-mi",
+            "galant-schemas-summary.sol-fa-mi",
+            "galant-schemas-summary.aprile",
+            "galant-schemas-summary.jupiter",
+            "galant-schemas-summary.pastorella",
+            "galant-schemas-summary.prinner-with-dominant",
+            "galant-schemas-summary.fonte",
+            "galant-schemas-summary.monte",
+            "galant-schemas-summary.deceptive-cadence",
+            "galant-schemas-summary.evaded-cadence",
+            "galant-schemas-summary.passo-indietro",
+            "galant-schemas-summary.comma",
+            "galant-schemas-summary.converging-cadence",
+            "galant-schemas-summary.cadenza-semplice",
+            "galant-schemas-summary.cadenza-composta"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "V6", "vi", "I6"],
+              ["I", "V6", "I"],
+              ["I", "ii", "V65", "I"],
+              ["I", "viio6", "V65", "I"],
+              ["I", "V43", "V65", "I"],
+              ["I", "V6", "V", "I"],
+              ["I", "V", "V7", "I"],
+              ["IV", "I6", "viio6", "V7", "I"],
+              ["I", "V6", "viio6/V", "V7/V", "V"],
+              ["V65/ii", "ii", "V65", "I"],
+              ["V65/IV", "IV", "V65/V", "V"],
+              ["I6", "ii65", "V", "vi"],
+              ["I6", "ii65", "V", "I6"],
+              ["V42", "I6"],
+              ["V65", "I"],
+              ["I6", "ii65", "V65/V", "V"],
+              ["I6", "ii65", "V", "I"],
+              ["I6", "ii65", "V64", "V7", "I"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true,
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中以键盘式排列（左手低音、右手三个上方声部）弹出这个图式的和声：{progression}。",
+          "checksZh": [
+            "每个和弦的音与罗马数字及转位一致",
+            "低音依次为图式的低音音级",
+            "声部进行平稳，无平行五度、八度"
+          ],
+          "difficulty": ["length", "key-accidentals", "inversion", "chromatic"],
+          "level": 4
+        },
+        {
+          "id": "galant-schemas-summary.identify-schema",
+          "titleZh": "辨认图式",
+          "knowledge": [
+            "galant-schemas-summary.schema-positions",
+            "galant-schemas-summary.romanesca",
+            "galant-schemas-summary.do-re-mi",
+            "galant-schemas-summary.sol-fa-mi",
+            "galant-schemas-summary.aprile",
+            "galant-schemas-summary.jupiter",
+            "galant-schemas-summary.pastorella",
+            "galant-schemas-summary.fonte",
+            "galant-schemas-summary.monte",
+            "galant-schemas-summary.ponte",
+            "galant-schemas-summary.fenaroli",
+            "galant-schemas-summary.indugio",
+            "galant-schemas-summary.converging-cadence",
+            "galant-schemas-summary.cadenza-composta",
+            "galant-schemas-summary.quiescenza"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听（看）这段外声部骨架，说出它是哪一个图式。",
+          "checksZh": [
+            "根据低音与旋律的音级以及强弱拍位置确定图式名称",
+            "能区分低音相同的图式（如迈耶、阿普里莱与 Sol–Fa–Mi，蒙特与汇聚终止）"
+          ],
+          "difficulty": ["低音相同的图式", "装饰的多少"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "rule-of-the-octave",
+      "title": "Galant schemas – The Rule of the Octave and Harmonizing the Scale with Sequences",
+      "titleZh": "加兰特图式：八度规则与用模进为音阶配和声",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/rule-of-the-octave/",
+      "summaryZh": "八度规则是帕蒂门托传统中为音阶低音配和声的“速查表”：每个音级对应一个和弦。本章从平行六和弦出发逐步构建以 Fenaroli 为本的八度规则，并介绍用 5–6 进行、7–6 与 2–3 延留链以及五度循环等模进为音阶配和声。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "rule-of-the-octave.rule",
+          "title": "The Rule of the Octave",
+          "titleZh": "八度规则",
+          "type": "concept",
+          "statementZh": "八度规则是图式与帕蒂门托传统的重要内容，可看作为低音线配和声的速查表：音阶中每个低音音级对应一个和弦，上行与下行分别练习。本书的版本紧密依据 Fenaroli（那不勒斯，1775），只为始终保持四个声部（含低音）、避免任何平行的嫌疑作了少许修改。",
+          "terms": ["Rule of the Octave", "partimento"],
+          "requires": ["figured-bass"],
+          "data": {
+            "bassAscending": ["1", "2", "3", "4", "5", "6", "7", "1"],
+            "bassDescending": ["1", "7", "6", "5", "4", "3", "2", "1"],
+            "voices": 4,
+            "basedOn": "Fenaroli (Naples, 1775)"
+          }
+        },
+        {
+          "id": "rule-of-the-octave.building-the-rule",
+          "title": "Approaching the Rule from parallel 6/3 chords",
+          "titleZh": "从平行六和弦构建八度规则",
+          "type": "procedure",
+          "statementZh": "第一步，给音阶低音的每个音都配 6/3（第一转位）和弦；第二步，首尾的主音改用 5/3 以形成收束；第三步，上行和下行中的属音也改用 5/3。第四步，在每个主和弦和属和弦（包括它们的转位）之前放一个七和弦，其中有一处还加了变化音，以更有力地离调到属。",
+          "terms": ["parallel 6/3 chords"],
+          "requires": ["inversion"],
+          "data": {
+            "steps": [
+              "6/3 on every bass degree",
+              "5/3 on the first and last tonic",
+              "5/3 on the dominant in both directions",
+              "a seventh chord before every tonic and dominant chord (inversions included); one chromatic alteration tonicizes the dominant"
+            ],
+            "rootPositionDegrees": ["1", "5"],
+            "afterStepThree": {
+              "ascending": {
+                "bass": ["1", "2", "3", "4", "5", "6", "7", "1"],
+                "figures": ["5/3", "6/3", "6/3", "6/3", "5/3", "6/3", "6/3", "5/3"],
+                "numerals": ["I", "viio6", "I6", "ii6", "V", "IV6", "V6", "I"]
+              },
+              "descending": {
+                "bass": ["1", "7", "6", "5", "4", "3", "2", "1"],
+                "figures": ["5/3", "6/3", "6/3", "5/3", "6/3", "6/3", "6/3", "5/3"],
+                "numerals": ["I", "V6", "IV6", "V", "ii6", "I6", "viio6", "I"]
+              }
+            },
+            "numeralsMode": "major"
+          }
+        },
+        {
+          "id": "rule-of-the-octave.positions",
+          "title": "Examining the Rule part by part",
+          "titleZh": "分声部练习与三种位置",
+          "type": "procedure",
+          "statementZh": "先把音阶低音分别与三条上方声部之一结合练习，这三条声部分别以主音、中音、属音为中心；再把它们合成右手的三音和弦。右手和弦的不同转位给出三种“位置”（Fenaroli 的说法），最高声部依次以主音、中音、属音为中心，每一部分都应在多个调中反复练习。",
+          "terms": ["position"],
+          "data": {
+            "upperVoiceCenters": ["1", "3", "5"],
+            "positions": 3
+          }
+        },
+        {
+          "id": "rule-of-the-octave.five-six",
+          "title": "5–6 patterns",
+          "titleZh": "5–6 进行",
+          "type": "pattern",
+          "statementZh": "上行时，在音阶低音的每个音上交替使用其上方的五度和六度（5–6）。下行时可以同样在每个音上作 5–6 交替，也可以把五度和六度分配给相邻的不同低音。",
+          "terms": ["5–6 pattern"],
+          "data": {
+            "intervalsAboveBass": [5, 6],
+            "ascending": "5-6 above every bass note",
+            "descending": ["5-6 above every bass note", "5 and 6 on alternate bass notes"]
+          }
+        },
+        {
+          "id": "rule-of-the-octave.seven-six-chains",
+          "title": "7–6 patterns: chains of suspensions",
+          "titleZh": "7–6 延留音链",
+          "type": "pattern",
+          "statementZh": "7–6 延留的上方声部向下解决，所以下行音阶无需修改：实质上就是平行六和弦，只是把最高声部错后。上行音阶中则要每次向上跳八度重新开始，型变为 7–6–8。",
+          "terms": ["chain of suspensions"],
+          "requires": ["fourth-species-counterpoint.suspension-types"],
+          "data": {
+            "descending": {
+              "figures": ["7", "6"],
+              "basis": "parallel 6/3 chords with the top voice delayed"
+            },
+            "ascending": {
+              "figures": ["7", "6", "8"],
+              "restart": "leap up an octave"
+            }
+          }
+        },
+        {
+          "id": "rule-of-the-octave.two-three-chains",
+          "title": "2–3 chains of suspensions",
+          "titleZh": "2–3 延留音链",
+          "type": "pattern",
+          "statementZh": "2–3 延留是 7–6 的转位。上行时同样需要不断重新开始，书中把这一型记为与上方声部的 2–3–1，或与低音的 9–8–10；下行则无需重新开始，形成一连串 4/2 到 6 的进行，类似 V42–I6，但保持自然音、不逐一离调。",
+          "requires": ["rule-of-the-octave.seven-six-chains"],
+          "data": {
+            "ascending": {
+              "withUpperPart": ["2", "3", "1"],
+              "withBass": ["9", "8", "10"]
+            },
+            "descending": {
+              "figures": ["4/2", "6"],
+              "like": ["V42", "I6"],
+              "diatonic": true
+            }
+          }
+        },
+        {
+          "id": "rule-of-the-octave.cycle-of-fifths",
+          "title": "Cycles of fifths",
+          "titleZh": "五度循环",
+          "type": "pattern",
+          "statementZh": "五度循环以根音下行五度为基础，实际写成“下五度、上四度”交替以保持在同一音区，于是每两步低音下降一级，隔一个的低音构成（通常下行的）音阶。书中列出的形式有：只用三和弦的下行、带七和弦与延留的下行（参见下行的 7–6）、外声部构成卡农的“之字形”下行，以及带 4–3 延留的上行形式。",
+          "terms": ["cycle of fifths", "zigzag"],
+          "requires": ["diatonic-sequences"],
+          "data": {
+            "rootMotion": ["down a fifth", "up a fourth"],
+            "alternateBassNotes": "stepwise scale, usually descending",
+            "forms": [
+              "descending with triads only",
+              "descending with sevenths and suspensions",
+              "descending zigzag with outer-voice canon",
+              "ascending with 4-3 suspensions"
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "rule-of-the-octave.play-six-three-scale",
+          "titleZh": "弹奏以六和弦为主的音阶配和声",
+          "knowledge": ["rule-of-the-octave.building-the-rule"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "viio6", "I6", "ii6", "V", "IV6", "V6", "I"],
+              ["I", "V6", "IV6", "V", "ii6", "I6", "viio6", "I"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true,
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中为上行或下行的音阶低音配和声，只在主音和属音上用原位三和弦，其余音级都用 6/3 和弦：{progression}。",
+          "checksZh": [
+            "低音按音阶依次级进",
+            "1 级和 5 级上为原位三和弦，其余音级为第一转位和弦",
+            "声部进行平稳，无平行五度、八度"
+          ],
+          "difficulty": ["length", "key-accidentals", "inversion", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "rule-of-the-octave.play-full-rule",
+          "titleZh": "弹奏完整的八度规则",
+          "knowledge": [
+            "rule-of-the-octave.rule",
+            "rule-of-the-octave.building-the-rule",
+            "rule-of-the-octave.positions"
+          ],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-progression",
+          "engine": null,
+          "promptZh": "按书中的八度规则谱例，在指定的调中以指定位置（最高声部以主音、中音或属音为中心）弹奏上行和下行的完整八度规则，熟练后凭记忆弹奏。",
+          "checksZh": [
+            "每个低音音级上的和弦与谱例一致：主音和属音上为原位三和弦，其前为七和弦",
+            "右手保持所选位置，始终是四个声部",
+            "无平行五度、八度"
+          ],
+          "difficulty": ["调号", "位置", "凭记忆弹奏"],
+          "level": 4
+        },
+        {
+          "id": "rule-of-the-octave.play-sequence-patterns",
+          "titleZh": "用模进为音阶配和声",
+          "knowledge": [
+            "rule-of-the-octave.five-six",
+            "rule-of-the-octave.seven-six-chains",
+            "rule-of-the-octave.two-three-chains",
+            "rule-of-the-octave.cycle-of-fifths"
+          ],
+          "task": "play",
+          "stimulus": ["text", "notation"],
+          "response": "keyboard-progression",
+          "engine": null,
+          "promptZh": "在低音音阶上弹奏指定的模进配和声：5–6 进行、7–6 延留链（上行为 7–6–8）、2–3 延留链或五度循环，上行与下行都要练。",
+          "checksZh": [
+            "低音按音阶级进（五度循环中隔一个低音构成音阶）",
+            "上方声部与低音的音程按所选型交替",
+            "延留音都有预备并向下级进解决；上行的延留链按规定重新开始"
+          ],
+          "difficulty": ["上行形式", "延留链", "调号"],
+          "level": 4
+        },
+        {
+          "id": "rule-of-the-octave.identify-harmonization",
+          "titleZh": "辨认音阶配和声的做法",
+          "knowledge": [
+            "rule-of-the-octave.building-the-rule",
+            "rule-of-the-octave.five-six",
+            "rule-of-the-octave.seven-six-chains",
+            "rule-of-the-octave.two-three-chains",
+            "rule-of-the-octave.cycle-of-fifths"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这段音阶配和声用的是哪种做法：平行六和弦、八度规则、5–6 进行、7–6 延留链、2–3 延留链，还是五度循环？",
+          "checksZh": [
+            "根据上方声部与低音的音程交替以及延留音判断类型",
+            "五度循环可由“下五度、上四度”的低音辨认"
+          ],
+          "difficulty": ["上行与下行", "装饰"],
+          "level": 4
+        }
+      ]
+    }
+  ]
+}

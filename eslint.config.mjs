@@ -65,7 +65,7 @@ export default tseslint.config(
   },
   {
     name: 'piano-practice/core-boundary',
-    files: ['src/practice/**/*.ts'],
+    files: ['src/practice/**/*.ts', 'src/theory/**/*.ts', 'src/exercises/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

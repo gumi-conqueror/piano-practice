@@ -1,0 +1,2442 @@
+{
+  "id": "popular-music",
+  "title": "Popular Music",
+  "titleZh": "流行音乐",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/popular-music/",
+  "chapters": [
+    {
+      "id": "rhythm-and-meter-in-pop-music",
+      "title": "Rhythm and Meter in Pop Music",
+      "titleZh": "流行音乐中的节奏与节拍",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/rhythm-and-meter-in-pop-music/",
+      "summaryZh": "介绍流行/摇滚音乐中两类常见切分：把等时值音符整体提前半个时值的直切分，以及把一个时值分成近似均等的几部分的 tresillo（3+3+2）及其变体。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "rhythm-and-meter-in-pop-music.straight-syncopation",
+          "title": "Straight syncopation",
+          "titleZh": "直切分",
+          "type": "rule",
+          "statementZh": "直切分是取一串等时值的音，把第一个音的时值减半，其余各音都提前这半个时值。切分单位（第一个音的时值和提前量）总是原音值的一半，可以发生在任何层级。例如四个四分音符变为一个八分音符加三个落在反拍上的四分音符。",
+          "terms": ["straight syncopation"],
+          "requires": ["simple-meter-and-time-signatures"],
+          "data": {
+            "meter": "4/4",
+            "straightOnsets": [1, 2, 3, 4],
+            "syncopatedOnsets": [1, 1.5, 2.5, 3.5],
+            "shift": "8"
+          }
+        },
+        {
+          "id": "rhythm-and-meter-in-pop-music.syncopation-levels",
+          "title": "Beat-level and division-level syncopation",
+          "titleZh": "拍层级与分拍层级切分",
+          "type": "term",
+          "statementZh": "按书中惯例，把一串一拍长的音各提前半拍称为拍层级切分；把一串一个分拍长的音各提前一个次分拍称为分拍层级切分。",
+          "terms": ["beat-level syncopation", "division-level syncopation"],
+          "requires": ["rhythm-and-meter-in-pop-music.straight-syncopation"],
+          "data": {
+            "beatLevel": {
+              "noteValue": "q",
+              "shift": "8"
+            },
+            "divisionLevel": {
+              "noteValue": "8",
+              "shift": "16"
+            }
+          }
+        },
+        {
+          "id": "rhythm-and-meter-in-pop-music.transcribing",
+          "title": "Transcribing straight syncopations",
+          "titleZh": "记写直切分的步骤",
+          "type": "procedure",
+          "statementZh": "先跟着拍点敲击，找出连续落在拍点之间、而拍点上没有音的一串音；再判断切分层级：拍与拍之间各有一个音为拍层级（提前一个分拍），需要敲分拍才能对上的为分拍层级（提前一个次分拍）。最后判断这串音是直接从弱位开始，还是先有一个落在拍上的短音；仍有困难时可借助歌词音节和重音。",
+          "requires": ["rhythm-and-meter-in-pop-music.syncopation-levels"]
+        },
+        {
+          "id": "rhythm-and-meter-in-pop-music.tresillo",
+          "title": "Tresillo",
+          "titleZh": "tresillo 节奏",
+          "type": "pattern",
+          "statementZh": "tresillo 源自非洲和古巴音乐传统，把一拍或两拍分成三个近似相等的部分，最常见为 3+3+2，例如把一个二分音符分成两个附点八分音符加一个八分音符。它近似三连音却仍保持二分体系，在流行/摇滚中比真正的三连音更常见；3+2+3 和 2+3+3 也有可能。",
+          "terms": ["tresillo"],
+          "data": {
+            "grouping": [3, 3, 2],
+            "unit": "16",
+            "span": "h",
+            "durations": ["8.", "8.", "8"],
+            "otherGroupings": [
+              [3, 2, 3],
+              [2, 3, 3]
+            ]
+          }
+        },
+        {
+          "id": "rhythm-and-meter-in-pop-music.double-tresillo",
+          "title": "Double tresillo",
+          "titleZh": "双 tresillo",
+          "type": "pattern",
+          "statementZh": "把 3+3+2 加倍得到 3+3+3+3+2+2，Biamonte 称之为双 tresillo，例如十六分音符按此分组正好占满一个全音符。",
+          "terms": ["double tresillo"],
+          "requires": ["rhythm-and-meter-in-pop-music.tresillo"],
+          "data": {
+            "grouping": [3, 3, 3, 3, 2, 2],
+            "unit": "16",
+            "span": "w"
+          }
+        },
+        {
+          "id": "rhythm-and-meter-in-pop-music.tresillo-vs-triplet",
+          "title": "Tresillo versus triplets",
+          "titleZh": "区分 tresillo 与三连音",
+          "type": "rule",
+          "statementZh": "真正的三连音在流行音乐中也会出现，要与 tresillo 区分：三连音把时值三等分，tresillo 的三部分长短不一（3+3+2）。",
+          "requires": ["rhythm-and-meter-in-pop-music.tresillo", "other-rhythmic-essentials"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "rhythm-and-meter-in-pop-music.tap-syncopation",
+          "titleZh": "敲击直切分节奏",
+          "knowledge": [
+            "rhythm-and-meter-in-pop-music.straight-syncopation",
+            "rhythm-and-meter-in-pop-music.syncopation-levels"
+          ],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["4/4"],
+            "values": ["q", "8", "16"],
+            "features": ["syncopation", "ties"],
+            "bars": 2
+          },
+          "promptZh": "以 {tempo} 的速度敲出这 {bars} 小节直切分节奏。",
+          "checksZh": ["每个起音的位置准确", "连续落在反拍上的音间隔均匀"],
+          "commonErrorsZh": ["把提前的音拖回拍点上", "切分层级弄错，提前了一整拍而不是半拍"],
+          "difficulty": ["syncopation", "subdivision", "ties"],
+          "level": 2
+        },
+        {
+          "id": "rhythm-and-meter-in-pop-music.dictate-syncopation",
+          "titleZh": "直切分听敲",
+          "knowledge": [
+            "rhythm-and-meter-in-pop-music.transcribing",
+            "rhythm-and-meter-in-pop-music.syncopation-levels"
+          ],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["4/4"],
+            "values": ["q", "8", "16"],
+            "features": ["syncopation", "ties"],
+            "bars": 2
+          },
+          "promptZh": "听一段 {bars} 小节的直切分节奏，然后把它敲出来。",
+          "checksZh": ["起音位置与原节奏一致", "切分开始处是否有落在拍上的短音也一致"],
+          "difficulty": ["syncopation", "subdivision"],
+          "level": 3
+        },
+        {
+          "id": "rhythm-and-meter-in-pop-music.tap-tresillo",
+          "titleZh": "敲击 tresillo",
+          "knowledge": [
+            "rhythm-and-meter-in-pop-music.tresillo",
+            "rhythm-and-meter-in-pop-music.double-tresillo"
+          ],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "promptZh": "跟着十六分音符的律动敲出这一小节 tresillo（3+3+2、3+2+3、2+3+3）或双 tresillo（3+3+3+3+2+2）节奏。",
+          "checksZh": ["起音间隔符合分组比例", "没有敲成均匀的三连音"],
+          "commonErrorsZh": ["敲成三连音", "把 3+3+2 敲成 3+2+3"],
+          "difficulty": ["subdivision", "syncopation"],
+          "level": 2,
+          "params": {
+            "meters": ["4/4"],
+            "patterns": [
+              ["8.", "8.", "8", "8.", "8.", "8"],
+              ["8.", "8", "8.", "8.", "8", "8."],
+              ["8", "8.", "8.", "8", "8.", "8."],
+              ["8.", "8.", "8.", "8.", "8", "8"]
+            ]
+          }
+        },
+        {
+          "id": "rhythm-and-meter-in-pop-music.tresillo-or-triplet",
+          "titleZh": "听辨 tresillo 与三连音",
+          "knowledge": ["rhythm-and-meter-in-pop-music.tresillo-vs-triplet"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听这段节奏，判断它是 tresillo（3+3+2）还是真正的三连音。",
+          "checksZh": ["判断正确"],
+          "difficulty": ["tempo"],
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "drumbeats",
+      "title": "Drumbeats",
+      "titleZh": "鼓点",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/drumbeats/",
+      "summaryZh": "介绍架子鼓的组成与五线谱记法，以及流行鼓点的共同特征：军鼓后拍、常切分的底鼓和稳定律动的镲，并讲解基本摇滚鼓点、四踩、dembow、倍速感与半速感，以及复四拍子和三拍子的鼓点。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "drumbeats.kit",
+          "title": "The acoustic drum kit",
+          "titleZh": "架子鼓的组成",
+          "type": "term",
+          "statementZh": "架子鼓常见六个部件：军鼓（鼓底有响弦，声音嘈杂）、底鼓（又称大鼓，用脚踏板演奏，音最低）、通鼓（音高较明确，常有两三个）、叮叮镲（大型吊镲）、踩镲（一对由脚踏板控制开合的镲片，最常在闭合时击打）以及强音镲等。架子鼓是模块化的，各部件大多可以取舍。",
+          "terms": [
+            "snare drum",
+            "kick drum",
+            "bass drum",
+            "toms",
+            "ride cymbal",
+            "hi-hat",
+            "crash cymbal"
+          ]
+        },
+        {
+          "id": "drumbeats.notation",
+          "title": "Five-line staff notation for drum kit",
+          "titleZh": "架子鼓记谱",
+          "type": "rule",
+          "statementZh": "架子鼓用打击乐谱号：鼓用普通符头，镲用叉形符头；底鼓记在最下面的间，军鼓在下数第三间，踩镲在谱表上方的间，叮叮镲在最上面的线，其他强音镲在上加线，用脚踩的踩镲记在谱表下方的间。记谱分两个声部：保持律动的镲符干向上，底鼓与军鼓符干向下；记法不完全统一时应附说明或图例。",
+          "terms": ["percussion clef"],
+          "requires": ["drumbeats.kit"],
+          "data": {
+            "positions": {
+              "kick": "space 1",
+              "snare": "space 3",
+              "hihat": "space above staff",
+              "ride": "line 5",
+              "crash": "ledger lines above staff",
+              "hihatPedal": "space below staff"
+            },
+            "noteheads": {
+              "drums": "normal",
+              "cymbals": "x"
+            },
+            "stems": {
+              "cymbals": "up",
+              "kickAndSnare": "down"
+            }
+          }
+        },
+        {
+          "id": "drumbeats.backbeat",
+          "title": "The snare backbeat",
+          "titleZh": "军鼓后拍",
+          "type": "rule",
+          "statementZh": "流行歌曲大多是简单四拍子，其鼓点通常有后拍，即第二、四拍，一般由军鼓奏出。在许多风格中，后拍是鼓点三层中最稳定的一层，底鼓和镲可以变化而不失去后拍的熟悉感。",
+          "terms": ["backbeat"],
+          "requires": ["simple-meter-and-time-signatures"],
+          "data": {
+            "meter": "4/4",
+            "snare": [2, 4]
+          }
+        },
+        {
+          "id": "drumbeats.rock-beat",
+          "title": "The basic rock beat",
+          "titleZh": "基本摇滚鼓点",
+          "type": "pattern",
+          "statementZh": "基本摇滚鼓点：底鼓在第一、三拍，与第二、四拍的军鼓后拍交替，踩镲奏连续八分音符。黄金时代嘻哈的“boom-bap”鼓点也基于同样的底鼓—军鼓交替。",
+          "terms": ["basic rock beat", "boom-bap"],
+          "requires": ["drumbeats.backbeat"],
+          "data": {
+            "meter": "4/4",
+            "kick": [1, 3],
+            "snare": [2, 4],
+            "hihat": [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5]
+          }
+        },
+        {
+          "id": "drumbeats.non-snare-backbeat",
+          "title": "Non-snare backbeats",
+          "titleZh": "非军鼓的后拍",
+          "type": "concept",
+          "statementZh": "后拍不一定由军鼓演奏：可以是跺脚和拍手，嘻哈和电子音乐中常用拍手或响指，也可以叠加多种音色。摇摆、比博普等爵士风格中，鼓手常用脚踏闭合踩镲奏后拍，这种踩镲后拍是军鼓后拍的前身。",
+          "requires": ["drumbeats.backbeat", "swing-rhythms"]
+        },
+        {
+          "id": "drumbeats.feel",
+          "title": "Normal, double-time, and half-time feels",
+          "titleZh": "正常感、倍速感与半速感",
+          "type": "rule",
+          "statementZh": "速度在 80–160 bpm 时，基本摇滚鼓点的底鼓—军鼓交替通常就被当作体感拍，称为正常感。若其余声部仍暗示 80–160 bpm 的体感拍，而底鼓—军鼓交替快一倍或慢一倍，就分别称为倍速感和半速感。",
+          "terms": ["tactus", "normal feel", "double-time", "half-time"],
+          "requires": ["drumbeats.rock-beat"],
+          "data": {
+            "normalTactusBpm": [80, 160],
+            "backbeatRateToTactus": {
+              "double-time": 2,
+              "normal": 1,
+              "half-time": 0.5
+            }
+          }
+        },
+        {
+          "id": "drumbeats.dembow",
+          "title": "Dembow",
+          "titleZh": "dembow 节奏型",
+          "type": "pattern",
+          "statementZh": "dembow 既是一种音乐类型，也是该类型（以及雷鬼顿、dancehall 等）中常见的鼓点。它最简单的形式是底鼓奏每一拍，军鼓奏 tresillo（3+3+2）的后两个部分，而不是后拍。",
+          "terms": ["dembow"],
+          "requires": ["rhythm-and-meter-in-pop-music"],
+          "data": {
+            "meter": "4/4",
+            "kick": [1, 2, 3, 4],
+            "snare": [1.75, 2.5, 3.75, 4.5],
+            "tresilloSpan": "h"
+          }
+        },
+        {
+          "id": "drumbeats.four-on-the-floor",
+          "title": "Four on the floor",
+          "titleZh": "四踩",
+          "type": "pattern",
+          "statementZh": "四踩（four on the floor）指底鼓奏每个四分音符，通常与军鼓后拍同时使用，也可以完全没有军鼓。例如 Blondie《Heart of Glass》在四踩加后拍之上，踩镲主要奏反拍。",
+          "terms": ["four on the floor"],
+          "requires": ["drumbeats.backbeat"],
+          "data": {
+            "meter": "4/4",
+            "kick": [1, 2, 3, 4],
+            "snare": [2, 4],
+            "variants": [
+              {
+                "hihat": [1.5, 2.5, 3.5, 4.5]
+              }
+            ]
+          }
+        },
+        {
+          "id": "drumbeats.kick-syncopation",
+          "title": "Kick-drum syncopation",
+          "titleZh": "底鼓切分",
+          "type": "rule",
+          "statementZh": "流行鼓点中底鼓比军鼓更常切分。即使其他位置有切分，底鼓通常仍稳定地落在每小节的第一拍。",
+          "requires": ["drumbeats.rock-beat", "rhythm-and-meter-in-pop-music.straight-syncopation"],
+          "data": {
+            "kick": {
+              "includes": [1]
+            }
+          }
+        },
+        {
+          "id": "drumbeats.cymbals",
+          "title": "Cymbal pulses",
+          "titleZh": "镲的律动",
+          "type": "rule",
+          "statementZh": "镲常以拍、分拍或次分拍层级奏稳定律动：最常见的是连续八分音符或十六分音符，四分音符也不少见，也有只奏反拍等其他型。踩镲最常用来保持律动，叮叮镲也常见；强音镲多用于较慢的律动或较激烈的风格。",
+          "requires": ["drumbeats.kit"],
+          "data": {
+            "pulse": {
+              "hihat": ["8", "16", "q"]
+            }
+          }
+        },
+        {
+          "id": "drumbeats.other-meters",
+          "title": "Compound quadruple and simple triple drumbeats",
+          "titleZh": "复四拍子与简单三拍子的鼓点",
+          "type": "pattern",
+          "statementZh": "四拍子之外，最常见的是复四拍子和简单三拍子。复四拍子中基本摇滚鼓点照搬：底鼓在第一、三拍，军鼓在第二、四拍，镲奏出三分的分拍。简单三拍子无法让底鼓与军鼓等长交替，最常见的做法是把军鼓“后拍”推迟到每小节第三拍。",
+          "requires": ["drumbeats.rock-beat", "compound-meters-and-time-signatures"],
+          "data": {
+            "compoundQuadruple": {
+              "meter": "12/8",
+              "kick": [1, 3],
+              "snare": [2, 4],
+              "pulse": {
+                "hihat": "8"
+              }
+            },
+            "simpleTriple": {
+              "meter": "3/4",
+              "snare": [3]
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "drumbeats.tap-layers",
+          "titleZh": "敲击鼓点的各个声部",
+          "knowledge": [
+            "drumbeats.rock-beat",
+            "drumbeats.four-on-the-floor",
+            "drumbeats.dembow",
+            "drumbeats.other-meters"
+          ],
+          "task": "tap",
+          "stimulus": ["text"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "promptZh": "跟着 {meter} 的节拍器敲出谱上这一层鼓点（底鼓或军鼓）的节奏。",
+          "checksZh": ["起音位置与该层的节奏型一致", "速度稳定"],
+          "commonErrorsZh": ["把后拍敲到第一、三拍", "把 dembow 的军鼓敲成均匀的反拍"],
+          "difficulty": ["subdivision", "syncopation"],
+          "level": 2,
+          "params": {
+            "meters": ["4/4", "3/4"],
+            "patterns": [
+              ["h", "h"],
+              ["rq", "q", "rq", "q"],
+              ["r8.", "8.", "8", "r8.", "8.", "8"],
+              ["q", "q", "q", "q"],
+              ["rh", "q"]
+            ]
+          }
+        },
+        {
+          "id": "drumbeats.tap-syncopated-kick",
+          "titleZh": "敲击切分的底鼓节奏",
+          "knowledge": ["drumbeats.kick-syncopation"],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["4/4"],
+            "values": ["q", "8", "16"],
+            "features": ["syncopation"],
+            "bars": 2
+          },
+          "promptZh": "把这 {bars} 小节当作底鼓声部，以 {tempo} 的速度敲出它的切分节奏。",
+          "checksZh": ["每个起音的位置准确"],
+          "difficulty": ["syncopation", "subdivision"],
+          "level": 3
+        },
+        {
+          "id": "drumbeats.identify-beat",
+          "titleZh": "听辨鼓点类型",
+          "knowledge": [
+            "drumbeats.rock-beat",
+            "drumbeats.four-on-the-floor",
+            "drumbeats.dembow",
+            "drumbeats.feel"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听一段鼓点，判断它是基本摇滚鼓点、四踩、dembow，还是倍速感或半速感的鼓点。",
+          "checksZh": ["类型判断正确", "能说出依据（底鼓与军鼓的位置，或后拍与体感拍的快慢关系）"],
+          "difficulty": ["tempo", "timbre"],
+          "level": 3
+        },
+        {
+          "id": "drumbeats.transcribe",
+          "titleZh": "记写鼓点",
+          "knowledge": ["drumbeats.notation", "drumbeats.cymbals", "drumbeats.backbeat"],
+          "task": "write",
+          "stimulus": ["audio"],
+          "response": "notation",
+          "engine": null,
+          "promptZh": "把听到的一小节鼓点记成架子鼓谱：镲用叉形符头、符干向上，底鼓与军鼓符干向下。",
+          "checksZh": ["各乐器的线间位置正确", "符头类型与符干方向正确", "节奏正确"],
+          "difficulty": ["subdivision", "layer-count"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "melody-and-phrasing",
+      "title": "Melody and Phrasing",
+      "titleZh": "旋律与乐句结构",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/melody-and-phrasing/",
+      "summaryZh": "讲解流行/摇滚歌曲中段落内部的乐句组织：段落通常由两到四个乐句组成，分别形成两部分（aa′）、三部分（aa′b）或四部分（srdc）结构，并说明乐句的字母标记方法。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "melody-and-phrasing.phrase",
+          "title": "Phrases within sections",
+          "titleZh": "段落中的乐句",
+          "type": "term",
+          "statementZh": "流行/摇滚音乐中的乐句通常长四小节，对应一行歌词；主歌、副歌、桥段等段落至少包含两个乐句。乐句用小写字母标记。",
+          "terms": ["phrase", "section"]
+        },
+        {
+          "id": "melody-and-phrasing.primes",
+          "title": "Same letter or prime",
+          "titleZh": "同一字母与撇号",
+          "type": "rule",
+          "statementZh": "两个乐句开头的音乐材料相似时用同一个字母；歌词不同、结尾不同或有音乐上的变化，只在字母上加撇号（a′）。",
+          "requires": ["melody-and-phrasing.phrase"]
+        },
+        {
+          "id": "melody-and-phrasing.two-part",
+          "title": "Two-part sections",
+          "titleZh": "两部分段落",
+          "type": "pattern",
+          "statementZh": "能分成前后两半的段落为两部分段落，后半通常基于与前半相同的音乐，标作 aa′；两半常开头相同、结尾不同，构成前弱后强的前句—后句关系。两半基于不同音乐的情况很少，标作 ab。",
+          "requires": ["melody-and-phrasing.primes"],
+          "data": {
+            "labels": ["aa′", "ab"]
+          }
+        },
+        {
+          "id": "melody-and-phrasing.three-part",
+          "title": "Three-part sections",
+          "titleZh": "三部分段落",
+          "type": "pattern",
+          "statementZh": "由三个乐句组成的段落为三部分段落；若前两句基于相同音乐而第三句不同，标作 aa′b。十二小节布鲁斯是最常见的 aa′b 段落。",
+          "requires": ["melody-and-phrasing.primes", "blues-harmony"],
+          "data": {
+            "labels": ["aa′b"]
+          }
+        },
+        {
+          "id": "melody-and-phrasing.srdc",
+          "title": "Four-part sections (srdc)",
+          "titleZh": "四部分段落（srdc）",
+          "type": "pattern",
+          "statementZh": "四乐句段落常呈句式结构，Everett 称之为 srdc：陈述（s）提出基本乐思，重述/应答（r）重复或回应它，离开（d）用新材料并常有碎片化、和声节奏加快、离开主和弦，结束（c）回到基本乐思和主和弦或以新材料形成强收束。srdc 常平分为 sr 与 dc 两半；按普通字母可写成 aaba 或 aabc，只有当 b 明确是对 a 的应答时才可能是 abcd 或 abca。",
+          "terms": ["srdc", "statement", "restatement", "departure", "conclusion"],
+          "requires": ["melody-and-phrasing.primes", "phrase-archetypes-unique-forms"],
+          "data": {
+            "functions": ["statement", "restatement/response", "departure", "conclusion"],
+            "letterings": ["aaba", "aabc", "abcd", "abca"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "melody-and-phrasing.label-phrases",
+          "titleZh": "标记段落中的乐句",
+          "knowledge": [
+            "melody-and-phrasing.primes",
+            "melody-and-phrasing.two-part",
+            "melody-and-phrasing.three-part",
+            "melody-and-phrasing.srdc"
+          ],
+          "task": "analyze",
+          "stimulus": ["audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "听一首歌的一个段落（主歌或副歌），用小写字母为各乐句标记（a、a′、b 等，句式结构用 s、r、d、c）。",
+          "checksZh": [
+            "乐句划分正确（通常每句四小节）",
+            "同一材料用同一字母，变化加撇号",
+            "四句句式结构标成 srdc"
+          ],
+          "commonErrorsZh": ["只因歌词不同就换新字母", "把 srdc 的 d 句当成新段落"],
+          "difficulty": ["phrase-similarity"],
+          "level": 3
+        },
+        {
+          "id": "melody-and-phrasing.classify-section",
+          "titleZh": "判断段落的乐句结构",
+          "knowledge": [
+            "melody-and-phrasing.two-part",
+            "melody-and-phrasing.three-part",
+            "melody-and-phrasing.srdc"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "判断这个段落是两部分（aa′）、三部分（aa′b）还是四部分（srdc）结构。",
+          "checksZh": ["结构判断正确"],
+          "difficulty": ["phrase-similarity"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "intro-to-form-in-popular-music",
+      "title": "Introduction to Form in Popular Music",
+      "titleZh": "流行音乐曲式导论",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-form-in-popular-music/",
+      "summaryZh": "介绍流行音乐曲式分析的基础概念：段落的规模与边界、核心段落与辅助段落、歌词与音乐的可变/不变、主和弦开始与和声闭合、回转和结束修辞，以及段落和乐句的字母标记法（基于 Summach 的研究）。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "intro-to-form-in-popular-music.section",
+          "title": "Sections in pop forms",
+          "titleZh": "流行曲式中的段落",
+          "type": "concept",
+          "statementZh": "流行/摇滚音乐中的一个段落通常长 8–24 小节，包含 2–4 个乐句（某些辅助段落只有一句）。一个段落承担单一的曲式功能（如分节段落、桥段、预副歌），呈现完整的两、三或四部分结构，通常配一节歌词。",
+          "terms": ["section"],
+          "requires": ["melody-and-phrasing"]
+        },
+        {
+          "id": "intro-to-form-in-popular-music.boundaries",
+          "title": "Section boundaries",
+          "titleZh": "段落边界",
+          "type": "rule",
+          "statementZh": "段落边界通常由诗歌结构（对句或诗节结束）或表层特征显示：明确的节奏、和声与旋律到达，配器或音量的变化，以及回到先前某段落的开头。这些特征往往同时出现，并常使新段落的能量高于前一段。",
+          "requires": ["intro-to-form-in-popular-music.section"]
+        },
+        {
+          "id": "intro-to-form-in-popular-music.core-auxiliary",
+          "title": "Core and auxiliary sections",
+          "titleZh": "核心段落与辅助段落",
+          "type": "term",
+          "statementZh": "核心段落承载歌曲的主要音乐和歌词内容，如主歌、副歌、分节段落和桥段；辅助段落为核心段落服务，起引入、暂时缓解或收尾作用，如前奏、尾奏和尾声。",
+          "terms": ["core section", "auxiliary section"],
+          "requires": ["intro-to-form-in-popular-music.section"]
+        },
+        {
+          "id": "intro-to-form-in-popular-music.variance",
+          "title": "Lyric and music variance",
+          "titleZh": "歌词与音乐的可变和不变",
+          "type": "term",
+          "statementZh": "段落或乐句每次出现时歌词大多不同，称为歌词可变；大多相同则称为歌词不变；音乐同理分为音乐可变和音乐不变。歌词不变常出现在收束处，如分节段落末尾的叠句，或主副歌形式中一个循环末尾的副歌。",
+          "terms": ["lyric-variant", "lyric-invariant", "music-variant", "music-invariant"]
+        },
+        {
+          "id": "intro-to-form-in-popular-music.tonic-openness",
+          "title": "On-tonic, off-tonic, closed, open",
+          "titleZh": "主和弦开始与和声闭合",
+          "type": "term",
+          "statementZh": "乐句或段落以原位主和弦开始为“主和弦开始”（on-tonic），以其他和弦开始为“非主和弦开始”（off-tonic）。以原位主和弦结束为和声闭合，以其他和弦结束为和声开放。",
+          "terms": ["on-tonic", "off-tonic", "harmonically closed", "harmonically open"],
+          "requires": ["intro-to-harmony"]
+        },
+        {
+          "id": "intro-to-form-in-popular-music.turnaround",
+          "title": "Turnaround",
+          "titleZh": "回转",
+          "type": "term",
+          "statementZh": "回转（turnaround）是在和声闭合的单位末尾使用一个非主和弦（通常是属和弦），把音乐带进下一个以主和弦开始的单位，例如分节段落末尾一个 V7 引出下一段开头的 I。",
+          "terms": ["turnaround"],
+          "requires": ["intro-to-form-in-popular-music.tonic-openness"],
+          "data": {
+            "mode": "major",
+            "numerals": ["V7", "I"]
+          }
+        },
+        {
+          "id": "intro-to-form-in-popular-music.closing-rhetoric",
+          "title": "Closing rhetoric",
+          "titleZh": "结束修辞",
+          "type": "term",
+          "statementZh": "结束修辞是提示歌曲即将结束的常见手法：立即重复某个核心段落（第一个核心段落除外）或其一部分、织体变薄、歌曲后段的加强、淡出，以及让先前和声开放的段落最终闭合。它多见于尾奏、尾声和最后一个核心段落。",
+          "terms": ["closing rhetoric"],
+          "requires": ["intro-to-form-in-popular-music.core-auxiliary"]
+        },
+        {
+          "id": "intro-to-form-in-popular-music.notation",
+          "title": "Analytical notation",
+          "titleZh": "分析标记法",
+          "type": "rule",
+          "statementZh": "段落按功能用大写字母标记：分节段落为 A，桥段为 B，主歌为 V，副歌为 C，其余段落见后续章节。乐句按音乐内容用加粗的小写字母标记，像诗歌押韵那样依次分配（第一句为 a，基于相同音乐的仍为 a，变化加撇号，下一个新材料为 b），字母不代表功能；唯一的例外是句式结构用 s、r、d、c。",
+          "requires": ["melody-and-phrasing.primes"],
+          "data": {
+            "sections": {
+              "A": "strophe",
+              "B": "bridge",
+              "V": "verse",
+              "C": "chorus"
+            },
+            "phraseLetters": ["a", "b", "c"],
+            "sentential": ["s", "r", "d", "c"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "intro-to-form-in-popular-music.find-boundaries",
+          "titleZh": "找出段落边界",
+          "knowledge": [
+            "intro-to-form-in-popular-music.boundaries",
+            "intro-to-form-in-popular-music.section"
+          ],
+          "task": "analyze",
+          "stimulus": ["audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "听一首流行歌曲，标出各段落边界的时间点，并说出显示该边界的特征。",
+          "checksZh": [
+            "边界位置正确",
+            "至少指出一项诗歌结构或表层特征（到达感、配器或音量变化、回到先前段落开头）"
+          ],
+          "difficulty": ["boundary-clarity"],
+          "level": 4
+        },
+        {
+          "id": "intro-to-form-in-popular-music.classify-unit",
+          "titleZh": "判断段落属性",
+          "knowledge": [
+            "intro-to-form-in-popular-music.core-auxiliary",
+            "intro-to-form-in-popular-music.variance",
+            "intro-to-form-in-popular-music.tonic-openness",
+            "intro-to-form-in-popular-music.closing-rhetoric"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "对指定的段落作判断：核心还是辅助段落，歌词可变还是不变，主和弦开始还是非主和弦开始，和声闭合还是开放。",
+          "checksZh": ["四项判断都正确"],
+          "difficulty": ["boundary-clarity"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "aaba-and-strophic-form",
+      "title": "AABA Form and Strophic Form",
+      "titleZh": "AABA 形式与分节歌形式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/aaba-and-strophic-form/",
+      "summaryZh": "介绍以分节段落为主要段落的两种曲式：只由分节段落反复构成的分节歌形式（AAA）和加入对比桥段的 AABA（32 小节歌曲形式），并说明分节段落、桥段、前奏、尾奏、尾声、间奏和叠句的功能。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "aaba-and-strophic-form.strophic",
+          "title": "Strophic form",
+          "titleZh": "分节歌形式",
+          "type": "pattern",
+          "statementZh": "整首歌反复同一个多乐句单位（分节段落，strophe）的形式称为分节歌形式，记作 AAA；它在布鲁斯、早期嘻哈和早期摇滚乐中较常见，约 1970 年后主副歌形式在许多流行类型中取而代之。分节歌也可以有前奏、尾奏、尾声等辅助段落；但若除分节段落与辅助段落外还有另一个主要乐思，就不再是分节歌形式。",
+          "terms": ["strophic form", "strophe"],
+          "requires": ["intro-to-form-in-popular-music"],
+          "data": {
+            "form": ["A", "A", "A"]
+          }
+        },
+        {
+          "id": "aaba-and-strophic-form.aaba",
+          "title": "AABA (32-bar song) form",
+          "titleZh": "AABA 形式（32 小节歌曲形式）",
+          "type": "pattern",
+          "statementZh": "AABA 形式又称 32 小节歌曲形式（早期“黄金时代”歌曲中每段 8 小节）：分节段落出现两次，接一个对比性的桥段 B，再回到 A。完整的 AABA 之后通常再来一个完整循环（AABA）或不完整循环（通常为 BA），第一个循环之后一般不再有新歌词。",
+          "terms": ["AABA form", "32-bar song form"],
+          "requires": ["aaba-and-strophic-form.strophic"],
+          "data": {
+            "form": ["A", "A", "B", "A"],
+            "barsPerSection": 8,
+            "continuations": [
+              ["A", "A", "B", "A"],
+              ["B", "A"]
+            ]
+          }
+        },
+        {
+          "id": "aaba-and-strophic-form.strophe-function",
+          "title": "Strophe function",
+          "titleZh": "分节段落的功能",
+          "type": "rule",
+          "statementZh": "分节段落是主要段落，呈现主要的歌词和音乐，并提供一个可以圆满结束的位置。分节歌中的分节段落各配一节歌词，音乐自成一体且和声闭合；AABA 中的分节段落常延长主和弦，篇幅也较短。两种形式中分节段落内部最常见的是 srdc，三乐句的分节段落则最常用十二小节布鲁斯进行。",
+          "requires": ["aaba-and-strophic-form.strophic", "melody-and-phrasing.srdc"]
+        },
+        {
+          "id": "aaba-and-strophic-form.bridge",
+          "title": "Bridge in AABA form",
+          "titleZh": "AABA 中的桥段",
+          "type": "rule",
+          "statementZh": "桥段是对比段落，与古典曲式的展开（continuation）功能有许多共同点：它既不是出发点也不是归宿，强调非主和弦，常结束在属和弦上。它通过对比并暂时扣留 A 来制造对 A 回归的期待，必须接回 A 才算完成功能。",
+          "terms": ["bridge"],
+          "requires": ["aaba-and-strophic-form.aaba"]
+        },
+        {
+          "id": "aaba-and-strophic-form.intro",
+          "title": "Introduction",
+          "titleZh": "前奏",
+          "type": "rule",
+          "statementZh": "前奏把歌曲从无节拍的寂静引向第一个核心段落，通常短小、无歌词，并预示后面核心段落的材料，常通过逐层加入乐器来积累能量。偶尔前奏使用非核心材料，并与基于同一材料的尾奏形成“书挡”效果；也可以连续有几个不同的前奏。",
+          "terms": ["introduction"],
+          "requires": ["intro-to-form-in-popular-music.core-auxiliary"]
+        },
+        {
+          "id": "aaba-and-strophic-form.outro-coda",
+          "title": "Outros and codas",
+          "titleZh": "尾奏与尾声",
+          "type": "rule",
+          "statementZh": "尾奏把歌曲带回寂静、降低能量（录音中常用淡出），几乎总是取材于其前最后一个核心段落，否则取材于前奏而形成“书挡”效果。尾声则是带新材料的结尾段落，即不基于先前音乐的尾奏。二者都带有结束修辞。",
+          "terms": ["outro", "coda"],
+          "requires": ["intro-to-form-in-popular-music.closing-rhetoric"]
+        },
+        {
+          "id": "aaba-and-strophic-form.interlude",
+          "title": "Interludes",
+          "titleZh": "间奏",
+          "type": "rule",
+          "statementZh": "器乐间奏比一个完整段落短，只用来连接两个更重要的段落并提供对比。只有在没有更贴切的名称（如桥段、后副歌）时才用“间奏”这个标签。",
+          "terms": ["interlude"]
+        },
+        {
+          "id": "aaba-and-strophic-form.refrain",
+          "title": "Refrains",
+          "titleZh": "叠句",
+          "type": "term",
+          "statementZh": "叠句是在歌词总体可变的段落中歌词不变的一段，太短不足以成为独立段落（通常一个乐句或更短），并常包含歌名。它多位于段落歌词的末尾（尾叠句），偶尔在开头（首叠句）。",
+          "terms": ["refrain", "tail refrain", "head refrain"],
+          "requires": ["intro-to-form-in-popular-music.variance"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "aaba-and-strophic-form.form-chart",
+          "titleZh": "画分节歌或 AABA 曲式图",
+          "knowledge": [
+            "aaba-and-strophic-form.strophic",
+            "aaba-and-strophic-form.aaba",
+            "aaba-and-strophic-form.intro",
+            "aaba-and-strophic-form.outro-coda"
+          ],
+          "task": "analyze",
+          "stimulus": ["audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "听一首歌，写出它的曲式图（如 I–A–A–B–A–B–A–O），并判断它是分节歌形式还是 AABA 形式。",
+          "checksZh": ["段落字母与功能对应", "曲式判断正确", "辅助段落没有被当成核心段落"],
+          "commonErrorsZh": ["把器乐演奏的分节段落标成桥段", "把叠句当成独立段落"],
+          "difficulty": ["section-count", "variation"],
+          "level": 4
+        },
+        {
+          "id": "aaba-and-strophic-form.identify-section",
+          "titleZh": "判断段落类型",
+          "knowledge": [
+            "aaba-and-strophic-form.strophe-function",
+            "aaba-and-strophic-form.bridge",
+            "aaba-and-strophic-form.intro",
+            "aaba-and-strophic-form.outro-coda",
+            "aaba-and-strophic-form.interlude",
+            "aaba-and-strophic-form.refrain"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "判断指定的一段是分节段落、桥段、前奏、尾奏、尾声、间奏，还是段落中的叠句。",
+          "checksZh": ["类型判断正确", "能说出依据（材料来源、和声是否闭合、位置）"],
+          "difficulty": ["section-count"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "verse-chorus-form",
+      "title": "Verse-Chorus Form",
+      "titleZh": "主副歌形式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/verse-chorus-form/",
+      "summaryZh": "介绍 1960 年代以来主导摇滚与流行音乐的主副歌形式：主歌、预副歌、副歌、后副歌与桥段的特征，它们组成的循环，以及叠句和爬升句等段落内的突出歌词。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "verse-chorus-form.overview",
+          "title": "Verse-chorus form",
+          "titleZh": "主副歌形式概述",
+          "type": "concept",
+          "statementZh": "主副歌形式在 1960 年代迅速取代早期摇滚乐的曲式并主导至今。歌名歌词、最易记的音乐和主要叙事分摊在主歌和副歌两个核心段落中；其他可能的段落有预副歌、桥段和后副歌。",
+          "terms": ["verse-chorus form"],
+          "requires": ["intro-to-form-in-popular-music", "aaba-and-strophic-form"]
+        },
+        {
+          "id": "verse-chorus-form.cycle",
+          "title": "Cycles",
+          "titleZh": "循环",
+          "type": "rule",
+          "statementZh": "主歌、预副歌、副歌、后副歌总是按这个顺序出现（不必全部出现），这样的一组段落称为一个循环（cycle）。",
+          "terms": ["cycle"],
+          "requires": ["verse-chorus-form.overview"],
+          "data": {
+            "order": ["V", "P", "C", "Z"]
+          }
+        },
+        {
+          "id": "verse-chorus-form.verse",
+          "title": "Verse (V)",
+          "titleZh": "主歌（V）",
+          "type": "rule",
+          "statementZh": "主歌歌词可变，常推进叙事。1960 年代以前的主歌多为和声闭合，此后越来越常和声开放；主歌（和分节段落一样）通常以主和弦开始。",
+          "terms": ["verse"],
+          "requires": ["intro-to-form-in-popular-music.tonic-openness"]
+        },
+        {
+          "id": "verse-chorus-form.prechorus",
+          "title": "Prechorus (P)",
+          "titleZh": "预副歌（P）",
+          "type": "rule",
+          "statementZh": "预副歌最容易通过能量的增长来辨认，具有 srdc 中 d 句的许多特征：碎片化、和声节奏加快、离开主和弦、和声开放。从历史上看，预副歌正是由 srdc 的 d 句发展而来的。",
+          "terms": ["prechorus"],
+          "requires": ["melody-and-phrasing.srdc"]
+        },
+        {
+          "id": "verse-chorus-form.chorus",
+          "title": "Chorus (C)",
+          "titleZh": "副歌（C）",
+          "type": "rule",
+          "statementZh": "副歌歌词不变，包含歌曲最主要的歌词（歌名或歌词钩子），音乐强度高于主歌，例如织体更密更活跃、背景和声突出或旋律音区更高；副歌最常（但不总是）以主和弦开始。副歌本身是一个完整段落，而叠句只是段落中的一部分，二者不可混用。",
+          "terms": ["chorus"],
+          "requires": ["intro-to-form-in-popular-music.variance", "aaba-and-strophic-form.refrain"]
+        },
+        {
+          "id": "verse-chorus-form.postchorus",
+          "title": "Postchorus (Z)",
+          "titleZh": "后副歌（Z）",
+          "type": "rule",
+          "statementZh": "后副歌是紧跟副歌的短段落，只用于结束循环，而不起引入或过渡到下一个循环的作用。",
+          "terms": ["postchorus"],
+          "requires": ["verse-chorus-form.cycle"]
+        },
+        {
+          "id": "verse-chorus-form.bridge",
+          "title": "Bridge (B) in verse-chorus form",
+          "titleZh": "主副歌形式中的桥段（B）",
+          "type": "rule",
+          "statementZh": "主副歌形式中的桥段较自由，不像 AABA 那样必须为回归制造期待：它通常只出现一次，之后接最后的副歌（或最后的预副歌和副歌）。桥段在循环中取代主歌和/或预副歌，而不是额外加入，所以一个循环中通常不会同时出现五种核心段落；歌曲也可以没有桥段。",
+          "terms": ["bridge"],
+          "requires": ["verse-chorus-form.cycle", "aaba-and-strophic-form.bridge"]
+        },
+        {
+          "id": "verse-chorus-form.climb",
+          "title": "Climb",
+          "titleZh": "爬升句",
+          "type": "term",
+          "statementZh": "爬升句（climb）是具有预副歌功能的一个乐句，因为只有一句而太短，不能自成段落；它总是分节段落或主歌的最后一句。",
+          "terms": ["climb"],
+          "requires": ["verse-chorus-form.prechorus"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "verse-chorus-form.form-chart",
+          "titleZh": "画主副歌曲式图",
+          "knowledge": [
+            "verse-chorus-form.cycle",
+            "verse-chorus-form.verse",
+            "verse-chorus-form.prechorus",
+            "verse-chorus-form.chorus",
+            "verse-chorus-form.bridge"
+          ],
+          "task": "analyze",
+          "stimulus": ["audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "听一首主副歌形式的歌曲，用 I、V、P、C、Z、B、O 等字母写出曲式图并划分循环。",
+          "checksZh": ["段落标签正确", "循环划分正确", "桥段替代了主歌或预副歌，而不是额外加入"],
+          "commonErrorsZh": ["把副歌称作叠句", "把预副歌并入主歌"],
+          "difficulty": ["section-count", "variation"],
+          "level": 4
+        },
+        {
+          "id": "verse-chorus-form.identify-section",
+          "titleZh": "判断主副歌形式中的段落",
+          "knowledge": [
+            "verse-chorus-form.verse",
+            "verse-chorus-form.prechorus",
+            "verse-chorus-form.chorus",
+            "verse-chorus-form.postchorus",
+            "verse-chorus-form.climb"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "判断指定的一段是主歌、预副歌、副歌、后副歌、桥段，还是主歌末尾的爬升句，并说出依据。",
+          "checksZh": ["类型判断正确", "依据合理（歌词是否可变、能量变化、在循环中的位置）"],
+          "difficulty": ["section-count"],
+          "level": 4
+        },
+        {
+          "id": "verse-chorus-form.compare-forms",
+          "titleZh": "区分三种流行曲式",
+          "knowledge": [
+            "verse-chorus-form.overview",
+            "aaba-and-strophic-form.strophic",
+            "aaba-and-strophic-form.aaba"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "判断一首歌是分节歌形式、AABA 形式还是主副歌形式，并说明理由。",
+          "checksZh": ["曲式判断正确", "理由指出主要段落是什么（分节段落，或主歌与副歌）"],
+          "difficulty": ["section-count"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "texture-in-pop-music",
+      "title": "Texture in Pop Music",
+      "titleZh": "流行音乐的织体",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/texture-in-pop-music/",
+      "summaryZh": "用“功能层”分析流行音乐织体：Moore 提出的明确节拍层、功能低音层、和声填充层、旋律层，以及 Lavengood 增补的新奇层，并给出分析各层时可以提出的问题。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "texture-in-pop-music.functional-layers",
+          "title": "Functional layers",
+          "titleZh": "功能层",
+          "type": "concept",
+          "statementZh": "功能层按乐器在整体织体中的作用来归组，一层可以是一件乐器，也可以是一组乐器。Moore 认为传统的织体术语（主调、复调等）为古典音乐而设，对流行音乐帮助不大，于是提出四个功能层：明确节拍层、功能低音层、和声填充层和旋律层；Lavengood 又加上第五层新奇层。",
+          "terms": ["functional layer"],
+          "requires": ["texture"],
+          "data": {
+            "layers": ["explicit beat", "functional bass", "harmonic filler", "melodic", "novelty"]
+          }
+        },
+        {
+          "id": "texture-in-pop-music.explicit-beat",
+          "title": "Explicit beat layer",
+          "titleZh": "明确节拍层",
+          "type": "rule",
+          "statementZh": "明确节拍层清楚地奏出拍子与各层律动，建立并维持歌曲的拍子和特征节奏，是律动的重要组成部分。它多由无音高打击乐担任，主要是架子鼓，节奏规律而重复。",
+          "terms": ["explicit beat layer"],
+          "requires": ["texture-in-pop-music.functional-layers"]
+        },
+        {
+          "id": "texture-in-pop-music.functional-bass",
+          "title": "Functional bass layer",
+          "titleZh": "功能低音层",
+          "type": "rule",
+          "statementZh": "功能低音层与节拍层一样是律动的基础，同时提供低频并确定和声背景。在绝大多数流行歌曲中，它在每次换和弦时的第一拍奏出和弦根音，同时承担这两项作用。",
+          "terms": ["functional bass layer"],
+          "requires": ["texture-in-pop-music.functional-layers"]
+        },
+        {
+          "id": "texture-in-pop-music.melodic",
+          "title": "Melodic layer",
+          "titleZh": "旋律层",
+          "type": "rule",
+          "statementZh": "旋律层是歌曲的主要旋律线，最典型的是人声；其他乐器因承担旋律而进入此层。这一层的音色往往比其他层明亮，变化也更灵活；其乐器选择很能体现歌曲的风格类型。",
+          "terms": ["melodic layer"],
+          "requires": ["texture-in-pop-music.functional-layers"]
+        },
+        {
+          "id": "texture-in-pop-music.harmonic-filler",
+          "title": "Harmonic filler layer",
+          "titleZh": "和声填充层",
+          "type": "rule",
+          "statementZh": "和声填充层填补低音层与旋律层之间的音区空间，这里指概念上的位置而非严格的频率。最常见的是吉他、键盘和合成器，也可以是合唱、管弦乐或铜管组；有些风格（如金属）可能没有这一层。",
+          "terms": ["harmonic filler layer"],
+          "requires": ["texture-in-pop-music.functional-layers"]
+        },
+        {
+          "id": "texture-in-pop-music.novelty",
+          "title": "Novelty layer",
+          "titleZh": "新奇层",
+          "type": "rule",
+          "statementZh": "新奇层与旋律层相对，以呼应或插话式的姿态和不易与其他乐器融合的特殊音色为特征。它是最不必需的一层，未必每首歌都有，常由标准摇滚乐器（吉他、鼓、键盘）之外的乐器或抢耳的合成音色担任。",
+          "terms": ["novelty layer"],
+          "requires": ["texture-in-pop-music.functional-layers"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "texture-in-pop-music.assign-layers",
+          "titleZh": "把乐器归入功能层",
+          "knowledge": [
+            "texture-in-pop-music.explicit-beat",
+            "texture-in-pop-music.functional-bass",
+            "texture-in-pop-music.melodic",
+            "texture-in-pop-music.harmonic-filler",
+            "texture-in-pop-music.novelty"
+          ],
+          "task": "analyze",
+          "stimulus": ["audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "听一首流行歌曲（或它的分轨），把每件乐器归入五个功能层之一，并指出缺少哪一层。",
+          "checksZh": [
+            "每件乐器的归层合理",
+            "指出缺失的功能层",
+            "能识别同一乐器在不同段落改变角色"
+          ],
+          "difficulty": ["instrument-count"],
+          "level": 4
+        },
+        {
+          "id": "texture-in-pop-music.layer-graph",
+          "titleZh": "绘制功能层图",
+          "knowledge": ["texture-in-pop-music.functional-layers"],
+          "task": "analyze",
+          "stimulus": ["audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "按时间标出各功能层的进入与退出，并说明这些变化与曲式段落的关系。",
+          "checksZh": ["各层进出时间基本准确", "把层次变化与段落边界联系起来"],
+          "difficulty": ["instrument-count", "section-count"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "intro-to-pop-schemas",
+      "title": "Introduction to Harmonic Schemas in Pop Music",
+      "titleZh": "流行音乐和声图式导论",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-pop-schemas/",
+      "summaryZh": "介绍流行音乐的和声图式：反复出现的常用和弦进行，以及它们在变化后仍可辨认的原型特点，并汇总后续各章讨论的常见图式。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "intro-to-pop-schemas.schema",
+          "title": "Harmonic schemas",
+          "titleZh": "和声图式",
+          "type": "concept",
+          "statementZh": "流行/摇滚歌曲中反复出现一些常用和弦进行，称为和声图式（schema）。它们常在一首歌中连续循环，副歌中尤其常见，也出现在主歌、分节段落和桥段中。",
+          "terms": ["schema", "harmonic schema"],
+          "requires": ["roman-numerals"]
+        },
+        {
+          "id": "intro-to-pop-schemas.prototype",
+          "title": "Prototypes and variation",
+          "titleZh": "原型与变化",
+          "type": "concept",
+          "statementZh": "图式像一个心理原型：就像各种各样的鸟都能被认作“鸟”，图式经过变化后仍可被认作同一图式。常见的变化有半音变化、和弦转位、轮转（从循环中的另一个和弦开始）和替换。",
+          "terms": ["prototype", "rotation"],
+          "requires": ["intro-to-pop-schemas.schema"]
+        },
+        {
+          "id": "intro-to-pop-schemas.summary",
+          "title": "Common pop schemas",
+          "titleZh": "常见流行和声图式一览",
+          "type": "pattern",
+          "statementZh": "书中汇总的常见图式分为几类：布鲁斯类（十二小节布鲁斯、变格 IV–I、双重变格、扩展变格）、四和弦类（多瓦普 I–vi–IV–V、唱作人 vi–IV–I–V、跳房子 IV–V–vi–I）、古典类（哀歌、五度圈）、puff（I–iii–IV），以及调式类（下主音穿梭、爱奥利亚穿梭与终止、多利亚穿梭、利底亚穿梭与终止）。",
+          "requires": ["intro-to-pop-schemas.schema"],
+          "data": {
+            "schemas": {
+              "12-bar-blues": {
+                "mode": "major",
+                "bars": [
+                  ["I"],
+                  ["I"],
+                  ["I"],
+                  ["I"],
+                  ["IV"],
+                  ["IV"],
+                  ["I"],
+                  ["I"],
+                  ["V"],
+                  ["IV"],
+                  ["I"],
+                  ["I"]
+                ]
+              },
+              "plagal": {
+                "mode": "major",
+                "numerals": ["IV", "I"]
+              },
+              "double-plagal": {
+                "mode": "major",
+                "numerals": ["bVII", "IV", "I"]
+              },
+              "extended-plagal": {
+                "mode": "major",
+                "numerals": ["bVI", "bIII", "bVII", "IV", "I"]
+              },
+              "doo-wop": {
+                "mode": "major",
+                "numerals": ["I", "vi", "IV", "V"]
+              },
+              "singer-songwriter": {
+                "mode": "major",
+                "numerals": ["vi", "IV", "I", "V"]
+              },
+              "hopscotch": {
+                "mode": "major",
+                "numerals": ["IV", "V", "vi", "I"]
+              },
+              "lament": {
+                "mode": "minor",
+                "numerals": ["i", "VII", "VI", "V"]
+              },
+              "circle-of-fifths": {
+                "mode": "major",
+                "numerals": ["vi", "ii", "V", "I"],
+                "variants": [
+                  {
+                    "mode": "minor",
+                    "numerals": ["i", "iv", "VII", "III"]
+                  }
+                ]
+              },
+              "puff": {
+                "mode": "major",
+                "numerals": ["I", "iii", "IV"]
+              },
+              "subtonic-shuttle": {
+                "mode": "major",
+                "numerals": ["I", "bVII"]
+              },
+              "aeolian-shuttle": {
+                "mode": "minor",
+                "numerals": ["i", "VII", "VI", "VII"]
+              },
+              "aeolian-cadence": {
+                "mode": "minor",
+                "numerals": ["VI", "VII", "i"]
+              },
+              "dorian-shuttle": {
+                "mode": "minor",
+                "numerals": ["i", "IV"]
+              },
+              "lydian-shuttle": {
+                "mode": "major",
+                "numerals": ["I", "II"]
+              },
+              "lydian-cadence": {
+                "mode": "major",
+                "numerals": ["II", "IV", "I"]
+              }
+            }
+          }
+        },
+        {
+          "id": "intro-to-pop-schemas.by-ear",
+          "title": "Hearing schemas",
+          "titleZh": "凭听觉辨认图式",
+          "type": "procedure",
+          "statementZh": "凭听觉辨认和声时，除了听低音的级数、判断和弦是原位还是第一转位，还可以把听到的进行与在其他歌曲中听过的常见图式相比对。",
+          "requires": ["intro-to-pop-schemas.schema"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "intro-to-pop-schemas.dictate-schema",
+          "titleZh": "听弹常见图式",
+          "knowledge": ["intro-to-pop-schemas.summary", "intro-to-pop-schemas.by-ear"],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["IV", "I"],
+              ["bVII", "IV", "I"],
+              ["I", "vi", "IV", "V"],
+              ["vi", "IV", "I", "V"],
+              ["IV", "V", "vi", "I"],
+              ["I", "iii", "IV"],
+              ["I", "bVII"],
+              ["II", "IV", "I"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "先听 {key} 的主和弦，再听一段和弦进行，然后在键盘上弹出来。",
+          "checksZh": ["和弦的根音与性质正确", "和弦顺序正确"],
+          "commonErrorsZh": ["把 ♭VII 听成 V", "把 iii 听成 V"],
+          "difficulty": ["length", "chromatic"],
+          "level": 4
+        },
+        {
+          "id": "intro-to-pop-schemas.name-schema",
+          "titleZh": "说出图式名称",
+          "knowledge": ["intro-to-pop-schemas.summary", "intro-to-pop-schemas.prototype"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听一段和弦循环，判断它是哪种图式（包括其轮转或替换形式）。",
+          "checksZh": ["图式判断正确", "能认出轮转、替换或转位后的形式"],
+          "difficulty": ["rotation", "substitution"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "blues-based-schemas",
+      "title": "Blues-Based Schemas",
+      "titleZh": "布鲁斯类图式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-based-schemas/",
+      "summaryZh": "介绍都含有变格（IV–I）进行的“降号方向”图式：I–IV 交替、带小 iv 的“变格叹息”IV–iv–I、双重变格 ♭VII–IV–I，以及由连续“副 IV”构成的扩展变格。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "blues-based-schemas.flat-side",
+          "title": "Blues-based (flat-side) schemas",
+          "titleZh": "布鲁斯类（降号方向）图式",
+          "type": "concept",
+          "statementZh": "布鲁斯类图式又称“降号方向”图式，主要使用五度圈降号方向上的和弦，并且都含有某种变格进行。称其与布鲁斯相关，是因为布鲁斯偏爱 IV 级和弦（五度圈降号方向上的第一个和弦），并普遍使用降低的 7 级。",
+          "terms": ["blues-based schemas", "flat-side schemas"],
+          "requires": ["plagal-motion", "blues-harmony"]
+        },
+        {
+          "id": "blues-based-schemas.plagal-vamp",
+          "title": "I–IV plagal vamp",
+          "titleZh": "I–IV 交替",
+          "type": "pattern",
+          "statementZh": "许多歌曲只用 I 与 IV 两个和弦交替（I–IV 循环），这在节奏布鲁斯和灵魂乐中很常见。它可能源自 shuffle 布鲁斯吉他伴奏中根音上方五度到六度的辅助音型。",
+          "terms": ["plagal motion", "5–6 shuffle"],
+          "requires": ["blues-based-schemas.flat-side"],
+          "data": {
+            "mode": "major",
+            "numerals": ["I", "IV"],
+            "shuffleAboveRoot": ["P5", "M6", "P5"]
+          }
+        },
+        {
+          "id": "blues-based-schemas.plagal-sigh",
+          "title": "Minor iv and the plagal sigh",
+          "titleZh": "小 iv 与“变格叹息”",
+          "type": "pattern",
+          "statementZh": "小 iv 常作为终止性姿态出现，最常见于三和弦图式 IV–iv–I，并伴随下行旋律 la–le–sol（6–♭6–5），半音下行使其强烈指向主和弦。这一“变格叹息”多见于乐句结尾，常与怀旧、感伤的歌词相配。",
+          "terms": ["plagal sigh", "minor iv"],
+          "requires": ["blues-based-schemas.flat-side", "modal-mixture"],
+          "data": {
+            "mode": "major",
+            "numerals": ["IV", "iv", "I"],
+            "upper": ["6", "b6", "5"]
+          }
+        },
+        {
+          "id": "blues-based-schemas.double-plagal",
+          "title": "Double plagal",
+          "titleZh": "双重变格",
+          "type": "pattern",
+          "statementZh": "双重变格（Everett 的术语）是在 IV 之前加入 IV/IV，把变格进行扩展为 ♭VII–IV–I。",
+          "terms": ["double plagal"],
+          "requires": ["blues-based-schemas.plagal-vamp"],
+          "data": {
+            "mode": "major",
+            "numerals": ["bVII", "IV", "I"],
+            "equivalent": {
+              "bVII": "IV/IV"
+            }
+          }
+        },
+        {
+          "id": "blues-based-schemas.extended-plagal",
+          "title": "Extended plagal",
+          "titleZh": "扩展变格",
+          "type": "pattern",
+          "statementZh": "“副 IV”可以像共性写作中的下行五度模进那样连续使用，形成根音按下行四度排列的扩展变格，例如 Hendrix 版《Hey Joe》（E 大调）的 ♭VI–♭III–♭VII–IV–I。",
+          "terms": ["extended plagal"],
+          "requires": ["blues-based-schemas.double-plagal", "diatonic-sequences"],
+          "data": {
+            "mode": "major",
+            "numerals": ["bVI", "bIII", "bVII", "IV", "I"],
+            "rootMotion": "descending fourths"
+          }
+        },
+        {
+          "id": "blues-based-schemas.essence",
+          "title": "Recognizing blues-based schemas",
+          "titleZh": "辨认布鲁斯类图式",
+          "type": "rule",
+          "statementZh": "在这些图式中，推进感都来自 IV 到 I 的变格进行；♭VII（IV/IV）、小 iv 等只是对这一基本变格运动的装饰。",
+          "requires": ["blues-based-schemas.plagal-sigh", "blues-based-schemas.extended-plagal"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "blues-based-schemas.play-plagal-schemas",
+          "titleZh": "弹布鲁斯类图式",
+          "knowledge": [
+            "blues-based-schemas.plagal-vamp",
+            "blues-based-schemas.plagal-sigh",
+            "blues-based-schemas.double-plagal",
+            "blues-based-schemas.extended-plagal"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "IV", "I"],
+              ["IV", "iv", "I"],
+              ["bVII", "IV", "I"],
+              ["bVI", "bIII", "bVII", "IV", "I"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}。",
+          "checksZh": ["和弦根音正确", "♭VII、♭VI、♭III 为大三和弦，iv 为小三和弦"],
+          "commonErrorsZh": ["把 ♭VII 弹成导音上的减三和弦", "把 iv 弹成大三和弦"],
+          "difficulty": ["chromatic", "length", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "blues-based-schemas.sigh-line",
+          "titleZh": "弹变格叹息的旋律线",
+          "knowledge": ["blues-based-schemas.plagal-sigh"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [["6", "b6", "5"]],
+            "register": "melody"
+          },
+          "promptZh": "在 {key} 中弹出 IV–iv–I 上方的半音下行线 {solfege}。",
+          "checksZh": ["音高为 6–♭6–5 级", "半音下行"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "blues-based-schemas.identify",
+          "titleZh": "听辨布鲁斯类图式",
+          "knowledge": [
+            "blues-based-schemas.plagal-vamp",
+            "blues-based-schemas.plagal-sigh",
+            "blues-based-schemas.double-plagal",
+            "blues-based-schemas.extended-plagal",
+            "blues-based-schemas.essence"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听一段进行，判断它是 I–IV 交替、变格叹息、双重变格还是扩展变格。",
+          "checksZh": ["图式判断正确", "听出通向 I 的是 IV 的变格进行"],
+          "difficulty": ["length", "chromatic"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "4-chord-schemas",
+      "title": "Four-Chord Schemas",
+      "titleZh": "四和弦图式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/4-chord-schemas/",
+      "summaryZh": "介绍由 I、IV、V、vi 四个和弦按不同顺序构成的三种图式——多瓦普、唱作人和跳房子，它们的替换与轮转、调性模糊，以及靠“如何进入大调主和弦”来分辨它们的方法。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "4-chord-schemas.four-chords",
+          "title": "The four most common chords",
+          "titleZh": "最常见的四个和弦",
+          "type": "concept",
+          "statementZh": "I、IV、V、vi 可能是流行音乐中最常见的四个和弦。多瓦普、唱作人和跳房子三种图式都只用这四个和弦，区别只在顺序，所以听起来相似；每种图式经过替换或轮转后仍可辨认。",
+          "requires": ["intro-to-pop-schemas"]
+        },
+        {
+          "id": "4-chord-schemas.doo-wop",
+          "title": "Doo-wop schema",
+          "titleZh": "多瓦普图式",
+          "type": "pattern",
+          "statementZh": "多瓦普图式为 I–vi–IV–V（C 大调：C–Ami–F–G），得名于 1950 年代至 60 年代初的摇滚抒情曲，此后一直常用。由于 ii 与 IV 在其中功能相同，可以用 ii 替换 IV（I–vi–ii–V）；循环使用时也可轮转，例如从 IV 开始的 IV–V–I–vi。",
+          "terms": ["doo-wop"],
+          "requires": ["4-chord-schemas.four-chords"],
+          "data": {
+            "mode": "major",
+            "numerals": ["I", "vi", "IV", "V"],
+            "variants": [
+              {
+                "mode": "major",
+                "numerals": ["I", "vi", "ii", "V"]
+              },
+              {
+                "mode": "major",
+                "numerals": ["IV", "V", "I", "vi"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4-chord-schemas.singer-songwriter",
+          "title": "Singer/songwriter schema",
+          "titleZh": "唱作人图式",
+          "type": "pattern",
+          "statementZh": "唱作人图式常分析为 vi–IV–I–V（C 大调：Ami–F–C–G），从 I 开始的轮转 I–V–vi–IV 同样极其常见，两种轮转都可以理解为大调，也可以理解为关系小调的 i–VI–III–VII。它自 1990 年代中期起在唱作人音乐中尤其常见；偶尔从 IV 开始（IV–I–V–vi），以 V–vi 的阻碍终止作结。",
+          "terms": ["singer/songwriter schema"],
+          "requires": ["4-chord-schemas.four-chords"],
+          "data": {
+            "mode": "major",
+            "numerals": ["vi", "IV", "I", "V"],
+            "variants": [
+              {
+                "mode": "major",
+                "numerals": ["I", "V", "vi", "IV"]
+              },
+              {
+                "mode": "major",
+                "numerals": ["IV", "I", "V", "vi"]
+              },
+              {
+                "mode": "major",
+                "numerals": ["V", "vi", "IV", "I"]
+              },
+              {
+                "mode": "minor",
+                "numerals": ["i", "VI", "III", "VII"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4-chord-schemas.tonal-ambiguity",
+          "title": "Tonal ambiguity",
+          "titleZh": "调性模糊",
+          "type": "rule",
+          "statementZh": "唱作人图式本身不能明确主和弦，这称为调性模糊：其中没有正格终止，可能的终止只有变格（IV–I）或级进（VII–i）。听者只能借助前后的进行、循环从哪个和弦开始和结束，以及旋律中的重要音来判断主和弦；有的歌曲借此在关系大小调之间来回。",
+          "terms": ["tonal ambiguity"],
+          "requires": ["4-chord-schemas.singer-songwriter"]
+        },
+        {
+          "id": "4-chord-schemas.hopscotch",
+          "title": "Hopscotch schema",
+          "titleZh": "跳房子图式",
+          "type": "pattern",
+          "statementZh": "跳房子图式 IV–V–vi–I（小调中为 VI–VII–i–III）约自 2010 年起日益常见，得名于根音的“级进、级进、跳进”；它同样可能调性模糊，进入 I 时常没有明确的终止。在小调理解中常把 VII 换成大三和弦 V（VI–V–i–III），二者功能相同但色彩不同（ti 与 te）；把这个 V 转位还能保持“级进、级进、跳进”的低音。",
+          "terms": ["hopscotch schema"],
+          "requires": ["4-chord-schemas.four-chords"],
+          "data": {
+            "mode": "major",
+            "numerals": ["IV", "V", "vi", "I"],
+            "variants": [
+              {
+                "mode": "minor",
+                "numerals": ["VI", "VII", "i", "III"]
+              },
+              {
+                "mode": "minor",
+                "numerals": ["VI", "V", "i", "III"]
+              },
+              {
+                "mode": "minor",
+                "numerals": ["VI", "V6", "i", "III"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "4-chord-schemas.by-ear",
+          "title": "Recognizing four-chord schemas by ear",
+          "titleZh": "凭听觉分辨四和弦图式",
+          "type": "rule",
+          "statementZh": "四和弦图式都可以轮转，所以不能只看从哪里开始和结束，而要听大调主和弦是怎样被进入的：多瓦普用正格进行（V–I），唱作人用变格进行（IV–I），跳房子用跳进（vi–I）。听小调主和弦的进入帮助不大，因为唱作人和跳房子都以级进进入小调主和弦。",
+          "requires": [
+            "4-chord-schemas.doo-wop",
+            "4-chord-schemas.singer-songwriter",
+            "4-chord-schemas.hopscotch"
+          ],
+          "data": {
+            "chordBeforeI": {
+              "doo-wop": "V",
+              "singer-songwriter": "IV",
+              "hopscotch": "vi"
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "4-chord-schemas.play-major",
+          "titleZh": "弹四和弦图式（大调）",
+          "knowledge": [
+            "4-chord-schemas.doo-wop",
+            "4-chord-schemas.singer-songwriter",
+            "4-chord-schemas.hopscotch"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "vi", "IV", "V"],
+              ["I", "vi", "ii", "V"],
+              ["IV", "V", "I", "vi"],
+              ["vi", "IV", "I", "V"],
+              ["I", "V", "vi", "IV"],
+              ["IV", "I", "V", "vi"],
+              ["IV", "V", "vi", "I"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}。",
+          "checksZh": ["和弦根音与性质正确", "和弦顺序正确"],
+          "difficulty": ["key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "4-chord-schemas.play-minor",
+          "titleZh": "弹四和弦图式（小调理解）",
+          "knowledge": ["4-chord-schemas.singer-songwriter", "4-chord-schemas.hopscotch"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["i", "VI", "III", "VII"],
+              ["VI", "VII", "i", "III"],
+              ["VI", "V", "i", "III"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}。",
+          "checksZh": ["VII 为大三和弦（含 te）", "V 为大三和弦（含 ti）", "i 为小三和弦"],
+          "commonErrorsZh": ["把 VII 弹成导音上的减三和弦", "把 V 弹成小三和弦"],
+          "difficulty": ["key-accidentals", "chromatic"],
+          "level": 4
+        },
+        {
+          "id": "4-chord-schemas.dictate-loop",
+          "titleZh": "听弹四和弦循环",
+          "knowledge": ["4-chord-schemas.by-ear"],
+          "task": "dictate",
+          "stimulus": ["audio"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "vi", "IV", "V"],
+              ["vi", "IV", "I", "V"],
+              ["I", "V", "vi", "IV"],
+              ["IV", "V", "vi", "I"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "先听 {key} 的主和弦，再听一段四和弦循环，然后在键盘上弹出来。",
+          "checksZh": ["和弦顺序正确", "和弦根音与性质正确"],
+          "commonErrorsZh": ["把 IV 与 ii、V 与 iii 混淆"],
+          "difficulty": ["key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "4-chord-schemas.identify-by-approach",
+          "titleZh": "按进入主和弦的方式辨认图式",
+          "knowledge": ["4-chord-schemas.by-ear", "4-chord-schemas.tonal-ambiguity"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听一段四和弦循环，先判断大调主和弦前面是 V、IV 还是 vi，再据此说出它是多瓦普、唱作人还是跳房子图式。",
+          "checksZh": ["进入主和弦的和弦判断正确", "图式判断正确"],
+          "difficulty": ["rotation", "tonal-ambiguity"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "classical-schemas",
+      "title": "Classical Schemas (in a Pop Context)",
+      "titleZh": "古典图式（流行音乐语境）",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/classical-schemas/",
+      "summaryZh": "介绍源自共性写作时期、在流行音乐中仍常用的两种图式：沿小调四音列下行的哀歌图式及其变体，以及根音逐次下行五度、常带调性模糊的五度圈图式。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "classical-schemas.lament",
+          "title": "Lament schema",
+          "titleZh": "哀歌图式",
+          "type": "pattern",
+          "statementZh": "哀歌图式是四和弦图式，低音沿小调四音列从主音下行到属音：do–te–le–sol，最典型的和声是 i–♭VII–♭VI–V（书中记法）。它得名于早期古典音乐中作为哀歌固定低音的用法，那时几乎总在小调中。",
+          "terms": ["lament", "minor tetrachord"],
+          "requires": ["ground-bass", "minor-scales"],
+          "data": {
+            "mode": "minor",
+            "numerals": ["i", "VII", "VI", "V"],
+            "bass": ["1", "7", "6", "5"]
+          }
+        },
+        {
+          "id": "classical-schemas.lament-variants",
+          "title": "Lament variants",
+          "titleZh": "哀歌图式的变化",
+          "type": "pattern",
+          "statementZh": "te 可以有多种配和声，哀歌图式因此有许多变化：用小 v 代替大 V；用大 I 代替小 i；加入经过和弦，如在 i 与 ♭VII 之间加第一转位的 V、在 ♭VII 与 ♭VI 之间加第一转位的 IV，使低音成为半音下行；te 也可以配第二转位的 III（也可理解为 ♭VII 加两个上方辅助音）。",
+          "requires": ["classical-schemas.lament"],
+          "data": {
+            "variants": [
+              {
+                "mode": "minor",
+                "numerals": ["i", "VII", "VI", "v"]
+              },
+              {
+                "mode": "major",
+                "numerals": ["I", "bVII", "bVI", "V"]
+              },
+              {
+                "mode": "minor",
+                "numerals": ["i", "V6", "VII", "IV6", "VI", "V"],
+                "bass": ["1", "#7", "7", "#6", "6", "5"]
+              },
+              {
+                "mode": "minor",
+                "numerals": ["i", "III64", "VI", "V"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "classical-schemas.circle-of-fifths",
+          "title": "Circle-of-fifths schema",
+          "titleZh": "五度圈图式",
+          "type": "pattern",
+          "statementZh": "五度圈图式至少有四个和弦，每个和弦的根音都下行纯五度到下一个，不一定从主和弦开始。它常见于小调，从 i 出发、结束在关系大调的主和弦上（i–iv–VII–III）；由于 VII–III 很容易听成关系大调的 V–I，它带有调性模糊，也可以用来从关系小调转到关系大调。",
+          "terms": ["circle-of-fifths schema"],
+          "requires": ["diatonic-sequences"],
+          "data": {
+            "mode": "minor",
+            "numerals": ["i", "iv", "VII", "III"],
+            "variants": [
+              {
+                "mode": "major",
+                "numerals": ["vi", "ii", "V", "I"]
+              }
+            ],
+            "rootMotion": "descending P5"
+          }
+        },
+        {
+          "id": "classical-schemas.circle-variants",
+          "title": "Circle-of-fifths variants",
+          "titleZh": "五度圈图式的变化",
+          "type": "pattern",
+          "statementZh": "五度圈图式可以继续加入更多五度下行的和弦；改变和弦性质可以构成副属和弦，或像爵士乐那样构成一连串副 ii–V，例如每对五度关系的和弦都作为下一个和弦的副 ii–V。",
+          "requires": ["classical-schemas.circle-of-fifths", "ii-v-i"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "classical-schemas.play-lament",
+          "titleZh": "弹哀歌图式",
+          "knowledge": ["classical-schemas.lament", "classical-schemas.lament-variants"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["i", "VII", "VI", "V"],
+              ["i", "VII", "VI", "v"],
+              ["i", "V6", "VII", "IV6", "VI", "V"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏哀歌图式 {progression}。",
+          "checksZh": [
+            "低音沿 do–te–le–sol 下行（半音版本依次经过 ti 与 la）",
+            "VII 与 VI 为大三和弦",
+            "V 与 v 的性质与题目一致"
+          ],
+          "commonErrorsZh": ["把 VII 弹成导音上的减三和弦", "V6 没有把导音放在低音"],
+          "difficulty": ["chromatic", "inversion", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "classical-schemas.lament-bass",
+          "titleZh": "弹哀歌低音",
+          "knowledge": ["classical-schemas.lament"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["minor"],
+            "patterns": [
+              ["1", "7", "6", "5"],
+              ["1", "#7", "7", "#6", "6", "5"]
+            ],
+            "register": "bass"
+          },
+          "promptZh": "在 {key} 中弹出哀歌低音 {solfege}。",
+          "checksZh": ["音高与级数线一致", "全程下行"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 3
+        },
+        {
+          "id": "classical-schemas.play-circle-of-fifths",
+          "titleZh": "弹五度圈图式",
+          "knowledge": ["classical-schemas.circle-of-fifths"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [["i", "iv", "VII", "III"]],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏五度圈图式 i–iv–VII–III，体会结尾听起来像关系大调的 V–I。",
+          "checksZh": ["根音依次下行纯五度", "VII 与 III 为大三和弦"],
+          "commonErrorsZh": ["把 VII 弹成导音上的减三和弦"],
+          "difficulty": ["key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "classical-schemas.identify",
+          "titleZh": "听辨古典图式",
+          "knowledge": [
+            "classical-schemas.lament",
+            "classical-schemas.lament-variants",
+            "classical-schemas.circle-of-fifths",
+            "classical-schemas.circle-variants"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听一段歌曲片段，判断其中是哀歌图式还是五度圈图式，并指出所用的变化（如小 v、大 I、经过和弦或副 ii–V）。",
+          "checksZh": ["图式判断正确", "变化判断正确"],
+          "difficulty": ["chromatic", "tonal-ambiguity"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "puff-schemas",
+      "title": "Puff Schemas",
+      "titleZh": "Puff 图式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/puff-schemas/",
+      "summaryZh": "介绍以 I–iii–IV 为基础、多用于乐句开头的 puff 图式，它的小调形式 i–III–iv，以及把 iii 改为大三和弦的半音变体 I–III♯–IV 和其中 III♯（V/vi）的阻碍解决。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "puff-schemas.puff",
+          "title": "Puff schema",
+          "titleZh": "Puff 图式",
+          "type": "pattern",
+          "statementZh": "puff 图式以 I–iii–IV 为基础，使用中音三和弦 iii，得名于《Puff, the Magic Dragon》中多数乐句的开头。它通常不作循环，而是用在目标明确的乐句开头，所以 IV 之后接什么并不固定，例如回到 I 或进到 V。",
+          "terms": ["puff schema"],
+          "requires": ["intro-to-pop-schemas", "the-mediant"],
+          "data": {
+            "mode": "major",
+            "numerals": ["I", "iii", "IV"],
+            "variants": [
+              {
+                "mode": "major",
+                "numerals": ["I", "iii", "IV", "I"]
+              },
+              {
+                "mode": "major",
+                "numerals": ["I", "iii", "IV", "V"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "puff-schemas.minor-puff",
+          "title": "Minor puff",
+          "titleZh": "小调 puff 图式",
+          "type": "pattern",
+          "statementZh": "puff 图式也有小调形式 i–III–iv，而且和弦性质可以变化：例如《House of the Rising Sun》用大三和弦的 IV，再进到 VI（i–III–IV–VI）。",
+          "requires": ["puff-schemas.puff"],
+          "data": {
+            "mode": "minor",
+            "numerals": ["i", "III", "iv"],
+            "variants": [
+              {
+                "mode": "minor",
+                "numerals": ["i", "III", "IV", "VI"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "puff-schemas.chromatic-puff",
+          "title": "I–III♯–IV",
+          "titleZh": "半音变体 I–III♯–IV",
+          "type": "pattern",
+          "statementZh": "常见的半音变体把 iii 的三音升高成大三和弦，书中记作 III♯（I–III♯–IV），由此形成半音线 sol–si–la（5–♯5–6）。Radiohead《Creep》用 I–III♯–IV–iv，把 puff 图式与带调式混合的变格图式结合在一起。",
+          "requires": ["puff-schemas.puff", "blues-based-schemas"],
+          "data": {
+            "mode": "major",
+            "numerals": ["I", "III", "IV"],
+            "bookNumerals": ["I", "III♯", "IV"],
+            "upper": ["5", "#5", "6"],
+            "variants": [
+              {
+                "mode": "major",
+                "numerals": ["I", "III", "IV", "iv"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "puff-schemas.deceptive",
+          "title": "III♯–IV as deceptive motion",
+          "titleZh": "III♯–IV 作为阻碍进行",
+          "type": "rule",
+          "statementZh": "III♯ 在很多情况下应理解为副属和弦 V/vi：接 vi 是正格解决，直接接 IV 则相当于 V/vi 的阻碍解决（如同小调中的 V–VI）。C–E–Ami–F 这样的进行可以看作用 V/vi 代替 V 的唱作人图式变体。",
+          "terms": ["deceptive resolution"],
+          "requires": ["puff-schemas.chromatic-puff", "tonicization", "4-chord-schemas"],
+          "data": {
+            "authentic": {
+              "mode": "major",
+              "numerals": ["V/vi", "vi"]
+            },
+            "deceptive": {
+              "mode": "major",
+              "numerals": ["III", "IV"]
+            },
+            "singerSongwriterVariant": {
+              "mode": "major",
+              "numerals": ["I", "V/vi", "vi", "IV"]
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "puff-schemas.play-puff",
+          "titleZh": "弹 puff 图式",
+          "knowledge": [
+            "puff-schemas.puff",
+            "puff-schemas.chromatic-puff",
+            "puff-schemas.deceptive"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "iii", "IV", "I"],
+              ["I", "iii", "IV", "V"],
+              ["I", "III", "IV", "iv"],
+              ["I", "V/vi", "vi", "IV"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}（大写的 III 即书中的 III♯）。",
+          "checksZh": ["iii 为小三和弦，III 为大三和弦", "V/vi 与 III 是同一个和弦"],
+          "commonErrorsZh": ["III 没有升高三音", "把 iii 弹成大三和弦"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "puff-schemas.play-minor-puff",
+          "titleZh": "弹小调 puff 图式",
+          "knowledge": ["puff-schemas.minor-puff"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["i", "III", "iv"],
+              ["i", "III", "IV", "VI"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}。",
+          "checksZh": ["III 与 VI 为大三和弦", "iv 与 IV 的性质与题目一致"],
+          "difficulty": ["key-accidentals", "chromatic"],
+          "level": 4
+        },
+        {
+          "id": "puff-schemas.chromatic-line",
+          "titleZh": "弹 sol–si–la 半音线",
+          "knowledge": ["puff-schemas.chromatic-puff"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major"],
+            "patterns": [["5", "#5", "6"]],
+            "register": "melody"
+          },
+          "promptZh": "在 {key} 中弹出 I–III♯–IV 里的半音线 {solfege}。",
+          "checksZh": ["音高为 5–♯5–6 级", "半音上行"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "puff-schemas.hear-resolution",
+          "titleZh": "听辨 III♯ 的解决",
+          "knowledge": ["puff-schemas.deceptive"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听一段含 III♯（V/vi）的进行，判断它是正格解决到 vi，还是阻碍解决到 IV。",
+          "checksZh": ["解决方式判断正确"],
+          "difficulty": ["chromatic"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "modal-schemas",
+      "title": "Modal Schemas",
+      "titleZh": "调式图式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-schemas/",
+      "summaryZh": "介绍流行音乐中暗示大小调以外调式的和弦图式：按主和弦性质分组的调式及其特征音、调式和弦的功能，混合利底亚、爱奥利亚、多利亚和利底亚各自的常见图式，以及凭听觉判断调式的三步法。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "modal-schemas.modal-schema",
+          "title": "Modal schemas",
+          "titleZh": "调式图式",
+          "type": "concept",
+          "statementZh": "许多流行歌曲的和弦进行暗示大小调以外的调式。使用某种调式图式并不意味着整首歌都严格处于该调式中。",
+          "requires": ["intro-to-diatonic-modes-and-the-chromatic-scale", "intro-to-pop-schemas"]
+        },
+        {
+          "id": "modal-schemas.color-notes",
+          "title": "Modes grouped by tonic quality; color notes",
+          "titleZh": "按主和弦性质分组与特征音",
+          "type": "rule",
+          "statementZh": "主音上方为大三度（mi）的调式有大调、混合利底亚和利底亚，为小三度（me）的有爱奥利亚、多利亚和弗里吉亚。与大调或小调相比，每个调式都有一个被变化的特征音（color note）：混合利底亚是 te（降 7 级），利底亚是 fi（升 4 级），多利亚是 la（比自然小调高半音的 6 级）；流行音乐中的爱奥利亚则突出 le 与 te，而不用导音 ti。",
+          "terms": ["color note"],
+          "requires": ["modal-schemas.modal-schema"],
+          "data": {
+            "majorTonic": ["major", "mixolydian", "lydian"],
+            "minorTonic": ["aeolian", "dorian", "phrygian"],
+            "colorNotes": {
+              "mixolydian": {
+                "mode": "major",
+                "degrees": ["b7"]
+              },
+              "lydian": {
+                "mode": "major",
+                "degrees": ["#4"]
+              },
+              "dorian": {
+                "mode": "minor",
+                "degrees": ["#6"]
+              },
+              "aeolian": {
+                "mode": "minor",
+                "degrees": ["6", "7"]
+              }
+            }
+          }
+        },
+        {
+          "id": "modal-schemas.function",
+          "title": "Function of modal harmonies",
+          "titleZh": "调式和弦的功能",
+          "type": "rule",
+          "statementZh": "调式和弦的功能基本与对应的调内和弦一致，只是调式变化让每种功能有了更多“色彩”版本。混合利底亚的 ♭VII 通常为属功能；爱奥利亚的 ♭VI 为下属功能、♭VII 为属功能；多利亚的大三和弦 IV 通常为下属功能。",
+          "requires": ["modal-schemas.color-notes"]
+        },
+        {
+          "id": "modal-schemas.mixolydian",
+          "title": "Mixolydian schemas",
+          "titleZh": "混合利底亚图式",
+          "type": "pattern",
+          "statementZh": "大调歌曲中的 ♭VII 借自混合利底亚，可以代替 V；该调式的重要和弦是含 te 的 v 与 ♭VII。常见的混合利底亚图式有双重变格 ♭VII–IV–I，以及最有代表性的下主音穿梭，即在 I 与 ♭VII 之间来回。",
+          "terms": ["subtonic shuttle", "double plagal"],
+          "requires": ["modal-schemas.color-notes", "blues-based-schemas"],
+          "data": {
+            "doublePlagal": {
+              "mode": "major",
+              "numerals": ["bVII", "IV", "I"]
+            },
+            "subtonicShuttle": {
+              "mode": "major",
+              "numerals": ["I", "bVII"]
+            }
+          }
+        },
+        {
+          "id": "modal-schemas.aeolian",
+          "title": "Aeolian schemas",
+          "titleZh": "爱奥利亚图式",
+          "type": "pattern",
+          "statementZh": "爱奥利亚图式使用 ♭VI 和/或 ♭VII（书中即使在小调中也加降号，以免与 vii° 混淆）。常见的有：小主和弦的下主音穿梭 i–♭VII；爱奥利亚穿梭 i–♭VII–♭VI–♭VII，即在 i 与 ♭VI 之间穿梭、以 ♭VII 为经过；以及不用导音的哀歌 i–♭VII–♭VI–v。",
+          "terms": ["Aeolian shuttle"],
+          "requires": ["modal-schemas.color-notes", "classical-schemas"],
+          "data": {
+            "subtonicShuttle": {
+              "mode": "minor",
+              "numerals": ["i", "VII"]
+            },
+            "aeolianShuttle": {
+              "mode": "minor",
+              "numerals": ["i", "VII", "VI", "VII"]
+            },
+            "lament": {
+              "mode": "minor",
+              "numerals": ["i", "VII", "VI", "v"]
+            }
+          }
+        },
+        {
+          "id": "modal-schemas.aeolian-cadence",
+          "title": "Aeolian cadence",
+          "titleZh": "爱奥利亚终止",
+          "type": "pattern",
+          "statementZh": "爱奥利亚终止 ♭VI–♭VII–i 与爱奥利亚穿梭相似，但有明确目标、在主和弦上终止，一般不作循环。它常带皮卡迪三度，使三个和弦都是大三和弦（♭VI–♭VII–I），常与成功和英雄气概联系在一起，也被称为“马里奥终止”。",
+          "terms": ["Aeolian cadence", "Mario cadence", "picardy third"],
+          "requires": ["modal-schemas.aeolian"],
+          "data": {
+            "mode": "minor",
+            "numerals": ["VI", "VII", "i"],
+            "variants": [
+              {
+                "mode": "major",
+                "numerals": ["bVI", "bVII", "I"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "modal-schemas.dorian",
+          "title": "Dorian shuttle",
+          "titleZh": "多利亚穿梭",
+          "type": "pattern",
+          "statementZh": "多利亚听起来像小调，但用 la 而不是 le，因而 IV 是大三和弦；小主和弦配大三和弦 IV 是多利亚的主要标志。多利亚穿梭在小 i 与大 IV 之间交替，起延长主和弦的作用，IV 的上方声部常形成强调 la 的辅助音运动，常见扩展为 i–IV–i7–IV。它在放克、迪斯科及其衍生风格中尤其普遍，不熟悉的听者常把它误听成 ii–V。",
+          "terms": ["Dorian shuttle"],
+          "requires": ["modal-schemas.color-notes"],
+          "data": {
+            "mode": "minor",
+            "numerals": ["i", "IV"],
+            "variants": [
+              {
+                "mode": "minor",
+                "numerals": ["i", "IV", "i7", "IV"]
+              }
+            ],
+            "upperNeighbor": ["5", "#6", "5"]
+          }
+        },
+        {
+          "id": "modal-schemas.lydian",
+          "title": "Lydian schemas",
+          "titleZh": "利底亚图式",
+          "type": "pattern",
+          "statementZh": "利底亚的特征音 fi 使 II 成为大三和弦，书中记作 II♯；若 II♯ 进到 V，就应理解为 V/V。利底亚穿梭在 I 与 II♯ 之间交替，II♯ 借 fi–sol 的半音回到主和弦，起属功能；更流行的利底亚终止 II♯–IV–I 中，fi 随即被 IV 的 fa 中和，形成半音声部进行。",
+          "terms": ["Lydian shuttle", "Lydian cadence"],
+          "requires": ["modal-schemas.color-notes", "tonicization"],
+          "data": {
+            "bookNumeral": "II♯",
+            "lydianShuttle": {
+              "mode": "major",
+              "numerals": ["I", "II"]
+            },
+            "lydianCadence": {
+              "mode": "major",
+              "numerals": ["II", "IV", "I"]
+            }
+          }
+        },
+        {
+          "id": "modal-schemas.lydian-caution",
+          "title": "Identifying II♯ with care",
+          "titleZh": "谨慎判断 II♯",
+          "type": "rule",
+          "statementZh": "真正通篇利底亚的流行歌曲很少，II♯ 后面常被 IV 或 ii 中和，歌曲整体仍是大调。若 II♯ 从未被中和，两个级进关系的大三和弦也可能是别的穿梭，例如另一调中的 IV–V，或下主音穿梭。",
+          "requires": ["modal-schemas.lydian"]
+        },
+        {
+          "id": "modal-schemas.ear-procedure",
+          "title": "Identifying modes by ear",
+          "titleZh": "凭听觉判断调式",
+          "type": "procedure",
+          "statementZh": "第一步判断主和弦是大三还是小三和弦。第二步听 7 级：大主和弦配 te 为混合利底亚，小主和弦配 ti 为小调。若仍未确定，第三步听其他升高的特征音：大主和弦有 fi 为利底亚、否则为大调，小主和弦有 la 为多利亚、否则为爱奥利亚。",
+          "requires": ["modal-schemas.color-notes"],
+          "data": {
+            "major": {
+              "b7": "mixolydian",
+              "#4": "lydian",
+              "otherwise": "major"
+            },
+            "minor": {
+              "#7": "minor",
+              "#6": "dorian",
+              "otherwise": "aeolian"
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "modal-schemas.play-major-tonic",
+          "titleZh": "弹大主和弦的调式图式",
+          "knowledge": [
+            "modal-schemas.mixolydian",
+            "modal-schemas.aeolian-cadence",
+            "modal-schemas.lydian"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "bVII", "I"],
+              ["bVII", "IV", "I"],
+              ["bVI", "bVII", "I"],
+              ["I", "II", "I"],
+              ["II", "IV", "I"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}。",
+          "checksZh": ["♭VII 与 ♭VI 为大三和弦", "II 为大三和弦（含 fi）"],
+          "commonErrorsZh": ["把 ♭VII 弹成导音上的减三和弦", "把 II 弹成小三和弦"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "modal-schemas.play-minor-tonic",
+          "titleZh": "弹小主和弦的调式图式",
+          "knowledge": [
+            "modal-schemas.aeolian",
+            "modal-schemas.aeolian-cadence",
+            "modal-schemas.dorian"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["i", "VII", "i"],
+              ["i", "VII", "VI", "VII"],
+              ["VI", "VII", "i"],
+              ["i", "VII", "VI", "v"],
+              ["i", "IV", "i7", "IV"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}。",
+          "checksZh": [
+            "VII 为大三和弦（含 te），不是 vii°",
+            "v 为小三和弦（没有导音）",
+            "IV 为大三和弦（含 la）"
+          ],
+          "commonErrorsZh": ["习惯性地升高导音", "把 IV 弹成小三和弦"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "modal-schemas.play-modes",
+          "titleZh": "弹调式音阶并找特征音",
+          "knowledge": ["modal-schemas.color-notes"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": ["mixolydian", "lydian", "dorian", "aeolian"],
+            "direction": ["ascending"],
+            "ask": "scale"
+          },
+          "promptZh": "弹出 {tonic} {type}（上行），留意它的特征音。",
+          "checksZh": [
+            "调式各音正确",
+            "特征音正确（混合利底亚降 7、利底亚升 4、多利亚的 la、爱奥利亚的 le 与 te）"
+          ],
+          "difficulty": ["key-accidentals", "scale-type"],
+          "level": 3
+        },
+        {
+          "id": "modal-schemas.identify-mode",
+          "titleZh": "听辨调式",
+          "knowledge": ["modal-schemas.ear-procedure", "modal-schemas.lydian-caution"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听一段调式进行，按三步法判断它是大调、混合利底亚、利底亚、小调、多利亚还是爱奥利亚。",
+          "checksZh": ["主和弦性质判断正确", "7 级与其他特征音判断正确", "调式判断正确"],
+          "difficulty": ["tonal-ambiguity"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "pentatonic-harmony",
+      "title": "Pentatonic Harmony",
+      "titleZh": "五声和声",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/pentatonic-harmony/",
+      "summaryZh": "介绍流行与摇滚音乐中以五声音阶的音作和弦根音的和声：五声音集与其旋转、和弦性质与音级冲突（交错关系）、五度进行与五声框架，以及《Hey Joe》等进行在五声与调式解读之间的模糊性。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "pentatonic-harmony.collection",
+          "title": "The pentatonic collection",
+          "titleZh": "五声音集",
+          "type": "concept",
+          "statementZh": "五声音集有五个音、不含半音，是自然音音集的子集，也是布鲁斯音阶的子集；它音数较少，不算自然音调式，但可以与调式放在一起考虑。和自然音音集一样，它可以由连续五度构成：C–G–D–A–E 排成 C–D–E–G–A，正是 F–C–G–D–A–E–B 中间的五个音。",
+          "terms": ["pentatonic collection"],
+          "requires": ["collections"],
+          "data": {
+            "fifths": ["C", "G", "D", "A", "E"],
+            "scale": ["C", "D", "E", "G", "A"],
+            "diatonicFifths": ["F", "C", "G", "D", "A", "E", "B"]
+          }
+        },
+        {
+          "id": "pentatonic-harmony.rotations",
+          "title": "Rotations: major and minor pentatonic",
+          "titleZh": "五声音阶的旋转",
+          "type": "rule",
+          "statementZh": "五声音集有五种旋转，彼此都不相同。流行音乐中最常见的是大调五声音阶（1–2–3–5–6）和小调五声音阶（1–♭3–4–5–♭7），书中按 Biamonte 把小调五声音阶称为“旋转 1”。",
+          "terms": ["major pentatonic", "minor pentatonic", "rotation"],
+          "requires": ["pentatonic-harmony.collection"],
+          "data": {
+            "major-pentatonic": {
+              "mode": "major",
+              "degrees": ["1", "2", "3", "5", "6"],
+              "semitones": [0, 2, 4, 7, 9]
+            },
+            "minor-pentatonic": {
+              "mode": "major",
+              "degrees": ["1", "b3", "4", "5", "b7"],
+              "semitones": [0, 3, 5, 7, 10]
+            },
+            "rotation1": "minor-pentatonic"
+          }
+        },
+        {
+          "id": "pentatonic-harmony.roots",
+          "title": "Pentatonic roots, flexible chord quality",
+          "titleZh": "五声音作根音，和弦性质自由",
+          "type": "rule",
+          "statementZh": "摇滚中的五声和声通常把五声音阶的音用作和弦根音，和弦可以是大三和弦、小三和弦、强力和弦（只有根音和五音）或其他（含七和弦、加音和弦等）。因此和弦音合起来往往不只是五声音集，甚至不属于任何七音调式。",
+          "terms": ["power chord"],
+          "requires": ["pentatonic-harmony.rotations"]
+        },
+        {
+          "id": "pentatonic-harmony.cross-relations",
+          "title": "Scale-degree conflict (cross relations)",
+          "titleZh": "音级冲突（交错关系）",
+          "type": "rule",
+          "statementZh": "在五声音阶的各音上都建大三和弦（这在吉他上用平行的横按和弦很顺手）时，同一级数会以两种形式出现，形成交错关系。例如在旋转 4（1–♭3–4–♭6–♭7）上建大三和弦，会同时出现 mi 与 me（3 与 ♭3）、la 与 le（6 与 ♭6）。",
+          "terms": ["cross relation", "scale-degree conflict"],
+          "requires": ["pentatonic-harmony.roots"],
+          "data": {
+            "rotation4": {
+              "mode": "major",
+              "degrees": ["1", "b3", "4", "b6", "b7"],
+              "semitones": [0, 3, 5, 8, 10]
+            },
+            "conflicts": [
+              ["3", "b3"],
+              ["6", "b6"]
+            ]
+          }
+        },
+        {
+          "id": "pentatonic-harmony.fifth-progressions",
+          "title": "Fifth progressions in pentatonic terms",
+          "titleZh": "从五声角度看五度进行",
+          "type": "pattern",
+          "statementZh": "五声音集可以由五度生成，因此五度进行（或其片段）可以在五声框架中理解。例如成对的、相隔全音的五度 D–A、C–G（TLC《Waterfalls》）；它也可以读作带 V 的混合利底亚双重变格 I–V–♭VII–IV。",
+          "requires": ["pentatonic-harmony.collection", "modal-schemas"],
+          "data": {
+            "example": {
+              "chords": ["D", "A", "C", "G"],
+              "mode": "major",
+              "numerals": ["I", "V", "bVII", "IV"]
+            }
+          }
+        },
+        {
+          "id": "pentatonic-harmony.hey-joe",
+          "title": "Hey Joe: a five-chord pentatonic progression",
+          "titleZh": "《Hey Joe》的五和弦进行",
+          "type": "pattern",
+          "statementZh": "《Hey Joe》的五个和弦按下行四度（上行五度）排列并终止于主和弦（E 调为 C–G–D–A–E），根音正好是旋转 4 的全部五个音，这有力地支持五声解读。但它也可以理解为爱奥利亚的子集，或双重变格的扩展 ♭VI–♭III–♭VII–IV–I。",
+          "requires": ["pentatonic-harmony.cross-relations", "blues-based-schemas"],
+          "data": {
+            "key": "E",
+            "chords": ["C", "G", "D", "A", "E"],
+            "mode": "major",
+            "numerals": ["bVI", "bIII", "bVII", "IV", "I"],
+            "rootDegrees": ["b6", "b3", "b7", "4", "1"]
+          }
+        },
+        {
+          "id": "pentatonic-harmony.analysis-questions",
+          "title": "Analyzing pentatonic and modal readings",
+          "titleZh": "五声与调式解读的分析步骤",
+          "type": "procedure",
+          "statementZh": "先分别考察全曲主音、和弦根音、和弦音的整体音集以及全曲的音集；再综合判断根音与主音是否暗示某种调式（五声或爱奥利亚等），其余和弦音是否吻合或来自平行进行，并联系风格语境。不必每次都给出唯一答案，可以承认两种解读并存。",
+          "requires": ["pentatonic-harmony.roots"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "pentatonic-harmony.play-pentatonic",
+          "titleZh": "弹大调与小调五声音阶",
+          "knowledge": ["pentatonic-harmony.rotations"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": ["major-pentatonic", "minor-pentatonic"],
+            "direction": ["ascending", "descending"],
+            "ask": "scale"
+          },
+          "promptZh": "弹出 {scale}（{direction}）。",
+          "checksZh": ["音级正确（大调五声 1–2–3–5–6，小调五声 1–♭3–4–5–♭7）", "音阶中没有半音"],
+          "commonErrorsZh": ["混入 4 级或 7 级（大调五声）", "把 ♭3 弹成还原 3（小调五声）"],
+          "difficulty": ["key-accidentals", "scale-type", "direction"],
+          "level": 2
+        },
+        {
+          "id": "pentatonic-harmony.play-fifth-chains",
+          "titleZh": "弹五度链进行",
+          "knowledge": [
+            "pentatonic-harmony.fifth-progressions",
+            "pentatonic-harmony.hey-joe",
+            "pentatonic-harmony.cross-relations"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["bVI", "bIII", "bVII", "IV", "I"],
+              ["I", "V", "bVII", "IV"]
+            ],
+            "voicing": "any",
+            "style": "classical"
+          },
+          "promptZh": "在 {key} 中用大三和弦弹奏 {progression}，听一听 3 与 ♭3、6 与 ♭6 的交错关系。",
+          "checksZh": ["所有和弦都是大三和弦", "根音正确"],
+          "commonErrorsZh": ["按调内习惯把 ♭III 或 ♭VI 弹成别的根音"],
+          "difficulty": ["chromatic", "length", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "pentatonic-harmony.find-cross-relations",
+          "titleZh": "找出交错关系与五声根音",
+          "knowledge": [
+            "pentatonic-harmony.cross-relations",
+            "pentatonic-harmony.analysis-questions"
+          ],
+          "task": "analyze",
+          "stimulus": ["text"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "给出一串和弦，写出它们的根音构成哪种五声旋转，并标出和弦音之间的所有交错关系（如 3 与 ♭3）。",
+          "checksZh": ["根音集合判断正确", "交错关系全部标出"],
+          "difficulty": ["chord-count"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "fragile-absent-and-emergent-tonics",
+      "title": "Fragile, Absent, and Emergent Tonics",
+      "titleZh": "脆弱、缺席与浮现的主和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/fragile-absent-and-emergent-tonics/",
+      "summaryZh": "该章网页的许可是 CC BY-NC-SA 4.0（禁止商用），与本数据的 CC BY-SA 4.0 不兼容，这里只保留标题和链接。",
+      "keyboardRelevance": "partial",
+      "knowledge": [],
+      "exercises": []
+    }
+  ]
+}

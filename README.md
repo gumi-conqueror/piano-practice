@@ -21,13 +21,15 @@ Web MIDI needs Chrome or Edge on localhost or HTTPS.
 ```sh
 npm run build          # Static frontend in dist/ (debug; add -- --release)
 npm run package        # Desktop bundles (debug; add -- --release)
-npm test               # Practice logic
+npm test               # Practice logic, music theory, exercise engines, curriculum data
 npm run test:ui        # Browser flows against the last build
 ```
 
 ## Documents
 
 - [Design](docs/DESIGN.md): requirements, practice rules, input, offline behavior and code map.
+- [Curriculum](curriculum/README.md): knowledge points and exercise blueprints from Open Music Theory.
+- [Exercises](docs/EXERCISES.md): exercise generation, grading and difficulty algorithms.
 - [CI](docs/CI.md): checks, build profiles and caches.
 - [Releasing](docs/RELEASING.md): Web and desktop releases.
 - [AGENTS.md](AGENTS.md): instructions for coding agents.

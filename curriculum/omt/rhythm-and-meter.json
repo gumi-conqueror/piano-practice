@@ -1,0 +1,370 @@
+{
+  "id": "rhythm-and-meter",
+  "title": "Rhythm and Meter",
+  "titleZh": "节奏与节拍",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/rhythm-and-meter/",
+  "chapters": [
+    {
+      "id": "hypermeter",
+      "title": "Hypermeter",
+      "titleZh": "超节拍",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/hypermeter/",
+      "summaryZh": "超节拍指小节以上层级的强弱重音模式。西方古典音乐通常按二（及四、八）个小节分组，三小节分组较少见，如贝多芬《第九交响曲》谐谑曲中的“三小节节奏”；本章还讨论周期与相位、多层三分组以及感知上的限度。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "hypermeter.definition",
+          "title": "Hypermeter",
+          "titleZh": "超节拍",
+          "type": "concept",
+          "statementZh": "超节拍指在记谱拍子以上、跨越多个小节的强弱重音模式；在小节短、速度快的音乐中（如3/4拍的急板）尤其明显。可以在乐谱上为各小节标注超节拍计数（1、2、3、4……），以显示哪些小节较强。",
+          "terms": ["hypermeter", "hypermetrical counts", "metrical accent"],
+          "requires": ["other-rhythmic-essentials", "simple-meter-and-time-signatures"],
+          "data": {
+            "typicalContext": {
+              "meter": "3/4",
+              "tempo": "presto"
+            }
+          }
+        },
+        {
+          "id": "hypermeter.grouping-norms",
+          "title": "Grouping by twos and threes",
+          "titleZh": "二分组与三分组",
+          "type": "rule",
+          "statementZh": "西方调性音乐中，超节拍与小节内部的划分一样，最常以二为单位分组（进而四、八小节）；三小节分组也完全可能，五、七小节亦然。三分组较少见，部分原因是三分组很少同时出现在一个以上的节拍层级上；作曲家常在这些分组之间灵活转换，而这在拍（tactus）的层级上极不寻常。",
+          "terms": ["grouping", "tactus"],
+          "requires": ["hypermeter.definition"],
+          "data": {
+            "mostCommon": [2, 4, 8],
+            "possible": [3, 5, 7]
+          }
+        },
+        {
+          "id": "hypermeter.ritmo-de-tre-battute",
+          "title": "\"Ritmo de tre battute\"",
+          "titleZh": "“三小节节奏”",
+          "type": "pattern",
+          "statementZh": "贝多芬《第九交响曲》谐谑曲中从第152小节起标有“ritmo de tre battute”（三小节节奏），明确要求小节三个一组，这也表明此前的分组是二和四。在3/4拍中，四小节一组时演奏者会想着类似12/4的模式，三小节一组时则类似9/4。但指挥不会因此改打三拍，以免乐手误以为与3/4拍号有关，而是用其他方式表现超节拍结构。",
+          "terms": ["ritmo de tre battute"],
+          "requires": ["hypermeter.grouping-norms"],
+          "data": {
+            "meter": "3/4",
+            "startMeasure": 152,
+            "groupingEquivalents": {
+              "4": "12/4",
+              "3": "9/4"
+            }
+          }
+        },
+        {
+          "id": "hypermeter.periodicity-and-phase",
+          "title": "Periodicity and phase",
+          "titleZh": "周期与相位",
+          "type": "concept",
+          "statementZh": "讨论超节拍时要区分周期与相位：周期指每组包含几个小节（如三或四），相位指循环中哪一小节算作“1”。例如在“三小节节奏”段落中，第一、二小节之间的属到主运动可能让人考虑把相位后移一小节。",
+          "terms": ["periodicity", "phase"],
+          "requires": ["hypermeter.definition"]
+        },
+        {
+          "id": "hypermeter.triple-levels",
+          "title": "Stacked levels of three",
+          "titleZh": "多层三分组",
+          "type": "concept",
+          "statementZh": "9/4、9/8等复三拍拍号包含两个相邻的三分层级；“三小节节奏”同样形成两个三分层级，只是其中一层位于超节拍。贝多芬晚期偶尔用三连音在更快的层级上再加一层三分：如《第32号钢琴奏鸣曲》Op. 111第二乐章在9/16拍段落中使用三连音，形成可写作27/32的三层三分（3×3×3），这似乎是这种风格的上限。",
+          "terms": ["compound triple meter", "triplets"],
+          "requires": ["hypermeter.ritmo-de-tre-battute", "compound-meters-and-time-signatures"],
+          "data": {
+            "example": {
+              "meter": "9/16",
+              "equivalentMeter": "27/32",
+              "levels": [3, 3, 3]
+            }
+          }
+        },
+        {
+          "id": "hypermeter.perceptual-limits",
+          "title": "Sensible limits of hypermeter",
+          "titleZh": "超节拍的感知限度",
+          "type": "rule",
+          "statementZh": "心理学研究表明，脉冲过短（约十分之一秒）或过长（几秒，视其内部内容而定）时，人难以感知节拍循环，因此节拍在小节之上不远处就让位于曲式。实践中，在小节很短（如3/4拍急板）时才值得考虑超节拍，而且不宜再向上推太多层级。",
+          "terms": ["psychology of meter"],
+          "requires": ["hypermeter.definition"],
+          "data": {
+            "shortestPulseSeconds": 0.1
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hypermeter.identify-grouping",
+          "titleZh": "听辨超节拍分组",
+          "knowledge": ["hypermeter.grouping-norms", "hypermeter.ritmo-de-tre-battute"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "聆听这段快速的3/4拍音乐，边听边按超节拍计数：小节是两个或四个一组，还是三个一组？",
+          "checksZh": ["分组周期判断正确"],
+          "commonErrorsZh": [
+            "把小节内的三拍误当作超节拍的三分组",
+            "相位判断错误，把较弱的小节当作“1”"
+          ],
+          "difficulty": ["phase-ambiguity", "changing-grouping"],
+          "level": 3
+        },
+        {
+          "id": "hypermeter.mark-hypermetric-counts",
+          "titleZh": "标注超节拍计数",
+          "knowledge": ["hypermeter.definition", "hypermeter.periodicity-and-phase"],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "在谱例每个小节上方写出超节拍计数（1、2、3……），并标出分组周期改变的位置。",
+          "checksZh": ["每小节的超节拍计数正确", "分组改变的位置正确"],
+          "commonErrorsZh": ["从弱起小节开始计“1”", "忽略和声节奏，相位整体错开一小节"],
+          "difficulty": ["phase-ambiguity", "changing-grouping"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "metrical-dissonance",
+      "title": "Metrical Dissonance",
+      "titleZh": "节拍不协和",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/metrical-dissonance/",
+      "summaryZh": "节拍不协和指同一段音乐中存在两个或以上不对齐的节拍层。依据Krebs的理论，它分为错位不协和（分组相同、彼此错开）与分组不协和（基数不成倍数关系，如赫米奥拉与3:4），后者常由固定音型产生；不协和也可在曲中出现又消失。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "metrical-dissonance.definition",
+          "title": "Metrical dissonance",
+          "titleZh": "节拍不协和",
+          "type": "concept",
+          "statementZh": "节拍不协和指同一段音乐中同时存在两个或以上不对齐的节拍层。本章依据Krebs（1999）的理论，把它分为错位不协和与分组不协和两类；与音高上的不协和一样，它并非“错误”，而是制造紧张与解决的手段。",
+          "terms": [
+            "metrical dissonance",
+            "layer",
+            "displacement dissonance",
+            "grouping dissonance"
+          ],
+          "requires": [
+            "simple-meter-and-time-signatures",
+            "compound-meters-and-time-signatures",
+            "other-rhythmic-essentials"
+          ],
+          "data": {
+            "types": ["displacement", "grouping"]
+          }
+        },
+        {
+          "id": "metrical-dissonance.displacement",
+          "title": "Displacement dissonance",
+          "titleZh": "错位不协和",
+          "type": "rule",
+          "statementZh": "错位不协和：两个层暗示相同的拍子（分组结构），但其中一层以固定的节奏时值偏离另一层，这个时值称为错位指数，晚一个八分音符记作+1♪，早一个八分音符记作−1♪。例如《Lean on Me》B段的拍手落在4/4小节的第2和第6个八分音符上，相当于比第2、4拍的后拍早一个八分音符（−1♪）。错位的层常在终止等处重新与其他层对齐，以营造结束或到达感。",
+          "terms": ["displacement dissonance", "displacement index", "backbeat"],
+          "requires": ["metrical-dissonance.definition", "drumbeats"],
+          "data": {
+            "indexUnit": "8",
+            "indexExamples": [1, -1],
+            "example": {
+              "meter": "4/4",
+              "pulse": "8",
+              "clapPulses": [2, 6],
+              "backbeatPulses": [3, 7],
+              "displacement": -1
+            }
+          }
+        },
+        {
+          "id": "metrical-dissonance.grouping",
+          "title": "Grouping dissonance",
+          "titleZh": "分组不协和",
+          "type": "rule",
+          "statementZh": "分组不协和：两个层的分组含有不同数量的脉冲（基数），并且这些基数互不成倍数或因数关系，可按基数称为“3层”“4层”等。任何分组不协和都有重新对齐点：经过两个基数的最小公倍数个脉冲后两层同时起音，例如3:4每12个脉冲对齐一次。每格代表一个脉冲的方格记谱比传统记谱更便于显示这种关系，因为传统记谱突出节拍层级，表示3层时不得不用少见的附点节奏或大量连线。",
+          "terms": [
+            "grouping dissonance",
+            "pulse",
+            "cardinality",
+            "point of realignment",
+            "box notation"
+          ],
+          "requires": ["metrical-dissonance.definition"],
+          "data": {
+            "realignAfter": "lowest-common-multiple",
+            "example": {
+              "layers": [3, 4],
+              "realignAfterPulses": 12
+            }
+          }
+        },
+        {
+          "id": "metrical-dissonance.hemiola",
+          "title": "Hemiola",
+          "titleZh": "赫米奥拉",
+          "type": "pattern",
+          "statementZh": "2层与3层的并置称为赫米奥拉。它常出现在三拍子乐曲的重要终止处：两个三拍子小节（3层）被听成三组两拍（2层），从而加强终止和声进行的紧张与解决感。",
+          "terms": ["hemiola"],
+          "requires": ["metrical-dissonance.grouping"],
+          "data": {
+            "meter": "3/4",
+            "bars": 2,
+            "pulse": "q",
+            "meterLayer": [3, 3],
+            "hemiolaLayer": [2, 2, 2]
+          }
+        },
+        {
+          "id": "metrical-dissonance.three-against-four",
+          "title": "Three-against-four (3:4)",
+          "titleZh": "3对4",
+          "type": "pattern",
+          "statementZh": "3对4（3:4）是另一种常见的分组不协和，实际音乐中多为不完整的循环，从经典爵士到电子舞曲都很常见；非裔古巴的tresillo节奏（3＋3＋2）可看作3:4的部分循环。例如Calvin Harris《I'm Not Alone》以十六分音符为脉冲，合成器与贝斯三个一组，与四拍子的鼓点相冲突，最后以一个两脉冲的组收尾，使音型每两小节回到强拍。",
+          "terms": ["three-against-four", "tresillo", "partial cycle"],
+          "requires": ["metrical-dissonance.grouping", "rhythm-and-meter-in-pop-music"],
+          "data": {
+            "layers": [3, 4],
+            "tresillo": [3, 3, 2],
+            "example": {
+              "meter": "4/4",
+              "pulse": "16",
+              "cyclePulses": 32,
+              "groups": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2]
+            }
+          }
+        },
+        {
+          "id": "metrical-dissonance.ostinato",
+          "title": "Grouping dissonance via ostinati",
+          "titleZh": "固定音型造成的分组不协和",
+          "type": "rule",
+          "statementZh": "固定音型是在并不同样重复的语境中反复出现的节奏动机；若其长度与主导拍子不一致，就会形成分组不协和，这时往往要结合音高内容才听得出来。例如斯特拉文斯基《诗篇交响曲》“Alleluia”段中，低音以二分音符反复四个音（E♭–B♭–F–B♭），构成4层，与3/2拍旋律等声部的3层相冲突。",
+          "terms": ["ostinato"],
+          "requires": ["metrical-dissonance.grouping"],
+          "data": {
+            "example": {
+              "meter": "3/2",
+              "pulse": "h",
+              "ostinatoPcs": [3, 10, 5, 10],
+              "ostinatoLayer": 4,
+              "meterLayer": 3
+            }
+          }
+        },
+        {
+          "id": "metrical-dissonance.changing-dissonance",
+          "title": "Changing dissonance",
+          "titleZh": "变化的节拍不协和",
+          "type": "concept",
+          "statementZh": "节拍不协和可以时有时无，从而形成紧张与解决，如《Lean on Me》B段的错位与节奏笔直、没有不协和的A段形成对比。勃拉姆斯《摇篮曲》中人声和钢琴左手都很规整，右手则先同时带有错位与分组不协和，随后只剩错位，最后以每小节六个八分音符的强弱交替完全消除不协和，体现出由轻微紧张到放松的过程。",
+          "terms": ["changing dissonance", "tension and release"],
+          "requires": ["metrical-dissonance.displacement", "metrical-dissonance.grouping"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "metrical-dissonance.tap-hemiola",
+          "titleZh": "击打赫米奥拉",
+          "knowledge": ["metrical-dissonance.hemiola"],
+          "task": "tap",
+          "stimulus": ["notation", "audio"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["3/4"],
+            "patterns": [["h", "h", "h"]]
+          },
+          "promptZh": "跟随 {meter} 拍的节拍器击打这 {bars} 小节节奏：三个等长的二分音符（第二个跨过小节线）构成两拍一组的2层，与三拍小节的3层形成赫米奥拉。",
+          "checksZh": [
+            "三个起音分别落在第1小节第1拍、第1小节第3拍和第2小节第2拍",
+            "相邻起音间隔均为两拍"
+          ],
+          "commonErrorsZh": [
+            "在第2小节第1拍重新起音，回到了三拍分组",
+            "第二个音提前或拖后，间隔不均匀"
+          ],
+          "difficulty": ["ties", "syncopation"],
+          "level": 3
+        },
+        {
+          "id": "metrical-dissonance.tap-displaced-layer",
+          "titleZh": "击打错位层",
+          "knowledge": ["metrical-dissonance.displacement"],
+          "task": "tap",
+          "stimulus": ["notation", "audio"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["3/4", "4/4"],
+            "patterns": [
+              ["r8", "q", "q", "8", "r8", "q", "q", "8"],
+              ["r8", "q", "q", "q", "8", "r8", "q", "q", "q", "8"]
+            ]
+          },
+          "promptZh": "节拍器保持 {meter} 拍，击打这 {bars} 小节以八分休止开头、起音落在后半拍的节奏，让它听起来像整体晚了一个八分音符的另一层拍子（错位指数+1♪）。",
+          "checksZh": [
+            "每个起音都落在正确的后半拍位置",
+            "错开的距离始终保持一个八分音符",
+            "节拍器的拍子没有被带偏"
+          ],
+          "commonErrorsZh": ["不知不觉把起音移回拍点上", "错开的距离时大时小，不是固定的八分音符"],
+          "difficulty": ["syncopation", "subdivision"],
+          "level": 3
+        },
+        {
+          "id": "metrical-dissonance.tap-three-against-four",
+          "titleZh": "击打3对4分组",
+          "knowledge": ["metrical-dissonance.three-against-four", "metrical-dissonance.grouping"],
+          "task": "tap",
+          "stimulus": ["notation", "audio"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["4/4"],
+            "patterns": [["8.", "8.", "8", "8.", "8.", "8", "8.", "8.", "8", "8.", "8.", "8"]]
+          },
+          "promptZh": "跟随 {meter} 拍的节拍器，击打这 {bars} 小节由附点八分音符和八分音符组成的节奏，体会三个十六分音符一组的3层与四拍子的4层之间的分组不协和（如tresillo的3＋3＋2）。",
+          "checksZh": [
+            "每个起音都落在正确的十六分音符位置",
+            "三个十六分音符一组的间隔保持均匀",
+            "每小节强拍与节拍器重新对齐"
+          ],
+          "commonErrorsZh": [
+            "把附点八分音符弹成三连音，失去十六分音符的网格",
+            "受四拍子牵引把起音拉回拍点"
+          ],
+          "difficulty": ["subdivision", "syncopation"],
+          "level": 4
+        },
+        {
+          "id": "metrical-dissonance.identify-dissonance-type",
+          "titleZh": "辨认节拍不协和类型",
+          "knowledge": [
+            "metrical-dissonance.displacement",
+            "metrical-dissonance.grouping",
+            "metrical-dissonance.ostinato"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这段音乐中的节拍不协和属于错位不协和还是分组不协和？若是错位，错位指数是多少；若是分组，两层的基数各是多少，经过多少个脉冲重新对齐？",
+          "checksZh": [
+            "不协和类型判断正确",
+            "错位指数或两层基数正确",
+            "重新对齐点等于两个基数的最小公倍数"
+          ],
+          "commonErrorsZh": [
+            "把偶尔的切分当作系统性的错位层",
+            "把成倍数关系的分组（如2与4）当作分组不协和",
+            "把3:4的对齐点算成7个脉冲"
+          ],
+          "difficulty": ["partial-cycle", "multiple-layers"],
+          "level": 4
+        }
+      ]
+    }
+  ]
+}

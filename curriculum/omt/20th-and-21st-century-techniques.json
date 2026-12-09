@@ -1,0 +1,2521 @@
+{
+  "id": "20th-and-21st-century-techniques",
+  "title": "20th- and 21st-Century Techniques",
+  "titleZh": "20 与 21 世纪技法",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/20th-and-21st-century-techniques/",
+  "chapters": [
+    {
+      "id": "twentieth-century-rhythmic-techniques",
+      "title": "Twentieth-Century Rhythmic Techniques",
+      "titleZh": "二十世纪的节奏技法",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/twentieth-century-rhythmic-techniques/",
+      "summaryZh": "介绍二十世纪西方艺术音乐更常用的九种节奏与节拍技法：不对称拍子、无节拍、感知节拍与记谱节拍的差异、变拍子、交错拍子、节拍转换、时间线记谱、羽状符杠和固定音型。这些技法并非全新，在非西方音乐或 1900 年前的西方音乐中已能见到。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "twentieth-century-rhythmic-techniques.asymmetrical-meter",
+          "title": "Asymmetrical meter",
+          "titleZh": "不对称拍子",
+          "type": "concept",
+          "statementZh": "不对称拍子（混合拍子）的小节由长短不等的拍或拍群组成，律动因而不均匀，例如 5/8 可分成 3+2 或 2+3，7/8 可写作 2+2+3 或 3+2+2，13/8 可分成 3+3+3+2+2。分组通常由符杠连写或拍号中的加法写法标明。拍单位也可以是十六分、四分或二分音符（如 7/16、5/4、5/2），同一节奏写成 7/4 或 7/8 听起来一样。",
+          "terms": ["asymmetrical meter", "mixed meter", "complex meter", "non-isochronous meter"],
+          "requires": ["simple-meter-and-time-signatures", "compound-meters-and-time-signatures"],
+          "data": {
+            "examples": [
+              {
+                "meter": "5/8",
+                "groupings": [
+                  [3, 2],
+                  [2, 3]
+                ]
+              },
+              {
+                "meter": "7/8",
+                "groupings": [
+                  [2, 2, 3],
+                  [3, 2, 2]
+                ]
+              },
+              {
+                "meter": "13/8",
+                "groupings": [[3, 3, 3, 2, 2]]
+              }
+            ],
+            "otherMeters": ["11/8", "5/4", "7/16", "5/2", "7/4"]
+          }
+        },
+        {
+          "id": "twentieth-century-rhythmic-techniques.ametric-music",
+          "title": "Ametric music",
+          "titleZh": "无节拍音乐",
+          "type": "concept",
+          "statementZh": "无节拍音乐没有可感知的节拍：可以写拍号也可以不写，音符仍有时值，但时值不构成可感知的拍子模式。它给演奏者留出即兴和自由分句的空间，见于华彩、自由即兴、格里高利圣咏和后调性音乐（如艾夫斯《笼子》）。",
+          "terms": ["ametric music", "ameter"]
+        },
+        {
+          "id": "twentieth-century-rhythmic-techniques.perceived-vs-notated-meter",
+          "title": "Perceived vs. notated meter",
+          "titleZh": "感知节拍与记谱节拍",
+          "type": "concept",
+          "statementZh": "乐谱上的拍号不一定是听者感知到的节拍，不同听者也可能听出不同的拍子。大量切分、连音和模糊的小节线可使记谱为 4/4 的音乐听起来没有节拍（如瓦雷兹《密度 21.5》）；重音模式与和声解决也可能在 4/4 的记谱中暗示 3/4。",
+          "terms": ["perceived meter", "notated meter"],
+          "requires": ["twentieth-century-rhythmic-techniques.ametric-music"]
+        },
+        {
+          "id": "twentieth-century-rhythmic-techniques.changing-meter",
+          "title": "Changing meter",
+          "titleZh": "变拍子",
+          "type": "concept",
+          "statementZh": "变拍子指乐曲中任何拍号的改变，没有规则限制，可以多次出现甚至逐小节改变，例如 5/8→6/8→5/8→6/8→3/8。拍的细分可以在二分与三分之间切换；也可以保持拍不变而改变细分（见节拍转换）。",
+          "terms": ["changing meter"],
+          "requires": ["simple-meter-and-time-signatures"],
+          "data": {
+            "example": ["5/8", "6/8", "5/8", "6/8", "3/8"]
+          }
+        },
+        {
+          "id": "twentieth-century-rhythmic-techniques.polymeter",
+          "title": "Polymeter",
+          "titleZh": "交错拍子",
+          "type": "concept",
+          "statementZh": "交错拍子指两个或更多拍子同时进行，常见于约 1900 年以后的现代主义作品。它可以是明写的（各声部记不同拍号，如巴托克《收获之歌》），也可以是隐含的（如拉威尔弦乐四重奏第二乐章记为 6/8，部分声部却暗示 3/4）；隐含的交错拍子也可看作分组错位。",
+          "terms": ["polymeter", "explicit polymeter", "implicit polymeter", "grouping dissonance"],
+          "requires": ["metrical-dissonance"],
+          "data": {
+            "implicitExample": {
+              "notated": "6/8",
+              "implied": "3/4"
+            }
+          }
+        },
+        {
+          "id": "twentieth-century-rhythmic-techniques.metric-modulation",
+          "title": "Metric modulation",
+          "titleZh": "节拍转换",
+          "type": "rule",
+          "statementZh": "节拍转换（metric modulation）在旧速度中引入与新速度某一时值等长的细分或拍群，使突然的速度变化变得平滑，听者往往事后才察觉；通常在乐谱上方用“时值 = 时值”标出。一种做法保持细分不变（如 3/4 转 9/8 时八分音符等长）；另一种保持拍不变（如旧拍的四分音符等于新拍的附点四分音符，于是八分音符变快）。卡特以此著称，如《金丝雀》中先在 3/4 小节加入三连音，再过渡到 3/8。",
+          "terms": ["metric modulation", "Elliott Carter"],
+          "requires": [
+            "compound-meters-and-time-signatures",
+            "twentieth-century-rhythmic-techniques.changing-meter"
+          ],
+          "data": {
+            "notation": "note value = note value (the two values last equally long)",
+            "techniques": [
+              {
+                "keep": "division",
+                "from": "3/4",
+                "to": "9/8",
+                "equal": ["8", "8"]
+              },
+              {
+                "keep": "beat",
+                "equal": ["q", "q."],
+                "effect": "the eighth note gets faster"
+              }
+            ]
+          }
+        },
+        {
+          "id": "twentieth-century-rhythmic-techniques.timeline-notation",
+          "title": "Timeline notation",
+          "titleZh": "时间线记谱",
+          "type": "concept",
+          "statementZh": "时间线记谱以秒而不是小节线和拍号来度量时间，秒数可以按不均匀的分段标出（如潘德列茨基《广岛受难者的挽歌》中 10、7、10、5 秒的分段），也可以排成均匀网格（如凯奇《水上行走》中每格增加 5 秒）。它常带来无节拍感，并可与以非标准符号表示音高和时值的图形记谱结合。",
+          "terms": ["timeline notation", "graphic notation"],
+          "requires": ["twentieth-century-rhythmic-techniques.ametric-music"],
+          "data": {
+            "examples": [
+              {
+                "work": "Penderecki, Threnody for the Victims of Hiroshima",
+                "segmentsSeconds": [10, 7, 10, 5]
+              },
+              {
+                "work": "Cage, Water Walk",
+                "grid": "even, increasing by 5 seconds"
+              }
+            ]
+          }
+        },
+        {
+          "id": "twentieth-century-rhythmic-techniques.feathered-beaming",
+          "title": "Feathered beaming",
+          "titleZh": "羽状符杠",
+          "type": "rule",
+          "statementZh": "羽状符杠表示一条符杠内音符速度的逐渐变化：符杠末尾的音值比开头短则是渐快，比开头长则是渐慢。它属于扩展技法，多见于当代作品、华彩和无节拍段落，在严格按拍的作品中少见。",
+          "terms": ["feathered beaming", "feathered notes"],
+          "requires": ["notating-rhythm"],
+          "data": {
+            "accelerando": "last note value shorter than the first",
+            "ritardando": "last note value longer than the first"
+          }
+        },
+        {
+          "id": "twentieth-century-rhythmic-techniques.ostinato",
+          "title": "Ostinato",
+          "titleZh": "固定音型",
+          "type": "term",
+          "statementZh": "固定音型（ostinato，复数 ostinati）是反复出现的节奏或音高乐思，长度可以是一个或几个小节，如霍尔斯特《行星》组曲中《火星》开头的固定节奏型。",
+          "terms": ["ostinato", "ostinati"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "twentieth-century-rhythmic-techniques.tap-asymmetrical-meter",
+          "titleZh": "拍击不对称拍子节奏",
+          "knowledge": ["twentieth-century-rhythmic-techniques.asymmetrical-meter"],
+          "task": "tap",
+          "stimulus": ["notation"],
+          "response": "keyboard-rhythm",
+          "engine": "rhythm",
+          "params": {
+            "meters": ["5/8", "7/8"],
+            "values": ["8", "q", "q."],
+            "bars": 2
+          },
+          "promptZh": "按 {meter} 拍出下面 {bars} 小节的节奏，注意小节内的拍群长短不等（如 5/8 的 3+2 或 2+3）。",
+          "checksZh": ["起音数量与谱面一致", "每个起音的时刻符合谱面时值（在设定误差内）"],
+          "commonErrorsZh": ["把 5/8 的两拍拍成等长", "把 3+2 与 2+3 的分组弄反"],
+          "difficulty": ["subdivision", "syncopation"],
+          "level": 3
+        },
+        {
+          "id": "twentieth-century-rhythmic-techniques.metric-modulation-tempo",
+          "titleZh": "计算节拍转换后的速度",
+          "knowledge": ["twentieth-century-rhythmic-techniques.metric-modulation"],
+          "task": "identify",
+          "stimulus": ["text", "notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "前段为 {oldMeter}，{oldUnit} = {oldTempo}；转换处标明前段的 {oldEqual} 等于新段的 {newEqual}。新段中 {askUnit} 每分钟多少拍？",
+          "checksZh": [
+            "新段 {newEqual} 的速度等于前段 {oldEqual} 的速度",
+            "再按时值比例换算成 {askUnit} 的速度"
+          ],
+          "commonErrorsZh": ["把等式两侧的时值弄反", "忘记附点四分音符等于三个八分音符"],
+          "difficulty": ["dotted-values", "division-change"],
+          "level": 4
+        },
+        {
+          "id": "twentieth-century-rhythmic-techniques.identify-technique",
+          "titleZh": "辨认二十世纪节奏技法",
+          "knowledge": [
+            "twentieth-century-rhythmic-techniques.asymmetrical-meter",
+            "twentieth-century-rhythmic-techniques.ametric-music",
+            "twentieth-century-rhythmic-techniques.perceived-vs-notated-meter",
+            "twentieth-century-rhythmic-techniques.changing-meter",
+            "twentieth-century-rhythmic-techniques.polymeter",
+            "twentieth-century-rhythmic-techniques.metric-modulation",
+            "twentieth-century-rhythmic-techniques.timeline-notation",
+            "twentieth-century-rhythmic-techniques.feathered-beaming",
+            "twentieth-century-rhythmic-techniques.ostinato"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这段谱例或录音主要用了哪种节奏技法？",
+          "checksZh": [
+            "拍号逐小节改变为变拍子，各声部同时用不同拍子为交错拍子",
+            "“时值 = 时值”标记为节拍转换，以秒标示时间为时间线记谱",
+            "扇形展开或收拢的符杠为羽状符杠，反复的节奏或音高乐思为固定音型"
+          ],
+          "difficulty": ["implicit-polymeter", "perceived-vs-notated"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "pitch-and-pitch-class",
+      "title": "Pitch and Pitch Class",
+      "titleZh": "音高与音级",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/pitch-and-pitch-class/",
+      "summaryZh": "区分音高与音级：音级是由八度等价和等音等价联系起来的一组音高。集合理论用整数记法表示十二个音级，C = 0。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "pitch-and-pitch-class.pitch",
+          "title": "Pitch",
+          "titleZh": "音高",
+          "type": "concept",
+          "statementZh": "音高是具有特定频率的单个音，这一概念不含八度等价：C4 与 C3 是两个不同的音高。",
+          "terms": ["pitch"],
+          "requires": ["aspn"]
+        },
+        {
+          "id": "pitch-and-pitch-class.octave-equivalence",
+          "title": "Octave equivalence",
+          "titleZh": "八度等价",
+          "type": "rule",
+          "statementZh": "八度等价：拼写相同、相隔任意个八度的音视为等价，如 C3、C4、C9 都是 C；字母音名体系本身就隐含了这一点。",
+          "terms": ["octave equivalence"],
+          "requires": ["aspn"]
+        },
+        {
+          "id": "pitch-and-pitch-class.enharmonic-equivalence",
+          "title": "Enharmonic equivalence",
+          "titleZh": "等音等价",
+          "type": "rule",
+          "statementZh": "等音等价：在钢琴上按同一个键的音视为等价，即使拼写不同，如 A♭ 与 G♯；说“一共有十二个音”就隐含了这一点。调性音乐几乎总要区分等音（在 C 调中，降六级 le 的 A♭ 倾向 G，升五级 si 的 G♯ 倾向 A），后调性音乐往往不再区分。不过分析时要灵活：德彪西等准调性音乐有时不宜假定等音等价。",
+          "terms": ["enharmonic equivalence"],
+          "requires": ["half-and-whole-steps"]
+        },
+        {
+          "id": "pitch-and-pitch-class.pitch-class",
+          "title": "Pitch class",
+          "titleZh": "音级",
+          "type": "concept",
+          "statementZh": "集合理论中的“类”就是“组”：音级是由八度等价和等音等价联系起来的全部音高，如 A♭4、A♭3、G♯2 属于同一个音级。",
+          "terms": ["pitch class"],
+          "requires": [
+            "pitch-and-pitch-class.octave-equivalence",
+            "pitch-and-pitch-class.enharmonic-equivalence"
+          ],
+          "data": {
+            "sameClassExample": ["Ab4", "Ab3", "G#2"]
+          }
+        },
+        {
+          "id": "pitch-and-pitch-class.integer-notation",
+          "title": "Integer notation",
+          "titleZh": "整数记法",
+          "type": "rule",
+          "statementZh": "整数记法给每个音级一个 0–11 的整数：C 及其等音（如 B♯）为 0，C♯/D♭ 为 1，依此按半音递增，直到 B（C♭）为 11。十二个音级常画成钟面，以便做加减运算。",
+          "terms": ["integer notation", "clock face"],
+          "requires": ["pitch-and-pitch-class.pitch-class", "the-keyboard-and-grand-staff"],
+          "data": {
+            "pcOf": {
+              "C": 0,
+              "B#": 0,
+              "C#": 1,
+              "Db": 1,
+              "D": 2,
+              "Cx": 2,
+              "D#": 3,
+              "Eb": 3,
+              "E": 4,
+              "Fb": 4,
+              "F": 5,
+              "E#": 5,
+              "F#": 6,
+              "Gb": 6,
+              "G": 7,
+              "Fx": 7,
+              "G#": 8,
+              "Ab": 8,
+              "A": 9,
+              "Gx": 9,
+              "A#": 10,
+              "Bb": 10,
+              "B": 11,
+              "Cb": 11
+            },
+            "zero": "C"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "pitch-and-pitch-class.name-pc-integer",
+          "titleZh": "写出音级整数",
+          "knowledge": [
+            "pitch-and-pitch-class.integer-notation",
+            "pitch-and-pitch-class.pitch-class"
+          ],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": "note",
+          "promptZh": "写出 {note} 所属音级的整数（C = 0）。",
+          "checksZh": [
+            "答案等于该音所按琴键的音级（0–11）",
+            "等音拼写（如 B♯、F♭、C𝄪）按实际琴键计算"
+          ],
+          "commonErrorsZh": ["把 B♯ 算成 11 而不是 0", "把 F♭ 算成 5 而不是 4"],
+          "difficulty": ["accidentals", "clef"],
+          "level": 4,
+          "params": {
+            "accidentals": ["natural", "sharp", "flat", "double-sharp", "double-flat"],
+            "clefs": ["treble", "bass"],
+            "ask": "pc"
+          }
+        },
+        {
+          "id": "pitch-and-pitch-class.play-pc-integer",
+          "titleZh": "弹出指定音级",
+          "knowledge": [
+            "pitch-and-pitch-class.integer-notation",
+            "pitch-and-pitch-class.octave-equivalence"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-note",
+          "engine": "note",
+          "promptZh": "弹出音级 {pc} 中的任意一个音。",
+          "checksZh": ["所弹琴键的音级（MIDI 音高模 12）等于 {pc}", "任何八度都算正确"],
+          "difficulty": [],
+          "level": 4,
+          "params": {
+            "accidentals": ["natural", "sharp", "flat"],
+            "ask": "pc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "intervals-in-integer-notation",
+      "title": "Intervals in Integer Notation",
+      "titleZh": "整数记法中的音程",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/intervals-in-integer-notation/",
+      "summaryZh": "无调性分析以半音数而不是调性音程名称度量音程。按“音高或音级”与“有序或无序”两组属性，得到四种音程：有序音高音程、无序音高音程、有序音级音程和音程级。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "intervals-in-integer-notation.semitone-measure",
+          "title": "Intervals as semitone counts",
+          "titleZh": "以半音数度量音程",
+          "type": "rule",
+          "statementZh": "分析无调性音乐时不用“小三度”“增二度”等调性音程名，而用两音之间的半音数度量音程：G–B♭ 与 G–A♯ 在调性理论中不同，在无调性语境中是同一个音程 3。",
+          "terms": ["semitone"],
+          "requires": ["intervals", "pitch-and-pitch-class.integer-notation"]
+        },
+        {
+          "id": "intervals-in-integer-notation.four-interval-types",
+          "title": "Four interval types",
+          "titleZh": "四种音程",
+          "type": "concept",
+          "statementZh": "把“音高音程或音级音程”与“有序或无序”两两组合，得到四种音程：有序音高音程、无序音高音程、有序音级音程、无序音级音程（即音程级）。其中有序音高音程最具体（具体音高、具体八度、带方向），音程级最抽象。",
+          "terms": [
+            "ordered pitch interval",
+            "unordered pitch interval",
+            "ordered pitch-class interval",
+            "unordered pitch-class interval",
+            "interval class"
+          ],
+          "requires": [
+            "intervals-in-integer-notation.semitone-measure",
+            "pitch-and-pitch-class.pitch-class"
+          ],
+          "data": {
+            "types": [
+              {
+                "id": "ordered-pitch-interval",
+                "space": "pitch",
+                "ordered": true
+              },
+              {
+                "id": "unordered-pitch-interval",
+                "space": "pitch",
+                "ordered": false
+              },
+              {
+                "id": "ordered-pc-interval",
+                "space": "pitch-class",
+                "ordered": true
+              },
+              {
+                "id": "interval-class",
+                "space": "pitch-class",
+                "ordered": false
+              }
+            ],
+            "mostConcrete": "ordered-pitch-interval",
+            "mostAbstract": "interval-class"
+          }
+        },
+        {
+          "id": "intervals-in-integer-notation.ordered-pitch-interval",
+          "title": "Ordered pitch interval",
+          "titleZh": "有序音高音程",
+          "type": "rule",
+          "statementZh": "有序音高音程是两个音高之间的半音数，计入八度，并以正号表示上行、负号表示下行：C4→E4 为 +4，C4→E5 为 +16（4 个半音加一个八度的 12 个半音）。",
+          "terms": ["ordered pitch interval"],
+          "requires": ["intervals-in-integer-notation.four-interval-types"],
+          "data": {
+            "formula": "midi(second) - midi(first)",
+            "examples": [
+              {
+                "from": "C4",
+                "to": "E4",
+                "value": 4
+              },
+              {
+                "from": "C4",
+                "to": "E5",
+                "value": 16
+              },
+              {
+                "from": "E5",
+                "to": "C4",
+                "value": -16
+              }
+            ]
+          }
+        },
+        {
+          "id": "intervals-in-integer-notation.unordered-pitch-interval",
+          "title": "Unordered pitch interval",
+          "titleZh": "无序音高音程",
+          "type": "rule",
+          "statementZh": "无序音高音程同样计算两个音高之间的半音数（计入八度），但不标方向，因而更适合描述和声音程：C4 与 E5 之间为 16。",
+          "terms": ["unordered pitch interval"],
+          "requires": ["intervals-in-integer-notation.ordered-pitch-interval"],
+          "data": {
+            "formula": "abs(midi(second) - midi(first))",
+            "examples": [
+              {
+                "pitches": ["C4", "E5"],
+                "value": 16
+              }
+            ]
+          }
+        },
+        {
+          "id": "intervals-in-integer-notation.ordered-pc-interval",
+          "title": "Ordered pitch-class interval",
+          "titleZh": "有序音级音程",
+          "type": "rule",
+          "statementZh": "有序音级音程是在钟面上从第一个音级顺时针（上行）数到第二个音级的半音数：C→E 为 4，E→C 为 8。这就像 12 小时制的钟表，9 点到 5 点是 8 小时而不是 4 小时，所以 A（9）→F（5）也是 8。",
+          "terms": ["ordered pitch-class interval", "pitch-class space"],
+          "requires": [
+            "intervals-in-integer-notation.four-interval-types",
+            "pitch-and-pitch-class.integer-notation"
+          ],
+          "data": {
+            "formula": "(pc(second) - pc(first)) mod 12",
+            "examples": [
+              {
+                "from": 0,
+                "to": 4,
+                "value": 4
+              },
+              {
+                "from": 4,
+                "to": 0,
+                "value": 8
+              },
+              {
+                "from": 9,
+                "to": 5,
+                "value": 8
+              }
+            ]
+          }
+        },
+        {
+          "id": "intervals-in-integer-notation.interval-class",
+          "title": "Interval class",
+          "titleZh": "音程级",
+          "type": "rule",
+          "statementZh": "音程级（无序音级音程）是两个音级在钟面上沿顺时针或逆时针走的较短距离，因此只有 1–6 六种：有序音级音程 7、8、9、10、11 分别化为 5、4、3、2、1，C–E 与 E–C 都是音程级 4。音程级把一个音程、它的转位以及它们的复音程归为一类。",
+          "terms": ["interval class", "IC", "unordered pitch-class interval"],
+          "requires": ["intervals-in-integer-notation.ordered-pc-interval"],
+          "data": {
+            "formula": "min(d, 12 - d), d = (pc(second) - pc(first)) mod 12",
+            "values": [1, 2, 3, 4, 5, 6],
+            "reduce": {
+              "7": 5,
+              "8": 4,
+              "9": 3,
+              "10": 2,
+              "11": 1
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "intervals-in-integer-notation.pitch-intervals",
+          "titleZh": "求有序与无序音高音程",
+          "knowledge": [
+            "intervals-in-integer-notation.ordered-pitch-interval",
+            "intervals-in-integer-notation.unordered-pitch-interval"
+          ],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": "interval",
+          "promptZh": "从 {note1} 到 {note2}：写出有序音高音程和无序音高音程（如 −8, 8）。",
+          "checksZh": [
+            "有序音高音程 = 第二个音减第一个音的半音数，上行为正、下行为负",
+            "无序音高音程为它的绝对值",
+            "跨八度时照实计入 12，不化简"
+          ],
+          "commonErrorsZh": ["把 16 化简成 4", "下行时漏写负号"],
+          "difficulty": ["size", "compound", "direction"],
+          "level": 4,
+          "params": {
+            "qualities": ["P", "M", "m", "A", "d"],
+            "sizes": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "direction": ["above", "below"],
+            "range": ["C3", "C5"],
+            "ask": "pitch-intervals"
+          }
+        },
+        {
+          "id": "intervals-in-integer-notation.pc-interval-and-ic",
+          "titleZh": "求有序音级音程与音程级",
+          "knowledge": [
+            "intervals-in-integer-notation.ordered-pc-interval",
+            "intervals-in-integer-notation.interval-class"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "text"],
+          "response": "label",
+          "engine": "interval",
+          "promptZh": "从 {note1} 到 {note2}：写出有序音级音程和音程级（如 8, 4）。",
+          "checksZh": [
+            "有序音级音程 = (第二个音级 − 第一个音级) mod 12",
+            "音程级 = min(d, 12 − d)，在 1–6 之间"
+          ],
+          "commonErrorsZh": ["下行时按逆时针数有序音级音程", "音程级写成大于 6 的数"],
+          "difficulty": ["size", "direction"],
+          "level": 4,
+          "params": {
+            "qualities": ["P", "M", "m", "A", "d"],
+            "sizes": [2, 3, 4, 5, 6, 7, 8],
+            "direction": ["above", "below"],
+            "ask": "pc-intervals"
+          }
+        },
+        {
+          "id": "intervals-in-integer-notation.play-ordered-pitch-interval",
+          "titleZh": "按有序音高音程弹奏",
+          "knowledge": ["intervals-in-integer-notation.ordered-pitch-interval"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-note",
+          "engine": "interval",
+          "promptZh": "从 {given} 出发，弹出有序音高音程 {signedSemitones} 所到达的音。",
+          "checksZh": ["所弹音的 MIDI 音高 = 起始音 + {semitones}，八度必须正确"],
+          "commonErrorsZh": ["把负号当作上行", "跨八度时少算 12 个半音"],
+          "difficulty": ["size", "compound", "direction"],
+          "level": 4,
+          "params": {
+            "qualities": ["P", "M", "m"],
+            "sizes": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+            "direction": ["above", "below"],
+            "range": ["C3", "C5"],
+            "accidentals": ["natural"],
+            "ask": "build"
+          }
+        },
+        {
+          "id": "intervals-in-integer-notation.play-interval-class",
+          "titleZh": "弹出指定音程级",
+          "knowledge": ["intervals-in-integer-notation.interval-class"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-note",
+          "engine": "interval",
+          "promptZh": "弹出一个与 {given} 构成音程级 {ic} 的音（方向和八度不限）。",
+          "checksZh": ["设所弹音与 {given} 的有序音级音程为 d，则 min(d, 12 − d) = {ic}"],
+          "commonErrorsZh": ["只想到上方的音，忽略下方同样有效"],
+          "difficulty": ["size"],
+          "level": 4,
+          "params": {
+            "qualities": ["P", "M", "m", "A"],
+            "sizes": [2, 3, 4, 5, 6],
+            "direction": ["above"],
+            "accidentals": ["natural"],
+            "ask": "interval-class"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pc-sets-normal-order-and-transformations",
+      "title": "Pitch-Class Sets, Normal Order, and Transformations",
+      "titleZh": "音级集合、正常序与变换",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/pc-sets-normal-order-and-transformations/",
+      "summaryZh": "音级集合是作为一个整体看待的一组音级。本章讲解如何求正常序（最紧凑的上行排列），以及移位 Tn 与倒影 In 的计算和识别方法，钟面可辅助这些运算。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "pc-sets-normal-order-and-transformations.pc-set",
+          "title": "Pitch-class set",
+          "titleZh": "音级集合",
+          "type": "concept",
+          "statementZh": "把一组音级作为一个单位看待时，称为音级集合（pc set）；任何一组音级都可以是音级集合。",
+          "terms": ["pitch-class set", "pc set"],
+          "requires": ["pitch-and-pitch-class.pitch-class"]
+        },
+        {
+          "id": "pc-sets-normal-order-and-transformations.normal-order",
+          "title": "Normal order",
+          "titleZh": "正常序",
+          "type": "procedure",
+          "statementZh": "正常序是一组音级最紧凑的上行写法，写在方括号里，作用类似三和弦与七和弦的原位。求法：去掉重复音级，按上行把它们排在一个八度之内，再把第一个音级抄到末尾；找出相邻音级之间最大的有序音级音程，从这个最大音程右侧的音级开始重写。例如 G♯4、A2、D♯3、A4 得 8、9、3，相邻音程为 1、6、5，正常序为 [3, 8, 9]。",
+          "terms": ["normal order", "normal form"],
+          "requires": [
+            "pc-sets-normal-order-and-transformations.pc-set",
+            "intervals-in-integer-notation.ordered-pc-interval"
+          ],
+          "data": {
+            "brackets": "[]",
+            "steps": [
+              "remove duplicate pcs and list them ascending within one octave (any rotation)",
+              "append the first pc at the end",
+              "find the largest ordered pc interval between adjacent pcs",
+              "rewrite starting with the pc to the right of that interval"
+            ],
+            "example": {
+              "pitches": ["G#4", "A2", "D#3", "A4"],
+              "pcs": [8, 9, 3],
+              "adjacentIntervals": [1, 6, 5],
+              "normalOrder": [3, 8, 9]
+            }
+          }
+        },
+        {
+          "id": "pc-sets-normal-order-and-transformations.normal-order-ties",
+          "title": "Normal order tie-breaking",
+          "titleZh": "正常序的并列处理",
+          "type": "rule",
+          "statementZh": "若最大音程有并列，书中规定取向某一端排列最紧密的那种排列；若仍并列，取最紧密地排向底部的那种。书中没有把“向一端紧密”展开成具体的比较步骤。",
+          "requires": ["pc-sets-normal-order-and-transformations.normal-order"],
+          "data": {
+            "tieBreak": [
+              "ordering most closely packed to one side or the other",
+              "if still tied, ordering most closely packed to the bottom"
+            ],
+            "operationalizedInBook": false
+          }
+        },
+        {
+          "id": "pc-sets-normal-order-and-transformations.transposition",
+          "title": "Transposition (Tn)",
+          "titleZh": "移位 Tn",
+          "type": "rule",
+          "statementZh": "移位 Tn 把集合中每个整数加 n（模 12，超过 11 就绕回），如 T4 [11, 2, 4] = [3, 6, 8]；下标 n 称为指数，表示两个集合之间的有序音级音程。移位既可看作施加于对象的操作，也可看作两个对象之间距离的度量。移位不仅保持音程内容，也保持音程的排列次序，所以德彪西《沉没的教堂》中的动机 <2, 4, 11> 移到 <6, 8, 3> 仍可辨认。",
+          "terms": ["transposition", "Tn", "index number", "mod 12", "operation"],
+          "requires": ["pc-sets-normal-order-and-transformations.pc-set"],
+          "data": {
+            "operation": "Tn",
+            "formula": "(x + n) mod 12",
+            "example": {
+              "set": [11, 2, 4],
+              "n": 4,
+              "result": [3, 6, 8]
+            },
+            "musicExample": {
+              "work": "Debussy, La cathédrale engloutie",
+              "from": [2, 4, 11],
+              "to": [6, 8, 3],
+              "n": 4
+            }
+          }
+        },
+        {
+          "id": "pc-sets-normal-order-and-transformations.identify-transposition",
+          "title": "Identifying transpositions",
+          "titleZh": "识别移位关系",
+          "type": "procedure",
+          "statementZh": "判断两个集合的移位关系：把两者都写成正常序，用第二个集合逐项减去第一个集合（模 12）；若各差相同，两者即以该 Tn 相关。如 [3, 6, 8] 减 [11, 2, 4] 得 4、4、4，为 T4。",
+          "requires": [
+            "pc-sets-normal-order-and-transformations.transposition",
+            "pc-sets-normal-order-and-transformations.normal-order"
+          ],
+          "data": {
+            "method": "second minus first, term by term, both in normal order",
+            "example": {
+              "from": [11, 2, 4],
+              "to": [3, 6, 8],
+              "differences": [4, 4, 4],
+              "n": 4
+            }
+          }
+        },
+        {
+          "id": "pc-sets-normal-order-and-transformations.inversion-mod-12",
+          "title": "Inversion mod 12",
+          "titleZh": "模 12 倒影",
+          "type": "rule",
+          "statementZh": "若要求倒影却没有给出指数，就按模 12 取补：每个整数 x 变为 12 − x（4 变 8，6 仍为 6，0 仍为 0）。如 [2, 4, 7] 倒影为 [5, 8, 10]。",
+          "terms": ["inversion", "complement mod 12"],
+          "requires": ["pc-sets-normal-order-and-transformations.pc-set"],
+          "data": {
+            "formula": "(12 - x) mod 12",
+            "sameAs": "I0",
+            "example": {
+              "set": [2, 4, 7],
+              "result": [5, 8, 10]
+            }
+          }
+        },
+        {
+          "id": "pc-sets-normal-order-and-transformations.inversion-in",
+          "title": "Inversion (In)",
+          "titleZh": "倒影 In",
+          "type": "rule",
+          "statementZh": "In 表示先倒影再移位 n：先取每个整数的模 12 补数，再加 n；等价的算法是用 n 减去每个整数（y = n − x）。如 I8 [2, 4, 7]：倒影得 [5, 8, 10]，加 8 得 [1, 4, 6]；或 8 − 2、8 − 4、8 − 7 得 6、4、1。倒影后的集合与原集合音程内容相同，但排列相反：[2, 4, 7] 下方是 2、上方是 3，[1, 4, 6] 则下方是 3、上方是 2。",
+          "terms": ["inversion", "In", "index number"],
+          "requires": [
+            "pc-sets-normal-order-and-transformations.inversion-mod-12",
+            "pc-sets-normal-order-and-transformations.transposition"
+          ],
+          "data": {
+            "operation": "In",
+            "formula": "(n - x) mod 12",
+            "otherNotation": "TnI",
+            "example": {
+              "set": [2, 4, 7],
+              "n": 8,
+              "invertedFirst": [5, 8, 10],
+              "result": [1, 4, 6]
+            },
+            "musicExample": {
+              "work": "Chen Yi, Duo Ye",
+              "from": [2, 4, 7],
+              "to": [1, 4, 6],
+              "n": 8
+            }
+          }
+        },
+        {
+          "id": "pc-sets-normal-order-and-transformations.identify-inversion",
+          "title": "Identifying inversions",
+          "titleZh": "识别倒影关系",
+          "type": "procedure",
+          "statementZh": "以倒影相关的两个音级之和恒等于指数 n（因为 y = n − x，所以 n = x + y），和超过 11 时减 12。把两个集合都写成正常序上下对齐，按相反次序配对相加：第一个集合的首项加第二个集合的末项，依次向内，各和相同即为 In（交叉相加法）。",
+          "terms": ["cross-addition"],
+          "requires": [
+            "pc-sets-normal-order-and-transformations.inversion-in",
+            "pc-sets-normal-order-and-transformations.normal-order"
+          ],
+          "data": {
+            "method": "pair first of A with last of B, second with second-to-last, ...; all sums equal n (mod 12)",
+            "example": {
+              "a": [2, 4, 7],
+              "b": [1, 4, 6],
+              "sums": [8, 8, 8],
+              "n": 8
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "pc-sets-normal-order-and-transformations.find-normal-order",
+          "titleZh": "求正常序",
+          "knowledge": [
+            "pc-sets-normal-order-and-transformations.normal-order",
+            "pc-sets-normal-order-and-transformations.normal-order-ties"
+          ],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-sequence",
+          "engine": "pc-set",
+          "params": {
+            "cardinalities": [3, 4, 5],
+            "ask": "normal-order"
+          },
+          "promptZh": "求 {notes} 的正常序，并按正常序的次序依次弹出这些音（八度不限，最好在一个八度内上行）。",
+          "checksZh": ["所弹音级及其次序等于正常序", "每个音级只弹一次"],
+          "commonErrorsZh": [
+            "没有把第一个音级抄到末尾，漏看首尾之间的音程",
+            "从最大音程左侧而不是右侧的音级开始"
+          ],
+          "difficulty": ["cardinality", "symmetry"],
+          "level": 4
+        },
+        {
+          "id": "pc-sets-normal-order-and-transformations.transpose-set",
+          "titleZh": "移位音级集合",
+          "knowledge": ["pc-sets-normal-order-and-transformations.transposition"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-chord",
+          "engine": "pc-set",
+          "params": {
+            "cardinalities": [3, 4],
+            "ask": "transpose"
+          },
+          "promptZh": "对 {notes} 施行 {operation}（每个音级加 {n}），弹出结果（八度和排列不限）。",
+          "checksZh": ["所弹音级集合等于每个音级加 {n} 后模 12 的结果"],
+          "commonErrorsZh": ["结果超过 11 时没有减 12"],
+          "difficulty": ["cardinality"],
+          "level": 4
+        },
+        {
+          "id": "pc-sets-normal-order-and-transformations.invert-set",
+          "titleZh": "倒影音级集合",
+          "knowledge": [
+            "pc-sets-normal-order-and-transformations.inversion-mod-12",
+            "pc-sets-normal-order-and-transformations.inversion-in"
+          ],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-chord",
+          "engine": "pc-set",
+          "params": {
+            "cardinalities": [3, 4],
+            "ask": "invert"
+          },
+          "promptZh": "对 {notes} 施行 I{n}：每个音级 x 变为 {n} − x（模 12），弹出结果（八度和排列不限）。",
+          "checksZh": ["所弹音级集合等于 {n} 减去每个音级后模 12 的结果"],
+          "commonErrorsZh": ["先加 n 再倒影，得到的是 I(−n)", "只取补数而忘记移位 n"],
+          "difficulty": ["cardinality"],
+          "level": 4
+        },
+        {
+          "id": "pc-sets-normal-order-and-transformations.identify-relation",
+          "titleZh": "判断 Tn/In 关系与指数",
+          "knowledge": [
+            "pc-sets-normal-order-and-transformations.identify-transposition",
+            "pc-sets-normal-order-and-transformations.identify-inversion"
+          ],
+          "task": "identify",
+          "stimulus": ["text", "notation"],
+          "response": "label",
+          "engine": "pc-set",
+          "promptZh": "集合 A = {setA}，集合 B = {setB}（都已写成正常序）。B 与 A 是 Tn 还是 In 关系？n 是多少？",
+          "checksZh": [
+            "Tn：B 逐项减 A 的差（模 12）全部相同",
+            "In：A 的首项加 B 的末项并依次向内配对，各和（模 12）全部相同"
+          ],
+          "difficulty": ["cardinality", "symmetry"],
+          "level": 4,
+          "params": {
+            "cardinalities": [3, 4],
+            "ask": "relation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set-class-and-prime-form",
+      "title": "Set Class and Prime Form",
+      "titleZh": "集合类与原型",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/set-class-and-prime-form/",
+      "summaryZh": "集合类是由移位或倒影相互联系的全部音级集合，以原型命名。本章给出求原型的五个步骤，并介绍按基数排列、附福特编号与音程级向量的集合类表。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "set-class-and-prime-form.set-class",
+          "title": "Set class",
+          "titleZh": "集合类",
+          "type": "concept",
+          "statementZh": "集合类（pitch-class set class 的简称）是由移位或倒影相互联系的一组音级集合；音级集合可以是分析者出于任何理由放在一起的音，集合类则是彼此有特定关系的“集合的集合”。同一集合类的成员听起来相似，如巴托克《主题与倒影》中以 T5、I8、I6 相关的各个集合。",
+          "terms": ["set class", "pitch-class set class"],
+          "requires": [
+            "pc-sets-normal-order-and-transformations.transposition",
+            "pc-sets-normal-order-and-transformations.inversion-in"
+          ],
+          "data": {
+            "musicExample": {
+              "work": "Bartók, Subject and Reflection",
+              "sets": [
+                [10, 0, 2, 3, 5],
+                [3, 5, 7, 8, 10]
+              ],
+              "relation": "T5"
+            }
+          }
+        },
+        {
+          "id": "set-class-and-prime-form.triads-as-set-class",
+          "title": "Triads as one set class",
+          "titleZh": "大小三和弦同属一个集合类",
+          "type": "rule",
+          "statementZh": "同性质的三和弦以移位相关：T2 把 C 大三和弦 [0, 4, 7] 变为 D 大三和弦 [2, 6, 9]，把 a 小三和弦 [9, 0, 4] 变为 b 小三和弦 [11, 2, 6]。大、小三和弦之间以倒影相关：I0 把 C 大三和弦变为 f 小三和弦 [5, 8, 0]，I2 把它变为 g 小三和弦 [7, 10, 2]。因此所有大、小三和弦同属集合类 (037)。",
+          "requires": ["set-class-and-prime-form.set-class", "triads"],
+          "data": {
+            "examples": [
+              {
+                "set": [0, 4, 7],
+                "op": "T2",
+                "result": [2, 6, 9]
+              },
+              {
+                "set": [9, 0, 4],
+                "op": "T2",
+                "result": [11, 2, 6]
+              },
+              {
+                "set": [0, 4, 7],
+                "op": "I0",
+                "result": [5, 8, 0]
+              },
+              {
+                "set": [0, 4, 7],
+                "op": "I2",
+                "result": [7, 10, 2]
+              }
+            ],
+            "primeForm": [0, 3, 7]
+          }
+        },
+        {
+          "id": "set-class-and-prime-form.prime-form",
+          "title": "Prime form",
+          "titleZh": "原型",
+          "type": "procedure",
+          "statementZh": "集合类以原型命名，原型写在圆括号中、不加逗号，10 写作 T，如 (02357)、(02468T)。求法：①求正常序；②移位使首项为 0；③把②的结果倒影并重写为正常序；④再移位使首项为 0；⑤比较②与④，取更向左紧凑的一个。例如 [10, 0, 2, 3, 5] 经 T2 得 [0, 2, 4, 5, 7]，其倒影的正常序 [5, 7, 8, 10, 0] 经 T7 得 [0, 2, 3, 5, 7]，原型为 (02357)。",
+          "terms": ["prime form"],
+          "requires": [
+            "set-class-and-prime-form.set-class",
+            "pc-sets-normal-order-and-transformations.normal-order"
+          ],
+          "data": {
+            "brackets": "()",
+            "separator": "",
+            "digitForTen": "T",
+            "steps": [
+              "normal order",
+              "transpose so the first pc is 0",
+              "invert the result and put it in normal order",
+              "transpose that so the first pc is 0",
+              "choose the more compact to the left of step 2 and step 4"
+            ],
+            "example": {
+              "normalOrder": [10, 0, 2, 3, 5],
+              "step2": {
+                "op": "T2",
+                "result": [0, 2, 4, 5, 7]
+              },
+              "step3": {
+                "op": "I0",
+                "result": [5, 7, 8, 10, 0]
+              },
+              "step4": {
+                "op": "T7",
+                "result": [0, 2, 3, 5, 7]
+              },
+              "primeForm": [0, 2, 3, 5, 7]
+            }
+          }
+        },
+        {
+          "id": "set-class-and-prime-form.prime-form-table-convention",
+          "title": "Prime forms in the set class table",
+          "titleZh": "集合类表采用的原型写法",
+          "type": "rule",
+          "statementZh": "书中只说取“更向左紧凑”的形式，没有说明比较方法；其集合类表在福特与拉恩两种约定不同的六个集合类（5-20、6-Z29、6-31、7-Z18、7-20、8-26）上都采用拉恩的写法，如 5-20 记为 (01568) 而不是福特的 (01378)。按拉恩的比较法，从两种以 0 开始的形式的末项往前比：倒数第二项较小者优先，再比倒数第三项，依此类推。",
+          "terms": ["Forte", "Rahn"],
+          "requires": ["set-class-and-prime-form.prime-form"],
+          "data": {
+            "convention": "Rahn",
+            "compare": "from the right: smaller second-to-last element wins, then third-to-last, and so on",
+            "differences": [
+              {
+                "forte": "5-20",
+                "table": [0, 1, 5, 6, 8],
+                "fortePrimeForm": [0, 1, 3, 7, 8]
+              },
+              {
+                "forte": "6-31",
+                "table": [0, 1, 4, 5, 7, 9],
+                "fortePrimeForm": [0, 1, 3, 5, 8, 9]
+              },
+              {
+                "forte": "6-Z29",
+                "table": [0, 2, 3, 6, 7, 9],
+                "fortePrimeForm": [0, 1, 3, 6, 8, 9]
+              },
+              {
+                "forte": "7-20",
+                "table": [0, 1, 2, 5, 6, 7, 9],
+                "fortePrimeForm": [0, 1, 2, 4, 7, 8, 9]
+              },
+              {
+                "forte": "7-Z18",
+                "table": [0, 1, 4, 5, 6, 7, 9],
+                "fortePrimeForm": [0, 1, 2, 3, 5, 8, 9]
+              },
+              {
+                "forte": "8-26",
+                "table": [0, 1, 3, 4, 5, 7, 8, 10],
+                "fortePrimeForm": [0, 1, 2, 4, 5, 7, 9, 10]
+              }
+            ]
+          }
+        },
+        {
+          "id": "set-class-and-prime-form.prime-form-is-label",
+          "title": "Prime form is only a label",
+          "titleZh": "原型只是标签",
+          "type": "rule",
+          "statementZh": "原型只是集合类的名称，本身没有特殊地位：作曲家用了恰好是 [0, 1, 4] 的集合，并不因为它与原型 (014) 的整数相同而有特别意义。",
+          "requires": ["set-class-and-prime-form.prime-form"]
+        },
+        {
+          "id": "set-class-and-prime-form.set-class-table",
+          "title": "The set class table",
+          "titleZh": "集合类表",
+          "type": "concept",
+          "statementZh": "集合类的数目有限：三到九个音的集合类共 208 个，集合类表按基数排列，每个附原型、福特编号（形如 3-11，部分带 Z，如 4-Z15）和音程级向量。表中把互补的集合类左右成对列出，两者合起来构成全部十二个音级：基数不为 6 时 n-k 的补集是 (12−n)-k，如 3-1 与 9-1。",
+          "terms": ["set class table", "Forte number", "complement", "cardinality"],
+          "requires": ["set-class-and-prime-form.prime-form"],
+          "data": {
+            "counts": {
+              "3": 12,
+              "9": 12,
+              "4": 29,
+              "8": 29,
+              "5": 38,
+              "7": 38,
+              "6": 50
+            },
+            "complementRule": "for cardinality n != 6 the complement of n-k is (12-n)-k; a Z hexachord complements its Z partner; every other hexachord is self-complementary",
+            "hexachordZPairs": [
+              ["6-Z3", "6-Z36"],
+              ["6-Z4", "6-Z37"],
+              ["6-Z11", "6-Z40"],
+              ["6-Z12", "6-Z41"],
+              ["6-Z13", "6-Z42"],
+              ["6-Z6", "6-Z38"],
+              ["6-Z24", "6-Z46"],
+              ["6-Z17", "6-Z43"],
+              ["6-Z25", "6-Z47"],
+              ["6-Z19", "6-Z44"],
+              ["6-Z26", "6-Z48"],
+              ["6-Z10", "6-Z39"],
+              ["6-Z28", "6-Z49"],
+              ["6-Z29", "6-Z50"],
+              ["6-Z23", "6-Z45"]
+            ],
+            "columns": ["forte", "primeForm", "intervalClassVector"],
+            "table": [
+              ["3-1", [0, 1, 2], [2, 1, 0, 0, 0, 0]],
+              ["9-1", [0, 1, 2, 3, 4, 5, 6, 7, 8], [8, 7, 6, 6, 6, 3]],
+              ["3-2", [0, 1, 3], [1, 1, 1, 0, 0, 0]],
+              ["9-2", [0, 1, 2, 3, 4, 5, 6, 7, 9], [7, 7, 7, 6, 6, 3]],
+              ["3-3", [0, 1, 4], [1, 0, 1, 1, 0, 0]],
+              ["9-3", [0, 1, 2, 3, 4, 5, 6, 8, 9], [7, 6, 7, 7, 6, 3]],
+              ["3-4", [0, 1, 5], [1, 0, 0, 1, 1, 0]],
+              ["9-4", [0, 1, 2, 3, 4, 5, 7, 8, 9], [7, 6, 6, 7, 7, 3]],
+              ["3-5", [0, 1, 6], [1, 0, 0, 0, 1, 1]],
+              ["9-5", [0, 1, 2, 3, 4, 6, 7, 8, 9], [7, 6, 6, 6, 7, 4]],
+              ["3-6", [0, 2, 4], [0, 2, 0, 1, 0, 0]],
+              ["9-6", [0, 1, 2, 3, 4, 5, 6, 8, 10], [6, 8, 6, 7, 6, 3]],
+              ["3-7", [0, 2, 5], [0, 1, 1, 0, 1, 0]],
+              ["9-7", [0, 1, 2, 3, 4, 5, 7, 8, 10], [6, 7, 7, 6, 7, 3]],
+              ["3-8", [0, 2, 6], [0, 1, 0, 1, 0, 1]],
+              ["9-8", [0, 1, 2, 3, 4, 6, 7, 8, 10], [6, 7, 6, 7, 6, 4]],
+              ["3-9", [0, 2, 7], [0, 1, 0, 0, 2, 0]],
+              ["9-9", [0, 1, 2, 3, 5, 6, 7, 8, 10], [6, 7, 6, 6, 8, 3]],
+              ["3-10", [0, 3, 6], [0, 0, 2, 0, 0, 1]],
+              ["9-10", [0, 1, 2, 3, 4, 6, 7, 9, 10], [6, 6, 8, 6, 6, 4]],
+              ["3-11", [0, 3, 7], [0, 0, 1, 1, 1, 0]],
+              ["9-11", [0, 1, 2, 3, 5, 6, 7, 9, 10], [6, 6, 7, 7, 7, 3]],
+              ["3-12", [0, 4, 8], [0, 0, 0, 3, 0, 0]],
+              ["9-12", [0, 1, 2, 4, 5, 6, 8, 9, 10], [6, 6, 6, 9, 6, 3]],
+              ["4-1", [0, 1, 2, 3], [3, 2, 1, 0, 0, 0]],
+              ["8-1", [0, 1, 2, 3, 4, 5, 6, 7], [7, 6, 5, 4, 4, 2]],
+              ["4-2", [0, 1, 2, 4], [2, 2, 1, 1, 0, 0]],
+              ["8-2", [0, 1, 2, 3, 4, 5, 6, 8], [6, 6, 5, 5, 4, 2]],
+              ["4-4", [0, 1, 2, 5], [2, 1, 1, 1, 1, 0]],
+              ["8-4", [0, 1, 2, 3, 4, 5, 7, 8], [6, 5, 5, 5, 5, 2]],
+              ["4-5", [0, 1, 2, 6], [2, 1, 0, 1, 1, 1]],
+              ["8-5", [0, 1, 2, 3, 4, 6, 7, 8], [6, 5, 4, 5, 5, 3]],
+              ["4-6", [0, 1, 2, 7], [2, 1, 0, 0, 2, 1]],
+              ["8-6", [0, 1, 2, 3, 5, 6, 7, 8], [6, 5, 4, 4, 6, 3]],
+              ["4-3", [0, 1, 3, 4], [2, 1, 2, 1, 0, 0]],
+              ["8-3", [0, 1, 2, 3, 4, 5, 6, 9], [6, 5, 6, 5, 4, 2]],
+              ["4-11", [0, 1, 3, 5], [1, 2, 1, 1, 1, 0]],
+              ["8-11", [0, 1, 2, 3, 4, 5, 7, 9], [5, 6, 5, 5, 5, 2]],
+              ["4-13", [0, 1, 3, 6], [1, 1, 2, 0, 1, 1]],
+              ["8-13", [0, 1, 2, 3, 4, 6, 7, 9], [5, 5, 6, 4, 5, 3]],
+              ["4-Z29", [0, 1, 3, 7], [1, 1, 1, 1, 1, 1]],
+              ["8-Z29", [0, 1, 2, 3, 5, 6, 7, 9], [5, 5, 5, 5, 5, 3]],
+              ["4-7", [0, 1, 4, 5], [2, 0, 1, 2, 1, 0]],
+              ["8-7", [0, 1, 2, 3, 4, 5, 8, 9], [6, 4, 5, 6, 5, 2]],
+              ["4-Z15", [0, 1, 4, 6], [1, 1, 1, 1, 1, 1]],
+              ["8-Z15", [0, 1, 2, 3, 4, 6, 8, 9], [5, 5, 5, 5, 5, 3]],
+              ["4-18", [0, 1, 4, 7], [1, 0, 2, 1, 1, 1]],
+              ["8-18", [0, 1, 2, 3, 5, 6, 8, 9], [5, 4, 6, 5, 5, 3]],
+              ["4-19", [0, 1, 4, 8], [1, 0, 1, 3, 1, 0]],
+              ["8-19", [0, 1, 2, 4, 5, 6, 8, 9], [5, 4, 5, 7, 5, 2]],
+              ["4-8", [0, 1, 5, 6], [2, 0, 0, 1, 2, 1]],
+              ["8-8", [0, 1, 2, 3, 4, 7, 8, 9], [6, 4, 4, 5, 6, 3]],
+              ["4-16", [0, 1, 5, 7], [1, 1, 0, 1, 2, 1]],
+              ["8-16", [0, 1, 2, 3, 5, 7, 8, 9], [5, 5, 4, 5, 6, 3]],
+              ["4-20", [0, 1, 5, 8], [1, 0, 1, 2, 2, 0]],
+              ["8-20", [0, 1, 2, 4, 5, 7, 8, 9], [5, 4, 5, 6, 6, 2]],
+              ["4-9", [0, 1, 6, 7], [2, 0, 0, 0, 2, 2]],
+              ["8-9", [0, 1, 2, 3, 6, 7, 8, 9], [6, 4, 4, 4, 6, 4]],
+              ["4-10", [0, 2, 3, 5], [1, 2, 2, 0, 1, 0]],
+              ["8-10", [0, 2, 3, 4, 5, 6, 7, 9], [5, 6, 6, 4, 5, 2]],
+              ["4-12", [0, 2, 3, 6], [1, 1, 2, 1, 0, 1]],
+              ["8-12", [0, 1, 3, 4, 5, 6, 7, 9], [5, 5, 6, 5, 4, 3]],
+              ["4-14", [0, 2, 3, 7], [1, 1, 1, 1, 2, 0]],
+              ["8-14", [0, 1, 2, 4, 5, 6, 7, 9], [5, 5, 5, 5, 6, 2]],
+              ["4-21", [0, 2, 4, 6], [0, 3, 0, 2, 0, 1]],
+              ["8-21", [0, 1, 2, 3, 4, 6, 8, 10], [4, 7, 4, 6, 4, 3]],
+              ["4-22", [0, 2, 4, 7], [0, 2, 1, 1, 2, 0]],
+              ["8-22", [0, 1, 2, 3, 5, 6, 8, 10], [4, 6, 5, 5, 6, 2]],
+              ["4-24", [0, 2, 4, 8], [0, 2, 0, 3, 0, 1]],
+              ["8-24", [0, 1, 2, 4, 5, 6, 8, 10], [4, 6, 4, 7, 4, 3]],
+              ["4-23", [0, 2, 5, 7], [0, 2, 1, 0, 3, 0]],
+              ["8-23", [0, 1, 2, 3, 5, 7, 8, 10], [4, 6, 5, 4, 7, 2]],
+              ["4-27", [0, 2, 5, 8], [0, 1, 2, 1, 1, 1]],
+              ["8-27", [0, 1, 2, 4, 5, 7, 8, 10], [4, 5, 6, 5, 5, 3]],
+              ["4-25", [0, 2, 6, 8], [0, 2, 0, 2, 0, 2]],
+              ["8-25", [0, 1, 2, 4, 6, 7, 8, 10], [4, 6, 4, 6, 4, 4]],
+              ["4-17", [0, 3, 4, 7], [1, 0, 2, 2, 1, 0]],
+              ["8-17", [0, 1, 3, 4, 5, 6, 8, 9], [5, 4, 6, 6, 5, 2]],
+              ["4-26", [0, 3, 5, 8], [0, 1, 2, 1, 2, 0]],
+              ["8-26", [0, 1, 3, 4, 5, 7, 8, 10], [4, 5, 6, 5, 6, 2]],
+              ["4-28", [0, 3, 6, 9], [0, 0, 4, 0, 0, 2]],
+              ["8-28", [0, 1, 3, 4, 6, 7, 9, 10], [4, 4, 8, 4, 4, 4]],
+              ["5-1", [0, 1, 2, 3, 4], [4, 3, 2, 1, 0, 0]],
+              ["7-1", [0, 1, 2, 3, 4, 5, 6], [6, 5, 4, 3, 2, 1]],
+              ["5-2", [0, 1, 2, 3, 5], [3, 3, 2, 1, 1, 0]],
+              ["7-2", [0, 1, 2, 3, 4, 5, 7], [5, 5, 4, 3, 3, 1]],
+              ["5-4", [0, 1, 2, 3, 6], [3, 2, 2, 1, 1, 1]],
+              ["7-4", [0, 1, 2, 3, 4, 6, 7], [5, 4, 4, 3, 3, 2]],
+              ["5-5", [0, 1, 2, 3, 7], [3, 2, 1, 1, 2, 1]],
+              ["7-5", [0, 1, 2, 3, 5, 6, 7], [5, 4, 3, 3, 4, 2]],
+              ["5-3", [0, 1, 2, 4, 5], [3, 2, 2, 2, 1, 0]],
+              ["7-3", [0, 1, 2, 3, 4, 5, 8], [5, 4, 4, 4, 3, 1]],
+              ["5-9", [0, 1, 2, 4, 6], [2, 3, 1, 2, 1, 1]],
+              ["7-9", [0, 1, 2, 3, 4, 6, 8], [4, 5, 3, 4, 3, 2]],
+              ["5-Z36", [0, 1, 2, 4, 7], [2, 2, 2, 1, 2, 1]],
+              ["7-Z36", [0, 1, 2, 3, 5, 6, 8], [4, 4, 4, 3, 4, 2]],
+              ["5-13", [0, 1, 2, 4, 8], [2, 2, 1, 3, 1, 1]],
+              ["7-13", [0, 1, 2, 4, 5, 6, 8], [4, 4, 3, 5, 3, 2]],
+              ["5-6", [0, 1, 2, 5, 6], [3, 1, 1, 2, 2, 1]],
+              ["7-6", [0, 1, 2, 3, 4, 7, 8], [5, 3, 3, 4, 4, 2]],
+              ["5-14", [0, 1, 2, 5, 7], [2, 2, 1, 1, 3, 1]],
+              ["7-14", [0, 1, 2, 3, 5, 7, 8], [4, 4, 3, 3, 5, 2]],
+              ["5-Z38", [0, 1, 2, 5, 8], [2, 1, 2, 2, 2, 1]],
+              ["7-Z38", [0, 1, 2, 4, 5, 7, 8], [4, 3, 4, 4, 4, 2]],
+              ["5-7", [0, 1, 2, 6, 7], [3, 1, 0, 1, 3, 2]],
+              ["7-7", [0, 1, 2, 3, 6, 7, 8], [5, 3, 2, 3, 5, 3]],
+              ["5-15", [0, 1, 2, 6, 8], [2, 2, 0, 2, 2, 2]],
+              ["7-15", [0, 1, 2, 4, 6, 7, 8], [4, 4, 2, 4, 4, 3]],
+              ["5-10", [0, 1, 3, 4, 6], [2, 2, 3, 1, 1, 1]],
+              ["7-10", [0, 1, 2, 3, 4, 6, 9], [4, 4, 5, 3, 3, 2]],
+              ["5-16", [0, 1, 3, 4, 7], [2, 1, 3, 2, 1, 1]],
+              ["7-16", [0, 1, 2, 3, 5, 6, 9], [4, 3, 5, 4, 3, 2]],
+              ["5-Z17", [0, 1, 3, 4, 8], [2, 1, 2, 3, 2, 0]],
+              ["7-Z17", [0, 1, 2, 4, 5, 6, 9], [4, 3, 4, 5, 4, 1]],
+              ["5-Z12", [0, 1, 3, 5, 6], [2, 2, 2, 1, 2, 1]],
+              ["7-Z12", [0, 1, 2, 3, 4, 7, 9], [4, 4, 4, 3, 4, 2]],
+              ["5-24", [0, 1, 3, 5, 7], [1, 3, 1, 2, 2, 1]],
+              ["7-24", [0, 1, 2, 3, 5, 7, 9], [3, 5, 3, 4, 4, 2]],
+              ["5-27", [0, 1, 3, 5, 8], [1, 2, 2, 2, 3, 0]],
+              ["7-27", [0, 1, 2, 4, 5, 7, 9], [3, 4, 4, 4, 5, 1]],
+              ["5-19", [0, 1, 3, 6, 7], [2, 1, 2, 1, 2, 2]],
+              ["7-19", [0, 1, 2, 3, 6, 7, 9], [4, 3, 4, 3, 4, 3]],
+              ["5-29", [0, 1, 3, 6, 8], [1, 2, 2, 1, 3, 1]],
+              ["7-29", [0, 1, 2, 4, 6, 7, 9], [3, 4, 4, 3, 5, 2]],
+              ["5-31", [0, 1, 3, 6, 9], [1, 1, 4, 1, 1, 2]],
+              ["7-31", [0, 1, 3, 4, 6, 7, 9], [3, 3, 6, 3, 3, 3]],
+              ["5-Z18", [0, 1, 4, 5, 7], [2, 1, 2, 2, 2, 1]],
+              ["7-Z18", [0, 1, 4, 5, 6, 7, 9], [4, 3, 4, 4, 4, 2]],
+              ["5-21", [0, 1, 4, 5, 8], [2, 0, 2, 4, 2, 0]],
+              ["7-21", [0, 1, 2, 4, 5, 8, 9], [4, 2, 4, 6, 4, 1]],
+              ["5-30", [0, 1, 4, 6, 8], [1, 2, 1, 3, 2, 1]],
+              ["7-30", [0, 1, 2, 4, 6, 8, 9], [3, 4, 3, 5, 4, 2]],
+              ["5-32", [0, 1, 4, 6, 9], [1, 1, 3, 2, 2, 1]],
+              ["7-32", [0, 1, 3, 4, 6, 8, 9], [3, 3, 5, 4, 4, 2]],
+              ["5-22", [0, 1, 4, 7, 8], [2, 0, 2, 3, 2, 1]],
+              ["7-22", [0, 1, 2, 5, 6, 8, 9], [4, 2, 4, 5, 4, 2]],
+              ["5-20", [0, 1, 5, 6, 8], [2, 1, 1, 2, 3, 1]],
+              ["7-20", [0, 1, 2, 5, 6, 7, 9], [4, 3, 3, 4, 5, 2]],
+              ["5-8", [0, 2, 3, 4, 6], [2, 3, 2, 2, 0, 1]],
+              ["7-8", [0, 2, 3, 4, 5, 6, 8], [4, 5, 4, 4, 2, 2]],
+              ["5-11", [0, 2, 3, 4, 7], [2, 2, 2, 2, 2, 0]],
+              ["7-11", [0, 1, 3, 4, 5, 6, 8], [4, 4, 4, 4, 4, 1]],
+              ["5-23", [0, 2, 3, 5, 7], [1, 3, 2, 1, 3, 0]],
+              ["7-23", [0, 2, 3, 4, 5, 7, 9], [3, 5, 4, 3, 5, 1]],
+              ["5-25", [0, 2, 3, 5, 8], [1, 2, 3, 1, 2, 1]],
+              ["7-25", [0, 2, 3, 4, 6, 7, 9], [3, 4, 5, 3, 4, 2]],
+              ["5-28", [0, 2, 3, 6, 8], [1, 2, 2, 2, 1, 2]],
+              ["7-28", [0, 1, 3, 5, 6, 7, 9], [3, 4, 4, 4, 3, 3]],
+              ["5-26", [0, 2, 4, 5, 8], [1, 2, 2, 3, 1, 1]],
+              ["7-26", [0, 1, 3, 4, 5, 7, 9], [3, 4, 4, 5, 3, 2]],
+              ["5-33", [0, 2, 4, 6, 8], [0, 4, 0, 4, 0, 2]],
+              ["7-33", [0, 1, 2, 4, 6, 8, 10], [2, 6, 2, 6, 2, 3]],
+              ["5-34", [0, 2, 4, 6, 9], [0, 3, 2, 2, 2, 1]],
+              ["7-34", [0, 1, 3, 4, 6, 8, 10], [2, 5, 4, 4, 4, 2]],
+              ["5-35", [0, 2, 4, 7, 9], [0, 3, 2, 1, 4, 0]],
+              ["7-35", [0, 1, 3, 5, 6, 8, 10], [2, 5, 4, 3, 6, 1]],
+              ["5-Z37", [0, 3, 4, 5, 8], [2, 1, 2, 3, 2, 0]],
+              ["7-Z37", [0, 1, 3, 4, 5, 7, 8], [4, 3, 4, 5, 4, 1]],
+              ["6-1", [0, 1, 2, 3, 4, 5], [5, 4, 3, 2, 1, 0]],
+              ["6-2", [0, 1, 2, 3, 4, 6], [4, 4, 3, 2, 1, 1]],
+              ["6-Z36", [0, 1, 2, 3, 4, 7], [4, 3, 3, 2, 2, 1]],
+              ["6-Z3", [0, 1, 2, 3, 5, 6], [4, 3, 3, 2, 2, 1]],
+              ["6-Z37", [0, 1, 2, 3, 4, 8], [4, 3, 2, 3, 2, 1]],
+              ["6-Z4", [0, 1, 2, 4, 5, 6], [4, 3, 2, 3, 2, 1]],
+              ["6-9", [0, 1, 2, 3, 5, 7], [3, 4, 2, 2, 3, 1]],
+              ["6-Z40", [0, 1, 2, 3, 5, 8], [3, 3, 3, 2, 3, 1]],
+              ["6-Z11", [0, 1, 2, 4, 5, 7], [3, 3, 3, 2, 3, 1]],
+              ["6-5", [0, 1, 2, 3, 6, 7], [4, 2, 2, 2, 3, 2]],
+              ["6-Z41", [0, 1, 2, 3, 6, 8], [3, 3, 2, 2, 3, 2]],
+              ["6-Z12", [0, 1, 2, 4, 6, 7], [3, 3, 2, 2, 3, 2]],
+              ["6-Z42", [0, 1, 2, 3, 6, 9], [3, 2, 4, 2, 2, 2]],
+              ["6-Z13", [0, 1, 3, 4, 6, 7], [3, 2, 4, 2, 2, 2]],
+              ["6-Z38", [0, 1, 2, 3, 7, 8], [4, 2, 1, 2, 4, 2]],
+              ["6-Z6", [0, 1, 2, 5, 6, 7], [4, 2, 1, 2, 4, 2]],
+              ["6-15", [0, 1, 2, 4, 5, 8], [3, 2, 3, 4, 2, 1]],
+              ["6-22", [0, 1, 2, 4, 6, 8], [2, 4, 1, 4, 2, 2]],
+              ["6-Z46", [0, 1, 2, 4, 6, 9], [2, 3, 3, 3, 3, 1]],
+              ["6-Z24", [0, 1, 3, 4, 6, 8], [2, 3, 3, 3, 3, 1]],
+              ["6-Z17", [0, 1, 2, 4, 7, 8], [3, 2, 2, 3, 3, 2]],
+              ["6-Z43", [0, 1, 2, 5, 6, 8], [3, 2, 2, 3, 3, 2]],
+              ["6-Z47", [0, 1, 2, 4, 7, 9], [2, 3, 3, 2, 4, 1]],
+              ["6-Z25", [0, 1, 3, 5, 6, 8], [2, 3, 3, 2, 4, 1]],
+              ["6-Z44", [0, 1, 2, 5, 6, 9], [3, 1, 3, 4, 3, 1]],
+              ["6-Z19", [0, 1, 3, 4, 7, 8], [3, 1, 3, 4, 3, 1]],
+              ["6-18", [0, 1, 2, 5, 7, 8], [3, 2, 2, 2, 4, 2]],
+              ["6-Z48", [0, 1, 2, 5, 7, 9], [2, 3, 2, 3, 4, 1]],
+              ["6-Z26", [0, 1, 3, 5, 7, 8], [2, 3, 2, 3, 4, 1]],
+              ["6-7", [0, 1, 2, 6, 7, 8], [4, 2, 0, 2, 4, 3]],
+              ["6-Z10", [0, 1, 3, 4, 5, 7], [3, 3, 3, 3, 2, 1]],
+              ["6-Z39", [0, 2, 3, 4, 5, 8], [3, 3, 3, 3, 2, 1]],
+              ["6-14", [0, 1, 3, 4, 5, 8], [3, 2, 3, 4, 3, 0]],
+              ["6-27", [0, 1, 3, 4, 6, 9], [2, 2, 5, 2, 2, 2]],
+              ["6-Z49", [0, 1, 3, 4, 7, 9], [2, 2, 4, 3, 2, 2]],
+              ["6-Z28", [0, 1, 3, 5, 6, 9], [2, 2, 4, 3, 2, 2]],
+              ["6-34", [0, 1, 3, 5, 7, 9], [1, 4, 2, 4, 2, 2]],
+              ["6-30", [0, 1, 3, 6, 7, 9], [2, 2, 4, 2, 2, 3]],
+              ["6-Z29", [0, 2, 3, 6, 7, 9], [2, 2, 4, 2, 3, 2]],
+              ["6-Z50", [0, 1, 4, 6, 7, 9], [2, 2, 4, 2, 3, 2]],
+              ["6-16", [0, 1, 4, 5, 6, 8], [3, 2, 2, 4, 3, 1]],
+              ["6-31", [0, 1, 4, 5, 7, 9], [2, 2, 3, 4, 3, 1]],
+              ["6-20", [0, 1, 4, 5, 8, 9], [3, 0, 3, 6, 3, 0]],
+              ["6-8", [0, 2, 3, 4, 5, 7], [3, 4, 3, 2, 3, 0]],
+              ["6-21", [0, 2, 3, 4, 6, 8], [2, 4, 2, 4, 1, 2]],
+              ["6-Z45", [0, 2, 3, 4, 6, 9], [2, 3, 4, 2, 2, 2]],
+              ["6-Z23", [0, 2, 3, 5, 6, 8], [2, 3, 4, 2, 2, 2]],
+              ["6-33", [0, 2, 3, 5, 7, 9], [1, 4, 3, 2, 4, 1]],
+              ["6-32", [0, 2, 4, 5, 7, 9], [1, 4, 3, 2, 5, 0]],
+              ["6-35", [0, 2, 4, 6, 8, 10], [0, 6, 0, 6, 0, 3]]
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "set-class-and-prime-form.find-prime-form",
+          "titleZh": "求原型",
+          "knowledge": [
+            "set-class-and-prime-form.prime-form",
+            "set-class-and-prime-form.prime-form-table-convention"
+          ],
+          "task": "identify",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": "pc-set",
+          "params": {
+            "cardinalities": [3, 4, 5],
+            "ask": "prime-form"
+          },
+          "promptZh": "写出 {notes} 所属集合类的原型（圆括号、不加逗号，10 写作 T）。",
+          "checksZh": [
+            "答案等于按五个步骤得到的原型",
+            "福特与拉恩写法不同的集合类以书中集合类表（拉恩写法）为准"
+          ],
+          "commonErrorsZh": ["只把正常序移到 0，没有与倒影比较", "倒影之后没有重新求正常序"],
+          "difficulty": ["cardinality", "symmetry"],
+          "level": 4
+        },
+        {
+          "id": "set-class-and-prime-form.play-prime-form",
+          "titleZh": "用琴键弹出原型",
+          "knowledge": ["set-class-and-prime-form.prime-form"],
+          "task": "play",
+          "stimulus": ["notation"],
+          "response": "keyboard-sequence",
+          "engine": "pc-set",
+          "params": {
+            "cardinalities": [3, 4],
+            "ask": "prime-form"
+          },
+          "promptZh": "求 {notes} 所属集合类的原型，并把原型中的整数当作从 C（0）数起的音级依次弹出，如 (014) 弹 C、C♯、E。",
+          "checksZh": ["所弹音级及其次序等于原型的各个整数"],
+          "commonErrorsZh": ["弹出的是正常序而不是移到 0 的原型"],
+          "difficulty": ["cardinality", "symmetry"],
+          "level": 4
+        },
+        {
+          "id": "set-class-and-prime-form.choose-prime-form",
+          "titleZh": "选出所属集合类",
+          "knowledge": [
+            "set-class-and-prime-form.set-class",
+            "set-class-and-prime-form.prime-form",
+            "set-class-and-prime-form.triads-as-set-class"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": "pc-set",
+          "params": {
+            "cardinalities": [3, 4],
+            "ask": "prime-form"
+          },
+          "promptZh": "{notes} 属于哪个集合类？选出它的原型。",
+          "checksZh": ["所选原型与 {notes} 的原型相同，即二者可由某个 Tn 或 In 互相得到"],
+          "commonErrorsZh": ["认为只有移位相关的集合才属于同一集合类"],
+          "difficulty": ["cardinality", "symmetry"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "interval-class-vectors",
+      "title": "Interval-Class Vectors",
+      "titleZh": "音程级向量",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/interval-class-vectors/",
+      "summaryZh": "音程级向量统计一个集合中每一对音级构成的各音程级的数量，写作尖括号中的六位数字，用来概括集合类的音响特征，并帮助在作品中辨认集合类。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "interval-class-vectors.icv-definition",
+          "title": "Interval-class vector",
+          "titleZh": "音程级向量",
+          "type": "concept",
+          "statementZh": "音程级向量统计集合内每种音程级出现的次数，写成尖括号中的六位数：第 1 位是音程级 1 的个数，依次到第 6 位是音程级 6 的个数。如 C 大三和弦含 C–E（4）、E–G（3）、C–G（5），向量为 <001110>。",
+          "terms": ["interval-class vector", "interval class"],
+          "requires": [
+            "intervals-in-integer-notation.interval-class",
+            "set-class-and-prime-form.set-class"
+          ],
+          "data": {
+            "brackets": "<>",
+            "positions": [1, 2, 3, 4, 5, 6],
+            "example": {
+              "set": [0, 4, 7],
+              "icv": [0, 0, 1, 1, 1, 0]
+            }
+          }
+        },
+        {
+          "id": "interval-class-vectors.icv-method",
+          "title": "Computing an interval-class vector",
+          "titleZh": "求音程级向量的步骤",
+          "type": "procedure",
+          "statementZh": "求法：①把集合写成正常序；②从最左边的音级起，求它与右边每个音级的音程级并在统计表上记一笔，再右移一个音级重复（不回头计算左边），直到最后一对；③把各列计数（包括空列）写成数字，放进尖括号。如 E4、F♯4、C5、A5 的正常序为 [4, 6, 9, 0]，向量为 <012111>。",
+          "requires": [
+            "interval-class-vectors.icv-definition",
+            "pc-sets-normal-order-and-transformations.normal-order"
+          ],
+          "data": {
+            "example": {
+              "pitches": ["E4", "F#4", "C5", "A5"],
+              "normalOrder": [4, 6, 9, 0],
+              "pairs": [
+                [4, 6, 2],
+                [4, 9, 5],
+                [4, 0, 4],
+                [6, 9, 3],
+                [6, 0, 6],
+                [9, 0, 3]
+              ],
+              "icv": [0, 1, 2, 1, 1, 1]
+            }
+          }
+        },
+        {
+          "id": "interval-class-vectors.icv-sum",
+          "title": "Vector total",
+          "titleZh": "向量各位之和",
+          "type": "rule",
+          "statementZh": "向量六位数之和等于集合中音级对的数目 n(n − 1)/2：三音集合为 3，四音集合为 6，五音集合为 10，可用来检查计算结果，也可对照集合类表。",
+          "requires": ["interval-class-vectors.icv-method"],
+          "data": {
+            "formula": "n * (n - 1) / 2",
+            "totals": {
+              "3": 3,
+              "4": 6,
+              "5": 10,
+              "6": 15
+            }
+          }
+        },
+        {
+          "id": "interval-class-vectors.bracket-conventions",
+          "title": "Bracket conventions",
+          "titleZh": "括号约定",
+          "type": "rule",
+          "statementZh": "集合理论用不同括号区分不同的整数串：方括号 [ ] 表示正常序，圆括号 ( ) 表示原型，尖括号 < > 表示音程级向量。",
+          "requires": [
+            "pc-sets-normal-order-and-transformations.normal-order",
+            "set-class-and-prime-form.prime-form",
+            "interval-class-vectors.icv-definition"
+          ],
+          "data": {
+            "normalOrder": "[]",
+            "primeForm": "()",
+            "intervalClassVector": "<>"
+          }
+        },
+        {
+          "id": "interval-class-vectors.icv-in-analysis",
+          "title": "Interval-class vectors in analysis",
+          "titleZh": "音程级向量在分析中的作用",
+          "type": "concept",
+          "statementZh": "音程级向量显示一个集合可供作曲家利用的音程，从而决定它的音响和联想：有的集合各音程级分布较均匀，受无调性作曲家青睐；有的偏重某个音程级，或完全缺少某个音程级。音程级分布相近的集合在自由无调性语境中听起来相近，可借此把表面上无关的集合联系起来；知道某集合类含哪些音程级，也有助于在乐曲中寻找它。",
+          "requires": ["interval-class-vectors.icv-definition"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "interval-class-vectors.compute-icv",
+          "titleZh": "求音程级向量",
+          "knowledge": [
+            "interval-class-vectors.icv-definition",
+            "interval-class-vectors.icv-method",
+            "interval-class-vectors.icv-sum"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "text"],
+          "response": "label",
+          "engine": "pc-set",
+          "params": {
+            "cardinalities": [3, 4, 5],
+            "ask": "interval-class-vector"
+          },
+          "promptZh": "写出 {notes} 的音程级向量。",
+          "checksZh": ["每一位等于该音程级在所有音级对中出现的次数", "六位之和等于 n(n − 1)/2"],
+          "commonErrorsZh": [
+            "只统计相邻的音级对",
+            "把 7–11 的有序音级音程直接计数，没有化为音程级"
+          ],
+          "difficulty": ["cardinality"],
+          "level": 4
+        },
+        {
+          "id": "interval-class-vectors.choose-icv",
+          "titleZh": "选出音程级向量",
+          "knowledge": [
+            "interval-class-vectors.icv-definition",
+            "interval-class-vectors.icv-in-analysis"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": "pc-set",
+          "params": {
+            "cardinalities": [3, 4],
+            "ask": "interval-class-vector"
+          },
+          "promptZh": "听并看 {notes} 这组音，选出它的音程级向量。",
+          "checksZh": ["所选向量等于 {notes} 的音程级向量"],
+          "difficulty": ["cardinality", "symmetry"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "analyzing-with-set-theory",
+      "title": "Analyzing with Set Theory (or not!)",
+      "titleZh": "用集合理论分析（及其局限）",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/analyzing-with-set-theory/",
+      "summaryZh": "讨论集合理论分析中的方法问题：如何有根据地分段，如何把集合联系起来以建立统一性，集合理论作为事后理论的性质，以及它不涉及的方面。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "analyzing-with-set-theory.flexibility",
+          "title": "Flexibility of set theory",
+          "titleZh": "集合理论的灵活性",
+          "type": "concept",
+          "statementZh": "任何一组音都可以构成集合，这让分析能超越三和弦，处理各种音高组织；但同样因为如此，分析者几乎可以“证明”任何结论，如到处找出同一个音程就宣称全曲统一。分析者应交代观察的依据、意义和可感知性。",
+          "requires": ["set-class-and-prime-form"]
+        },
+        {
+          "id": "analyzing-with-set-theory.segmentation",
+          "title": "Segmentation",
+          "titleZh": "分段",
+          "type": "procedure",
+          "statementZh": "分段是把乐曲划分为音级集合的过程，集合关系本身是事实，但分段决定分析是否有效。常用的分组依据有：时间上相邻（同时发声或紧接）、相同的节奏型或被休止隔开、相同的节拍位置、相同的音色与织体、相同的奏法、相同的音区。分段要在大胆探索与音乐常识之间取得平衡，不能为了得到想要的集合而随意挑音（Straus 2016）。",
+          "terms": ["segmentation", "contiguity"],
+          "requires": ["pc-sets-normal-order-and-transformations.pc-set"],
+          "data": {
+            "criteria": [
+              "contiguity",
+              "rhythmic profile",
+              "metric placement",
+              "timbre and texture",
+              "articulation",
+              "register"
+            ]
+          }
+        },
+        {
+          "id": "analyzing-with-set-theory.relating-sets",
+          "title": "Relating sets",
+          "titleZh": "把集合联系起来",
+          "type": "procedure",
+          "statementZh": "只标出集合本身没有多大分析意义，要把它们联系起来以建立统一性：找出同一集合类的多个实例，标明它们之间的 Tn/In 关系（只用乐谱中实际出现的音，不要联系到乐曲中没有出现的正常序）；看不同集合是否属于同一个超集，如某个调式或音集；或借倒影对称轴、强调的音级中心把不同集合中的音对联系起来。",
+          "terms": ["superset", "axis of inversion"],
+          "requires": [
+            "set-class-and-prime-form.set-class",
+            "pc-sets-normal-order-and-transformations.identify-transposition",
+            "pc-sets-normal-order-and-transformations.identify-inversion"
+          ]
+        },
+        {
+          "id": "analyzing-with-set-theory.retrospective-theory",
+          "title": "Theory following practice",
+          "titleZh": "理论晚于实践",
+          "type": "concept",
+          "statementZh": "集合理论是事后理论：福特（Allen Forte）在它所分析的自由无调性曲目写成数十年后才推广这一理论，因此应把它与作曲家的创作行为和意图区分开；勋伯格（1950）就认为自由无调性音乐无法建立结构，随后发展出序列技法。理论晚于实践并不会使它更有效或更无效。",
+          "terms": ["free atonal music", "Allen Forte"]
+        },
+        {
+          "id": "analyzing-with-set-theory.limitations",
+          "title": "What set theory won’t tell you",
+          "titleZh": "集合理论不涉及的方面",
+          "type": "rule",
+          "statementZh": "集合理论本身不涉及：历史与语境；音高以外的参数；声部进行、间距、顺序等音高方面（后两项视分析方法而定）。这些对听者和演奏者都很重要，应当用其他方法补充。",
+          "data": {
+            "notAddressed": [
+              "history and context",
+              "non-pitch parameters",
+              "voice leading, spacing and order"
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "analyzing-with-set-theory.justify-segmentation",
+          "titleZh": "说明分段依据",
+          "knowledge": ["analyzing-with-set-theory.segmentation"],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "谱例中圈出的音组是依据什么分段的？（可多选）",
+          "checksZh": [
+            "所选依据与谱面一致：相邻性、节奏型或休止、节拍位置、音色与织体、奏法、音区"
+          ],
+          "difficulty": ["non-contiguous-segments"],
+          "level": 5
+        },
+        {
+          "id": "analyzing-with-set-theory.relate-sets",
+          "titleZh": "联系片段中的集合",
+          "knowledge": [
+            "analyzing-with-set-theory.relating-sets",
+            "analyzing-with-set-theory.limitations"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "为片段中圈出的集合写出正常序与原型，并标出同一集合类成员之间的 Tn/In 关系。",
+          "checksZh": [
+            "每个集合的正常序与原型正确",
+            "只联系乐谱中实际出现的集合",
+            "Tn/In 指数计算正确"
+          ],
+          "difficulty": ["segment-count", "symmetry"],
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "diatonic-modes",
+      "title": "Diatonic Modes",
+      "titleZh": "自然音调式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/diatonic-modes/",
+      "summaryZh": "从中世纪教会调式（以结束音、吟诵音和音域区分正格与变格）讲到二十、二十一世纪把调式理解为大调音阶的旋转并强调主音；介绍以特征音区分各调式、强调调式主音的手法和识别调式的步骤，并列举非西方的调式体系。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "diatonic-modes.church-modes",
+          "title": "Church modes",
+          "titleZh": "教会调式",
+          "type": "concept",
+          "statementZh": "教会调式（又称白键调式、格里高利调式）是 C 大调音阶的各个旋转：音集相同，主音不同，此处主音称为结束音。界定一个教会调式要看自然音音集及其音程关系、结束音、其他音相对结束音的层级、旋律形态与音域；音域是它的决定性特征，每个调式都分正格与变格（hypo-）两种。",
+          "terms": [
+            "church modes",
+            "white-note modes",
+            "Gregorian modes",
+            "final",
+            "authentic",
+            "plagal"
+          ],
+          "requires": ["intro-to-diatonic-modes-and-the-chromatic-scale"]
+        },
+        {
+          "id": "diatonic-modes.church-modes-table",
+          "title": "Finals, tenors and ranges",
+          "titleZh": "结束音、吟诵音与音域",
+          "type": "rule",
+          "statementZh": "正格调式的音域从结束音到上方八度，吟诵音通常在结束音上方五度，弗里几亚例外（E 调式吟诵音为 C）。变格调式的音域比对应的正格低四度（如副多利亚为 A–A），吟诵音通常在结束音上方三度，副弗里几亚（A）和副混合利底亚（C）例外。",
+          "terms": ["tenor", "reciting tone", "range", "Glarean"],
+          "requires": ["diatonic-modes.church-modes"],
+          "data": {
+            "modes": [
+              {
+                "name": "dorian",
+                "type": "authentic",
+                "final": "D",
+                "tenor": "A",
+                "range": ["D", "D"]
+              },
+              {
+                "name": "hypodorian",
+                "type": "plagal",
+                "final": "D",
+                "tenor": "F",
+                "range": ["A", "A"]
+              },
+              {
+                "name": "phrygian",
+                "type": "authentic",
+                "final": "E",
+                "tenor": "C",
+                "range": ["E", "E"]
+              },
+              {
+                "name": "hypophrygian",
+                "type": "plagal",
+                "final": "E",
+                "tenor": "A",
+                "range": ["B", "B"]
+              },
+              {
+                "name": "lydian",
+                "type": "authentic",
+                "final": "F",
+                "tenor": "C",
+                "range": ["F", "F"]
+              },
+              {
+                "name": "hypolydian",
+                "type": "plagal",
+                "final": "F",
+                "tenor": "A",
+                "range": ["C", "C"]
+              },
+              {
+                "name": "mixolydian",
+                "type": "authentic",
+                "final": "G",
+                "tenor": "D",
+                "range": ["G", "G"]
+              },
+              {
+                "name": "hypomixolydian",
+                "type": "plagal",
+                "final": "G",
+                "tenor": "C",
+                "range": ["D", "D"]
+              },
+              {
+                "name": "aeolian",
+                "type": "authentic",
+                "final": "A",
+                "tenor": "E",
+                "range": ["A", "A"]
+              },
+              {
+                "name": "hypoaeolian",
+                "type": "plagal",
+                "final": "A",
+                "tenor": "C",
+                "range": ["E", "E"]
+              },
+              {
+                "name": "ionian",
+                "type": "authentic",
+                "final": "C",
+                "tenor": "G",
+                "range": ["C", "C"]
+              },
+              {
+                "name": "hypoionian",
+                "type": "plagal",
+                "final": "C",
+                "tenor": "E",
+                "range": ["G", "G"]
+              }
+            ],
+            "tenorExceptions": ["phrygian", "hypophrygian", "hypomixolydian"]
+          }
+        },
+        {
+          "id": "diatonic-modes.modern-modes",
+          "title": "Diatonic modes in the 20th and 21st centuries",
+          "titleZh": "二十、二十一世纪的自然音调式",
+          "type": "concept",
+          "statementZh": "二十世纪重新使用调式时，把它理解为大调音阶的旋转：取消了正格与变格之分（许多作品的音域超过一个八度），但保留主音或音级中心的概念；格拉雷安后加的伊奥尼亚、爱奥利亚与原有调式同样重要。",
+          "requires": ["diatonic-modes.church-modes", "major-scales"]
+        },
+        {
+          "id": "diatonic-modes.relative-modes",
+          "title": "Modes as rotations (relative view)",
+          "titleZh": "调式的关系视角",
+          "type": "rule",
+          "statementZh": "以关系视角看，伊奥尼亚、多利亚、弗里几亚、利底亚、混合利底亚、爱奥利亚分别是从 C、D、E、F、G、A 开始的白键音阶。",
+          "requires": ["diatonic-modes.modern-modes"],
+          "data": {
+            "whiteKeyFinals": {
+              "ionian": "C",
+              "dorian": "D",
+              "phrygian": "E",
+              "lydian": "F",
+              "mixolydian": "G",
+              "aeolian": "A"
+            }
+          }
+        },
+        {
+          "id": "diatonic-modes.parallel-color-notes",
+          "title": "Color notes (parallel view)",
+          "titleZh": "特征音（平行视角）",
+          "type": "rule",
+          "statementZh": "以平行视角看，各调式相当于大调或自然小调改变一个音，这个音称为特征音（color note）：利底亚是大调升 4 级（fi），混合利底亚是大调降 7 级（te），多利亚是自然小调升 6 级（la），弗里几亚是自然小调降 2 级（ra）。伊奥尼亚就是大调；爱奥利亚就是自然小调，在二十世纪语境中强调它始终用 te 而不用升高的导音 ti。",
+          "terms": ["color note", "characteristic note"],
+          "requires": ["diatonic-modes.modern-modes", "major-scales", "minor-scales"],
+          "data": {
+            "colorNoteDegreesRelativeTo": "the reference scale of each mode (major or natural minor)",
+            "modes": {
+              "ionian": {
+                "tonicThird": "major",
+                "reference": "major",
+                "whiteKeyFinal": "C",
+                "pcsOnC": [0, 2, 4, 5, 7, 9, 11],
+                "colorNote": null,
+                "sameAs": "major"
+              },
+              "dorian": {
+                "tonicThird": "minor",
+                "reference": "natural-minor",
+                "whiteKeyFinal": "D",
+                "pcsOnC": [0, 2, 3, 5, 7, 9, 10],
+                "colorNote": {
+                  "degree": "#6",
+                  "solfege": "la"
+                }
+              },
+              "phrygian": {
+                "tonicThird": "minor",
+                "reference": "natural-minor",
+                "whiteKeyFinal": "E",
+                "pcsOnC": [0, 1, 3, 5, 7, 8, 10],
+                "colorNote": {
+                  "degree": "b2",
+                  "solfege": "ra"
+                }
+              },
+              "lydian": {
+                "tonicThird": "major",
+                "reference": "major",
+                "whiteKeyFinal": "F",
+                "pcsOnC": [0, 2, 4, 6, 7, 9, 11],
+                "colorNote": {
+                  "degree": "#4",
+                  "solfege": "fi"
+                }
+              },
+              "mixolydian": {
+                "tonicThird": "major",
+                "reference": "major",
+                "whiteKeyFinal": "G",
+                "pcsOnC": [0, 2, 4, 5, 7, 9, 10],
+                "colorNote": {
+                  "degree": "b7",
+                  "solfege": "te"
+                }
+              },
+              "aeolian": {
+                "tonicThird": "minor",
+                "reference": "natural-minor",
+                "whiteKeyFinal": "A",
+                "pcsOnC": [0, 2, 3, 5, 7, 8, 10],
+                "colorNote": null,
+                "sameAs": "natural-minor",
+                "note": "uses te (7 of natural minor) and avoids the raised leading tone #7 (ti)"
+              }
+            }
+          }
+        },
+        {
+          "id": "diatonic-modes.major-minor-modes",
+          "title": "Major-ish and minor-ish modes",
+          "titleZh": "偏大调与偏小调的调式",
+          "type": "rule",
+          "statementZh": "调式听来偏大调还是偏小调取决于主音上方的三度：伊奥尼亚、混合利底亚、利底亚为大三度，爱奥利亚、多利亚、弗里几亚为小三度。",
+          "requires": ["diatonic-modes.parallel-color-notes"],
+          "data": {
+            "majorThird": ["ionian", "mixolydian", "lydian"],
+            "minorThird": ["aeolian", "dorian", "phrygian"]
+          }
+        },
+        {
+          "id": "diatonic-modes.modal-tonic-emphasis",
+          "title": "Hearing modal tonics",
+          "titleZh": "强调调式主音的手法",
+          "type": "concept",
+          "statementZh": "由于听众习惯把音乐听成大调或小调，想要调式色彩的作曲家常额外强调主音（不一定强调主和弦）：反复主音；用长时值或主音持续音形成时值重音；把主音放在节拍重音上；让主音作最低音；在主音上终止。",
+          "terms": ["agogic accent", "drone"],
+          "requires": ["diatonic-modes.modern-modes"],
+          "data": {
+            "techniques": [
+              "repetition",
+              "agogic accent or drone",
+              "metrical accent",
+              "lowest pitch",
+              "cadence on the tonic"
+            ]
+          }
+        },
+        {
+          "id": "diatonic-modes.identifying-modes",
+          "title": "Identifying modes",
+          "titleZh": "识别调式的步骤",
+          "type": "procedure",
+          "statementZh": "第一步，听主音与主三和弦的三度是大是小。第二步，看 7 级：大三度主和弦配 te 为混合利底亚，小三度主和弦配 ti 为小调。第三步，若还未确定就找其他特征音：大三度主和弦有 fi 为利底亚，否则为大调；小三度主和弦有 ra 为弗里几亚，有 la 为多利亚，都没有（te、le、re）则为爱奥利亚。",
+          "requires": ["diatonic-modes.parallel-color-notes", "diatonic-modes.major-minor-modes"],
+          "data": {
+            "degreesRelativeTo": "major scale when the tonic third is major, natural minor when it is minor",
+            "decision": [
+              {
+                "tonicThird": "major",
+                "has": "b7",
+                "mode": "mixolydian"
+              },
+              {
+                "tonicThird": "minor",
+                "has": "#7",
+                "mode": "minor"
+              },
+              {
+                "tonicThird": "major",
+                "has": "#4",
+                "mode": "lydian"
+              },
+              {
+                "tonicThird": "major",
+                "mode": "major"
+              },
+              {
+                "tonicThird": "minor",
+                "has": "b2",
+                "mode": "phrygian"
+              },
+              {
+                "tonicThird": "minor",
+                "has": "#6",
+                "mode": "dorian"
+              },
+              {
+                "tonicThird": "minor",
+                "mode": "aeolian"
+              }
+            ]
+          }
+        },
+        {
+          "id": "diatonic-modes.global-modes",
+          "title": "Modes in a global context",
+          "titleZh": "世界各地的调式体系",
+          "type": "concept",
+          "statementZh": "几乎所有文化都有某种调式化的音高组织，如印度拉格、阿拉伯玛卡姆与土耳其马卡姆、巴厘岛的佩罗格与斯连德罗、犹太祈祷调式、波斯达斯特加和日本音阶。它们通常还包括特有的旋律姿态、装饰和使用规范，即使音高与西方自然音调式相同也有别于后者；二十世纪西方作曲家借用时往往抹平了这些细节。",
+          "terms": ["raga", "maqam", "makam", "pelog", "slendro", "dastgah"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "diatonic-modes.play-mode",
+          "titleZh": "弹奏调式",
+          "knowledge": ["diatonic-modes.relative-modes", "diatonic-modes.parallel-color-notes"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": ["ionian", "dorian", "phrygian", "lydian", "mixolydian", "aeolian"],
+            "ask": "scale",
+            "direction": ["ascending"],
+            "maxAccidentals": 4
+          },
+          "promptZh": "弹出 {scale}，{direction}一个八度。",
+          "checksZh": ["各音的音级与该调式一致", "从主音开始，到八度外的主音结束"],
+          "commonErrorsZh": [
+            "多利亚的 6 级没有比自然小调高半音（la）",
+            "利底亚漏掉升高的 4 级（fi）"
+          ],
+          "difficulty": ["key-accidentals", "scale-type"],
+          "level": 3
+        },
+        {
+          "id": "diatonic-modes.identify-mode-by-ear",
+          "titleZh": "听辨调式",
+          "knowledge": ["diatonic-modes.identifying-modes", "diatonic-modes.major-minor-modes"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "scale",
+          "params": {
+            "types": ["ionian", "dorian", "phrygian", "lydian", "mixolydian", "aeolian"],
+            "ask": "scale"
+          },
+          "promptZh": "听这条音阶，判断它是哪种调式。",
+          "checksZh": ["所选调式与音阶一致：先听主三和弦的三度，再听 7 级，最后找 fi、ra 或 la"],
+          "commonErrorsZh": ["把多利亚听成自然小调", "把混合利底亚听成大调"],
+          "difficulty": ["scale-type"],
+          "level": 3
+        },
+        {
+          "id": "diatonic-modes.play-mode-degree",
+          "titleZh": "弹出调式中的级",
+          "knowledge": ["diatonic-modes.parallel-color-notes", "diatonic-modes.relative-modes"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-note",
+          "engine": "scale",
+          "params": {
+            "types": ["dorian", "phrygian", "lydian", "mixolydian", "aeolian"],
+            "ask": "degree",
+            "maxAccidentals": 4
+          },
+          "promptZh": "在 {scale}中弹出 {degree}。",
+          "checksZh": ["所弹音的音级等于该调式的这一级，八度不限"],
+          "commonErrorsZh": [
+            "按同主音大调或小调弹，漏掉特征音：多利亚的 la、弗里几亚的 ra、利底亚的 fi、混合利底亚的 te"
+          ],
+          "difficulty": ["key-accidentals", "scale-type"],
+          "level": 3
+        },
+        {
+          "id": "diatonic-modes.identify-church-mode",
+          "titleZh": "辨认教会调式",
+          "knowledge": ["diatonic-modes.church-modes", "diatonic-modes.church-modes-table"],
+          "task": "identify",
+          "stimulus": ["text", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "已知结束音 {final}、音域 {range}、吟诵音 {tenor}，这是哪种教会调式（正格还是变格）？",
+          "checksZh": ["答案与教会调式表中的结束音、吟诵音和音域一致"],
+          "difficulty": ["plagal-modes", "tenor-exceptions"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Collections",
+      "titleZh": "音集",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/collections/",
+      "summaryZh": "介绍二十世纪作曲家偏爱的音集：自然音音集（泛自然音）、五声、全音、八声、六声与声学音集，以及梅西安的有限移位调式和距离模式；并讨论泛音列、对称性和最大均匀性等使这些音集反复出现的原因。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "collections.pandiatonicism",
+          "title": "Diatonic collection and pandiatonicism",
+          "titleZh": "自然音音集与泛自然音",
+          "type": "concept",
+          "statementZh": "自然音音集（如钢琴白键 C、D、E、F、G、A、B）是许多西方音乐的基础，与大小调音阶或自然音调式不同，它本身不指定主音。二十世纪作曲家有时使用自然音音集却不让任何音成为音高中心，这样的音乐既非调性也非调式，称为泛自然音，如斯特拉文斯基《彼得鲁什卡》开头。",
+          "terms": ["diatonic collection", "pandiatonicism", "pandiatonic"],
+          "requires": ["diatonic-modes.relative-modes"],
+          "data": {
+            "pcs": [0, 2, 4, 5, 7, 9, 11],
+            "primeForm": [0, 1, 3, 5, 6, 8, 10]
+          }
+        },
+        {
+          "id": "collections.pentatonic",
+          "title": "Pentatonic collection",
+          "titleZh": "五声音集",
+          "type": "rule",
+          "statementZh": "五声音集按大二、大二、小三、大二、小三度（2–2–3–2–3 个半音）构成，相当于大调的 1、2、3、5、6 级，也可看作五度链 C–G–D–A–E，或钢琴黑键（白键的补集）。它去掉了构成半音的 4、7 级，没有半音，因而容易旋转，任何一个音都可作中心，共有五种旋转。其中从 6 级开始的旋转特别常见，称为小调五声。",
+          "terms": ["pentatonic collection", "minor pentatonic", "rotation"],
+          "requires": ["intro-to-diatonic-modes-and-the-chromatic-scale", "major-scales"],
+          "data": {
+            "pattern": [2, 2, 3, 2, 3],
+            "degrees": ["1", "2", "3", "5", "6"],
+            "degreesRelativeTo": "major",
+            "pcsOnC": [0, 2, 4, 7, 9],
+            "fifthsChain": ["C", "G", "D", "A", "E"],
+            "blackKeys": [1, 3, 6, 8, 10],
+            "rotations": 5,
+            "minorPentatonic": {
+              "startsOnDegree": "6",
+              "pattern": [3, 2, 2, 3, 2],
+              "pcsOnA": [9, 0, 2, 4, 7]
+            },
+            "primeForm": [0, 2, 4, 7, 9]
+          }
+        },
+        {
+          "id": "collections.pentatonic-triads",
+          "title": "Triads in the pentatonic collection",
+          "titleZh": "五声音集中的三和弦",
+          "type": "rule",
+          "statementZh": "五声音集中只能构成两个三和弦，如 C–D–E–G–A 中的 C 大三和弦与 a 小三和弦。五声音阶尤其常用作旋律的基础，但给五声旋律配和声不必局限于五声音集，实际上也往往不局限（如陈怡打击乐协奏曲中五声旋律配以听似无调性的铜管和弦）。",
+          "requires": ["collections.pentatonic", "triads"],
+          "data": {
+            "collection": [0, 2, 4, 7, 9],
+            "triads": [
+              {
+                "root": "C",
+                "quality": "major"
+              },
+              {
+                "root": "A",
+                "quality": "minor"
+              }
+            ]
+          }
+        },
+        {
+          "id": "collections.whole-tone",
+          "title": "Whole-tone collection",
+          "titleZh": "全音音集",
+          "type": "rule",
+          "statementZh": "全音音集由六个全音构成，只有一种步长，因此和五声一样难以确定中心，常被用来制造不安定感（影视中常配梦境场景）。只有两种全音音集：偶数音级 WT0 = [0, 2, 4, 6, 8, 10] 与奇数音级 WT1 = [1, 3, 5, 7, 9, 11]，下标表示含 C（0）或 C♯（1）；WT1 上移半音又得到 WT0。",
+          "terms": ["whole-tone collection", "WT0", "WT1"],
+          "requires": ["half-and-whole-steps", "pitch-and-pitch-class.integer-notation"],
+          "data": {
+            "pattern": [2, 2, 2, 2, 2, 2],
+            "collections": {
+              "WT0": [0, 2, 4, 6, 8, 10],
+              "WT1": [1, 3, 5, 7, 9, 11]
+            },
+            "primeForm": [0, 2, 4, 6, 8, 10]
+          }
+        },
+        {
+          "id": "collections.octatonic",
+          "title": "Octatonic collection",
+          "titleZh": "八声音集",
+          "type": "rule",
+          "statementZh": "八声音集由全音与半音交替构成，共八个音，爵士乐手称之为减音阶。只有三种八声音集：OCT0,1 = [0, 1, 3, 4, 6, 7, 9, 10]、OCT1,2、OCT2,3，下标是该音集独有的一个半音的两个音级（C–C♯、C♯–D、D–E♭）；把一个八声音集移位 3 个半音会得到同一音集。与其他几种音集不同，它在二十世纪以前已时有出现，尤其在俄国（如肖邦《g 小调叙事曲》在 B♭7 和弦上用了八声音集）。",
+          "terms": ["octatonic collection", "diminished scale", "OCT0,1", "OCT1,2", "OCT2,3"],
+          "requires": ["pitch-and-pitch-class.integer-notation"],
+          "data": {
+            "patterns": {
+              "half-whole": [1, 2, 1, 2, 1, 2, 1, 2],
+              "whole-half": [2, 1, 2, 1, 2, 1, 2, 1]
+            },
+            "collections": {
+              "OCT0,1": [0, 1, 3, 4, 6, 7, 9, 10],
+              "OCT1,2": [1, 2, 4, 5, 7, 8, 10, 11],
+              "OCT2,3": [0, 2, 3, 5, 6, 8, 9, 11]
+            },
+            "transpositionsOntoItself": [3, 6, 9],
+            "primeForm": [0, 1, 3, 4, 6, 7, 9, 10]
+          }
+        },
+        {
+          "id": "collections.octatonic-chords",
+          "title": "Chords in the octatonic collection",
+          "titleZh": "八声音集中的和弦",
+          "type": "rule",
+          "statementZh": "每个八声音集含四个大三和弦、四个小三和弦（根音相距小三度，如 OCT0,1 中根音为 C、E♭、F♯、A）和八个减三和弦；属七、小七、半减七和弦各四个，没有大七和弦。其中没有根音相距五度的和弦，因此无法形成主–属进行，而有大量三度根音关系。",
+          "requires": ["collections.octatonic", "triads", "seventh-chords"],
+          "data": {
+            "collection": "OCT0,1",
+            "roots": {
+              "major": [0, 3, 6, 9],
+              "minor": [0, 3, 6, 9],
+              "dominant-7": [0, 3, 6, 9],
+              "minor-7": [0, 3, 6, 9],
+              "half-diminished-7": [0, 3, 6, 9],
+              "major-7": []
+            },
+            "diminishedTriads": 8,
+            "fifthRelatedRoots": false
+          }
+        },
+        {
+          "id": "collections.hexatonic",
+          "title": "Hexatonic collection",
+          "titleZh": "六声音集",
+          "type": "rule",
+          "statementZh": "六声音集由小二度与小三度交替构成（1–3–1–3–1–3），共六个音；“六声音集”专指这一种音集，而非任意六音音阶（如布鲁斯音阶）。它只有四种：HEX0,1 = [0, 1, 4, 5, 8, 9]、HEX1,2、HEX2,3、HEX3,4，和八声音集一样以其中最低的半音命名。每个六声音集含三个大三和弦、三个小三和弦和两个增三和弦，不暗示主和弦；把相距半音的两个增三和弦合在一起也能得到它。",
+          "terms": ["hexatonic collection", "HEX0,1"],
+          "requires": ["collections.octatonic", "triads"],
+          "data": {
+            "pattern": [1, 3, 1, 3, 1, 3],
+            "collections": {
+              "HEX0,1": [0, 1, 4, 5, 8, 9],
+              "HEX1,2": [1, 2, 5, 6, 9, 10],
+              "HEX2,3": [2, 3, 6, 7, 10, 11],
+              "HEX3,4": [0, 3, 4, 7, 8, 11]
+            },
+            "primeForm": [0, 1, 4, 5, 8, 9],
+            "chordsInHEX0,1": {
+              "majorRoots": [1, 5, 9],
+              "minorRoots": [1, 5, 9],
+              "augmented": [
+                [0, 4, 8],
+                [1, 5, 9]
+              ]
+            }
+          }
+        },
+        {
+          "id": "collections.acoustic",
+          "title": "Acoustic collection",
+          "titleZh": "声学音集",
+          "type": "rule",
+          "statementZh": "声学音集来自泛音列中最低的几个音程，这些音程长期与协和的观念相联系；它像大调音阶，但 4 级升高、7 级降低，也就是混合利底亚升 4 级。如 C 声学音集为 C–D–E–F♯–G–A–B♭。",
+          "terms": ["acoustic collection", "acoustic scale", "overtone series"],
+          "requires": ["diatonic-modes.parallel-color-notes"],
+          "data": {
+            "degrees": ["1", "2", "3", "#4", "5", "6", "b7"],
+            "degreesRelativeTo": "major",
+            "pattern": [2, 2, 2, 1, 2, 1, 2],
+            "pcsOnC": [0, 2, 4, 6, 7, 9, 10],
+            "primeForm": [0, 1, 3, 4, 6, 8, 10]
+          }
+        },
+        {
+          "id": "collections.messiaen-modes",
+          "title": "Modes of limited transposition",
+          "titleZh": "有限移位调式",
+          "type": "rule",
+          "statementZh": "梅西安的有限移位调式只能移位少数几次就回到同一音集。七种调式的半音步长与不同移位数为：1 号 2,2,2,2,2,2（2 种，即全音音阶）；2 号 (1,2)×4（3 种，即八声音阶）；3 号 (2,1,1)×3（4 种）；4 号 (1,1,3,1)×2、5 号 (1,4,1)×2、6 号 (2,2,1,1)×2、7 号 (1,1,1,2,1)×2（各 6 种）。具有这一性质的不止这七种，它们的某些子集或超集也有；1 号就是 3 号和 6 号的子集。",
+          "terms": ["modes of limited transposition", "Olivier Messiaen"],
+          "requires": ["collections.whole-tone", "collections.octatonic"],
+          "data": {
+            "modes": [
+              {
+                "number": 1,
+                "pattern": [2, 2, 2, 2, 2, 2],
+                "pcsOnC": [0, 2, 4, 6, 8, 10],
+                "transpositions": 2,
+                "rotations": 1,
+                "sameAs": "whole-tone"
+              },
+              {
+                "number": 2,
+                "pattern": [1, 2, 1, 2, 1, 2, 1, 2],
+                "pcsOnC": [0, 1, 3, 4, 6, 7, 9, 10],
+                "transpositions": 3,
+                "rotations": 2,
+                "sameAs": "octatonic"
+              },
+              {
+                "number": 3,
+                "pattern": [2, 1, 1, 2, 1, 1, 2, 1, 1],
+                "pcsOnC": [0, 2, 3, 4, 6, 7, 8, 10, 11],
+                "transpositions": 4,
+                "rotations": 3
+              },
+              {
+                "number": 4,
+                "pattern": [1, 1, 3, 1, 1, 1, 3, 1],
+                "pcsOnC": [0, 1, 2, 5, 6, 7, 8, 11],
+                "transpositions": 6,
+                "rotations": 4
+              },
+              {
+                "number": 5,
+                "pattern": [1, 4, 1, 1, 4, 1],
+                "pcsOnC": [0, 1, 5, 6, 7, 11],
+                "transpositions": 6,
+                "rotations": 3
+              },
+              {
+                "number": 6,
+                "pattern": [2, 2, 1, 1, 2, 2, 1, 1],
+                "pcsOnC": [0, 2, 4, 5, 6, 8, 10, 11],
+                "transpositions": 6,
+                "rotations": 4
+              },
+              {
+                "number": 7,
+                "pattern": [1, 1, 1, 2, 1, 1, 1, 1, 2, 1],
+                "pcsOnC": [0, 1, 2, 3, 5, 6, 7, 8, 9, 11],
+                "transpositions": 6,
+                "rotations": 5
+              }
+            ],
+            "subsetOf": {
+              "1": [3, 6]
+            }
+          }
+        },
+        {
+          "id": "collections.distance-model",
+          "title": "Distance model modes",
+          "titleZh": "距离模式",
+          "type": "rule",
+          "statementZh": "距离模式由两种音程交替构成，是有限移位调式中更受限的一类：1:2 为半音与全音交替（八声音集），1:3 为半音与小三度交替（六声音集，集合理论中称“魔术”六音组），1:5 为半音与纯四度交替。这种组织方式与巴托克关系密切。",
+          "terms": ["distance model", "magic hexachord"],
+          "requires": ["collections.messiaen-modes"],
+          "data": {
+            "models": {
+              "1:2": {
+                "pattern": [1, 2],
+                "primeForm": [0, 1, 3, 4, 6, 7, 9, 10]
+              },
+              "1:3": {
+                "pattern": [1, 3],
+                "primeForm": [0, 1, 4, 5, 8, 9]
+              },
+              "1:5": {
+                "pattern": [1, 5],
+                "primeForm": [0, 1, 6, 7]
+              }
+            }
+          }
+        },
+        {
+          "id": "collections.why-collections",
+          "title": "Why these collections recur",
+          "titleZh": "这些音集为何反复出现",
+          "type": "concept",
+          "statementZh": "理论上的几种解释：一是与泛音列的对应，重要的音与泛音列低处的音（八度、五度等协和音程）一致，声学音集最直接地体现了这一点；二是对称性，它让作曲家摆脱以低音为基础的泛音列与根音和声，既可在音阶内部（有限移位调式的旋转对称），也可在音阶之间。三是最大均匀性：自然音音集主要由全音构成，仅有的两个半音彼此相距最远，因而其音高分布最大均匀。",
+          "terms": ["symmetry", "maximal evenness"],
+          "requires": [
+            "collections.pandiatonicism",
+            "collections.acoustic",
+            "collections.messiaen-modes"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "collections.play-collection",
+          "titleZh": "弹奏五声、全音与八声音阶",
+          "knowledge": [
+            "collections.pentatonic",
+            "collections.whole-tone",
+            "collections.octatonic"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": [
+              "major-pentatonic",
+              "minor-pentatonic",
+              "whole-tone",
+              "octatonic-hw",
+              "octatonic-wh"
+            ],
+            "ask": "scale",
+            "direction": ["ascending"]
+          },
+          "promptZh": "{direction}弹出 {scale}，从主音弹到八度外的主音。",
+          "checksZh": [
+            "相邻音的半音步长符合该音集的模式：五声 2-2-3-2-3（小调五声 3-2-2-3-2），全音全为 2，八声 1 与 2 交替",
+            "所弹音级全部属于该音集"
+          ],
+          "commonErrorsZh": ["八声音阶两种步长顺序弄混", "全音音阶多弹或少弹一个音"],
+          "difficulty": ["scale-type", "key-accidentals"],
+          "level": 3
+        },
+        {
+          "id": "collections.identify-collection-scale",
+          "titleZh": "听辨五声、全音与八声音阶",
+          "knowledge": [
+            "collections.pentatonic",
+            "collections.whole-tone",
+            "collections.octatonic"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "scale",
+          "params": {
+            "types": [
+              "major-pentatonic",
+              "minor-pentatonic",
+              "whole-tone",
+              "octatonic-hw",
+              "octatonic-wh"
+            ],
+            "ask": "scale"
+          },
+          "promptZh": "听这条音阶，判断它属于哪种音集。",
+          "checksZh": ["所选音集与音阶的步长模式一致"],
+          "commonErrorsZh": ["把八声音阶与半音阶片段混淆", "把小调五声听成大调五声"],
+          "difficulty": ["scale-type"],
+          "level": 4
+        },
+        {
+          "id": "collections.play-hexatonic-acoustic",
+          "titleZh": "弹奏六声与声学音集",
+          "knowledge": ["collections.hexatonic", "collections.acoustic"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "promptZh": "从 {tonic} 开始上行弹出 {collection}（六声音集或声学音集）。",
+          "checksZh": [
+            "六声音集：相邻步长 1 与 3 交替",
+            "声学音集：步长 2-2-2-1-2-1-2，即大调升 4 级、降 7 级"
+          ],
+          "difficulty": ["scale-type", "key-accidentals"],
+          "level": 4,
+          "params": {
+            "types": ["hexatonic", "acoustic"],
+            "maxAccidentals": 3,
+            "direction": ["ascending"],
+            "ask": "scale"
+          }
+        },
+        {
+          "id": "collections.label-collection",
+          "titleZh": "辨认并标记音集",
+          "knowledge": [
+            "collections.pandiatonicism",
+            "collections.pentatonic",
+            "collections.whole-tone",
+            "collections.octatonic",
+            "collections.hexatonic",
+            "collections.acoustic"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": "scale",
+          "promptZh": "这段音阶属于哪一个全音、八声或六声音集？写出它的标记（如 WT0、OCT1,2、HEX0,1）。",
+          "checksZh": [
+            "所选音集（某一移位）包含片段中的全部音级",
+            "全音：含 0 为 WT0，含 1 为 WT1；八声：含 C–C♯、C♯–D、D–E♭ 分别为 OCT0,1、OCT1,2、OCT2,3",
+            "六声：按其中最低的半音标为 HEX0,1、HEX1,2、HEX2,3 或 HEX3,4"
+          ],
+          "difficulty": ["scale-type"],
+          "level": 4,
+          "params": {
+            "types": ["whole-tone", "octatonic-hw", "octatonic-wh", "hexatonic"],
+            "maxAccidentals": 3,
+            "ask": "collection-name"
+          }
+        }
+      ]
+    },
+    {
+      "id": "analyzing-with-collections-scales-and-modes",
+      "title": "Analyzing with Modes, Scales, and Collections",
+      "titleZh": "用调式、音阶与音集进行分析",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/analyzing-with-collections-scales-and-modes/",
+      "summaryZh": "说明如何从音乐线索中识别作品所用的调式或音集及其结束音，并把识别结果转化为分析解释；以巴托克《来自巴厘岛》为例，并讨论调式与音集的音乐外含义。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "analyzing-with-collections-scales-and-modes.defining-a-mode",
+          "title": "What defines a mode",
+          "titleZh": "界定调式的要素",
+          "type": "concept",
+          "statementZh": "界定一个调式可以考虑四个方面：①具有特定音程关系的音集；②作为参照点的主音或结束音；③更多的层级关系（如属音、下属音）；④旋律形态与音域。二十世纪音乐可选的调式更多，往往没有调号可依，因此必须能从音乐线索中识别调式。",
+          "requires": ["diatonic-modes.church-modes"],
+          "data": {
+            "aspects": [
+              "collection with its interval relations",
+              "tonic or final",
+              "further hierarchy",
+              "melodic shapes and range"
+            ]
+          }
+        },
+        {
+          "id": "analyzing-with-collections-scales-and-modes.transposed-modes",
+          "title": "Transposed modes",
+          "titleZh": "移位的调式",
+          "type": "rule",
+          "statementZh": "调式可以移位，不限于白键位置，二十世纪音乐中同样可以有 E 多利亚、D 弗里几亚；于是有“G 上的 D 调式”这种说法，指以 G 为主音的多利亚调式（D 是多利亚在白键上的结束音）。调式音乐中也可以有不属于该调式的半音化音，分析时要判断多少例外还能算同一调式。",
+          "requires": ["diatonic-modes.relative-modes"],
+          "data": {
+            "example": {
+              "name": "D mode on G",
+              "mode": "dorian",
+              "tonic": "G",
+              "pcs": [7, 9, 10, 0, 2, 4, 5]
+            }
+          }
+        },
+        {
+          "id": "analyzing-with-collections-scales-and-modes.finding-the-final",
+          "title": "Finding the final",
+          "titleZh": "寻找结束音",
+          "type": "rule",
+          "statementZh": "确定白键音乐中哪个音是结束音，可从“最先、最后、最响、最长”这一准则入手（Cohn 2012，引自 Harrison 1994），以这些方式突出的音更显著；还可以看乐句是否在某音上开始或结束，是否把它放在强拍或旋律最高点。“最先”和“最后”的可能是主音，“最响”和“最长”的可能是属音一类的次要中心，教会调式中相应的角色是吟诵音。",
+          "terms": ["first, last, loudest, longest", "tenor", "reciting tone"],
+          "requires": ["diatonic-modes.modal-tonic-emphasis"],
+          "data": {
+            "maxim": ["first", "last", "loudest", "longest"]
+          }
+        },
+        {
+          "id": "analyzing-with-collections-scales-and-modes.color-notes-and-centers",
+          "title": "Color notes and pitch centers",
+          "titleZh": "特征音与音级中心",
+          "type": "concept",
+          "statementZh": "强调某些音的原因之一是突出特征音，如利底亚的 fi（升 4 级）或弗里几亚的 ra（降 2 级）；另一原因是确立音级中心。对习惯共性写作时期调性的听者而言，利底亚的升 4 级（如 C 利底亚中的 F♯）很容易被听成属调（G 大调）的导音，因而“用利底亚调式写成”的调性作品可能相当含糊，如贝多芬 Op. 132 的“感恩圣歌”和布鲁克纳《义人之口》。",
+          "terms": ["color note", "pitch class center"],
+          "requires": ["diatonic-modes.parallel-color-notes"]
+        },
+        {
+          "id": "analyzing-with-collections-scales-and-modes.interpretation",
+          "title": "From identification to interpretation",
+          "titleZh": "从识别到解释",
+          "type": "procedure",
+          "statementZh": "识别调式之后，可以这样转向解释：得出调性解读有多容易，结构是外显还是深藏，这对作品的情感意味说明什么；这个调式总体有什么性格（利底亚升 4 级是否“激昂”，弗里几亚降 2 级是否“哀叹”）；不同调式是否清晰分隔，转换时有无共同音或共同结束音（据此判断调式间“转调”的远近），调式变化是否与其他层面的段落界限一致。",
+          "requires": ["analyzing-with-collections-scales-and-modes.defining-a-mode"]
+        },
+        {
+          "id": "analyzing-with-collections-scales-and-modes.bartok-bali",
+          "title": "Bartók, From the Island of Bali",
+          "titleZh": "巴托克《来自巴厘岛》",
+          "type": "concept",
+          "statementZh": "巴托克《来自巴厘岛》开头在调式和结束音上都很含糊：双手合起来构成八声音集，分开看则每只手都是常与巴托克联系的 1:5 距离模式，即集合类 (0167)。后两段在第一个强拍上分别明确到达 G♭ 和 E♭，所用音与开头密切相关：先是 [B, C, F, G♭]，正是开头右手的音（A𝄫 可看作不属于该模式的半音上邻音）；后是 [A, B♭, D, E♭]，是开头左手音的近似变体。",
+          "requires": ["collections.octatonic", "collections.distance-model"],
+          "data": {
+            "rightHandOpening": [11, 0, 5, 6],
+            "laterSet": [9, 10, 2, 3],
+            "primeForm": [0, 1, 6, 7],
+            "laterTonics": ["Gb", "Eb"]
+          }
+        },
+        {
+          "id": "analyzing-with-collections-scales-and-modes.modal-meanings",
+          "title": "Modes, collections and musical meaning",
+          "titleZh": "调式、音集与音乐意义",
+          "type": "concept",
+          "statementZh": "调式与音集都带有音乐外的联想：回望过去，如贝多芬《庄严弥撒》“信经”中的多利亚；向外借用民间或异域音乐，可能是欣赏也可能是挪用，如世纪之交以弗里几亚 ra 表现西班牙–阿拉伯异国情调。音集也因自身性质获得含义：全音音集的“无根”感（德彪西《帆》），八声音集的异域、永恒或魔幻色彩（柴可夫斯基《胡桃夹子》中“糖果仙子之舞”的钢片琴琶音）。",
+          "requires": ["collections.whole-tone", "collections.octatonic"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "analyzing-with-collections-scales-and-modes.play-transposed-mode",
+          "titleZh": "弹奏移位的调式",
+          "knowledge": ["analyzing-with-collections-scales-and-modes.transposed-modes"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "scale",
+          "params": {
+            "types": ["ionian", "dorian", "phrygian", "lydian", "mixolydian", "aeolian"],
+            "ask": "scale",
+            "direction": ["ascending"],
+            "maxAccidentals": 6
+          },
+          "promptZh": "把{mode}调式移到 {tonic} 上：弹出 {scale}，{direction}一个八度，步长与白键上的{mode}调式相同。",
+          "checksZh": ["以 {tonic} 为主音", "相邻音的步长与白键上的同名调式相同"],
+          "commonErrorsZh": ["照搬白键上的音而没有移位", "把“G 上的 D 调式”理解成以 D 为主音"],
+          "difficulty": ["key-accidentals", "scale-type"],
+          "level": 3
+        },
+        {
+          "id": "analyzing-with-collections-scales-and-modes.analyze-modal-passage",
+          "titleZh": "分析调式片段",
+          "knowledge": [
+            "analyzing-with-collections-scales-and-modes.defining-a-mode",
+            "analyzing-with-collections-scales-and-modes.finding-the-final",
+            "analyzing-with-collections-scales-and-modes.interpretation"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "判断这段音乐所用的调式或音集和它的结束音（参考“最先、最后、最响、最长”），并指出不属于该音集的音。",
+          "checksZh": [
+            "音集判断与片段的音级内容一致",
+            "结束音有音乐依据：首尾音、长时值、强拍、低音或终止",
+            "标出的例外音确实不在所选音集中"
+          ],
+          "difficulty": ["ambiguous-final", "combined-modes"],
+          "level": 5
+        }
+      ]
+    }
+  ]
+}

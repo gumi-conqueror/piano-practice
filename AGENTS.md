@@ -4,7 +4,8 @@
 
 - `piano-practice` is an offline piano practice tool for Web and desktop: Vue 3 + TypeScript frontend, Tauri 2 + Rust shell for native MIDI. See [Design](docs/DESIGN.md) for requirements, practice rules and the code map.
 - Keep it small. Build what the current practice loop needs; leave speculative features, configurability and defensive machinery out unless the user asks for them.
-- Pure practice logic lives in `src/practice/` (no Vue, DOM or Tauri; ESLint enforces this). Device adapters live in `src/input/` and turn every device into the same `NoteEvent`.
+- Pure practice logic lives in `src/practice/`, music theory in `src/theory/`, and curriculum exercise engines in `src/exercises/` (no Vue, DOM or Tauri; ESLint enforces this). Device adapters live in `src/input/` and turn every device into the same `NoteEvent`.
+- `curriculum/omt/` is the exercise blueprint derived from Open Music Theory (CC BY-SA 4.0). Keep statements as short Chinese paraphrases with source links, follow `curriculum/README.md`, and run `npm test` after editing it; `npm run curriculum:sample -- <id>` prints generated examples.
 - The app makes no network requests. Keep runtime assets bundled. The footer's project link is the only external destination.
 - Keep the visual design plain: neutral surfaces, one accent color, semantic green/amber/red for results. Colors live as CSS variables in `src/style.css`.
 

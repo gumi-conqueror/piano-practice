@@ -1,0 +1,1878 @@
+{
+  "id": "form",
+  "title": "Form",
+  "titleZh": "曲式",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/form/",
+  "chapters": [
+    {
+      "id": "foundational-concepts",
+      "title": "Foundational Concepts for Phrase-Level Forms",
+      "titleZh": "乐句层面曲式的基础概念",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/foundational-concepts/",
+      "summaryZh": "把曲式看作音乐单位的层级分组，介绍最小的单位——动机及其常见变形，并说明如何借助终止式确定乐句结尾、用方括号划分乐思来做分段分析。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "foundational-concepts.formal-hierarchy",
+          "title": "Hierarchy of form",
+          "titleZh": "曲式的层级",
+          "type": "concept",
+          "statementZh": "曲式可理解为音乐单位的层级分组：作品包含乐章，乐章包含段落，段落包含主题，主题包含乐句，乐句由乐思（有时还有子乐句）构成，动机通常比乐思更小。这一层级只是参考而非严格定义，相邻层级有时会合并，例如一个乐句可能独自构成整个段落。",
+          "terms": [
+            "hierarchy",
+            "movement",
+            "section",
+            "theme",
+            "phrase",
+            "subphrase",
+            "idea",
+            "motive",
+            "phrase-level form"
+          ],
+          "data": {
+            "levels": [
+              "piece",
+              "movement",
+              "section",
+              "theme",
+              "phrase",
+              "subphrase",
+              "idea",
+              "motive"
+            ]
+          }
+        },
+        {
+          "id": "foundational-concepts.motive",
+          "title": "Motive",
+          "titleZh": "动机",
+          "type": "concept",
+          "statementZh": "动机是旋律中的短小片段，通常比乐思更小；分析时主要关注在作品中反复出现并被变形的动机。单说“动机”一般指音高动机，主要靠节奏辨认的称为节奏动机。常见错误是把整个主题或一大段旋律当作动机，而动机应当是短小的。",
+          "terms": ["motive", "rhythmic motive", "motivic analysis"],
+          "requires": ["foundational-concepts.formal-hierarchy"]
+        },
+        {
+          "id": "foundational-concepts.motive-transformations",
+          "title": "Motive transformations",
+          "titleZh": "动机的变形",
+          "type": "term",
+          "statementZh": "动机再现时常见的变形有：扩大（时值变长）、缩小（时值变短）、倒影（方向相反）、移位（改变相对于原陈述的节拍位置）、逆行（倒序陈述）、音程变化（改变构成音程的大小，如小二度变为大二度）和加花（在基本轮廓上加入装饰音）。",
+          "terms": [
+            "enlargement",
+            "contraction",
+            "inversion",
+            "displacement",
+            "retrograde",
+            "intervallic manipulation",
+            "embellishment"
+          ],
+          "requires": ["foundational-concepts.motive"],
+          "data": {
+            "transformations": [
+              "enlargement",
+              "contraction",
+              "inversion",
+              "displacement",
+              "retrograde",
+              "intervallic-manipulation",
+              "embellishment"
+            ]
+          }
+        },
+        {
+          "id": "foundational-concepts.phrase",
+          "title": "Phrase",
+          "titleZh": "乐句",
+          "type": "concept",
+          "statementZh": "乐句是相对完整、朝向目标运动并获得收束感的音乐思想，“相对完整”指它有开始、中间和结尾。在调性音乐中，收束最常由终止式标示。乐句不同于演奏上的“分句处理”（phrasing），后者指如何在时间和力度上塑造一段音乐。",
+          "terms": ["phrase", "closure", "phrasing"],
+          "requires": ["intro-to-harmony"]
+        },
+        {
+          "id": "foundational-concepts.idea-level",
+          "title": "Idea level",
+          "titleZh": "乐思层级",
+          "type": "concept",
+          "statementZh": "分段分析中最小的层级是乐思层级。乐思是承载作品动机材料的短小分组单位，常为两小节，也可更长或更短；乐思可组合成子乐句或乐句。",
+          "terms": ["idea", "idea level"],
+          "requires": ["foundational-concepts.phrase"],
+          "data": {
+            "typicalIdeaMeasures": 2
+          }
+        },
+        {
+          "id": "foundational-concepts.segmentation-analysis",
+          "title": "Segmentation analysis",
+          "titleZh": "分段分析",
+          "type": "procedure",
+          "statementZh": "分段分析的步骤：先找出可能的收束点（调性音乐中多为终止式），记住乐句需要开始、中间和结尾，不要划得过短；再把每个乐句分成更小的单位（设想如何把它拆开分段练习），在谱表上方用方括号标出；最后核实并标注终止式。",
+          "terms": ["segmentation analysis", "square brackets"],
+          "requires": ["foundational-concepts.idea-level"],
+          "data": {
+            "steps": [
+              "find-points-of-closure",
+              "divide-phrases-into-units",
+              "bracket-units-above-staff",
+              "label-cadences"
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "foundational-concepts.identify-motive-transformation",
+          "titleZh": "辨认动机变形",
+          "knowledge": [
+            "foundational-concepts.motive-transformations",
+            "foundational-concepts.motive"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "比较原动机与它后来出现的形态：使用了哪种变形？（扩大、缩小、倒影、移位、逆行、音程变化、加花）",
+          "checksZh": ["所选变形与两种形态之间的差异一致"],
+          "commonErrorsZh": [
+            "把倒影（方向相反）与逆行（顺序相反）混淆",
+            "把移位（节拍位置改变）误认为节奏本身改变",
+            "把加花后的形态当作新的动机"
+          ],
+          "difficulty": ["combined-transformations", "embellished-surface"],
+          "level": 3
+        },
+        {
+          "id": "foundational-concepts.segment-phrase",
+          "titleZh": "乐句分段分析",
+          "knowledge": [
+            "foundational-concepts.segmentation-analysis",
+            "foundational-concepts.phrase",
+            "foundational-concepts.idea-level"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "对这段音乐做分段分析：标出每个乐句的结尾和终止式类型，并用方括号划出乐思。",
+          "checksZh": ["乐句结尾位置正确", "终止式类型标注正确", "乐思边界与参考答案一致"],
+          "commonErrorsZh": [
+            "把乐句划得过短，缺少开始、中间和结尾",
+            "把乐句中途的停顿当作终止式",
+            "把整个乐句当作一个乐思"
+          ],
+          "difficulty": ["unusual-phrase-length", "weak-cadence"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "phrase-archetypes-unique-forms",
+      "title": "The Phrase, Archetypes, and Unique Forms",
+      "titleZh": "乐句、原型与独特曲式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/",
+      "summaryZh": "定义乐句及其终止目标，介绍两种原型——句子（呈示＋延续）与乐段（前句＋后句），以及重复乐句、由两个句子构成的复合乐段和不属于原型的独特乐句层面曲式。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "phrase-archetypes-unique-forms.phrase-goal",
+          "title": "The phrase and its cadential goal",
+          "titleZh": "乐句与终止目标",
+          "type": "rule",
+          "statementZh": "在调性古典音乐中，乐句的目标几乎总是三种终止式之一：完全正格终止（PAC）、不完全正格终止（IAC）或半终止（HC）。乐句可以是任意长度，但4、8、16小节特别常见。并非每个停顿或V–I都是终止式，正确判断终止式是确定乐句的关键。",
+          "terms": [
+            "phrase",
+            "cadence",
+            "perfect authentic cadence",
+            "imperfect authentic cadence",
+            "half cadence"
+          ],
+          "requires": ["intro-to-harmony", "foundational-concepts.phrase"],
+          "data": {
+            "cadences": ["PAC", "IAC", "HC"],
+            "commonMeasures": [4, 8, 16]
+          }
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.diagram-conventions",
+          "title": "Brackets and arcs in form diagrams",
+          "titleZh": "曲式图中的方括号与弧线",
+          "type": "rule",
+          "statementZh": "画乐句图时，乐思和子乐句（不必以终止式结束的单位）用方括号表示；乐句及更高层级（必须以终止式结束的单位）用弧线表示。乐句可以只由乐思构成，也可以由子乐句和乐思构成。",
+          "terms": ["subphrase", "bracket", "arc"],
+          "requires": ["foundational-concepts.segmentation-analysis"],
+          "data": {
+            "brackets": ["idea", "subphrase"],
+            "arcs": ["phrase", "above-phrase"]
+          }
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.archetype-vs-unique",
+          "title": "Archetypes vs. unique forms",
+          "titleZh": "原型与独特曲式",
+          "type": "concept",
+          "statementZh": "乐句层面的曲式或与原型（句子、乐段）对话，或是与原型没有明显关联的独特曲式；两类在共性写作时期都很常见，原型并不比独特曲式更常见。两者可视为一条光谱的两端，具体曲式可能只是“更接近”某一端。分析独特曲式时仍可做分段分析，可灵活使用标签，也可在标签无助于解释时放弃。",
+          "terms": ["archetype", "unique form"],
+          "data": {
+            "archetypes": ["sentence", "period"]
+          }
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.sentence",
+          "title": "Sentence",
+          "titleZh": "句子",
+          "type": "concept",
+          "statementZh": "句子是一种特殊的乐句，由呈示与延续两个子乐句构成：呈示是基本乐思（b.i.）及其重复，常为4小节，基本乐思常为2小节（1或4小节也不少见）。延续常与呈示等长以形成比例平衡，比呈示长的情况同样常见，但很少比呈示短。原型句子为4或8小节、延续与呈示长度平衡且延续中有碎片化；至少要有呈示和延续才算“句子式”的乐句。",
+          "terms": ["sentence", "presentation", "continuation", "basic idea", "sentential"],
+          "requires": ["phrase-archetypes-unique-forms.phrase-goal"],
+          "data": {
+            "parts": ["presentation", "continuation"],
+            "ideas": {
+              "presentation": ["b.i.", "b.i."]
+            },
+            "typicalMeasures": {
+              "presentation": 4,
+              "basicIdea": 2
+            },
+            "continuationLength": ["equal", "longer"],
+            "archetypeMeasures": [4, 8],
+            "archetypeTraits": ["presentation", "continuation", "balanced-length", "fragmentation"]
+          }
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.varied-repetition",
+          "title": "Repetition of the basic idea",
+          "titleZh": "基本乐思的变化重复",
+          "type": "rule",
+          "statementZh": "呈示中基本乐思的重复常有变化，如节奏或旋律加花、移调、改变和声配置、改变音程的性质或大小。判断第二个乐思是变化重复还是对比乐思时看轮廓：轮廓相同通常听作变化重复，轮廓不同则更可能听作对比乐思。",
+          "terms": ["repetition", "contour", "contrasting idea"],
+          "requires": ["phrase-archetypes-unique-forms.sentence"],
+          "data": {
+            "variations": ["embellishment", "transposition", "reharmonization", "interval-change"],
+            "criterion": "contour"
+          }
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.presentation-harmony",
+          "title": "Harmony of the presentation",
+          "titleZh": "呈示的和声",
+          "type": "pattern",
+          "statementZh": "呈示通常从主和弦开始，可以：用I–V–V–I或I–ii42–V65–I之类的进行延长主功能；从主和弦走向属和弦（I——V——）；或从主和弦走向非属和弦，最常见的是强下属功能和弦ii(6)。",
+          "terms": ["presentation", "tonic prolongation", "strong pre-dominant"],
+          "requires": [
+            "phrase-archetypes-unique-forms.sentence",
+            "inverted-v7s",
+            "predominant-seventh-chords",
+            "strong-predominants"
+          ],
+          "data": {
+            "progressions": [
+              ["I", "V", "V", "I"],
+              ["I", "ii42", "V65", "I"]
+            ],
+            "options": ["prolong-tonic", "tonic-to-dominant", "tonic-to-predominant"]
+          }
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.continuation-traits",
+          "title": "Traits of the continuation",
+          "titleZh": "延续的特征",
+          "type": "rule",
+          "statementZh": "延续通常比呈示更不稳定，有四个特征：碎片化（f.，单位比此前更短，只指长度而不论旋律内容）、节奏活动加快、模进、和声节奏加快。具备的特征越多越容易辨认；碎片化最明显，单独出现通常也足以表明延续，但并非每个延续都有碎片化（这时只体现所属上一层级特征的分组可标为“单位”u.）。延续的开头难以概括，结尾则总是推向终止式，可为PAC、IAC或HC。",
+          "terms": [
+            "continuation",
+            "fragmentation",
+            "increased rhythmic activity",
+            "sequence",
+            "harmonic rhythm",
+            "unit"
+          ],
+          "requires": ["phrase-archetypes-unique-forms.sentence", "diatonic-sequences"],
+          "data": {
+            "traits": [
+              "fragmentation",
+              "increased-rhythmic-activity",
+              "sequence",
+              "increased-harmonic-rhythm"
+            ],
+            "cadences": ["PAC", "IAC", "HC"]
+          }
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.period",
+          "title": "Period",
+          "titleZh": "乐段",
+          "type": "concept",
+          "statementZh": "乐段由前句和后句两个乐句组成，每句都是基本乐思（b.i.）接对比乐思（c.i.）。前句常为4小节，以较弱的终止式结束，最常见为半终止；后句以比前句更强的终止式结束，最常见为完全正格终止，长度与前句相同或更长，很少更短。",
+          "terms": ["period", "antecedent", "consequent", "contrasting idea"],
+          "requires": ["phrase-archetypes-unique-forms.phrase-goal"],
+          "data": {
+            "parts": ["antecedent", "consequent"],
+            "ideas": {
+              "antecedent": ["b.i.", "c.i."],
+              "consequent": ["b.i.", "c.i."]
+            },
+            "cadences": {
+              "antecedent": "HC",
+              "consequent": "PAC"
+            },
+            "cadenceStrength": ["HC", "IAC", "PAC"],
+            "typicalMeasures": {
+              "antecedent": 4
+            },
+            "consequentLength": ["equal", "longer"]
+          }
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.consequent",
+          "title": "The consequent",
+          "titleZh": "后句",
+          "type": "rule",
+          "statementZh": "多数后句以与前句相同或相似的基本乐思开始（不同时可标为b.i.1和b.i.2）；本书所说的“乐段”默认指这种平行乐段，开头不同的对比乐段很少见。后句的对比乐思几乎总与前句不同，因为它必须以更强的终止式结束。前句与后句通常都从主和弦开始；乐段可留在一个调内，也可转调，转调通常发生在后句中。",
+          "terms": ["parallel period", "contrasting period", "modulation"],
+          "requires": ["phrase-archetypes-unique-forms.period"],
+          "data": {
+            "defaultPeriodType": "parallel",
+            "modulationLocation": "consequent"
+          }
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.repeated-phrase",
+          "title": "Repeated phrase",
+          "titleZh": "重复乐句",
+          "type": "rule",
+          "statementZh": "重复乐句是一个乐句接它写出来的重复，重复时常有变化（如旋律加花）；仅在反复记号之间的乐句通常不算重复乐句。第一句可用任何终止式结束，第二句必然以相同的终止式结束，这一点区别于后句终止更强的乐段。",
+          "terms": ["repeated phrase"],
+          "requires": ["phrase-archetypes-unique-forms.period"],
+          "data": {
+            "parts": ["phrase", "written-out-repeat"],
+            "sameCadence": true
+          }
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.compound-period",
+          "title": "Compound period",
+          "titleZh": "复合乐段",
+          "type": "pattern",
+          "statementZh": "一种曲式内部包含另一种曲式时称为复合曲式。复合乐段是由两个句子构成的乐段：前句和后句各自分为呈示与延续，前句以半终止结束、后句以完全正格终止结束，保留乐段由弱到强、“问—答”式的终止关系。",
+          "terms": ["compound form", "compound period"],
+          "requires": [
+            "phrase-archetypes-unique-forms.sentence",
+            "phrase-archetypes-unique-forms.period"
+          ],
+          "data": {
+            "parts": ["antecedent", "consequent"],
+            "eachPart": "sentence",
+            "cadences": {
+              "antecedent": "HC",
+              "consequent": "PAC"
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "phrase-archetypes-unique-forms.identify-phrase-form",
+          "titleZh": "辨认乐句层面曲式",
+          "knowledge": [
+            "phrase-archetypes-unique-forms.archetype-vs-unique",
+            "phrase-archetypes-unique-forms.sentence",
+            "phrase-archetypes-unique-forms.period",
+            "phrase-archetypes-unique-forms.repeated-phrase",
+            "phrase-archetypes-unique-forms.compound-period"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这段音乐属于哪种乐句层面曲式：句子、乐段、重复乐句、复合乐段，还是独特曲式？",
+          "checksZh": [
+            "选择与乐思排列（b.i.重复或b.i.接c.i.）一致",
+            "选择与终止式布局（由弱到强或前后相同）一致"
+          ],
+          "commonErrorsZh": [
+            "把重复乐句当作乐段，忽略两句终止式相同",
+            "把变化重复的基本乐思当作对比乐思（应比较轮廓）",
+            "把非终止的停顿或V–I当作乐句结尾"
+          ],
+          "difficulty": ["varied-repetition", "modulation", "unique-length"],
+          "level": 3
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.label-phrase-diagram",
+          "titleZh": "画乐句曲式图",
+          "knowledge": [
+            "phrase-archetypes-unique-forms.diagram-conventions",
+            "phrase-archetypes-unique-forms.sentence",
+            "phrase-archetypes-unique-forms.continuation-traits",
+            "phrase-archetypes-unique-forms.period"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "为这段音乐画出曲式图：用方括号标出b.i.、c.i.、呈示、延续等单位，用弧线标出乐句（如前句、后句），并注明终止式类型。",
+          "checksZh": [
+            "乐思与子乐句的标签正确",
+            "方括号与弧线的层级用法正确",
+            "终止式类型正确",
+            "延续中的特征（如碎片化）指认正确"
+          ],
+          "commonErrorsZh": [
+            "给呈示画弧线（呈示不以终止式结束）",
+            "把延续中的碎片化理解为旋律材料的改变"
+          ],
+          "difficulty": ["continuation-without-fragmentation", "longer-continuation"],
+          "level": 3
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.play-presentation-harmony",
+          "titleZh": "弹奏呈示的主功能延长",
+          "knowledge": ["phrase-archetypes-unique-forms.presentation-harmony"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 3,
+            "progressions": [
+              ["I", "V", "V", "I"],
+              ["I", "ii42", "V65", "I"]
+            ],
+            "voicing": "keyboard"
+          },
+          "promptZh": "在 {key} 中弹出句子呈示部分延长主功能的和声 {progression}（每个基本乐思两个和弦）。",
+          "checksZh": ["和弦级数与转位正确", "从主和弦开始并回到主和弦"],
+          "commonErrorsZh": [
+            "ii42的低音应是和弦七音do，却弹成了根音re",
+            "V65的低音没有落在导音ti上"
+          ],
+          "difficulty": ["inversion", "key-accidentals"],
+          "level": 3
+        },
+        {
+          "id": "phrase-archetypes-unique-forms.complete-consequent-cadence",
+          "titleZh": "补全后句的终止",
+          "knowledge": [
+            "phrase-archetypes-unique-forms.period",
+            "phrase-archetypes-unique-forms.phrase-goal"
+          ],
+          "task": "complete",
+          "stimulus": ["text", "audio"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 3,
+            "progressions": [["V", "I"]],
+            "voicing": "keyboard"
+          },
+          "promptZh": "前句在 {key} 中以半终止结束。请弹出后句结尾所需的更强终止——完全正格终止 {progression}。",
+          "checksZh": ["V与I均为原位", "最高声部在主和弦上落在主音", "终止强于前句的半终止"],
+          "commonErrorsZh": [
+            "最高声部停在mi或用了转位，只构成不完全正格终止",
+            "再次停在属和弦上，与前句终止相同"
+          ],
+          "difficulty": ["key-accidentals", "voice-leading"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "hybrid-phrase-level-forms",
+      "title": "Hybrid Phrase-Level Forms",
+      "titleZh": "混合型乐句层面曲式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/hybrid-phrase-level-forms/",
+      "summaryZh": "混合型曲式把一种原型的开头与另一种原型的结尾组合起来：开头有前句、复合基本乐思和呈示，结尾有后句、延续和终止式结尾。本章给出区分各种开头与结尾的特征，以及各种组合的常见程度。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "hybrid-phrase-level-forms.hybrid-definition",
+          "title": "Hybrid form",
+          "titleZh": "混合型曲式",
+          "type": "concept",
+          "statementZh": "混合型曲式把一种原型的开头与另一种原型的结尾组合在一起，例如前句接延续。可能的开头有前句、复合基本乐思和呈示三种，可能的结尾有后句、延续和终止式结尾三种；理论上任一开头都可接任一结尾。",
+          "terms": ["hybrid form", "beginning", "ending"],
+          "requires": ["phrase-archetypes-unique-forms"],
+          "data": {
+            "beginnings": ["antecedent", "compound-basic-idea", "presentation"],
+            "endings": ["consequent", "continuation", "cadential"]
+          }
+        },
+        {
+          "id": "hybrid-phrase-level-forms.compound-basic-idea",
+          "title": "Compound basic idea (c.b.i.)",
+          "titleZh": "复合基本乐思",
+          "type": "concept",
+          "statementZh": "复合基本乐思（c.b.i.）相当于没有终止式的前句：由基本乐思接对比乐思构成，但结尾不形成终止（例如旋律停歇而低音停在原处不动，避开了半终止）。称“复合”是因为它本身由b.i.和c.i.两个单位组成，并常充当16小节大句子的“基本乐思”，两个c.b.i.构成8小节的呈示。",
+          "terms": ["compound basic idea", "c.b.i."],
+          "requires": ["hybrid-phrase-level-forms.hybrid-definition"],
+          "data": {
+            "ideas": ["b.i.", "c.i."],
+            "endsWithCadence": false
+          }
+        },
+        {
+          "id": "hybrid-phrase-level-forms.beginning-types",
+          "title": "The three beginning types",
+          "titleZh": "三种开头的区分",
+          "type": "rule",
+          "statementZh": "区分三种开头：前句以终止式结束，由b.i.＋c.i.构成；复合基本乐思不以终止式结束，由b.i.＋c.i.构成；呈示不以终止式结束，由b.i.＋b.i.（基本乐思的重复）构成。",
+          "terms": ["antecedent", "compound basic idea", "presentation"],
+          "requires": ["hybrid-phrase-level-forms.compound-basic-idea"],
+          "data": {
+            "antecedent": {
+              "endsWithCadence": true,
+              "ideas": ["b.i.", "c.i."]
+            },
+            "compound-basic-idea": {
+              "endsWithCadence": false,
+              "ideas": ["b.i.", "c.i."]
+            },
+            "presentation": {
+              "endsWithCadence": false,
+              "ideas": ["b.i.", "b.i."]
+            }
+          }
+        },
+        {
+          "id": "hybrid-phrase-level-forms.cadential-ending",
+          "title": "Cadential ending (cad.)",
+          "titleZh": "终止式结尾",
+          "type": "pattern",
+          "statementZh": "终止式结尾（cad.）是为一条特定低音配和声：核心低音为mi–fa–sol–do（3–4–5–1，小调为me–fa–sol–do），通常依次配I6、ii6或IV、V(7)（常以终止六四和弦装饰）、I。常见的装饰是在sol前加入fi来离调属和弦，低音成为mi–fa–fi–sol–do。最清楚的终止式结尾为4小节，每小节一个低音。",
+          "terms": ["cadential", "core bass pattern", "cadential six-four"],
+          "requires": [
+            "hybrid-phrase-level-forms.hybrid-definition",
+            "cadential-64",
+            "tonicization"
+          ],
+          "data": {
+            "bass": ["3", "4", "5", "1"],
+            "bassEmbellished": ["3", "4", "#4", "5", "1"],
+            "modes": ["major", "minor"],
+            "harmonization": {
+              "3": ["I6"],
+              "4": ["ii6", "IV"],
+              "5": ["V", "V7", "V64"],
+              "1": ["I"]
+            },
+            "progressions": [
+              ["I6", "ii6", "V", "I"],
+              ["I6", "IV", "V7", "I"],
+              ["I6", "ii6", "V64", "V7", "I"]
+            ],
+            "typicalMeasures": 4
+          }
+        },
+        {
+          "id": "hybrid-phrase-level-forms.cadential-idea-vs-ending",
+          "title": "Cadential idea vs. cadential ending",
+          "titleZh": "终止式乐思与终止式结尾",
+          "type": "term",
+          "statementZh": "终止式乐思位于延续的末尾；终止式结尾则相当于把终止式乐思扩展到4小节并取代整个延续。因此“终止式”功能可出现在乐思和子乐句两个层级。",
+          "terms": ["cadential idea", "cadential ending"],
+          "requires": ["hybrid-phrase-level-forms.cadential-ending"],
+          "data": {
+            "levels": {
+              "cadential idea": "idea",
+              "cadential ending": "subphrase"
+            }
+          }
+        },
+        {
+          "id": "hybrid-phrase-level-forms.ending-types",
+          "title": "The three ending types",
+          "titleZh": "三种结尾的区分",
+          "type": "rule",
+          "statementZh": "区分三种结尾：后句以PAC或IAC（不以HC）结束，由b.i.＋c.i.构成；延续可以HC、IAC或PAC结束，内部划分不定，常为1＋1＋2或2＋2；终止式结尾以PAC或IAC（不以HC）结束，低音为mi–fa–sol–do或其装饰形式，划分为2＋2或不可再分，从不出现碎片化。",
+          "terms": ["consequent", "continuation", "cadential"],
+          "requires": ["hybrid-phrase-level-forms.cadential-ending"],
+          "data": {
+            "consequent": {
+              "cadences": ["PAC", "IAC"],
+              "ideas": ["b.i.", "c.i."]
+            },
+            "continuation": {
+              "cadences": ["HC", "IAC", "PAC"],
+              "groupings": [
+                [1, 1, 2],
+                [2, 2]
+              ]
+            },
+            "cadential": {
+              "cadences": ["PAC", "IAC"],
+              "bass": ["3", "4", "5", "1"],
+              "groupings": [[2, 2], [4]],
+              "fragmentation": false
+            }
+          }
+        },
+        {
+          "id": "hybrid-phrase-level-forms.listening-strategy",
+          "title": "Listening for beginnings and endings",
+          "titleZh": "辨认开头与结尾的听法",
+          "type": "procedure",
+          "statementZh": "辨认开头：先听前半是否以终止式结束，是则为前句；否则看第二个乐思是基本乐思的重复（呈示）还是对比乐思（复合基本乐思）。辨认结尾：以基本乐思稳定地开始（通常在主和弦上）的是后句；以碎片化或不稳定感开始（如半终止后属和弦仍在持续）的是延续；低音走mi–fa–sol–do并以正格终止结束的是终止式结尾。",
+          "requires": [
+            "hybrid-phrase-level-forms.beginning-types",
+            "hybrid-phrase-level-forms.ending-types"
+          ]
+        },
+        {
+          "id": "hybrid-phrase-level-forms.hybrid-frequency",
+          "title": "How common each pairing is",
+          "titleZh": "各种组合的常见程度",
+          "type": "rule",
+          "statementZh": "呈示＋延续（句子）与前句＋后句（乐段）非常常见；c.b.i.＋后句、c.b.i.＋延续、前句＋延续稍少见；c.b.i.＋终止式结尾、前句＋终止式结尾偶尔出现；呈示＋终止式结尾、呈示＋后句罕见或不存在。",
+          "terms": ["sentence", "period"],
+          "requires": ["hybrid-phrase-level-forms.hybrid-definition"],
+          "data": {
+            "veryCommon": [
+              ["presentation", "continuation"],
+              ["antecedent", "consequent"]
+            ],
+            "lessCommon": [
+              ["compound-basic-idea", "consequent"],
+              ["compound-basic-idea", "continuation"],
+              ["antecedent", "continuation"]
+            ],
+            "occasional": [
+              ["compound-basic-idea", "cadential"],
+              ["antecedent", "cadential"]
+            ],
+            "rare": [
+              ["presentation", "cadential"],
+              ["presentation", "consequent"]
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hybrid-phrase-level-forms.identify-beginning-ending",
+          "titleZh": "辨认混合型的开头与结尾",
+          "knowledge": [
+            "hybrid-phrase-level-forms.beginning-types",
+            "hybrid-phrase-level-forms.ending-types",
+            "hybrid-phrase-level-forms.listening-strategy"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这段8小节音乐的前半是前句、复合基本乐思还是呈示？后半是后句、延续还是终止式结尾？",
+          "checksZh": [
+            "开头类型与是否有终止式及第二个乐思的性质一致",
+            "结尾类型与终止式、低音和乐思划分一致"
+          ],
+          "commonErrorsZh": [
+            "把复合基本乐思当作前句（没有真正的终止式）",
+            "把以基本乐思开始的后句当作延续",
+            "把以HC结束的结尾判为后句或终止式结尾"
+          ],
+          "difficulty": ["evaded-cadence", "varied-basic-idea", "embellished-bass"],
+          "level": 4
+        },
+        {
+          "id": "hybrid-phrase-level-forms.play-cadential-bass",
+          "titleZh": "弹奏终止式结尾的低音",
+          "knowledge": ["hybrid-phrase-level-forms.cadential-ending"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "degrees",
+          "params": {
+            "modes": ["major", "minor"],
+            "maxAccidentals": 3,
+            "patterns": [
+              ["3", "4", "5", "1"],
+              ["3", "4", "#4", "5", "1"]
+            ],
+            "register": "bass"
+          },
+          "promptZh": "在 {key} 中于低音区弹出终止式结尾的低音线 {pattern}。",
+          "checksZh": ["音级顺序正确", "升四级（fi）用对了变音记号"],
+          "commonErrorsZh": ["把fi弹成fa，漏掉了升高的半音", "从sol到do时弹到了错误的八度"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 3
+        },
+        {
+          "id": "hybrid-phrase-level-forms.play-cadential-progression",
+          "titleZh": "弹奏终止式结尾的和声",
+          "knowledge": ["hybrid-phrase-level-forms.cadential-ending"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 3,
+            "progressions": [
+              ["I6", "ii6", "V", "I"],
+              ["I6", "IV", "V7", "I"],
+              ["I6", "ii6", "V64", "V7", "I"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中弹出终止式结尾的和声 {progression}，低音依次走mi–fa–sol–do。",
+          "checksZh": [
+            "低音依次为mi、fa、sol、do",
+            "各和弦级数与转位正确",
+            "以完全正格终止结束",
+            "声部进行无平行五八度"
+          ],
+          "commonErrorsZh": ["I6弹成原位，低音不是mi", "终止六四和弦当作独立的主和弦，没有解决到V"],
+          "difficulty": ["inversion", "length", "voice-leading"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "expansion-and-contraction",
+      "title": "Expansion and Contraction at the Phrase Level",
+      "titleZh": "乐句层面的扩充与缩减",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/expansion-and-contraction/",
+      "summaryZh": "介绍作曲家如何让乐句比预期更长或更短：内部扩充（重复、拉伸、“再来一次”技法、替代路径）、外部扩充（前缀与后缀：终止后扩展、小尾声、尾声）以及缩减。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "expansion-and-contraction.expected-length",
+          "title": "Expansion, contraction, and expected length",
+          "titleZh": "扩充、缩减与预期长度",
+          "type": "concept",
+          "statementZh": "扩充指乐句比预期更长，缩减指乐句比预期更短。“预期长度”可以来自乐句所援引原型的标准长度、终止进行让人预期终止出现的位置，或同一乐句未扩充的另一版本。扩充可发生在乐句内部（内部扩充）或外部（外部扩充），缩减总发生在乐句内部。",
+          "terms": ["expansion", "contraction", "internal expansion", "external expansion"],
+          "requires": ["hybrid-phrase-level-forms"],
+          "data": {
+            "expectationSources": ["archetype-length", "anticipated-cadence", "unexpanded-version"]
+          }
+        },
+        {
+          "id": "expansion-and-contraction.repetition-and-stretching",
+          "title": "Internal expansion: repetition and stretching",
+          "titleZh": "内部扩充：重复与拉伸",
+          "type": "rule",
+          "statementZh": "内部扩充发生在乐句开始之后、终止之前，常见手法有重复、拉伸、“再来一次”技法和替代路径，而且常组合使用。重复：出乎预期地重复一个动机或整个单位而增加长度，但像呈示中基本乐思的重复这类预期内的重复不算扩充。拉伸：把某个和声或旋律音的时值延长到超出预期，使所在单位变长。",
+          "terms": ["repetition", "stretching"],
+          "requires": ["expansion-and-contraction.expected-length"],
+          "data": {
+            "internalTechniques": ["repetition", "stretching", "one-more-time", "alternative-path"]
+          }
+        },
+        {
+          "id": "expansion-and-contraction.one-more-time",
+          "title": "One-more-time technique (o.m.t.)",
+          "titleZh": "“再来一次”技法",
+          "type": "pattern",
+          "statementZh": "“再来一次”技法（o.m.t.，Schmalfeldt提出）分三步：音乐尝试终止，这一终止被规避，音乐再次尝试终止。重试常用相同的材料，听起来像“倒回去”重来，也可以换用不同的终止材料。例如终止六四和弦之后走V42–I6，就规避了预期的完全正格终止。",
+          "terms": ["one-more-time technique", "evaded cadence"],
+          "requires": [
+            "expansion-and-contraction.repetition-and-stretching",
+            "cadential-64",
+            "inverted-v7s"
+          ],
+          "data": {
+            "steps": ["attempt-cadence", "evade-cadence", "retry-cadence"],
+            "evasionExample": ["V64", "V42", "I6"]
+          }
+        },
+        {
+          "id": "expansion-and-contraction.alternative-path",
+          "title": "Alternative paths: detour and reroute",
+          "titleZh": "替代路径：绕道与改道",
+          "type": "concept",
+          "statementZh": "替代路径指意料之外的新材料使乐句暂时或永久偏离通往终止的预期轨道。暂时偏离称为绕道，在终止之前会回到乐句中先前的材料；永久偏离称为改道，不回到先前材料就达成终止。",
+          "terms": ["alternative path", "detour", "reroute"],
+          "requires": ["expansion-and-contraction.repetition-and-stretching"],
+          "data": {
+            "detour": {
+              "returnsToEarlierMaterial": true
+            },
+            "reroute": {
+              "returnsToEarlierMaterial": false
+            }
+          }
+        },
+        {
+          "id": "expansion-and-contraction.omt-vs-alternative-path",
+          "title": "One-more-time vs. alternative path",
+          "titleZh": "区分“再来一次”与替代路径",
+          "type": "rule",
+          "statementZh": "“再来一次”出现在乐句已经尝试终止却失败之后，听起来像倒回去重试这个失败的终止；替代路径出现在乐句尚未尝试终止的时候，听起来像偏离了方向。",
+          "requires": [
+            "expansion-and-contraction.one-more-time",
+            "expansion-and-contraction.alternative-path"
+          ],
+          "data": {
+            "one-more-time": {
+              "cadenceAlreadyAttempted": true
+            },
+            "alternative-path": {
+              "cadenceAlreadyAttempted": false
+            }
+          }
+        },
+        {
+          "id": "expansion-and-contraction.prefix-and-suffix",
+          "title": "External expansion: prefix and suffix",
+          "titleZh": "外部扩充：前缀与后缀",
+          "type": "concept",
+          "statementZh": "外部扩充在乐句之外增加长度，图示中用虚线弧线或虚线方括号表示。前缀位于乐句开始之前，通常是引子，可小（如歌曲开头歌手进入前的器乐引奏）可大（如交响曲的慢引子）；后缀位于乐句终止之后。",
+          "terms": ["prefix", "suffix", "introduction"],
+          "requires": ["expansion-and-contraction.expected-length"],
+          "data": {
+            "diagram": "dashed"
+          }
+        },
+        {
+          "id": "expansion-and-contraction.suffix-types",
+          "title": "Post-cadential extension, codetta, coda",
+          "titleZh": "后缀类型：终止后扩展、小尾声、尾声",
+          "type": "rule",
+          "statementZh": "终止后扩展（p.c.e.）较短（1–2小节），几乎没有旋律材料，常重复终止的和弦（如V–I）或最后的主和弦，位于段落内的乐句结尾之后；小尾声（codetta）中等（4–8小节），常重复短小动机，可走完整个终止进行，位于段落结尾之后；尾声（coda）较长（8小节以上），可有新主题或旧主题再现，常含多个乐句，位于乐曲或乐章结尾之后。这些术语用法较灵活，关键是认出后缀在乐句之外增加了长度。",
+          "terms": ["post-cadential extension", "codetta", "coda"],
+          "requires": ["expansion-and-contraction.prefix-and-suffix"],
+          "data": {
+            "post-cadential-extension": {
+              "abbr": "p.c.e.",
+              "measures": [1, 2],
+              "location": "after-phrase-within-section"
+            },
+            "codetta": {
+              "measures": [4, 8],
+              "location": "after-section"
+            },
+            "coda": {
+              "minMeasures": 8,
+              "location": "after-piece-or-movement"
+            }
+          }
+        },
+        {
+          "id": "expansion-and-contraction.contraction",
+          "title": "Contraction",
+          "titleZh": "缩减",
+          "type": "concept",
+          "statementZh": "缩减指乐句短于预期，比扩充少见。例如4小节的复合基本乐思之后只接3小节的延续，而按比例平衡本应是4小节；缩减常伴随终止来得突然的感觉。",
+          "terms": ["contraction"],
+          "requires": ["expansion-and-contraction.expected-length"],
+          "data": {
+            "example": {
+              "compound-basic-idea": 4,
+              "continuation": 3,
+              "expectedContinuation": 4
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "expansion-and-contraction.identify-expansion-technique",
+          "titleZh": "辨认扩充手法",
+          "knowledge": [
+            "expansion-and-contraction.repetition-and-stretching",
+            "expansion-and-contraction.one-more-time",
+            "expansion-and-contraction.alternative-path",
+            "expansion-and-contraction.omt-vs-alternative-path",
+            "expansion-and-contraction.prefix-and-suffix"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这个乐句比预期更长。造成额外长度的主要是哪种手法：重复、拉伸、“再来一次”、绕道、改道、前缀还是后缀？",
+          "checksZh": ["所选手法与额外长度出现的位置和方式一致", "能说出预期长度的依据"],
+          "commonErrorsZh": [
+            "把呈示中基本乐思的预期重复当作扩充",
+            "把“再来一次”与替代路径混淆（应看此前是否已尝试终止）",
+            "把终止之后的后缀算进乐句内部"
+          ],
+          "difficulty": ["combined-techniques", "no-unexpanded-model"],
+          "level": 4
+        },
+        {
+          "id": "expansion-and-contraction.classify-suffix",
+          "titleZh": "判断后缀类型",
+          "knowledge": ["expansion-and-contraction.suffix-types"],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "终止之后的这段音乐是终止后扩展、小尾声还是尾声？",
+          "checksZh": ["选择与长度、材料和所在位置的特征一致"],
+          "commonErrorsZh": ["只按长度判断而忽略位置（乐句后、段落后或乐曲后）"],
+          "difficulty": ["borderline-length"],
+          "level": 4
+        },
+        {
+          "id": "expansion-and-contraction.play-evaded-cadence",
+          "titleZh": "弹奏规避终止与“再来一次”",
+          "knowledge": ["expansion-and-contraction.one-more-time"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 3,
+            "progressions": [["ii6", "V64", "V42", "I6", "ii6", "V64", "V7", "I"]],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}：第一次终止经V42–I6被规避，随后“再来一次”并以完全正格终止结束。",
+          "checksZh": [
+            "V42的低音（七音）下行解决到I6的低音",
+            "第二次终止为原位V7–I",
+            "各和弦级数与转位正确"
+          ],
+          "commonErrorsZh": ["第一次就弹成V7–I，没有规避", "V42的七音没有下行解决"],
+          "difficulty": ["length", "inversion", "voice-leading"],
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "formal-sections-in-general",
+      "title": "Formal Sections in General",
+      "titleZh": "曲式段落总论",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/formal-sections-in-general/",
+      "summaryZh": "按材料身份与功能给段落分类：核心段落分为主要段落与对比段落，辅助段落分为外部段落（前缀、后缀）与连接段落（过渡、回归过渡）；并列出判断稳定与不稳定的特征。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "formal-sections-in-general.section-categories",
+          "title": "Core and auxiliary sections",
+          "titleZh": "核心段落与辅助段落",
+          "type": "concept",
+          "statementZh": "分析曲式就是根据各时间段之间的异同划分音乐，并按材料身份及其在作品中的功能归类。段落最大的两类是核心段落与辅助段落：核心段落分为主要段落和对比段落，辅助段落分为外部段落（前缀、后缀）和连接段落（过渡、回归过渡）。",
+          "terms": [
+            "formal function",
+            "core section",
+            "auxiliary section",
+            "main section",
+            "contrasting section",
+            "external",
+            "connective"
+          ],
+          "requires": ["foundational-concepts"],
+          "data": {
+            "core": ["main", "contrasting"],
+            "auxiliary": {
+              "external": ["prefix", "suffix"],
+              "connective": ["transition", "retransition"]
+            }
+          }
+        },
+        {
+          "id": "formal-sections-in-general.main-section",
+          "title": "Main sections",
+          "titleZh": "主要段落",
+          "type": "term",
+          "statementZh": "核心段落呈示并重复作品的主要音乐内容，可以理解为别人问作品“怎么唱”时你会唱的部分。主要段落通常是最先呈示主要内容的段落，之后一般会再现，相对稳定，在一般曲式中记作A。在具体曲式中它另有名称，如主部主题与呈示部（奏鸣曲式）、叠句（回旋曲、主歌—叠句曲式）、变奏曲的主题、副歌与舞曲副歌（主歌—副歌曲式）、诗节（AABA与分节歌曲式）。",
+          "terms": [
+            "main section",
+            "primary theme",
+            "refrain",
+            "exposition",
+            "chorus",
+            "dance chorus",
+            "strophe"
+          ],
+          "requires": ["formal-sections-in-general.section-categories"],
+          "data": {
+            "label": "A",
+            "names": [
+              "primary theme",
+              "exposition",
+              "refrain",
+              "theme",
+              "chorus",
+              "dance chorus",
+              "strophe"
+            ]
+          }
+        },
+        {
+          "id": "formal-sections-in-general.contrasting-section",
+          "title": "Contrasting sections",
+          "titleZh": "对比段落",
+          "type": "term",
+          "statementZh": "对比段落在一般曲式中依次记作B、C、D等。它的稳定程度差别很大：可以很稳定，只因出现在后面而形成对比；也可以是全曲最不稳定的部分。稳定的对比段落如副部主题（奏鸣曲式）、插部（回旋曲、赋格）、主歌，不稳定的如展开部（奏鸣曲式）、插部、离题或对比中段（二部曲式）、桥段（流行歌曲）。",
+          "terms": [
+            "contrasting section",
+            "secondary theme",
+            "episode",
+            "verse",
+            "development",
+            "digression",
+            "contrasting middle",
+            "bridge"
+          ],
+          "requires": ["formal-sections-in-general.section-categories"],
+          "data": {
+            "labels": ["B", "C", "D"],
+            "stableNames": ["secondary theme", "episode", "verse"],
+            "unstableNames": [
+              "development",
+              "episode",
+              "digression",
+              "contrasting middle",
+              "bridge"
+            ]
+          }
+        },
+        {
+          "id": "formal-sections-in-general.stability-markers",
+          "title": "Markers of stability and instability",
+          "titleZh": "稳定与不稳定的特征",
+          "type": "rule",
+          "statementZh": "稳定的特征包括：变化较少、力度持平或减弱、主和弦扩展、规整的超节拍、不转调、自然音的旋律与和声。不稳定的特征包括：变化较多、力度增强、极端音区、半音化（离调）增多、节奏活动加快、转调、持续的属和弦、模进（尤其是半音模进）、不规整的超节拍与乐句长度。由于作品通常以稳定段落开始，开头就出现不稳定的对比段落会显得不寻常。",
+          "terms": ["stability", "instability"],
+          "requires": [
+            "formal-sections-in-general.section-categories",
+            "hypermeter",
+            "tonicization"
+          ],
+          "data": {
+            "stable": [
+              "less-change",
+              "steady-or-decreasing-dynamics",
+              "tonic-expansion",
+              "regular-hypermeter",
+              "no-modulation",
+              "diatonic-melody",
+              "diatonic-harmony"
+            ],
+            "unstable": [
+              "more-change",
+              "increasing-dynamics",
+              "extreme-registers",
+              "chromaticism",
+              "increased-rhythmic-activity",
+              "modulation",
+              "sustained-dominant",
+              "sequences",
+              "irregular-hypermeter",
+              "irregular-phrase-lengths"
+            ]
+          }
+        },
+        {
+          "id": "formal-sections-in-general.contrasting-vs-connective",
+          "title": "Contrasting vs. connective sections",
+          "titleZh": "区分对比段落与连接段落",
+          "type": "rule",
+          "statementZh": "不稳定的对比段落可能与连接段落有许多相同特征，区别在于它是否属于核心：对比段落听起来是作品的主要所在，连接段落听起来位于两个核心段落之间。界限模糊时，可依据整体曲式的惯例判断，或同时使用多重描述（如“生成”）。",
+          "terms": ["becoming"],
+          "requires": ["formal-sections-in-general.contrasting-section"]
+        },
+        {
+          "id": "formal-sections-in-general.prefix",
+          "title": "Prefix",
+          "titleZh": "前缀",
+          "type": "rule",
+          "statementZh": "前缀位于乐句或乐曲的正式开始之前，表达“开始之前”的感觉。大小取决于是否含有完整乐句：大前缀至少含一个乐句；小前缀不含完整乐句，不太引人注意，常常只是旋律进入前先开始的伴奏，可出现在任何乐句之前。最常见的大前缀是引子，速度常较慢并常有自己的主题材料，多见于交响曲开头等特定体裁。",
+          "terms": ["prefix", "small prefix", "large prefix", "introduction"],
+          "requires": ["formal-sections-in-general.section-categories"],
+          "data": {
+            "sizeCriterion": "contains-complete-phrase",
+            "smallTypical": "accompaniment-before-melody",
+            "largeTypical": "introduction"
+          }
+        },
+        {
+          "id": "formal-sections-in-general.suffix",
+          "title": "Suffix",
+          "titleZh": "后缀",
+          "type": "rule",
+          "statementZh": "后缀位于乐句或乐曲结束之后，表达“结束之后”的感觉，同样按是否含完整乐句分大小。小后缀可跟在任何乐句之后：在正格终止之后通常带来稳定与收束感，在半终止之后则为下一段落作准备而显得不稳定。大后缀主要出现在乐曲最后（尾声）以及奏鸣曲式呈示部与再现部的结束部；后缀的材料通常不同于它所跟随的乐句，但可能取自更早的乐句。",
+          "terms": ["suffix", "small suffix", "large suffix", "coda", "closing section"],
+          "requires": ["formal-sections-in-general.section-categories"],
+          "data": {
+            "sizeCriterion": "contains-complete-phrase",
+            "afterAuthenticCadence": "stable",
+            "afterHalfCadence": "unstable",
+            "largeLocations": ["coda", "sonata-closing-section"]
+          }
+        },
+        {
+          "id": "formal-sections-in-general.transition",
+          "title": "Transition",
+          "titleZh": "过渡",
+          "type": "rule",
+          "statementZh": "过渡连接两个核心段落，通常从主要段落引向对比段落（在A与B之间，而非B与A之间），常引入转调（但非必需），并带来不稳定与能量增长。接近结尾时过渡常趋向即将到来的调的属和弦，到达后常以后缀停留其上（“站在属上”或“属锁定”）；结尾可以有清楚的停顿，可以由单个声部填充空隙（停顿填充），也可以与新段落省略重叠。奏鸣曲式主部与副部之间、回旋曲叠句与插部之间常有过渡，三部曲式的A与B之间常有小过渡。",
+          "terms": [
+            "transition",
+            "standing on the dominant",
+            "dominant lock",
+            "caesura fill",
+            "elision"
+          ],
+          "requires": [
+            "formal-sections-in-general.section-categories",
+            "extended-tonicization-and-modulation-to-closely-related-keys"
+          ],
+          "data": {
+            "between": ["A", "B"],
+            "goal": "dominant-of-upcoming-key",
+            "endings": ["clear-stop", "caesura-fill", "elision"],
+            "sizeCriterion": "contains-complete-phrase"
+          }
+        },
+        {
+          "id": "formal-sections-in-general.retransition",
+          "title": "Retransition",
+          "titleZh": "回归过渡",
+          "type": "rule",
+          "statementZh": "回归过渡位于大规模再现即将开始之处（在B与A之间，而非A与B之间），多为主要段落的回归作准备：三部曲式或回旋曲中A的再现，或奏鸣曲式再现部开头的主部主题。它常趋向主调的属和弦并在到达后加以延长，通常以后缀的形式；结尾可为清楚的半终止（其后可接后缀），也可与下一段开头省略重叠。",
+          "terms": ["retransition"],
+          "requires": ["formal-sections-in-general.transition"],
+          "data": {
+            "between": ["B", "A"],
+            "goal": "dominant-of-home-key",
+            "endings": ["HC", "elision"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "formal-sections-in-general.classify-section",
+          "titleZh": "判断段落功能",
+          "knowledge": [
+            "formal-sections-in-general.section-categories",
+            "formal-sections-in-general.contrasting-vs-connective",
+            "formal-sections-in-general.prefix",
+            "formal-sections-in-general.suffix",
+            "formal-sections-in-general.transition",
+            "formal-sections-in-general.retransition"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "text"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这段音乐在作品中起什么作用：主要段落、对比段落、前缀、后缀、过渡还是回归过渡？",
+          "checksZh": [
+            "功能判断与它所处的位置（在哪两个段落之间）一致",
+            "功能判断与稳定性及结尾方式（属和弦或PAC）一致"
+          ],
+          "commonErrorsZh": [
+            "把不稳定的对比段落当作连接段落",
+            "把旋律进入前的伴奏（小前缀）算作主要段落",
+            "把B与A之间的连接段落称为过渡（应为回归过渡）"
+          ],
+          "difficulty": ["becoming", "elided-boundary"],
+          "level": 4
+        },
+        {
+          "id": "formal-sections-in-general.judge-stability",
+          "titleZh": "判断段落稳定性",
+          "knowledge": ["formal-sections-in-general.stability-markers"],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这段音乐相对稳定还是不稳定？选出片段中支持你判断的特征。",
+          "checksZh": ["稳定性判断正确", "所选特征确实出现在片段中"],
+          "commonErrorsZh": ["只凭力度大小判断，忽略转调、模进或属持续等和声因素"],
+          "difficulty": ["mixed-markers"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "binary-form",
+      "title": "Binary Form",
+      "titleZh": "二部曲式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/binary-form/",
+      "summaryZh": "二部曲式由两个通常各自反复的部分（反复段）构成，分为再现二部曲式与无再现二部曲式，两者都可能带有“平衡”特征；本章还说明终止式、调性布局与稳定性方面的预期。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "binary-form.reprises",
+          "title": "Reprises and repeat structure",
+          "titleZh": "反复段与反复结构",
+          "type": "concept",
+          "statementZh": "二部曲式由两个主要部分组成，因为每部分通常都要反复，所以称为“反复段”。17、18世纪常写反复记号，听到的顺序为第一反复段、第一反复段、第二反复段、第二反复段，反复时演奏者常即兴加花；19世纪更常把反复写出来，以注明装饰、改变配器或音区，或扩展长度。二部曲式在17至19世纪很常见，大量用于舞曲，也常嵌在复三部曲式等更大的复合曲式中。",
+          "terms": ["binary form", "reprise", "repeat signs", "written-out repeat"],
+          "requires": ["formal-sections-in-general"],
+          "data": {
+            "repeatScheme": ["reprise-1", "reprise-1", "reprise-2", "reprise-2"]
+          }
+        },
+        {
+          "id": "binary-form.rounded-binary",
+          "title": "Rounded binary",
+          "titleZh": "再现二部曲式",
+          "type": "rule",
+          "statementZh": "再现二部曲式的第二反复段以B段开始，A的开头在第二反复段中间以主调回归；只需A的开头回归（也常全部回归），可有音区、伴奏或加花上的轻微变化，但和声、和弦变换的节拍位置及旋律音级顺序基本不变。B段通常比A不稳定，常用模进、半音化和属持续音，但也可能很稳定，只是材料不同。18世纪A回归之前常有半终止，19世纪作曲家可能用省略等方式模糊这一界限。",
+          "terms": ["rounded binary", "return"],
+          "requires": ["binary-form.reprises"],
+          "data": {
+            "reprises": [["A"], ["B", "A'"]],
+            "returnKey": "tonic",
+            "returnOf": "beginning-of-A",
+            "typicalPreReturnCadence": "HC"
+          }
+        },
+        {
+          "id": "binary-form.simple-binary",
+          "title": "Simple binary",
+          "titleZh": "无再现二部曲式",
+          "type": "rule",
+          "statementZh": "无再现（单纯）二部曲式的第二反复段中没有开头材料的实质性回归。第二反复段或为A′：不重复第一反复段，但延续同类乐思，A的材料一直在场，因此谈不上“回归”；或为B：基本是新的材料。",
+          "terms": ["simple binary"],
+          "requires": ["binary-form.reprises"],
+          "data": {
+            "variants": [
+              [["A"], ["A'"]],
+              [["A"], ["B"]]
+            ],
+            "openingReturns": false
+          }
+        },
+        {
+          "id": "binary-form.balanced",
+          "title": "Balanced aspect",
+          "titleZh": "平衡特征",
+          "type": "rule",
+          "statementZh": "“平衡”指第一反复段的结尾材料在第二反复段的结尾再现，并且移到主调（即使它原先在别的调），图中用(x)表示。构成再现需要一个关键点（crux），从这里开始两个反复段的结尾逐小节对应；因此整个第一反复段在第二反复段中原样重复的再现二部曲式不算平衡。本书把“平衡”看作无再现与再现二部曲式都可能具有的特征，而不是另一种类型。",
+          "terms": ["balanced binary", "crux"],
+          "requires": ["binary-form.rounded-binary", "binary-form.simple-binary"],
+          "data": {
+            "symbol": "(x)",
+            "returnKey": "tonic",
+            "needsCrux": true
+          }
+        },
+        {
+          "id": "binary-form.cadences-and-keys",
+          "title": "Cadences and keys in binary form",
+          "titleZh": "二部曲式的终止与调性",
+          "type": "rule",
+          "statementZh": "二部曲式各部分常以标准终止式（PAC、IAC或HC）结束，18世纪尤其如此，19世纪的第一反复段有时只以主功能延长结束。第一反复段可以是和声开放或封闭的，开放时可能含转调；但无论如何，第二反复段都应以原调的正格终止结束，结尾的PAC在共性写作时期几乎是必需的惯例。起止于不同调的乐曲属于渐进调性，而非单一调性。",
+          "terms": [
+            "harmonically open",
+            "harmonically closed",
+            "monotonality",
+            "progressive tonality"
+          ],
+          "requires": [
+            "binary-form.reprises",
+            "extended-tonicization-and-modulation-to-closely-related-keys"
+          ],
+          "data": {
+            "sectionCadences": ["PAC", "IAC", "HC"],
+            "finalCadence": "PAC",
+            "finalKey": "tonic",
+            "firstReprise": ["open", "closed"]
+          }
+        },
+        {
+          "id": "binary-form.stability-plan",
+          "title": "Stability expectations",
+          "titleZh": "稳定性预期",
+          "type": "rule",
+          "statementZh": "二部曲式的稳定性预期：第一反复段相对稳定；第二反复段开头相对不稳定（因此有理论家称之为“离题”或“偏离”）；第二反复段结尾回到稳定，再现二部曲式中A材料的回归通常也是相对稳定的时刻。",
+          "terms": ["digression", "departure"],
+          "requires": ["binary-form.reprises", "formal-sections-in-general.stability-markers"],
+          "data": {
+            "plan": [
+              ["reprise-1", "stable"],
+              ["reprise-2-beginning", "unstable"],
+              ["reprise-2-end", "stable"]
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "binary-form.identify-binary-type",
+          "titleZh": "辨认二部曲式类型",
+          "knowledge": [
+            "binary-form.rounded-binary",
+            "binary-form.simple-binary",
+            "binary-form.balanced"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这首二部曲式是再现二部曲式、第二反复段为A′的无再现二部曲式，还是第二反复段为B的无再现二部曲式？它是否带有平衡特征？",
+          "checksZh": [
+            "类型判断与第二反复段中是否有A开头的主调回归一致",
+            "平衡判断与第一反复段结尾材料是否在主调再现并有关键点一致"
+          ],
+          "commonErrorsZh": [
+            "把A′中延续的A材料当作A的回归",
+            "把整个第一反复段原样再现误判为平衡",
+            "忽略回归和平衡材料都必须在主调"
+          ],
+          "difficulty": ["varied-return", "written-out-repeats", "long-balancing-material"],
+          "level": 4
+        },
+        {
+          "id": "binary-form.label-binary-form",
+          "titleZh": "画二部曲式图",
+          "knowledge": [
+            "binary-form.reprises",
+            "binary-form.rounded-binary",
+            "binary-form.balanced",
+            "binary-form.cadences-and-keys"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "为这首乐曲画出曲式图：标出两个反复段以及A、B、A′、(x)，并写出每个反复段结尾的终止式和调。",
+          "checksZh": [
+            "反复段边界正确",
+            "A开头回归的位置（如有）正确",
+            "平衡材料的关键点（如有）正确",
+            "终止式与调的标注正确"
+          ],
+          "commonErrorsZh": [
+            "把第一反复段结尾的属调PAC当作全曲的结束",
+            "把B段开头的属持续当作新的主调"
+          ],
+          "difficulty": ["obscured-return", "modulating-first-reprise"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "ternary-form",
+      "title": "Ternary Form",
+      "titleZh": "三部曲式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/ternary-form/",
+      "summaryZh": "三部曲式为ABA结构：各段可各自反复，但A与B不会连在一起反复；段落可为单纯或复合（自身含完整曲式），B段在多方面与A对比并可能更不稳定，各段之间可有辅助段落。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "ternary-form.aba-structure",
+          "title": "ABA structure and repeats",
+          "titleZh": "ABA结构与反复",
+          "type": "rule",
+          "statementZh": "三部曲式由三个段落组成：开头段A、居中的对比段B，以及回到开头材料的A，即ABA；ABC通常被视为通谱体而非三部曲式。每个段落都可以立即反复（多用反复记号，也可写出），但A与B不会连在一起反复，B与A也不会。",
+          "terms": ["ternary form", "through-composed"],
+          "requires": ["formal-sections-in-general"],
+          "data": {
+            "sections": ["A", "B", "A'"],
+            "repeatUnits": [["A"], ["B"], ["A'"]],
+            "neverRepeatedTogether": [
+              ["A", "B"],
+              ["B", "A"]
+            ],
+            "throughComposed": ["A", "B", "C"]
+          }
+        },
+        {
+          "id": "ternary-form.simple-vs-compound",
+          "title": "Simple vs. compound ternary",
+          "titleZh": "单三部曲式与复三部曲式",
+          "type": "rule",
+          "statementZh": "若一个或多个段落本身构成完整曲式，三部曲式称为复（合）三部曲式；不含完整曲式的段落称为单纯的。在小步舞曲与三声中部、谐谑曲与三声中部等复三部曲式中，各段常常都是完整曲式（多为再现二部曲式）；19世纪复三部曲式的最后一个A段则常被缩短而成为单纯段落。",
+          "terms": [
+            "simple",
+            "compound ternary",
+            "composite ternary",
+            "minuet and trio",
+            "scherzo and trio"
+          ],
+          "requires": ["ternary-form.aba-structure", "binary-form.rounded-binary"],
+          "data": {
+            "compoundCriterion": "section-contains-complete-form",
+            "typicalInnerForm": "rounded-binary",
+            "genres": ["minuet-and-trio", "scherzo-and-trio"],
+            "nineteenthCenturyFinalA": "shortened-simple"
+          }
+        },
+        {
+          "id": "ternary-form.b-contrast",
+          "title": "Contrasting characteristics of B",
+          "titleZh": "B段的对比",
+          "type": "rule",
+          "statementZh": "B段应与前面的A形成对比，对比可来自调、调式、织体、拍号、节奏、旋律、音域、配器、音区等方面；但B的长度一般应与A大致成比例。",
+          "terms": ["contrast"],
+          "requires": ["ternary-form.aba-structure"],
+          "data": {
+            "contrastDomains": [
+              "key",
+              "mode",
+              "texture",
+              "time-signature",
+              "rhythm",
+              "melody",
+              "range",
+              "instrumentation",
+              "register"
+            ],
+            "length": "proportional-to-A"
+          }
+        },
+        {
+          "id": "ternary-form.stability-and-modulation",
+          "title": "Stability and modulation by genre",
+          "titleZh": "各体裁中的稳定性与转调",
+          "type": "rule",
+          "statementZh": "在小步舞曲与三声中部等体裁中，A与B的稳定程度相近，通常因为各段以同一调开始和结束、乐句结构紧凑；在咏叹调中，B常比A不稳定，因为它以不同的调开始和结束，乐句组织也较松散。各段内都可能转调，但A段内转调很少见，应视为非典型；B段内转调在咏叹调中比在小步舞曲与三声中部等舞曲中更常见。",
+          "terms": ["aria", "harmonically open", "harmonically closed"],
+          "requires": ["ternary-form.b-contrast", "formal-sections-in-general.stability-markers"],
+          "data": {
+            "minuet-and-trio": {
+              "stabilityOfBVsA": "similar"
+            },
+            "aria": {
+              "stabilityOfBVsA": "less-stable"
+            },
+            "modulationInA": "rare"
+          }
+        },
+        {
+          "id": "ternary-form.auxiliary-sections",
+          "title": "Auxiliary sections in ternary form",
+          "titleZh": "三部曲式中的辅助段落",
+          "type": "rule",
+          "statementZh": "三部曲式中常见的辅助段落有小过渡、小回归过渡、小前缀以及大小后缀，它们可出现在各段之前、之间和之后。",
+          "terms": ["small transition", "small retransition", "small prefix", "suffix"],
+          "requires": [
+            "formal-sections-in-general.transition",
+            "formal-sections-in-general.retransition"
+          ],
+          "data": {
+            "common": [
+              "small-transition",
+              "small-retransition",
+              "small-prefix",
+              "small-suffix",
+              "large-suffix"
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "ternary-form.ternary-or-rounded-binary",
+          "titleZh": "区分三部曲式与再现二部曲式",
+          "knowledge": ["ternary-form.aba-structure", "binary-form.rounded-binary"],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "根据段落材料与反复结构，判断这首乐曲是三部曲式（ABA）、再现二部曲式（A‖BA′）还是通谱体（ABC）。",
+          "checksZh": [
+            "判断与反复结构一致：B与A′一起反复是再现二部曲式，A、B、A′各自反复是三部曲式",
+            "判断与最后是否回到A的材料一致"
+          ],
+          "commonErrorsZh": [
+            "只看到A回来就判为三部曲式，忽略B与A′是否一起反复",
+            "把ABC当作三部曲式"
+          ],
+          "difficulty": ["written-out-repeats", "varied-return"],
+          "level": 4
+        },
+        {
+          "id": "ternary-form.label-compound-ternary",
+          "titleZh": "画复三部曲式图",
+          "knowledge": [
+            "ternary-form.simple-vs-compound",
+            "ternary-form.auxiliary-sections",
+            "ternary-form.b-contrast"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "为这首复三部曲式画出曲式图：标出A、B、A′和其间的辅助段落，指出哪些段落内部是完整的（再现）二部曲式，并写出B与A对比的主要方面。",
+          "checksZh": [
+            "A、B、A′的边界正确",
+            "内部完整曲式指认正确",
+            "辅助段落标注正确",
+            "对比方面（调、调式、织体等）判断正确"
+          ],
+          "commonErrorsZh": [
+            "把段落内部二部曲式的B当作整个三部曲式的B",
+            "把缩短的最后A段误判为新段落"
+          ],
+          "difficulty": ["shortened-final-a", "auxiliary-sections"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "sonata-form",
+      "title": "Sonata Form",
+      "titleZh": "奏鸣曲式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/sonata-form/",
+      "summaryZh": "把奏鸣曲式理解为和声开放、带平衡特征的再现二部曲式：呈示部（主部主题、过渡、副部主题、结束部）、展开部与再现部，并介绍中间停顿（MC）、呈示部根本终止（EEC）、结构根本终止（ESC）以及引子和尾声。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "sonata-form.sonata-as-binary",
+          "title": "Sonata form as rounded, balanced binary",
+          "titleZh": "作为再现、平衡二部曲式的奏鸣曲式",
+          "type": "concept",
+          "statementZh": "奏鸣曲式可理解为一种和声开放、带平衡特征的复杂再现二部曲式：第一反复段称为呈示部，第二反复段包含展开部和再现部。与再现二部曲式一样，第一反复段的开头在对比段落（展开部）之后、于第二反复段中间回归（再现部）。再现部又把第一反复段的结尾材料移到主调再现，因此需要关键点（crux），并且应预期整个S与C都包含在这一平衡再现之中。",
+          "terms": ["sonata form", "exposition", "development", "recapitulation", "crux"],
+          "requires": ["binary-form.rounded-binary", "binary-form.balanced"],
+          "data": {
+            "reprises": [["exposition"], ["development", "recapitulation"]],
+            "rounded": true,
+            "balanced": true,
+            "harmonicallyOpen": true
+          }
+        },
+        {
+          "id": "sonata-form.exposition",
+          "title": "Exposition: P, TR, S, C",
+          "titleZh": "呈示部的四个部分",
+          "type": "rule",
+          "statementZh": "呈示部展示作品的主要主题材料，分为四部分：主部主题P（主要段落，在主调，以主调中的终止式结束）；过渡TR（连接段落，以中间停顿MC结束）；副部主题S（对比段落，在非主调，以呈示部根本终止EEC结束）；结束部C（非主调中的大后缀）。整体上呈示部相对稳定：P、S、C通常都很稳定，只有TR不稳定。",
+          "terms": ["primary theme", "transition", "secondary theme", "closing area"],
+          "requires": ["sonata-form.sonata-as-binary", "formal-sections-in-general"],
+          "data": {
+            "sections": ["P", "TR", "S", "C"],
+            "functions": {
+              "P": "main",
+              "TR": "connective",
+              "S": "contrasting",
+              "C": "suffix"
+            },
+            "endings": {
+              "P": "cadence-in-tonic",
+              "TR": "MC",
+              "S": "EEC"
+            },
+            "stable": ["P", "S", "C"],
+            "unstable": ["TR"]
+          }
+        },
+        {
+          "id": "sonata-form.secondary-key",
+          "title": "Key of the secondary theme",
+          "titleZh": "副部主题的调",
+          "type": "rule",
+          "statementZh": "呈示部中副部主题在非主调开始并结束：大调奏鸣曲通常为属调（V），小调奏鸣曲通常为关系大调（III）或小属调（v）；这些调在18、19世纪都很常见，19世纪也出现其他选择。再现部中副部主题与结束部应在整体的主调中。",
+          "terms": ["secondary theme", "non-tonic key"],
+          "requires": [
+            "sonata-form.exposition",
+            "extended-tonicization-and-modulation-to-closely-related-keys"
+          ],
+          "data": {
+            "exposition": {
+              "major": ["V"],
+              "minor": ["III", "v"]
+            },
+            "recapitulation": "tonic"
+          }
+        },
+        {
+          "id": "sonata-form.transition-types",
+          "title": "Dependent and independent transitions",
+          "titleZh": "依附性过渡与独立性过渡",
+          "type": "rule",
+          "statementZh": "呈示部的过渡若在旋律动机材料上明显来自P，称为依附性过渡，否则称为独立性过渡。独立性过渡听起来像新材料，较易定位；依附性过渡可能像P的重述那样开始，随后转向、积累能量，听起来较不稳定，其过渡功能是在进行中逐渐“生成”的。",
+          "terms": ["dependent transition", "independent transition", "becoming"],
+          "requires": ["sonata-form.exposition", "formal-sections-in-general.transition"],
+          "data": {
+            "dependent": {
+              "derivedFromP": true
+            },
+            "independent": {
+              "derivedFromP": false
+            }
+          }
+        },
+        {
+          "id": "sonata-form.development",
+          "title": "Development",
+          "titleZh": "展开部",
+          "type": "rule",
+          "statementZh": "展开部是大型不稳定段落，偏好模进、半音化、转调和不完整的主题陈述，可以展开呈示部的材料，也可以引入新材料。展开部中模进的模型常长达4–8小节，Caplin把从模型到其最终半终止的模进段称为“核心”（可有多个，通常两个），把展开部开头到第一个核心之间称为“前核心”。展开部通常以回归过渡结束，为P在主调的再现作准备，界限常有类似中间停顿的效果，但也可能省略重叠，或P在属持续音上开始而不易听出起点。",
+          "terms": ["development", "core", "pre-core", "retransition"],
+          "requires": [
+            "sonata-form.sonata-as-binary",
+            "diatonic-sequences",
+            "formal-sections-in-general.retransition"
+          ],
+          "data": {
+            "favors": ["sequences", "chromaticism", "modulation", "partial-thematic-statements"],
+            "sequenceModelMeasures": [4, 8],
+            "caplinParts": ["pre-core", "core"],
+            "endsWith": "retransition"
+          }
+        },
+        {
+          "id": "sonata-form.recapitulation",
+          "title": "Recapitulation",
+          "titleZh": "再现部",
+          "type": "rule",
+          "statementZh": "再现部重述呈示部的材料，但作必要的调整，使副部主题与结束部移到主调。为此通常要在P与S开头之间重写某处（多在过渡中，也可能在P中），形成关键点（crux）；若呈示部的过渡以原调的半终止结束，再现部可原样重述，让S直接在主调开始，不过作曲家常仍作改动。",
+          "terms": ["recapitulation", "crux"],
+          "requires": ["sonata-form.secondary-key"],
+          "data": {
+            "keys": {
+              "P": "tonic",
+              "S": "tonic",
+              "C": "tonic"
+            },
+            "recompositionLocation": ["TR", "P"]
+          }
+        },
+        {
+          "id": "sonata-form.medial-caesura",
+          "title": "Medial caesura (MC)",
+          "titleZh": "中间停顿",
+          "type": "rule",
+          "statementZh": "中间停顿（MC，Hepokoski与Darcy提出）指过渡结束与副部开始之间的停顿，呈示部和再现部中都可出现。按Richards的说法它分三个阶段：和声准备（多为主调或副部调上的半终止，常接属持续音的后缀）；织体空隙（之前可能有“锤击”式重复和弦，空隙可以只是休止，也可以由单个声部填充）；被副部接受（听起来确实开始了新段落）。若空隙后回到过渡材料、副部似乎从未真正开始，就不构成真正的中间停顿。",
+          "terms": ["medial caesura", "hammer blows", "caesura fill", "dominant pedal"],
+          "requires": ["sonata-form.exposition"],
+          "data": {
+            "stages": ["harmonic-preparation", "textural-gap", "acceptance-by-S"],
+            "typicalPreparation": "HC",
+            "preparationKeys": ["home-key", "key-of-S"]
+          }
+        },
+        {
+          "id": "sonata-form.eec-esc",
+          "title": "Essential expositional closure (EEC) and essential structural closure (ESC)",
+          "titleZh": "呈示部根本终止与结构根本终止",
+          "type": "rule",
+          "statementZh": "呈示部根本终止（EEC）指副部中第一个令人满意、并进入非S材料的完全正格终止，再现部中对应的时刻称为结构根本终止（ESC）；它们标志S的结束与结束部C的开始。呈示部的和声目标是确立新调并在新调中达成PAC，C对此并非必需，因此是后缀。再现部的目标则是在整体主调中重述呈示部后半的材料，并以PAC确认主调。",
+          "terms": ["essential expositional closure", "essential structural closure"],
+          "requires": ["sonata-form.exposition"],
+          "data": {
+            "EEC": {
+              "cadence": "PAC",
+              "section": "S",
+              "part": "exposition",
+              "key": "non-tonic"
+            },
+            "ESC": {
+              "cadence": "PAC",
+              "section": "S",
+              "part": "recapitulation",
+              "key": "tonic"
+            }
+          }
+        },
+        {
+          "id": "sonata-form.introduction-and-coda",
+          "title": "Introduction and closing area",
+          "titleZh": "引子与尾声",
+          "type": "rule",
+          "statementZh": "奏鸣曲式（尤其交响作品的第一乐章）常有大前缀——引子（慢引子）：速度通常明显慢于主体，18世纪的引子常含其他部分没有的材料，主体开始时常以突然变速清楚分界。第二反复段结束后通常有大后缀，可称结束区、尾声或尾部；它通常稳定，但很长的尾声可能含不稳定部分，并可能回顾全曲的材料。",
+          "terms": ["introduction", "slow introduction", "closing area", "coda", "tail"],
+          "requires": ["formal-sections-in-general.prefix", "formal-sections-in-general.suffix"],
+          "data": {
+            "prefix": "introduction",
+            "suffixNames": ["closing area", "coda", "tail"]
+          }
+        },
+        {
+          "id": "sonata-form.analysis-strategy",
+          "title": "Starting a sonata-form analysis",
+          "titleZh": "奏鸣曲式的分析步骤",
+          "type": "procedure",
+          "statementZh": "分析呈示部时，先找出两个核心段落P与S：S一般在第一反复段中部附近开始。过渡的终点就在S之前，起点则需细查（依附性过渡起初听起来像P仍在继续），随后确定MC与EEC。在第二反复段中，以呈示部材料在主调中的回归为准，确定展开部与再现部的分界。",
+          "requires": [
+            "sonata-form.exposition",
+            "sonata-form.medial-caesura",
+            "sonata-form.eec-esc"
+          ],
+          "data": {
+            "steps": ["locate-P-and-S", "locate-TR", "find-MC-and-EEC", "find-tonic-return-of-P"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "sonata-form.label-exposition",
+          "titleZh": "标注奏鸣曲式呈示部",
+          "knowledge": [
+            "sonata-form.exposition",
+            "sonata-form.medial-caesura",
+            "sonata-form.eec-esc",
+            "sonata-form.analysis-strategy"
+          ],
+          "task": "analyze",
+          "stimulus": ["audio", "notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "为这个奏鸣曲式呈示部标出P、TR、S、C的起止小节以及MC与EEC的位置，并用罗马数字写出S所在的调。",
+          "checksZh": [
+            "P、TR、S、C的边界正确",
+            "MC位置及其和声准备（如半终止）正确",
+            "EEC为S中第一个进入非S材料的PAC",
+            "S的调用罗马数字标对（如V、III）"
+          ],
+          "commonErrorsZh": [
+            "把被规避或缺少主音的终止当作EEC",
+            "把依附性过渡的开头当作P的继续而漏标TR",
+            "把MC之前的属持续当作S的开始"
+          ],
+          "difficulty": ["dependent-transition", "evaded-eec", "caesura-fill"],
+          "level": 5
+        },
+        {
+          "id": "sonata-form.predict-key-scheme",
+          "titleZh": "推断奏鸣曲式的调性布局",
+          "knowledge": ["sonata-form.secondary-key", "sonata-form.recapitulation"],
+          "task": "identify",
+          "stimulus": ["text"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "已知一个奏鸣曲式乐章的主调与调式。呈示部的副部主题最可能在哪个调（罗马数字）？再现部中的副部主题呢？",
+          "checksZh": ["呈示部：大调选V，小调选III或v", "再现部：选主调"],
+          "commonErrorsZh": ["小调奏鸣曲选成V", "以为再现部的S仍在呈示部的调上"],
+          "difficulty": ["minor-mode"],
+          "level": 4
+        },
+        {
+          "id": "sonata-form.evaluate-medial-caesura",
+          "titleZh": "判断中间停顿",
+          "knowledge": ["sonata-form.medial-caesura"],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "听过渡结尾到副部开头这一段：它是否构成真正的中间停顿？如果不是，缺少哪个阶段（和声准备、织体空隙、被副部接受）？",
+          "checksZh": ["判断正确", "所指出的缺失阶段正确"],
+          "commonErrorsZh": [
+            "把停顿填充当作副部的开始",
+            "只因有休止就认定是中间停顿，忽略副部是否真正开始"
+          ],
+          "difficulty": ["caesura-fill", "no-literal-silence"],
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "rondo",
+      "title": "Rondo",
+      "titleZh": "回旋曲式",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/rondo/",
+      "summaryZh": "回旋曲式由在主调中反复出现的叠句（A）与对比的插部（B、C等）交替构成，最常见的是五部回旋曲（ABACA）与回旋奏鸣曲式（ABACABA）；本章还讨论插部的结尾、辅助段落与“生成”现象。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "rondo.refrain-and-episodes",
+          "title": "Refrains and episodes",
+          "titleZh": "叠句与插部",
+          "type": "rule",
+          "statementZh": "回旋曲式由反复出现的主要段落（叠句，记作A）与对比段落（插部，记作B、C等）交替构成，也可包含各种辅助段落。叠句的材料在整个乐章中基本相同（允许加花或缩减），并且总是在主调；插部在调性上（通常也在主题上）与叠句对比，某个插部可以出现多次，也可以只出现一次。",
+          "terms": ["rondo", "refrain", "episode"],
+          "requires": ["formal-sections-in-general"],
+          "data": {
+            "refrain": {
+              "label": "A",
+              "key": "tonic"
+            },
+            "episodeLabels": ["B", "C"]
+          }
+        },
+        {
+          "id": "rondo.rondo-types",
+          "title": "Five-part rondo and sonata rondo",
+          "titleZh": "五部回旋曲与回旋奏鸣曲式",
+          "type": "rule",
+          "statementZh": "最常见的回旋曲式是五部回旋曲（ABACA）与回旋奏鸣曲式（ABACABA）。回旋奏鸣曲式的C段常类似奏鸣曲式的展开部，而五部回旋曲的C段多为与其他插部类似、相对稳定的主题陈述。回旋奏鸣曲式的第一个ABA相当于一个完整的呈示部（不反复，并结束在主调），第二个ABA相当于再现部，其中B移到主调。",
+          "terms": ["five-part rondo", "sonata rondo"],
+          "requires": ["rondo.refrain-and-episodes", "sonata-form"],
+          "data": {
+            "five-part": ["A", "B", "A", "C", "A"],
+            "sonata-rondo": ["A", "B", "A", "C", "A", "B", "A"],
+            "sonataRondoParts": {
+              "exposition": ["A", "B", "A"],
+              "development-like": ["C"],
+              "recapitulation": ["A", "B", "A"]
+            },
+            "keyOfBInRecapitulation": "tonic"
+          }
+        },
+        {
+          "id": "rondo.section-endings",
+          "title": "How refrains and episodes end",
+          "titleZh": "叠句与插部的结尾",
+          "type": "rule",
+          "statementZh": "叠句由一个或多个乐句构成（甚至可以是完整的二部曲式），通常以PAC清楚地结束，是相对稳定的主题陈述。插部可以同样组织（只是调与材料不同），也可以含转调、半音和声与乐句扩充等不稳定因素；可以以清楚的PAC结束，也可以没有终止，经“生成”并入回归过渡。区分时注意：连接段落（过渡、回归过渡）倾向于强调到达属和弦，稳定的主题陈述（叠句、插部）倾向于强调到达PAC。",
+          "terms": ["becoming", "phrase expansion"],
+          "requires": ["rondo.refrain-and-episodes", "expansion-and-contraction"],
+          "data": {
+            "refrainEnding": "PAC",
+            "connectiveGoal": "dominant",
+            "thematicGoal": "PAC"
+          }
+        },
+        {
+          "id": "rondo.auxiliary-sections",
+          "title": "Auxiliary sections in rondo",
+          "titleZh": "回旋曲式中的辅助段落",
+          "type": "rule",
+          "statementZh": "回旋曲式最常见的辅助段落是为叠句回归制造期待的回归过渡；尾声也很常见，引子则不常见。插部常较松散，过渡可能“生成”插部，插部也可能不以本调的PAC结束而“生成”回归过渡，但同一插部中很少两种情况同时出现。",
+          "terms": ["retransition", "coda", "becoming"],
+          "requires": ["rondo.refrain-and-episodes", "formal-sections-in-general.retransition"],
+          "data": {
+            "common": ["retransition", "coda"],
+            "uncommon": ["introduction"]
+          }
+        },
+        {
+          "id": "rondo.analysis-strategy",
+          "title": "Finding the refrains first",
+          "titleZh": "回旋曲式的分析步骤",
+          "type": "procedure",
+          "statementZh": "分析回旋曲式时，先找出各个A段：叠句的再现必须在主调，可能有省略反复、旋律加花、新伴奏等轻微变化，也可能被缩短。然后确定各插部的调与范围，以及其间的过渡、回归过渡、后缀与尾声。",
+          "requires": ["rondo.refrain-and-episodes"],
+          "data": {
+            "steps": [
+              "locate-refrains-in-tonic",
+              "determine-episode-keys",
+              "mark-auxiliary-sections"
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "rondo.identify-rondo-type",
+          "titleZh": "辨认回旋曲式类型",
+          "knowledge": ["rondo.rondo-types", "rondo.refrain-and-episodes"],
+          "task": "identify",
+          "stimulus": ["text", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "根据段落顺序与各段的调，判断这首乐曲是五部回旋曲还是回旋奏鸣曲式。",
+          "checksZh": [
+            "判断与段落顺序（ABACA或ABACABA）一致",
+            "判断与B段后来是否移到主调、C段是否类似展开部一致"
+          ],
+          "commonErrorsZh": ["把ABACABA中第二次出现的B当作新的插部", "以为叠句可以在别的调中再现"],
+          "difficulty": ["abbreviated-refrain", "becoming"],
+          "level": 4
+        },
+        {
+          "id": "rondo.label-rondo",
+          "titleZh": "画回旋曲式图",
+          "knowledge": [
+            "rondo.analysis-strategy",
+            "rondo.section-endings",
+            "rondo.auxiliary-sections"
+          ],
+          "task": "analyze",
+          "stimulus": ["audio", "notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "为这首回旋曲画出曲式图：标出各叠句（A）与插部（B、C）的起止小节和调，以及过渡、回归过渡与尾声。",
+          "checksZh": ["各A段都在主调且位置正确", "插部的调标注正确", "辅助段落标注正确"],
+          "commonErrorsZh": [
+            "把在别的调中出现的叠句材料当作A的再现",
+            "把回归过渡中的属持续算作插部的一部分"
+          ],
+          "difficulty": ["becoming", "altered-refrain"],
+          "level": 5
+        }
+      ]
+    }
+  ]
+}

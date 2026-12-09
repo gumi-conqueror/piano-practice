@@ -1,0 +1,474 @@
+{
+  "id": "orchestration",
+  "title": "Orchestration",
+  "titleZh": "配器",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/orchestration/",
+  "chapters": [
+    {
+      "id": "core-principles-of-orchestration",
+      "title": "Core Principles of Orchestration",
+      "titleZh": "配器的核心原则",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/core-principles-of-orchestration/",
+      "summaryZh": "从两个维度讨论配器：同时（纵向）组合——和弦排列、旋律加倍与织体，默认追求融合；先后（横向）组合——声部进行、交替呼应、乐队渐强、保留音色与声部衔接。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "core-principles-of-orchestration.blend-by-section",
+          "title": "Blending: treat each section as self-contained",
+          "titleZh": "融合：各声部组自成一体",
+          "type": "rule",
+          "statementZh": "对多数调性音乐的配器者来说，同时（纵向）组合的默认选择是“融合”。全奏配器的经验法则是把每个声部组（木管、铜管、弦乐，大型乐队中常还包括长笛组等小组）当作自足的整体，在组内沿用四部和声写作的原则。具体要包含全部（至少最重要的）和弦音，并注意各音的数量与突出程度，例如避免过多重复三和弦的三音。",
+          "terms": ["blend", "tutti", "section", "simultaneous combination", "vertical"],
+          "requires": ["chords-in-satb-style"],
+          "data": {
+            "sections": ["woodwinds", "brass", "strings"]
+          }
+        },
+        {
+          "id": "core-principles-of-orchestration.spacing",
+          "title": "Spacing by register",
+          "titleZh": "按音区安排间距",
+          "type": "rule",
+          "statementZh": "声部间距：中音区排列最密；低音区保持较大的间隔（如大提琴与低音提琴记在同一音高上，实际相差一个八度）；高音谱表音区间距较小；乐队总谱在最高音区的活动比其他场合多，在那里通常宜恢复较宽的间距。追求融合时常用交错排列，并按音区平衡各乐器的强弱；要让每个音各有音色，则用较宽的排列。",
+          "terms": ["spacing", "interlocking", "voicing"],
+          "requires": ["core-principles-of-orchestration.blend-by-section"],
+          "data": {
+            "spacingByRegister": {
+              "bass": "wide",
+              "middle": "densest",
+              "treble": "narrow",
+              "highest": "wide"
+            },
+            "soundsOctaveLower": ["double-bass"]
+          }
+        },
+        {
+          "id": "core-principles-of-orchestration.doubling-lines",
+          "title": "Doubling lines",
+          "titleZh": "旋律线的加倍",
+          "type": "rule",
+          "statementZh": "加倍旋律线时同样要找到强度相当的乐器与音区的平衡组合，例如莫扎特《第40交响曲》第三乐章中两个声部都在三个八度上由木管和弦乐同时演奏。这一默认做法不是定律：舒伯特《第八交响曲》第一乐章第一主题让一支双簧管与一支单簧管同度加倍，很可能是有意营造不安的效果，并与之后由中提琴和单簧管以三度融合伴奏的大提琴第二主题形成对比。",
+          "terms": ["doubling", "unison"],
+          "requires": ["core-principles-of-orchestration.blend-by-section"]
+        },
+        {
+          "id": "core-principles-of-orchestration.texture",
+          "title": "Supporting the texture",
+          "titleZh": "配器与织体",
+          "type": "rule",
+          "statementZh": "乐器与音区的选择可以支持并界定织体。复调写作（如赋格、二部创意曲）中各乐器与声部组通常平衡并融合；旋律与伴奏织体中，旋律乐器置于其最佳音域、常在织体顶端，伴奏则在音色（如用全体弦乐伴奏木管独奏）、音区和织体（较少或不同类型的节奏活动）上与之区别。",
+          "terms": ["polyphonic", "melody and accompaniment", "texture"],
+          "requires": ["texture"],
+          "data": {
+            "polyphonic": "balanced-and-blended",
+            "melodyAndAccompaniment": {
+              "melody": "best-range-often-on-top",
+              "contrastBy": ["timbre", "register", "rhythmic-activity"]
+            }
+          }
+        },
+        {
+          "id": "core-principles-of-orchestration.voice-leading-reduction",
+          "title": "Voice-leading still applies",
+          "titleZh": "声部进行原则依然适用",
+          "type": "rule",
+          "statementZh": "在先后（横向）组合中，学过的声部进行原则依然适用：多数看似复杂的乐队总谱都可以缩减为二、三或四声部的织体，其中加倍清楚一致，声部进行也“正确”。",
+          "terms": ["successive combination", "horizontal", "reduction"],
+          "requires": ["chords-in-satb-style"]
+        },
+        {
+          "id": "core-principles-of-orchestration.antiphony",
+          "title": "Antiphony",
+          "titleZh": "交替呼应",
+          "type": "concept",
+          "statementZh": "交替呼应是分配材料、制造音色变化和标示曲式的常用方法：可以是整块材料在弦乐与木管之间传递（早期巴洛克乐队常见），也可以更细微，例如格里格《在山魔王的宫殿里》主题反复时唯一的变化就是由弦乐换到木管，材料和音区都不变。",
+          "terms": ["antiphony"],
+          "requires": ["core-principles-of-orchestration.voice-leading-reduction"]
+        },
+        {
+          "id": "core-principles-of-orchestration.orchestral-crescendo",
+          "title": "Orchestral crescendos",
+          "titleZh": "乐队渐强",
+          "type": "rule",
+          "statementZh": "除力度记号外，乐队渐强还可以：增加乐器，通常从“轻”到“重”，大致为弦乐、木管、铜管、打击乐；扩展整体音域，常从低音向上或从中央向外；丰富时值，加入持续的长音和／或震音、重复音等短音。弦乐演奏时间最多、打击乐最少，这一顺序也与演奏时长和乐手体力等实际因素有关。",
+          "terms": ["orchestral crescendo", "tremolo"],
+          "requires": ["core-principles-of-orchestration.antiphony"],
+          "data": {
+            "addOrder": ["strings", "woodwinds", "brass", "percussion"],
+            "means": ["add-instruments", "expand-range", "diversify-note-values"]
+          }
+        },
+        {
+          "id": "core-principles-of-orchestration.holding-back-timbre",
+          "title": "Holding a timbre back for effect",
+          "titleZh": "保留音色以求效果",
+          "type": "rule",
+          "statementZh": "可以把某种音色保留到关键时刻：打击乐最典型，演奏者常要数几百小节休止，再在高潮处进入；三角铁、钟琴和短笛几乎能穿透任何织体。保留音色不一定为了响亮的高潮，也可以把全新的音响留到接近结尾，如德彪西《牧神午后前奏曲》直到接近结尾才使用古钹。",
+          "terms": ["holding a timbre back"],
+          "requires": ["core-principles-of-orchestration.orchestral-crescendo"],
+          "data": {
+            "cutsThroughTexture": ["triangle", "glockenspiel", "piccolo"]
+          }
+        },
+        {
+          "id": "core-principles-of-orchestration.dovetailing",
+          "title": "Dovetailing",
+          "titleZh": "声部衔接",
+          "type": "concept",
+          "statementZh": "声部衔接（dovetailing）是把一条连续的线分给不同声部：可与交替呼应相关（旋律在声部间传递），可在单件乐器难以连贯时保持线条连续，也可细致地划分节奏。例如斯美塔那《沃尔塔瓦河》开头两支长笛在强拍上重叠一个音来接力；拉赫玛尼诺夫《第三钢琴协奏曲》第二乐章中双簧管或大管与第一或第二小提琴轮流进入，每个十六分音符都有一个声部起奏。",
+          "terms": ["dovetailing"],
+          "requires": ["core-principles-of-orchestration.antiphony"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "core-principles-of-orchestration.reduce-score",
+          "titleZh": "把总谱缩减为四声部",
+          "knowledge": [
+            "core-principles-of-orchestration.voice-leading-reduction",
+            "core-principles-of-orchestration.spacing",
+            "core-principles-of-orchestration.blend-by-section"
+          ],
+          "task": "write",
+          "stimulus": ["notation"],
+          "response": "notation",
+          "engine": null,
+          "promptZh": "把这段乐队总谱缩减为二至四个声部的钢琴谱，保留清楚一致的加倍关系，并检查声部进行。",
+          "checksZh": [
+            "缩减后保留了主要和弦音与旋律线",
+            "加倍关系前后一致",
+            "没有平行五度、八度等声部进行错误"
+          ],
+          "commonErrorsZh": [
+            "忽略低音提琴实际比记谱低一个八度",
+            "把同一声部的八度加倍当作不同声部"
+          ],
+          "difficulty": ["dense-texture", "octave-doublings"],
+          "level": 5
+        },
+        {
+          "id": "core-principles-of-orchestration.identify-crescendo-means",
+          "titleZh": "辨认乐队渐强的手段",
+          "knowledge": ["core-principles-of-orchestration.orchestral-crescendo"],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这段乐队渐强除了力度记号外，还用了哪些手段？（增加乐器、扩展音域、丰富时值，可多选）",
+          "checksZh": ["选出的手段都在片段中出现", "没有遗漏主要手段"],
+          "commonErrorsZh": [
+            "只注意力度变化，忽略乐器加入的先后顺序",
+            "没有注意到加入的长音或震音也在增加密度"
+          ],
+          "difficulty": ["gradual-entries"],
+          "level": 5
+        },
+        {
+          "id": "core-principles-of-orchestration.identify-orchestration-device",
+          "titleZh": "辨认配器手法",
+          "knowledge": [
+            "core-principles-of-orchestration.antiphony",
+            "core-principles-of-orchestration.dovetailing",
+            "core-principles-of-orchestration.holding-back-timbre",
+            "core-principles-of-orchestration.doubling-lines"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "指出这段音乐主要使用的配器手法：交替呼应、声部衔接、保留音色，还是融合的旋律加倍？",
+          "checksZh": ["所选手法与材料在乐器间的分配方式一致"],
+          "commonErrorsZh": ["把声部衔接（线条连续地接力）与交替呼应（整块材料轮换）混淆"],
+          "difficulty": ["subtle-handoffs"],
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "subtle-color-changes",
+      "title": "Subtle Color Changes",
+      "titleZh": "细微的音色变化",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/subtle-color-changes/",
+      "summaryZh": "介绍细微音色变化的五种用途：音色终止、弥合结构边界、“起音—持续”（共鸣）效果、无缝的乐队渐强，以及音色旋律与对称的音色布局。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "subtle-color-changes.timbral-cadence",
+          "title": "Timbral cadence",
+          "titleZh": "音色终止",
+          "type": "concept",
+          "statementZh": "音色终止指为终止本身改变配器以突出终止时刻，与上一章的“保留音色”相关。例如由弦乐开始的段落在终止处加入木管（莫扎特钢琴协奏曲K. 453第三乐章开头），肖斯塔科维奇《第十一交响曲》第三乐章以加入齐奏小提琴来正式结束中提琴独奏主题；流行歌曲也会在主歌结尾加入另一位歌手。",
+          "terms": ["timbral cadence"],
+          "requires": ["core-principles-of-orchestration.holding-back-timbre", "intro-to-harmony"]
+        },
+        {
+          "id": "subtle-color-changes.structural-boundary",
+          "title": "Finessing a structural boundary",
+          "titleZh": "弥合结构边界",
+          "type": "concept",
+          "statementZh": "音色的加入也可以反过来用于弥合结构边界、主动连接两个段落，这是勃拉姆斯喜爱的手法。例如《第二交响曲》第三乐章以双簧管主题开始，双簧管的回归（连同动机处理等因素）把音乐平滑地引回A段。",
+          "terms": ["structural boundary"],
+          "requires": ["subtle-color-changes.timbral-cadence"]
+        },
+        {
+          "id": "subtle-color-changes.attack-sustain",
+          "title": "Attack-sustain (resonance) effect",
+          "titleZh": "起音—持续（共鸣）效果",
+          "type": "rule",
+          "statementZh": "“起音—持续”（共鸣）效果模仿单个音符起音与持续部分声学特征的不同：一些乐器担任“起音”（开头的短音），另一些担任“持续”（同时在相同音高上开始的长音）。例如莫扎特《魔笛》序曲铜管进入时圆号奏长音，小号与长号奏短音；贝多芬《第一交响曲》开头木管的fp和弦自身就兼有起音与持续，再由弦乐拨奏（只有起音）加强。",
+          "terms": ["attack-sustain", "resonance", "pizzicato"],
+          "requires": ["core-principles-of-orchestration"],
+          "data": {
+            "roles": {
+              "attack": "short-notes",
+              "sustain": "long-notes-on-same-pitches"
+            }
+          }
+        },
+        {
+          "id": "subtle-color-changes.articulation-doubling",
+          "title": "Different articulations on doublings",
+          "titleZh": "加倍声部的不同奏法",
+          "type": "concept",
+          "statementZh": "与“起音—持续”相关的做法是在同一旋律的加倍中使用不同奏法：如一件乐器奏重复音而另一件不奏（德彪西《大海》第三乐章），中提琴拨奏与拉奏同时进行，或小号断奏配双簧管连奏（西贝柳斯《传说》）。响亮段落中让弦乐以震音演奏旋律也与此相关。",
+          "terms": ["articulation", "pizzicato", "arco", "tremolo"],
+          "requires": ["subtle-color-changes.attack-sustain"]
+        },
+        {
+          "id": "subtle-color-changes.seamless-crescendo",
+          "title": "Seamless orchestral crescendo",
+          "titleZh": "无缝的乐队渐强",
+          "type": "rule",
+          "statementZh": "细腻的乐队渐强可以在渐强顶点加入已在音响中的某件乐器的更高、更明亮的同类乐器，微妙地增加音色维度（如瓦格纳《帕西法尔》中在高音区以双簧管取代大管）。贝尔格《沃采克》谋杀场景在B3一个音上做巨大的渐强：从频谱最纯、听起来最远的加弱音器圆号以pppp开始，依次加入频谱逐渐丰富的乐器，重铜管最后进入。",
+          "terms": ["orchestral crescendo", "spectrum", "partials", "mute"],
+          "requires": ["core-principles-of-orchestration.orchestral-crescendo"],
+          "data": {
+            "example": {
+              "pitch": "B3",
+              "firstInstrument": "muted horn",
+              "startDynamic": "pppp",
+              "lastGroup": "heavy brass"
+            }
+          }
+        },
+        {
+          "id": "subtle-color-changes.klangfarbenmelodie",
+          "title": "Klangfarbenmelodie",
+          "titleZh": "音色旋律",
+          "type": "term",
+          "statementZh": "约1900年以后，许多作曲家用音色变化制造“万花筒”式的旋律，称为音色旋律（Klangfarbenmelodie）；这一术语由勋伯格在《和声学》（1911）中提出，代表作是《五首管弦乐曲》第三首“色彩”。与之相关的点描手法让一条旋律在许多乐器之间传递，例如韦伯恩《协奏曲》Op. 24用音色帮助划分音列的结构。",
+          "terms": ["Klangfarbenmelodie", "pointillism"],
+          "requires": ["twelve-tone-analysis-examples-webern-op-21-and-24"]
+        },
+        {
+          "id": "subtle-color-changes.symmetrical-timbre",
+          "title": "Symmetrical timbral schemes",
+          "titleZh": "对称的音色布局",
+          "type": "concept",
+          "statementZh": "音色布局可以反映曲式，例如对称（回文）设计：韦伯恩配器的巴赫《音乐的奉献》利切卡尔中，赋格主题的乐器分配呈回文结构，既忠实于原作又像“以配器做分析”。更早也有对称的音色安排，如舒伯特《第八交响曲》第二乐章的旋律在呈示部从单簧管（小调）转到双簧管（大调），再现部则反过来。",
+          "terms": ["palindrome", "analysis-by-orchestration"],
+          "requires": ["subtle-color-changes.klangfarbenmelodie"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "subtle-color-changes.identify-color-device",
+          "titleZh": "辨认音色变化的作用",
+          "knowledge": [
+            "subtle-color-changes.timbral-cadence",
+            "subtle-color-changes.structural-boundary",
+            "subtle-color-changes.attack-sustain",
+            "subtle-color-changes.seamless-crescendo",
+            "subtle-color-changes.klangfarbenmelodie"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这段音乐中的细微音色变化起什么作用：音色终止、弥合结构边界、起音—持续效果、无缝渐强，还是音色旋律？",
+          "checksZh": ["所选作用与音色变化出现的位置和方式一致"],
+          "commonErrorsZh": [
+            "把终止处加入的乐器当作新段落的开始",
+            "把起音—持续中的短音声部当作独立旋律"
+          ],
+          "difficulty": ["subtle-entry", "combined-devices"],
+          "level": 5
+        },
+        {
+          "id": "subtle-color-changes.order-entries",
+          "titleZh": "听辨渐强中乐器的进入顺序",
+          "knowledge": ["subtle-color-changes.seamless-crescendo"],
+          "task": "analyze",
+          "stimulus": ["audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "聆听一个同音或同度上的乐队渐强，按进入顺序写出你听到的乐器，并说明每次加入如何改变音响的亮度。",
+          "checksZh": ["乐器进入顺序正确", "对亮度变化的描述与频谱由纯到丰富的过程一致"],
+          "commonErrorsZh": ["漏听加弱音器乐器的进入", "把力度增强误当作新乐器的加入"],
+          "difficulty": ["muted-instruments", "simultaneous-entries"],
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "transcription-from-piano",
+      "title": "Transcription from Piano",
+      "titleZh": "从钢琴作品改编为乐队",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/transcription-from-piano/",
+      "summaryZh": "把钢琴音乐改编为乐队时，应回到其核心乐思重新实现：延长踏板音、分离重音、改写往复音型与大琶音，并视情况移调或加入材料。本章以马勒、巴赫、穆索尔斯基（拉威尔与斯托科夫斯基配器）、斯特拉文斯基和巴托克的作品为例比较不同处理。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "transcription-from-piano.translation-approach",
+          "title": "Transcription as translation",
+          "titleZh": "改编如同翻译",
+          "type": "concept",
+          "statementZh": "把钢琴音乐改编为乐队时，最好回到其“钢琴化之前”的核心乐思，为乐队重新实现，类似翻译而不只是转录。首先要细读原作，问自己：钢琴效果想营造什么，乐队怎样最好地实现它（或类似效果）；可以从和声、音区和重音中提取哪些额外的节奏乃至声部。",
+          "terms": ["transcription", "orchestration", "translation"],
+          "requires": ["core-principles-of-orchestration"]
+        },
+        {
+          "id": "transcription-from-piano.extracting-material",
+          "title": "Extracting material from piano writing",
+          "titleZh": "从钢琴写法中提取材料",
+          "type": "rule",
+          "statementZh": "延音踏板踩下时，可以增加声部把各音延长到踏板更换处；踏板抬起则提示减薄织体。各种重音可以分离成独立声部，类似“起音—持续”效果：一些声部照写演奏，另一些只提供起音。",
+          "terms": ["sustain pedal", "accents", "attack-sustain"],
+          "requires": [
+            "transcription-from-piano.translation-approach",
+            "subtle-color-changes.attack-sustain"
+          ]
+        },
+        {
+          "id": "transcription-from-piano.reworking-figures",
+          "title": "Reworking pianistic figures",
+          "titleZh": "改写钢琴化的音型",
+          "type": "rule",
+          "statementZh": "分解八度等往复音型是钢琴特有的解决办法，常需改写，因为许多乐器比钢琴更容易奏重复音；经验法则是至少保持原有的音区与节奏层级。大型华丽的琶音更适合钢琴而不适合多数乐器，通常要拆给多个声部，再以声部衔接连成原来那种连续的效果。",
+          "terms": ["oscillating figures", "broken octaves", "arpeggiation", "dovetailing"],
+          "requires": [
+            "transcription-from-piano.translation-approach",
+            "core-principles-of-orchestration.dovetailing"
+          ]
+        },
+        {
+          "id": "transcription-from-piano.redistribution",
+          "title": "Redistributing a piano part",
+          "titleZh": "按功能重新分配声部",
+          "type": "pattern",
+          "statementZh": "一个钢琴声部可以按功能拆给不同乐器：例如把肖邦《前奏曲》Op. 28 No. 13的左手分给大提琴（主要和弦音）与中提琴（分解三度），从而带出原作暗含的轻微节拍不协和（大提琴12/8对其余声部6/4）。贝多芬Op. 13的C持续音可由中提琴、大提琴、低音提琴和定音鼓在三个八度、以三种不同的脉冲时值共同承担，并在sfz处加入声部。",
+          "terms": ["redistribution", "pedal point"],
+          "requires": ["transcription-from-piano.reworking-figures", "metrical-dissonance"]
+        },
+        {
+          "id": "transcription-from-piano.key-change",
+          "title": "Changing key",
+          "titleZh": "改编时的移调",
+          "type": "rule",
+          "statementZh": "改编时可以移调，是否合适视情况而定：只改编一两首时，可为更适合弦乐器（如多用大提琴空弦）而移调，如把肖邦升F大调前奏曲移到F大调；改编整套（如全部24首前奏曲）时则最好保持原调。较早的音乐更可能需要移调，因为巴洛克与古典作曲家的乐队作品所用的调比键盘作品窄，如巴赫把小提琴帕蒂塔的E大调改为康塔塔的D大调。",
+          "terms": ["transposition", "open strings"],
+          "requires": ["transcription-from-piano.translation-approach"],
+          "data": {
+            "examples": [
+              {
+                "work": "Chopin, Prelude Op. 28 No. 13",
+                "from": "F# major",
+                "to": "F major"
+              },
+              {
+                "work": "Bach, Partita BWV 1006 to Cantata BWV 29",
+                "from": "E major",
+                "to": "D major"
+              }
+            ]
+          }
+        },
+        {
+          "id": "transcription-from-piano.adding-material",
+          "title": "Drawing out and adding material",
+          "titleZh": "引出隐含线条与加入材料",
+          "type": "rule",
+          "statementZh": "改编者既可以挑出原作隐含的线条，也可以较自由地加入相关材料使乐队版更丰满，这并不意味着原作有缺陷。例如巴赫把小提琴帕蒂塔BWV 1006改为康塔塔第29号第一乐章时，加入四分音符的和弦声部，用上下方的平行三度或六度加厚旋律，把独奏中的持续音D移到独立的低音声部，并同时清楚地呈现十六分、八分和四分音符三个节拍层级。",
+          "terms": ["implied lines", "metrical levels"],
+          "requires": ["transcription-from-piano.translation-approach"]
+        },
+        {
+          "id": "transcription-from-piano.comparing-orchestrations",
+          "title": "Many orchestrations of the same material",
+          "titleZh": "同一材料的不同配器",
+          "type": "concept",
+          "statementZh": "同一材料可以有许多配器方式：马勒《第四交响曲》第四乐章把源自钢琴伴奏的竖琴琶音型先后交给中提琴与大提琴、单簧管、低音单簧管与单簧管、大提琴、低音提琴，形成音色变奏。《图画展览会》“侏儒”中的延长和弦，拉威尔让原有声部起音、两支圆号持续并写出渐弱（呼应钢琴和弦的自然衰减），斯托科夫斯基则用全奏且不渐弱。",
+          "terms": ["timbral variation"],
+          "requires": ["transcription-from-piano.extracting-material"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "transcription-from-piano.plan-transcription",
+          "titleZh": "规划钢琴作品的配器",
+          "knowledge": [
+            "transcription-from-piano.translation-approach",
+            "transcription-from-piano.extracting-material",
+            "transcription-from-piano.reworking-figures"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "细读这段钢琴谱，标出可以“提取”材料的地方（踏板延长、重音分离）和需要改写的钢琴写法（如分解八度、大琶音），并说明打算如何分配给乐器。",
+          "checksZh": [
+            "正确找出踏板踩下与抬起之处",
+            "正确找出可分离的重音",
+            "指出需要改写的音型并给出可行的分配方案"
+          ],
+          "commonErrorsZh": [
+            "把分解八度原样交给难以演奏这类音型的乐器",
+            "忽略踏板记号，只按记谱时值配器"
+          ],
+          "difficulty": ["pedal-markings", "florid-arpeggios"],
+          "level": 5
+        },
+        {
+          "id": "transcription-from-piano.choose-treatment",
+          "titleZh": "为钢琴写法选择乐队处理",
+          "knowledge": [
+            "transcription-from-piano.extracting-material",
+            "transcription-from-piano.reworking-figures"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "text"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "下面这个钢琴写法改编为乐队时，最合适的处理是什么？（改为重复音、拆给多个声部并衔接、加入持续声部、分离出起音声部）",
+          "checksZh": [
+            "处理与写法类型相符：往复音型改为重复音，大琶音拆分并衔接，踏板延音加持续声部，重音分离出起音声部"
+          ],
+          "commonErrorsZh": ["把钢琴上的大琶音整段交给一件乐器"],
+          "difficulty": ["mixed-figures"],
+          "level": 5
+        },
+        {
+          "id": "transcription-from-piano.write-dovetailed-arpeggio",
+          "titleZh": "用声部衔接改写琶音",
+          "knowledge": [
+            "transcription-from-piano.reworking-figures",
+            "core-principles-of-orchestration.dovetailing"
+          ],
+          "task": "write",
+          "stimulus": ["notation"],
+          "response": "notation",
+          "engine": null,
+          "promptZh": "把这段钢琴分解琶音拆给两到三件乐器，用声部衔接保持连续的效果，并保留原有的音区与节奏层级。",
+          "checksZh": [
+            "所有原有音高都有乐器承担",
+            "声部交接处连续，没有空隙",
+            "音区与节奏层级不低于原作"
+          ],
+          "commonErrorsZh": ["交接处出现空拍，线条断开", "为方便演奏把整段移高或移低八度"],
+          "difficulty": ["wide-range", "fast-figuration"],
+          "level": 5
+        }
+      ]
+    }
+  ]
+}

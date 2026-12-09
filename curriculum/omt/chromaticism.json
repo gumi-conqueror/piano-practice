@@ -1,0 +1,3246 @@
+{
+  "id": "chromaticism",
+  "title": "Chromaticism in Western Classical Music",
+  "titleZh": "半音化和声",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/chromaticism/",
+  "chapters": [
+    {
+      "id": "modal-mixture",
+      "title": "Modal Mixture",
+      "titleZh": "调式混合",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-mixture/",
+      "summaryZh": "调式混合是在大调中借用同主音小调的 b3、b6、b7，改变和弦性质而不改变功能。本章列出常见的混合和弦（iio6、iiø7、iv、bVI、bIII、bVII、i）及其使用惯例，并介绍皮卡迪三度和借助混合和弦转到远关系调。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "modal-mixture.borrowed-degrees",
+          "title": "Modal mixture (borrowing)",
+          "titleZh": "调式混合（借用）",
+          "type": "concept",
+          "statementZh": "调式混合（借用）是把同主音大调与自然小调的音混合使用，从而改变和弦性质或旋律色彩。两种音阶相差三个音级：mi/me（3/b3）、la/le（6/b6）、ti/te（7/b7）。绝大多数混合发生在大调中，借用的是同主音小调的音。",
+          "terms": ["modal mixture", "borrowing", "parallel key"],
+          "requires": ["minor-scales", "roman-numerals"],
+          "data": {
+            "mode": "major",
+            "sourceScale": "natural-minor",
+            "borrowedDegrees": ["b3", "b6", "b7"],
+            "replacedDegrees": ["3", "6", "7"]
+          }
+        },
+        {
+          "id": "modal-mixture.quality-not-function",
+          "title": "Mixture changes quality, not function",
+          "titleZh": "混合改变性质而不改变功能",
+          "type": "rule",
+          "statementZh": "混合只改变和弦的性质，例如 ii6 变为 iio6、IV 变为 iv，和弦的和声功能保持不变：借来的前属和弦仍然起前属作用。",
+          "requires": ["modal-mixture.borrowed-degrees"],
+          "data": {
+            "pairs": [
+              ["ii6", "iio6"],
+              ["ii7", "iiø7"],
+              ["IV", "iv"],
+              ["I", "i"]
+            ]
+          }
+        },
+        {
+          "id": "modal-mixture.le-predominants",
+          "title": "Chords with le only: iio6, iiø7, and iv",
+          "titleZh": "只借用 le 的前属和弦",
+          "type": "pattern",
+          "statementZh": "终止式中常见的混合前属和弦是 iio6、iiø7 和 iv，三者都只从同主音小调借用 le（b6）。",
+          "terms": ["predominant"],
+          "requires": ["modal-mixture.borrowed-degrees", "strong-predominants"],
+          "data": {
+            "borrowedDegrees": ["b6"],
+            "key": "C major",
+            "chords": [
+              {
+                "numeral": "iio6",
+                "root": "2",
+                "quality": "diminished",
+                "degrees": ["4", "b6", "2"],
+                "notes": ["F", "Ab", "D"]
+              },
+              {
+                "numeral": "iiø7",
+                "root": "2",
+                "quality": "half-diminished-7",
+                "degrees": ["2", "4", "b6", "1"],
+                "notes": ["D", "F", "Ab", "C"]
+              },
+              {
+                "numeral": "iv",
+                "root": "4",
+                "quality": "minor",
+                "degrees": ["4", "b6", "1"],
+                "notes": ["F", "Ab", "C"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "modal-mixture.altered-roots",
+          "title": "Altering chord roots: bVI, bIII, and bVII",
+          "titleZh": "根音降低的混合和弦",
+          "type": "rule",
+          "statementZh": "借用 me（b3）和 te（b7）（bVI 还要借用 le）得到 bVI、bIII、bVII 三个大三和弦。当根音偏离它在该调音阶中的位置时，在罗马数字前加 b 或 #，表示根音比通常的位置降低或升高半音，并不是字面上的降号或升号。",
+          "requires": ["modal-mixture.borrowed-degrees"],
+          "data": {
+            "borrowedDegrees": ["b3", "b6", "b7"],
+            "key": "C major",
+            "chords": [
+              {
+                "numeral": "bVI",
+                "root": "b6",
+                "quality": "major",
+                "degrees": ["b6", "1", "b3"],
+                "notes": ["Ab", "C", "Eb"]
+              },
+              {
+                "numeral": "bIII",
+                "root": "b3",
+                "quality": "major",
+                "degrees": ["b3", "5", "b7"],
+                "notes": ["Eb", "G", "Bb"]
+              },
+              {
+                "numeral": "bVII",
+                "root": "b7",
+                "quality": "major",
+                "degrees": ["b7", "2", "4"],
+                "notes": ["Bb", "D", "F"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "modal-mixture.tonic-dominant",
+          "title": "Mixture with tonic and dominant",
+          "titleZh": "主和弦与属和弦上的混合",
+          "type": "rule",
+          "statementZh": "把主和弦从 I 改为 i 是常见的混合手法；把属和弦从 V 改为 v 则不常见。大调中出现 v 时，更可能表示扩展离调或转调，而不是单个混合和弦。",
+          "requires": ["modal-mixture.borrowed-degrees"],
+          "data": {
+            "common": [["I", "i"]],
+            "uncommon": [["V", "v"]]
+          }
+        },
+        {
+          "id": "modal-mixture.usage-norms",
+          "title": "Using modal mixture",
+          "titleZh": "混合的使用惯例",
+          "type": "rule",
+          "statementZh": "混合和弦通常整体借用小调的音，只借一部分并不常见（例如同一和弦中用 le 却保留 mi）。混合一旦出现，往往持续到和声进入下一个功能类别：前属区第一个和弦用了混合，第二个多半也用。进入属功能后混合通常停止，但这是风格惯例，并非绝对。",
+          "requires": ["modal-mixture.quality-not-function"]
+        },
+        {
+          "id": "modal-mixture.picardy-third",
+          "title": "Picardy third",
+          "titleZh": "皮卡迪三度",
+          "type": "term",
+          "statementZh": "小调作品或乐章以大三和弦的主和弦结束，称为皮卡迪三度，这是小调中唯一常见的混合用法。它在16、17世纪很常见，18、19世纪逐渐少用。",
+          "terms": ["picardy third"],
+          "requires": ["modal-mixture.borrowed-degrees"],
+          "data": {
+            "mode": "minor",
+            "finalNumeral": "I",
+            "raisedDegrees": ["#3"]
+          }
+        },
+        {
+          "id": "modal-mixture.chromatic-pivot",
+          "title": "Large-scale modal mixture",
+          "titleZh": "大范围混合与远关系转调",
+          "type": "concept",
+          "statementZh": "混合也可以贯穿扩展离调，或者作为半音化共同和弦，使转到远关系调更平滑。例如降B大调中借用 le 的 iv（Eb–Gb–Bb）同时是降D大调的 ii，可作为两调之间的共同和弦。",
+          "terms": ["chromatic pivot chord", "distantly related key"],
+          "requires": [
+            "modal-mixture.quality-not-function",
+            "extended-tonicization-and-modulation-to-closely-related-keys"
+          ],
+          "data": {
+            "pivot": {
+              "notes": ["Eb", "Gb", "Bb"],
+              "readings": [
+                {
+                  "key": "Bb major",
+                  "numeral": "iv"
+                },
+                {
+                  "key": "Db major",
+                  "numeral": "ii"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "modal-mixture.play-mixture-chords",
+          "titleZh": "弹奏混合和弦",
+          "knowledge": [
+            "modal-mixture.borrowed-degrees",
+            "modal-mixture.le-predominants",
+            "modal-mixture.altered-roots",
+            "modal-mixture.tonic-dominant"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "numerals": ["i", "iv", "iio6", "iiø7", "bIII", "bVI", "bVII"]
+          },
+          "promptZh": "在 {key} 中弹出混合和弦 {numeral}。",
+          "checksZh": [
+            "和弦音与罗马数字在该调中所指的音级一致，含借用的 b3、b6、b7",
+            "低音符合指定的转位"
+          ],
+          "commonErrorsZh": [
+            "按大调自然音弹成 IV 或 ii6，没有降低 6 级",
+            "bVI 只降了根音，没有把三音降为 b3，弹成增三和弦",
+            "bVII 误弹成 viio"
+          ],
+          "difficulty": ["key-accidentals", "chromatic", "inversion", "seventh"],
+          "level": 4
+        },
+        {
+          "id": "modal-mixture.mixture-cadence",
+          "titleZh": "带混合前属和弦的终止进行",
+          "knowledge": [
+            "modal-mixture.le-predominants",
+            "modal-mixture.quality-not-function",
+            "modal-mixture.usage-norms"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["I", "iv", "V", "I"],
+              ["I", "iio6", "V", "I"],
+              ["I", "iiø65", "V7", "I"],
+              ["I", "iv", "iio6", "V", "I"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用键盘织体弹奏 {progression}。",
+          "checksZh": [
+            "每个和弦的音级正确，前属和弦使用 b6（le）",
+            "前属区的两个和弦都保持混合",
+            "属和弦与主和弦保持大调形式",
+            "无平行五度和平行八度"
+          ],
+          "commonErrorsZh": ["前属和弦弹成自然音的 IV 或 ii6", "第二个前属和弦又回到 6 级还原"],
+          "difficulty": ["length", "key-accidentals", "chromatic", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "modal-mixture.picardy-cadence",
+          "titleZh": "皮卡迪三度终止",
+          "knowledge": ["modal-mixture.picardy-third"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["i", "iv", "V", "I"],
+              ["i", "iio6", "V7", "I"]
+            ],
+            "voicing": "keyboard"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}，以大三和弦的主和弦结束。",
+          "checksZh": ["属和弦使用升高的导音", "最后的主和弦三音为大三度（mi）"],
+          "commonErrorsZh": ["最后的主和弦仍弹成小三和弦"],
+          "difficulty": ["key-accidentals", "chromatic"],
+          "level": 4
+        },
+        {
+          "id": "modal-mixture.hear-mixture-chord",
+          "titleZh": "听辨混合和弦",
+          "knowledge": [
+            "modal-mixture.quality-not-function",
+            "modal-mixture.le-predominants",
+            "modal-mixture.altered-roots"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "roman",
+          "params": {
+            "modes": ["major"],
+            "numerals": ["IV", "iv", "ii6", "iio6", "vi", "bVI", "I", "i"]
+          },
+          "promptZh": "先听 {key} 的主和弦，再听一个和弦。它是哪个罗马数字？",
+          "checksZh": ["所选罗马数字的大小写与 b 标记都正确"],
+          "commonErrorsZh": ["把 iv 听成 IV", "把 bVI 听成 vi"],
+          "difficulty": ["chromatic", "inversion"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "bii6",
+      "title": "Neapolitan Sixth Chords (♭II⁶)",
+      "titleZh": "那不勒斯六和弦（♭II⁶）",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/bii6/",
+      "summaryZh": "那不勒斯六和弦 bII6 是以 ra（b2）为根音、通常取第一转位的大三和弦，是 iio6 的半音化形式，用作终止前的前属和弦。本章讲它的构成、ra 下行到 ti 的标准声部进行，以及 bII6–V、bII6–viio7/V–V 等常见进行。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "bii6.construction",
+          "title": "Neapolitan sixth chord",
+          "titleZh": "那不勒斯六和弦的构成",
+          "type": "concept",
+          "statementZh": "那不勒斯六和弦（bII6）是半音化的前属和弦：以 ra（b2）为根音的大三和弦，通常用第一转位，低音是 fa（4）。",
+          "terms": ["Neapolitan sixth", "chromatic predominant"],
+          "requires": ["inversion", "strong-predominants"],
+          "data": {
+            "numeral": "bII6",
+            "root": "b2",
+            "quality": "major",
+            "key": "C minor",
+            "degrees": ["4", "6", "b2"],
+            "aboveTonic": ["P4", "m6", "m2"],
+            "intervalsAboveBass": ["m3", "m6"],
+            "notes": ["F", "Ab", "Db"]
+          }
+        },
+        {
+          "id": "bii6.chromatic-iio6",
+          "title": "bII6 as a chromatic iio6",
+          "titleZh": "bII6 是半音化的 iio6",
+          "type": "rule",
+          "statementZh": "把 iio6 中的 re（2）降为 ra（b2）就得到 bII6。它与 iio6 功能相同、进入方式相同，通常用于终止式，但半音化的根音使效果更强烈。大调和小调都可使用，小调中更常见。",
+          "requires": ["bii6.construction"],
+          "data": {
+            "mode": "minor",
+            "from": {
+              "numeral": "iio6",
+              "degrees": ["4", "6", "2"]
+            },
+            "to": {
+              "numeral": "bII6",
+              "degrees": ["4", "6", "b2"]
+            },
+            "alteration": ["2", "b2"]
+          }
+        },
+        {
+          "id": "bii6.voice-leading",
+          "title": "Neapolitan voice leading",
+          "titleZh": "bII6 的声部进行",
+          "type": "rule",
+          "statementZh": "变化音通常继续朝变化的方向进行：ra（b2）向下进行到属三和弦中最近的音，即导音 ti；属和弦前有终止四六和弦时，该声部走 ra–do–ti。le（b6）倾向下行到 sol（5）。",
+          "requires": ["bii6.construction", "cadential-64"],
+          "data": {
+            "mode": "minor",
+            "lines": [
+              ["b2", "#7"],
+              ["b2", "1", "#7"],
+              ["6", "5"]
+            ]
+          }
+        },
+        {
+          "id": "bii6.progressions",
+          "title": "Common progressions with bII6",
+          "titleZh": "bII6 的常见进行",
+          "type": "pattern",
+          "statementZh": "bII6 常直接进行到 V（可先经过终止四六和弦），或经过应用和弦 viio7/V 再到 V，即 bII6–viio7/V–V；插入的减七和弦加强了导向属和弦的力量。",
+          "requires": ["bii6.construction", "tonicization"],
+          "data": {
+            "progressions": [
+              ["bII6", "V"],
+              ["bII6", "V64", "V"],
+              ["bII6", "viio7/V", "V"]
+            ],
+            "basses": [
+              ["4", "5"],
+              ["4", "5", "5"],
+              ["4", "#4", "5"]
+            ]
+          }
+        },
+        {
+          "id": "bii6.less-common",
+          "title": "Less common uses of the Neapolitan",
+          "titleZh": "bII 的少见用法",
+          "type": "concept",
+          "statementZh": "少数情况下 bII 用原位，或者进行到转位的属和弦（尤其是 V42）。bII 也可被扩展离调甚至成为调性区域：舒伯特《魔王》先把 bII 当作临时主和弦，再用 bII6–viio7/V–V7–i 终止。",
+          "requires": ["bii6.progressions"],
+          "data": {
+            "rarerForms": ["bII"],
+            "rarerTargets": ["V42"],
+            "progressions": [["bII6", "viio7/V", "V7", "i"]]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "bii6.play-chord",
+          "titleZh": "弹奏那不勒斯六和弦",
+          "knowledge": ["bii6.construction", "bii6.chromatic-iio6"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["minor", "major"],
+            "maxAccidentals": 4,
+            "numerals": ["bII6"]
+          },
+          "promptZh": "在 {key} 中弹出 bII6。",
+          "checksZh": ["和弦为以 ra（b2）为根音的大三和弦", "低音为 fa（4），即第一转位"],
+          "commonErrorsZh": [
+            "弹成 iio6，re 没有降低",
+            "在大调中忘记 bII6 还含有 le（b6）",
+            "弹成原位 bII"
+          ],
+          "difficulty": ["key-accidentals", "chromatic", "inversion"],
+          "level": 4
+        },
+        {
+          "id": "bii6.cadence",
+          "titleZh": "含 bII6 的终止进行",
+          "knowledge": ["bii6.voice-leading", "bii6.progressions"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["i", "bII6", "V", "i"],
+              ["i", "bII6", "V64", "V7", "i"],
+              ["i", "bII6", "viio7/V", "V", "i"],
+              ["i", "bII6", "viio7/V", "V7", "i"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用键盘织体弹奏 {progression}。",
+          "checksZh": [
+            "ra（b2）向下进行到导音 ti；经过终止四六和弦时走 ra–do–ti",
+            "le（b6）下行到 sol（5）",
+            "各和弦音级与低音正确",
+            "无平行五度和平行八度"
+          ],
+          "commonErrorsZh": [
+            "ra 向上进行到 re",
+            "bII6 弹成原位，低音不是 fa",
+            "viio7/V 的导音（#4）没有上行到 sol"
+          ],
+          "difficulty": ["length", "key-accidentals", "chromatic", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "bii6.hear-predominant",
+          "titleZh": "听辨 iio6 与 bII6",
+          "knowledge": ["bii6.chromatic-iio6"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "progressions": [
+              ["i", "iio6", "V", "i"],
+              ["i", "bII6", "V", "i"]
+            ]
+          },
+          "promptZh": "听 {key} 中的终止进行：前属和弦是 iio6 还是 bII6？",
+          "checksZh": ["正确区分 iio6 与 bII6"],
+          "difficulty": ["chromatic"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "augmented-sixth-chords",
+      "title": "Augmented Sixth Chords",
+      "titleZh": "增六和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/augmented-sixth-chords/",
+      "summaryZh": "增六和弦是含有 le（b6）与 fi（#4）之间增六度的半音化前属和弦，分为意大利、法国、德国三种，没有根音，解决到原位 V。本章讲各类型的音级构成、解决与重复音、Ger+6 与终止四六和弦、大调中的 ri 写法、与下行四音音列的联系，以及德国减三度和弦。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "augmented-sixth-chords.defining-interval",
+          "title": "The augmented sixth between le and fi",
+          "titleZh": "le 与 fi 之间的增六度",
+          "type": "concept",
+          "statementZh": "增六和弦是一组半音化的前属和弦，都含有 le（b6）与 fi（#4）之间的增六度。这两个音都是倾向音，各自从小二度之外向外解决到 sol（5），形成八度。",
+          "terms": ["augmented sixth chord", "augmented sixth", "active note"],
+          "requires": ["intervals", "strong-predominants"],
+          "data": {
+            "interval": "A6",
+            "key": "C minor",
+            "degrees": ["6", "#4"],
+            "aboveTonic": ["m6", "A4"],
+            "notes": ["Ab", "F#"],
+            "lines": [
+              ["6", "5"],
+              ["#4", "5"]
+            ]
+          }
+        },
+        {
+          "id": "augmented-sixth-chords.types",
+          "title": "Italian, French, and German augmented sixth chords",
+          "titleZh": "意大利、法国、德国增六和弦",
+          "type": "concept",
+          "statementZh": "在 le–fi 增六度之外，意大利增六和弦（It+6）只加 do（1）；法国增六和弦（Fr+6）加 do 和 re（1、2）；德国增六和弦（Ger+6）加 do 和 me（1、b3），也可写作 do 和 ri（1、#2）。这些名称更多是形象的叫法，与历史关系不大。",
+          "terms": ["Italian augmented sixth", "French augmented sixth", "German augmented sixth"],
+          "requires": ["augmented-sixth-chords.defining-interval"],
+          "data": {
+            "forms": [
+              {
+                "key": "C minor",
+                "chords": [
+                  {
+                    "numeral": "It+6",
+                    "degrees": ["6", "1", "#4"],
+                    "aboveTonic": ["m6", "P1", "A4"],
+                    "intervalsAboveBass": ["M3", "A6"],
+                    "notes": ["Ab", "C", "F#"]
+                  },
+                  {
+                    "numeral": "Fr+6",
+                    "degrees": ["6", "1", "2", "#4"],
+                    "aboveTonic": ["m6", "P1", "M2", "A4"],
+                    "intervalsAboveBass": ["M3", "A4", "A6"],
+                    "notes": ["Ab", "C", "D", "F#"]
+                  },
+                  {
+                    "numeral": "Ger+6",
+                    "degrees": ["6", "1", "3", "#4"],
+                    "aboveTonic": ["m6", "P1", "m3", "A4"],
+                    "intervalsAboveBass": ["M3", "P5", "A6"],
+                    "notes": ["Ab", "C", "Eb", "F#"]
+                  }
+                ]
+              },
+              {
+                "key": "C major",
+                "chords": [
+                  {
+                    "numeral": "It+6",
+                    "degrees": ["b6", "1", "#4"],
+                    "notes": ["Ab", "C", "F#"]
+                  },
+                  {
+                    "numeral": "Fr+6",
+                    "degrees": ["b6", "1", "2", "#4"],
+                    "notes": ["Ab", "C", "D", "F#"]
+                  },
+                  {
+                    "numeral": "Ger+6",
+                    "degrees": ["b6", "1", "b3", "#4"],
+                    "notes": ["Ab", "C", "Eb", "F#"]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "augmented-sixth-chords.recognition",
+          "title": "Recognizing augmented sixth chords",
+          "titleZh": "识别增六和弦",
+          "type": "procedure",
+          "statementZh": "增六和弦没有根音，不按根音分类；硬按三度叠置会出现减三度。分析时先找低音 le–sol（b6–5）：若 le 上的和弦含有 fi（#4），很可能就是增六和弦，再按其余的音判断是意大利、法国还是德国增六和弦。",
+          "requires": ["augmented-sixth-chords.types"],
+          "data": {
+            "forms": [
+              {
+                "mode": "minor",
+                "bassMotion": ["6", "5"],
+                "requiredDegrees": ["6", "#4"],
+                "extraDegrees": {
+                  "It+6": ["1"],
+                  "Fr+6": ["1", "2"],
+                  "Ger+6": ["1", "3"]
+                }
+              },
+              {
+                "mode": "major",
+                "bassMotion": ["b6", "5"],
+                "requiredDegrees": ["b6", "#4"],
+                "extraDegrees": {
+                  "It+6": ["1"],
+                  "Fr+6": ["1", "2"],
+                  "Ger+6": ["1", "b3"]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "augmented-sixth-chords.resolution",
+          "title": "Context and resolution to V",
+          "titleZh": "增六和弦的用法与解决",
+          "type": "rule",
+          "statementZh": "增六和弦主要用作前属和弦，在半终止或正格终止前直接进行到原位 V；V 可以带七音，也可以先经过终止四六和弦。le 通常在低音，fi 可在任一上方声部。大调和小调都可使用，小调中更常见；大调中低音可由 la 经 le 级进到 sol，从而级进进入增六和弦。",
+          "requires": ["augmented-sixth-chords.defining-interval", "cadential-64"],
+          "data": {
+            "mode": "minor",
+            "followedBy": ["V", "V7", "V64"],
+            "progressions": [
+              ["It+6", "V"],
+              ["Fr+6", "V7"],
+              ["Ger+6", "V64", "V"]
+            ],
+            "bassDegree": "6",
+            "stepwiseApproach": {
+              "mode": "major",
+              "bass": ["6", "b6", "5"]
+            }
+          }
+        },
+        {
+          "id": "augmented-sixth-chords.ger-cadential-64",
+          "title": "Ger+6 and the cadential six-four",
+          "titleZh": "Ger+6 与终止四六和弦",
+          "type": "rule",
+          "statementZh": "Ger+6 之后通常接终止四六和弦，用来避开直接进行到 V 时 le–me 与 sol–re 之间的平行纯五度。其他两种增六和弦之后也可以接终止四六和弦。",
+          "requires": ["augmented-sixth-chords.resolution"],
+          "data": {
+            "mode": "minor",
+            "parallelFifths": [
+              ["6", "3"],
+              ["5", "2"]
+            ],
+            "progressions": [["Ger+6", "V64", "V"]],
+            "lines": [
+              ["6", "5", "5"],
+              ["3", "3", "2"]
+            ]
+          }
+        },
+        {
+          "id": "augmented-sixth-chords.doubling",
+          "title": "Doubling in four voices",
+          "titleZh": "四声部中的重复音",
+          "type": "rule",
+          "statementZh": "四声部写作中，Fr+6 和 Ger+6 各有四个不同的音，不需要重复；It+6 只有三个不同的音，通常重复 do（1），因为 do 不是倾向音。",
+          "requires": ["augmented-sixth-chords.types", "chords-in-satb-style"],
+          "data": {
+            "doubling": {
+              "It+6": "1",
+              "Fr+6": null,
+              "Ger+6": null
+            }
+          }
+        },
+        {
+          "id": "augmented-sixth-chords.lament-bass",
+          "title": "Connection to the lament-bass progression",
+          "titleZh": "与下行四音音列进行的联系",
+          "type": "pattern",
+          "statementZh": "增六和弦出现在半终止之前时，听起来像弗里几亚半终止或下行四音音列（lament bass）进行：只要把其中 iv6 的 fa（4）换成 fi（#4），iv6 就变成增六和弦。",
+          "terms": ["lament bass", "phrygian half cadence"],
+          "requires": ["augmented-sixth-chords.types", "la-in-the-bass"],
+          "data": {
+            "mode": "minor",
+            "bass": ["1", "7", "6", "5"],
+            "alteration": ["4", "#4"],
+            "from": {
+              "numeral": "iv6",
+              "degrees": ["6", "1", "4"]
+            },
+            "to": {
+              "numeral": "It+6",
+              "degrees": ["6", "1", "#4"]
+            }
+          }
+        },
+        {
+          "id": "augmented-sixth-chords.ger-major-spelling",
+          "title": "Ger+6 in major keys: me vs. ri",
+          "titleZh": "大调中 Ger+6 的 ri 写法",
+          "type": "rule",
+          "statementZh": "大调中的 Ger+6 常把 me（b3）改写为 ri（#2）。因为 Ger+6 通常接含 mi（3）的终止四六和弦，写成 ri 可避免同一字母名接连带不同的变音记号，也更清楚地表示该声部上行到 mi。",
+          "requires": ["augmented-sixth-chords.ger-cadential-64"],
+          "data": {
+            "mode": "major",
+            "numeral": "Ger+6",
+            "degrees": ["b6", "1", "#2", "#4"],
+            "key": "C major",
+            "notes": ["Ab", "C", "D#", "F#"],
+            "lines": [["#2", "3"]],
+            "progressions": [["Ger+6", "V64", "V"]]
+          }
+        },
+        {
+          "id": "augmented-sixth-chords.german-diminished-third",
+          "title": "The German diminished third chord",
+          "titleZh": "德国减三度和弦",
+          "type": "term",
+          "statementZh": "19世纪作曲家使用 Ger+6 的一种变体：低音改用 fi（#4）而不是 le，增六度因此转位为减三度，记作 Gero3。它与 viio7/V 只差一个音（Gero3 用 le，viio7/V 用 la），两者都解决到原位 V。",
+          "terms": ["German diminished third chord"],
+          "requires": ["augmented-sixth-chords.types", "tonicization"],
+          "data": {
+            "label": "Gero3",
+            "interval": "d3",
+            "key": "C minor",
+            "degrees": ["#4", "6", "1", "3"],
+            "notes": ["F#", "Ab", "C", "Eb"],
+            "compare": {
+              "numeral": "viio7/V",
+              "degrees": ["#4", "#6", "1", "3"],
+              "notes": ["F#", "A", "C", "Eb"]
+            },
+            "followedBy": ["V"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "augmented-sixth-chords.play-chord",
+          "titleZh": "弹奏增六和弦",
+          "knowledge": ["augmented-sixth-chords.defining-interval", "augmented-sixth-chords.types"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["minor", "major"],
+            "maxAccidentals": 4,
+            "numerals": ["It+6", "Fr+6", "Ger+6"]
+          },
+          "promptZh": "在 {key} 中弹出 {numeral}，le 放在低音。",
+          "checksZh": [
+            "低音为 le（b6）",
+            "含有 fi（#4），与低音构成增六度",
+            "其余的音：It+6 为 do；Fr+6 为 do、re；Ger+6 为 do、me（ri）"
+          ],
+          "commonErrorsZh": [
+            "把 fi 弹成 fa，得到 iv6 或半减七和弦",
+            "把 Fr+6 的 re 与 Ger+6 的 me 弄混",
+            "大调中忘记把 6 级降为 le"
+          ],
+          "difficulty": ["key-accidentals", "chromatic"],
+          "level": 4
+        },
+        {
+          "id": "augmented-sixth-chords.resolve",
+          "titleZh": "增六和弦的解决",
+          "knowledge": [
+            "augmented-sixth-chords.resolution",
+            "augmented-sixth-chords.ger-cadential-64",
+            "augmented-sixth-chords.doubling"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["i", "It+6", "V"],
+              ["i", "Fr+6", "V"],
+              ["i", "Ger+6", "V64", "V"],
+              ["i", "It+6", "V", "i"],
+              ["i", "Fr+6", "V7", "i"],
+              ["i", "Ger+6", "V64", "V7", "i"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用键盘织体弹奏 {progression}。",
+          "checksZh": [
+            "le 在低音并下行到 sol",
+            "fi 上行到 sol，与低音形成八度",
+            "It+6 重复 do",
+            "Ger+6 后先接终止四六和弦，没有平行五度",
+            "增六和弦解决到原位 V"
+          ],
+          "commonErrorsZh": [
+            "fi 向下进行到 fa",
+            "Ger+6 直接进行到 V，造成 le–me 到 sol–re 的平行五度",
+            "It+6 中重复了 le 或 fi"
+          ],
+          "difficulty": ["length", "key-accidentals", "chromatic", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "augmented-sixth-chords.identify-type",
+          "titleZh": "辨认增六和弦类型",
+          "knowledge": ["augmented-sixth-chords.recognition", "augmented-sixth-chords.types"],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": "roman",
+          "params": {
+            "modes": ["minor", "major"],
+            "numerals": ["It+6", "Fr+6", "Ger+6"]
+          },
+          "promptZh": "{key} 中的这个增六和弦是意大利、法国还是德国增六和弦？",
+          "checksZh": ["类型判断正确"],
+          "commonErrorsZh": ["只看三度叠置去找根音，误判为别的和弦", "把 Fr+6 与 Ger+6 混淆"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "common-tone-chords",
+      "title": "Common-Tone Chords (CTᴼ⁷ & CT⁺⁶)",
+      "titleZh": "共同音和弦（CTo7 与 CT+6）",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/common-tone-chords/",
+      "summaryZh": "共同音减七和弦（CTo7）和共同音增六和弦（CT+6）与 viio7、Ger+6 音高相同，但只起装饰作用，并保留被装饰和弦的根音作为共同音。本章讲如何用多个辅助音构成这两种和弦、如何在分析中区分 CTo7 与 viio7、解决到 V7 时的声部进行以及不完整辅助音的情况。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "common-tone-chords.definition",
+          "title": "Common-tone chords",
+          "titleZh": "共同音和弦",
+          "type": "concept",
+          "statementZh": "共同音减七和弦（CTo7）和共同音增六和弦（CT+6）与 viio7、Ger+6 音高相同，但功能不同：它们由几个同时出现的辅助音汇合而成，只装饰随后的和弦，通常是大三和弦 I 或 V，有时是属七和弦。之所以叫“共同音”和弦，是因为它们含有被装饰和弦的根音，而 viio7 和 Ger+6 与其目标和弦没有共同音。",
+          "terms": [
+            "common-tone diminished seventh chord",
+            "common-tone augmented sixth chord",
+            "embellishing chord",
+            "neighbor tone"
+          ],
+          "requires": ["embellishing-tones", "augmented-sixth-chords.types"],
+          "data": {
+            "numerals": ["CTo7", "CT+6"],
+            "embellishedNumerals": ["I", "V", "V7"],
+            "sharedMember": "root"
+          }
+        },
+        {
+          "id": "common-tone-chords.build-cto7",
+          "title": "Creating a CTo7 chord",
+          "titleZh": "构成 CTo7",
+          "type": "procedure",
+          "statementZh": "构成 CTo7：保留被装饰和弦的根音作为共同音；加上五音的上方辅助音（大二度）和下方辅助音（小二度）；再加上三音的下方辅助音（小二度）。五音同时被上下辅助音装饰，所以四声部中被装饰和弦的五音常重复。",
+          "requires": ["common-tone-chords.definition", "seventh-chords"],
+          "data": {
+            "aboveEmbellishedRoot": ["P1", "A2", "A4", "M6"],
+            "key": "C major",
+            "examples": [
+              {
+                "embellishes": "I",
+                "degrees": ["1", "#2", "#4", "6"],
+                "notes": ["C", "D#", "F#", "A"]
+              },
+              {
+                "embellishes": "V",
+                "degrees": ["5", "#6", "#1", "3"],
+                "notes": ["G", "A#", "C#", "E"]
+              }
+            ],
+            "lines": [
+              ["1", "1", "1"],
+              ["3", "#2", "3"],
+              ["5", "6", "5"],
+              ["5", "#4", "5"]
+            ],
+            "numeral": "CTo7",
+            "heldMember": "root",
+            "neighborIntervals": {
+              "third": {
+                "below": "m2"
+              },
+              "fifth": {
+                "above": "M2",
+                "below": "m2"
+              }
+            }
+          }
+        },
+        {
+          "id": "common-tone-chords.recognize-cto7",
+          "title": "Recognizing CTo7 when analyzing",
+          "titleZh": "分析中识别 CTo7",
+          "type": "procedure",
+          "statementZh": "对每个完全减七和弦，检查它与所解决到的和弦有没有共同音：没有就是 viio7 或应用 viio7，有就是 CTo7。若减七和弦之后是终止四六和弦，要越过四六和弦，看它最终到达的属和弦再判断。",
+          "requires": ["common-tone-chords.definition", "cadential-64"],
+          "data": {
+            "decision": [
+              {
+                "sharesToneWithResolution": false,
+                "label": "viio7"
+              },
+              {
+                "sharesToneWithResolution": true,
+                "label": "CTo7"
+              }
+            ],
+            "lookPast": ["V64"]
+          }
+        },
+        {
+          "id": "common-tone-chords.cto7-to-v7",
+          "title": "Resolving CTo7 to V7",
+          "titleZh": "CTo7 解决到 V7",
+          "type": "rule",
+          "statementZh": "CTo7 装饰 V7 而不是 V 三和弦时，不再重复 V7 的五音 re（2）：CTo7 中由 re 上行到 mi 的声部继续上行到 fa（4），即 re–mi–fa（2–3–4），而解决到 V 时是 re–mi–re（2–3–2）。",
+          "requires": ["common-tone-chords.build-cto7"],
+          "data": {
+            "mode": "major",
+            "toV": {
+              "progression": ["V", "CTo7", "V"],
+              "lines": [["2", "3", "2"]]
+            },
+            "toV7": {
+              "progression": ["V", "CTo7", "V7"],
+              "lines": [["2", "3", "4"]]
+            }
+          }
+        },
+        {
+          "id": "common-tone-chords.incomplete-neighbors",
+          "title": "CTo7 with incomplete neighbors",
+          "titleZh": "不完整辅助音的 CTo7",
+          "type": "concept",
+          "statementZh": "CTo7 常夹在同一和弦之间（x–CTo7–x），形成完整辅助音；若前面是另一个和弦（y–CTo7–x），部分辅助音就是不完整辅助音。两种情况都以它所装饰的后一个和弦为准，例如在 I–V43–I6 的和弦之间各插入一个 CTo7，润色主和弦延长。",
+          "terms": ["complete neighbor", "incomplete neighbor"],
+          "requires": ["common-tone-chords.build-cto7", "inverted-v7s"],
+          "data": {
+            "patterns": [
+              ["x", "CTo7", "x"],
+              ["y", "CTo7", "x"]
+            ],
+            "model": ["I", "V43", "I6"],
+            "elaborated": ["I", "CTo7", "V43", "CTo7", "I6"]
+          }
+        },
+        {
+          "id": "common-tone-chords.build-ct-plus-6",
+          "title": "Creating a CT+6 chord",
+          "titleZh": "构成 CT+6",
+          "type": "procedure",
+          "statementZh": "CT+6 是起装饰作用的 Ger+6，多见于19世纪后期，最常装饰主和弦。构成方法与 CTo7 相同，只是五音的上方辅助音改为小二度，三个辅助音都是半音，色彩更暗；装饰 I 时音级与 Ger+6 相同（le、do、me/ri、fi），大调中写作 ri 更好。共同音不一定在低音，增六度也可转位为减三度，但通常都标作 CT+6。",
+          "requires": [
+            "common-tone-chords.build-cto7",
+            "augmented-sixth-chords.ger-major-spelling"
+          ],
+          "data": {
+            "aboveEmbellishedRoot": ["P1", "A2", "A4", "m6"],
+            "key": "C major",
+            "embellishes": "I",
+            "degrees": ["1", "#2", "#4", "b6"],
+            "notes": ["C", "D#", "F#", "Ab"],
+            "numeral": "CT+6",
+            "heldMember": "root",
+            "neighborIntervals": {
+              "third": {
+                "below": "m2"
+              },
+              "fifth": {
+                "above": "m2",
+                "below": "m2"
+              }
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "common-tone-chords.build",
+          "titleZh": "构成共同音和弦",
+          "knowledge": ["common-tone-chords.build-cto7", "common-tone-chords.build-ct-plus-6"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "numerals": ["CTo7", "CT+6"]
+          },
+          "promptZh": "在 {key} 中弹出装饰主和弦 I 的 {numeral}。",
+          "checksZh": [
+            "含有主和弦的根音 do 作为共同音",
+            "CTo7 含 #2、#4、6；CT+6 含 #2（或 b3）、#4、b6"
+          ],
+          "commonErrorsZh": [
+            "五音的上方辅助音用错音程，把 CTo7 与 CT+6 弄混",
+            "漏掉共同音，弹成别的减七和弦"
+          ],
+          "difficulty": ["key-accidentals", "chromatic", "seventh"],
+          "level": 4
+        },
+        {
+          "id": "common-tone-chords.embellish",
+          "titleZh": "用共同音和弦装饰 I 与 V",
+          "knowledge": [
+            "common-tone-chords.build-cto7",
+            "common-tone-chords.cto7-to-v7",
+            "common-tone-chords.incomplete-neighbors",
+            "common-tone-chords.build-ct-plus-6"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["I", "CTo7", "I"],
+              ["I", "CT+6", "I"],
+              ["V", "CTo7", "V"],
+              ["V", "CTo7", "V7"],
+              ["I", "CTo7", "V43", "CTo7", "I6"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用键盘织体弹奏 {progression}，每个共同音和弦装饰它后面的和弦。",
+          "checksZh": [
+            "共同音和弦保留后一个和弦的根音",
+            "其他声部以半音或全音辅助音进出",
+            "装饰 V 三和弦时重复五音；装饰 V7 时 re–mi–fa 上行到七音"
+          ],
+          "commonErrorsZh": ["把 CTo7 当作 viio7 去解决，丢掉共同音", "辅助音没有回到原来的音"],
+          "difficulty": ["length", "key-accidentals", "chromatic", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "common-tone-chords.classify-diminished-seventh",
+          "titleZh": "区分 CTo7 与 viio7",
+          "knowledge": ["common-tone-chords.recognize-cto7"],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "CTo7", "I"],
+              ["I", "viio7/V", "V"],
+              ["V", "CTo7", "V"],
+              ["I", "viio7/V", "V64", "V"],
+              ["IV", "viio7", "I"]
+            ],
+            "labels": ["CTo7", "应用 viio7", "CTo7", "应用 viio7", "viio7"]
+          },
+          "promptZh": "这段 {key} 进行中的减七和弦是 CTo7，还是（应用）viio7？",
+          "checksZh": [
+            "依据减七和弦与其解决和弦是否有共同音作出判断",
+            "遇到终止四六和弦时以其后的属和弦为准"
+          ],
+          "commonErrorsZh": ["把与终止四六和弦的共同音当作判断依据"],
+          "difficulty": ["chromatic", "inversion"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "harmonic-elision",
+      "title": "Harmonic Elision",
+      "titleZh": "和声省略",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/harmonic-elision/",
+      "summaryZh": "和声省略指预期的和弦被压下，换成一个相近但功能不同的和弦。本章讲两种省略：导音省略（导音降低半音，预期三和弦变成同根音的属七和弦或功能等同的减七和弦）和根音升高省略（预期根音升高成为应用导音），以及它们的声部进行、低音变化和分析标记方法。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "harmonic-elision.definition",
+          "title": "Harmonic elision",
+          "titleZh": "和声省略",
+          "type": "concept",
+          "statementZh": "和声省略指进行中预期的和弦被压下，换成一个相近但功能不同的和弦，听起来像两个和声事件同时发生。它不同于和弦替代（替代听起来只是一个意外事件），不过也有人把它归入广义的和弦替代。本章讨论导音省略和根音升高省略两种。",
+          "terms": [
+            "harmonic elision",
+            "chord substitution",
+            "leading-tone elision",
+            "raised-root elision"
+          ],
+          "requires": ["tonicization"]
+        },
+        {
+          "id": "harmonic-elision.leading-tone-v7",
+          "title": "Leading-tone elision with a dominant seventh chord",
+          "titleZh": "导音省略：换成属七和弦",
+          "type": "rule",
+          "statementZh": "导音省略：属功能和弦中的导音（或应用导音）不按预期上行小二度，而是降低半音（如 B 变 Bb、C# 变 C），预期的三和弦被换成同根音的属七和弦。例如 V7 之后不是 I，而是 V7/IV，原来的 ti 变成了 te。",
+          "requires": ["harmonic-elision.definition"],
+          "data": {
+            "mode": "major",
+            "lines": [["7", "b7"]],
+            "expected": ["V7", "I"],
+            "actual": ["V7", "V7/IV"]
+          }
+        },
+        {
+          "id": "harmonic-elision.leading-tone-dim7",
+          "title": "Leading-tone elision with a fully diminished seventh chord",
+          "titleZh": "导音省略：换成减七和弦",
+          "type": "rule",
+          "statementZh": "预期的三和弦也可换成完全减七和弦，它与本可替换该三和弦的属七和弦功能等同，并且低音相同。低音相同、功能等同的配对是：V65 与 viio7、V43 与 viio65、V42 与 viio43；原位 V7 没有这样的减七和弦。",
+          "requires": ["harmonic-elision.leading-tone-v7", "leading-tone-chord"],
+          "data": {
+            "equivalents": [
+              ["V65", "viio7"],
+              ["V43", "viio65"],
+              ["V42", "viio43"]
+            ],
+            "noEquivalent": ["V7"],
+            "expected": ["V42", "I6"],
+            "actual": ["V42", "viio7/IV"]
+          }
+        },
+        {
+          "id": "harmonic-elision.leading-tone-voice-leading",
+          "title": "Voice leading with leading-tone elision",
+          "titleZh": "导音省略的声部进行与低音",
+          "type": "rule",
+          "statementZh": "导音省略时声部进行基本不变，只是导音降低半音，而不是上行小二度到下一和弦的根音。若导音在低音（V6、V65、viio7 及同样数字的应用和弦），低音随之下行半音，后面的和弦换成另一个转位，常见 V65–V42/IV 和 V65/V–V42；其他情况低音保持不变。",
+          "requires": ["harmonic-elision.leading-tone-v7", "inverted-v7s"],
+          "data": {
+            "mode": "major",
+            "bassHasLeadingTone": ["V6", "V65", "viio7"],
+            "progressions": [
+              ["V65", "V42/IV"],
+              ["V65/V", "V42"]
+            ],
+            "basses": [
+              ["7", "b7"],
+              ["#4", "4"]
+            ]
+          }
+        },
+        {
+          "id": "harmonic-elision.raised-root",
+          "title": "Raised-root elision",
+          "titleZh": "根音升高省略",
+          "type": "rule",
+          "statementZh": "根音升高省略：预期和弦的根音以升高半音的形式出现（如 Bb 变 B、C 变 C#），成为应用和弦的导音；新和弦通常是 V、V7 或 viio7（viio 也可以，半减七较少见），低音尽量靠近原本预期的低音。结果是进行被推高一级，例如预期的 I6–V43–I 中，最后的 I 被 V65/ii 取代并进行到 ii。",
+          "requires": ["harmonic-elision.definition"],
+          "data": {
+            "mode": "major",
+            "newChords": ["V", "V7", "viio", "viio7"],
+            "rareNewChords": ["viiø7"],
+            "expected": ["I6", "V43", "I"],
+            "actual": ["I6", "V43", "V65/ii", "ii"],
+            "lines": [["1", "#1", "2"]],
+            "bass": ["3", "2", "#1", "2"]
+          }
+        },
+        {
+          "id": "harmonic-elision.cadential-64-version",
+          "title": "Raised-root elision with the cadential six-four",
+          "titleZh": "终止四六和弦中的根音升高省略",
+          "type": "concept",
+          "statementZh": "含终止四六和弦的进行也可出现根音升高省略：预期的根音（sol）随终止四六和弦出现，但在四六和弦进行到 5/3（或 7/5/3）时变成升高的形式，成为 vi 的应用导音。",
+          "requires": ["harmonic-elision.raised-root", "cadential-64"],
+          "data": {
+            "mode": "major",
+            "expected": ["V64", "V"],
+            "actual": ["V64", "viio7/vi", "vi"],
+            "lines": [["5", "#5", "6"]],
+            "target": "vi"
+          }
+        },
+        {
+          "id": "harmonic-elision.finding",
+          "title": "Finding and notating harmonic elision",
+          "titleZh": "发现并标记和声省略",
+          "type": "procedure",
+          "statementZh": "罗马数字序列中不合常理的地方提示省略：V65 之后直接出现 V42/IV（导音省略），或 V65/V 之后直接出现 V65/vi 而不是预期的 V（根音升高省略）。标记时先写出预期的罗马数字并划掉，再写上实际出现的和弦。",
+          "requires": [
+            "harmonic-elision.leading-tone-voice-leading",
+            "harmonic-elision.raised-root"
+          ],
+          "data": {
+            "cues": [
+              {
+                "type": "leading-tone",
+                "after": "V65",
+                "expectedNumeral": "I",
+                "actualNumeral": "V42/IV"
+              },
+              {
+                "type": "raised-root",
+                "after": "V65/V",
+                "expectedNumeral": "V",
+                "actualNumeral": "V65/vi"
+              }
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "harmonic-elision.play-leading-tone-elision",
+          "titleZh": "弹奏导音省略",
+          "knowledge": [
+            "harmonic-elision.leading-tone-v7",
+            "harmonic-elision.leading-tone-dim7",
+            "harmonic-elision.leading-tone-voice-leading"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["I", "V7", "V7/IV", "IV"],
+              ["I", "V42", "V65/IV", "IV"],
+              ["I", "V42", "viio7/IV", "IV"],
+              ["I", "V65", "V42/IV", "IV6"],
+              ["I", "V65/V", "V42", "I6"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用键盘织体弹奏 {progression}。",
+          "checksZh": [
+            "导音（或应用导音）降低半音，成为下一个属七和弦的七音",
+            "导音在低音时低音下行半音，否则低音保持不变",
+            "其余声部照常解决，七音级进下行",
+            "无平行五度和平行八度"
+          ],
+          "commonErrorsZh": [
+            "导音照常上行到根音，没有降低",
+            "导音在低音时没有改变低音，弄错了后一和弦的转位"
+          ],
+          "difficulty": ["length", "chromatic", "inversion", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "harmonic-elision.play-raised-root-elision",
+          "titleZh": "弹奏根音升高省略",
+          "knowledge": ["harmonic-elision.raised-root", "harmonic-elision.cadential-64-version"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["I6", "V43", "V65/ii", "ii"],
+              ["I6", "V43", "viio7/ii", "ii"],
+              ["I", "V65/V", "V65/vi", "vi"],
+              ["I", "V64", "viio7/vi", "vi"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用键盘织体弹奏 {progression}。",
+          "checksZh": [
+            "预期和弦的根音升高半音，成为下一和弦的应用导音",
+            "低音尽量靠近原本预期的低音",
+            "应用导音上行解决"
+          ],
+          "commonErrorsZh": ["把升高的根音弹成还原音，回到了预期和弦", "低音跳离预期的位置"],
+          "difficulty": ["length", "chromatic", "inversion", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "harmonic-elision.classify-elision",
+          "titleZh": "辨认和声省略",
+          "knowledge": ["harmonic-elision.finding", "harmonic-elision.definition"],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "V65", "V42/IV", "IV6"],
+              ["I6", "V43", "V65/ii", "ii"],
+              ["I", "V65/V", "V42", "I6"],
+              ["I", "V65/V", "V65/vi", "vi"]
+            ],
+            "labels": ["导音省略", "根音升高省略", "导音省略", "根音升高省略"]
+          },
+          "promptZh": "这段 {key} 进行中出现的是导音省略还是根音升高省略？",
+          "checksZh": ["省略类型（导音省略或根音升高省略）判断正确", "指出被省略的预期和弦"],
+          "commonErrorsZh": ["把省略误认为普通的和弦替代"],
+          "difficulty": ["chromatic", "inversion"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "reinterpreting-augmented-sixth-chords",
+      "title": "Chromatic Modulation",
+      "titleZh": "半音化转调",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/reinterpreting-augmented-sixth-chords/",
+      "summaryZh": "本章讲转到远关系调的几种方法：用混合和弦作共同和弦、只用一个共同音转调（常用于半音化中音调），以及等音重新解释：属七和弦与德国增六和弦互换可转到高或低半音的调，减七和弦的四个音都可解释为导音，因此能通往四个不同的调。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "reinterpreting-augmented-sixth-chords.distant-keys",
+          "title": "Modulating to distantly related keys",
+          "titleZh": "远关系调与混合带来的共同和弦",
+          "type": "concept",
+          "statementZh": "近关系调之间有很多共同和弦；调号相差不止一个变音记号的远关系调之间，则很难找到共同和弦。调式混合给大调加入了同主音小调的和弦，从而增加可用的共同和弦：例如 C 大调借助混合和弦可以顺利转到 Eb、Ab、Bb 大调以及 f 小调、g 小调。",
+          "terms": ["chromatic modulation", "distantly related key", "pivot chord"],
+          "requires": [
+            "modal-mixture.borrowed-degrees",
+            "extended-tonicization-and-modulation-to-closely-related-keys"
+          ],
+          "data": {
+            "from": "C major",
+            "reachableViaMixture": ["Eb major", "Ab major", "Bb major", "F minor", "G minor"]
+          }
+        },
+        {
+          "id": "reinterpreting-augmented-sixth-chords.mixture-pivot",
+          "title": "Mixture chords as pivot chords",
+          "titleZh": "以混合和弦作共同和弦",
+          "type": "procedure",
+          "statementZh": "把旧调中的混合和弦当作新调的自然音和弦，即可转到远关系调，如 A 大调的 iv（D–F–A）就是 F 大调的 vi。反过来，把旧调的自然音和弦当作新调的混合和弦，可以向升号方向转调，如 Ab 大调的 vi 是 C 大调的 iv，G 大调的 viio6 是 E 大调的 iio6。",
+          "requires": ["reinterpreting-augmented-sixth-chords.distant-keys"],
+          "data": {
+            "pivots": [
+              {
+                "notes": ["D", "F", "A"],
+                "readings": [
+                  {
+                    "key": "A major",
+                    "numeral": "iv"
+                  },
+                  {
+                    "key": "F major",
+                    "numeral": "vi"
+                  }
+                ]
+              },
+              {
+                "notes": ["F", "Ab", "C"],
+                "readings": [
+                  {
+                    "key": "Ab major",
+                    "numeral": "vi"
+                  },
+                  {
+                    "key": "C major",
+                    "numeral": "iv"
+                  }
+                ]
+              },
+              {
+                "notes": ["F#", "A", "C"],
+                "readings": [
+                  {
+                    "key": "G major",
+                    "numeral": "viio6"
+                  },
+                  {
+                    "key": "E major",
+                    "numeral": "iio6"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "reinterpreting-augmented-sixth-chords.common-tone-modulation",
+          "title": "Common-tone modulation",
+          "titleZh": "共同音转调",
+          "type": "concept",
+          "statementZh": "有时只用一个共同音（pivot pitch）而不用共同和弦来转调，特别适合转到相距三度的半音化中音调：C 与 Ab 大调共用 C，C 与 Eb 大调共用 G，C 与 A 大调、C 与 E 大调共用 E。舒曼《奉献》中，Ab 大调主和弦的 Ab 被重新理解为 E 大调主和弦的三音 G#。",
+          "terms": [
+            "common-tone modulation",
+            "pivot pitch",
+            "chromatic mediant",
+            "chromatic third relation"
+          ],
+          "requires": ["reinterpreting-augmented-sixth-chords.distant-keys"],
+          "data": {
+            "respelling": {
+              "from": "Ab",
+              "to": "G#",
+              "keys": ["Ab major", "E major"]
+            },
+            "sharedTones": [
+              {
+                "keys": ["C major", "Ab major"],
+                "tone": "C"
+              },
+              {
+                "keys": ["C major", "Eb major"],
+                "tone": "G"
+              },
+              {
+                "keys": ["C major", "A major"],
+                "tone": "E"
+              },
+              {
+                "keys": ["C major", "E major"],
+                "tone": "E"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reinterpreting-augmented-sixth-chords.ger-v7-equivalence",
+          "title": "Enharmonic equivalence of V7 and Ger+6",
+          "titleZh": "属七和弦与德国增六和弦的等音关系",
+          "type": "rule",
+          "statementZh": "属七和弦与德国增六和弦（以及意大利增六和弦）等音相同，可以互相重新解释。两者的根本区别在声部进行：属七和弦的七音级进下行，而增六和弦中与之等音的那个音（增六度的上方音）上行，增六度向外解决到 sol。",
+          "terms": ["enharmonic reinterpretation", "enharmonic equivalence"],
+          "requires": ["augmented-sixth-chords.types"],
+          "data": {
+            "notes": ["C", "E", "G", "Bb"],
+            "readings": [
+              {
+                "key": "F major",
+                "numeral": "V7",
+                "notes": ["C", "E", "G", "Bb"],
+                "lines": [["4", "3"]]
+              },
+              {
+                "key": "E major",
+                "numeral": "Ger+6",
+                "notes": ["C", "E", "G", "A#"],
+                "lines": [
+                  ["b6", "5"],
+                  ["#4", "5"]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "reinterpreting-augmented-sixth-chords.half-step-modulation",
+          "title": "Modulating by half step through V7 and Ger+6",
+          "titleZh": "借属七/德国增六转到相差半音的调",
+          "type": "rule",
+          "statementZh": "把属七和弦重新解释为增六和弦来转调，新调比原调低半音；把增六和弦重新解释为属七和弦，新调比原调高半音。任何属七和弦（包括副属和弦）都可以这样用，例如舒伯特把 C# 大调的 Ger+6 重新解释为 A 大调的 V7/IV。",
+          "requires": ["reinterpreting-augmented-sixth-chords.ger-v7-equivalence", "tonicization"],
+          "data": {
+            "rules": [
+              {
+                "from": "V7",
+                "to": "Ger+6",
+                "newTonicSemitones": -1
+              },
+              {
+                "from": "Ger+6",
+                "to": "V7",
+                "newTonicSemitones": 1
+              }
+            ],
+            "examples": [
+              {
+                "notes": ["G", "B", "D", "F"],
+                "readings": [
+                  {
+                    "key": "C major",
+                    "numeral": "V7"
+                  },
+                  {
+                    "key": "B minor",
+                    "numeral": "Ger+6",
+                    "notes": ["G", "B", "D", "E#"]
+                  }
+                ]
+              },
+              {
+                "notes": ["Bb", "D", "F", "G#"],
+                "readings": [
+                  {
+                    "key": "D major",
+                    "numeral": "Ger+6"
+                  },
+                  {
+                    "key": "Eb major",
+                    "numeral": "V7",
+                    "notes": ["Bb", "D", "F", "Ab"]
+                  }
+                ]
+              },
+              {
+                "readings": [
+                  {
+                    "key": "C# major",
+                    "numeral": "Ger+6"
+                  },
+                  {
+                    "key": "A major",
+                    "numeral": "V7/IV"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "reinterpreting-augmented-sixth-chords.dim7-reinterpretation",
+          "title": "Reinterpreting diminished-seventh chords",
+          "titleZh": "减七和弦的等音重新解释",
+          "type": "rule",
+          "statementZh": "完全减七和弦把八度均分为四个小三度，所以它的任何一个音都可以当作根音（导音），同一个减七和弦可以有四种解释，解决到四个不同的调。键盘上按的是同样四个键，但新的解释改变了我们对低音的听法，好像和弦“换了转位”。",
+          "terms": ["diminished-seventh chord", "symmetrical chord"],
+          "requires": ["reinterpreting-augmented-sixth-chords.distant-keys", "leading-tone-chord"],
+          "data": {
+            "interval": "m3",
+            "pitchClasses": [11, 2, 5, 8],
+            "resolutionTonics": [0, 3, 6, 9],
+            "examples": [
+              {
+                "from": {
+                  "key": "G minor",
+                  "numeral": "viio7",
+                  "notes": ["F#", "A", "C", "Eb"]
+                },
+                "to": {
+                  "key": "E minor",
+                  "numeral": "viio7",
+                  "notes": ["F#", "A", "C", "D#"]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "reinterpreting-augmented-sixth-chords.mixture-pivot-modulation",
+          "titleZh": "以混合和弦作共同和弦转调",
+          "knowledge": ["reinterpreting-augmented-sixth-chords.mixture-pivot"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "progressions": [["III", "V7/III", "III", "vi", "ii6", "V7", "I"]],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "用新调 {key} 的罗马数字弹奏 {progression}：开头的 III 是旧调主和弦，vi 是旧调的 iv，即共同和弦。",
+          "checksZh": [
+            "各和弦音级正确",
+            "共同和弦之后用新调的终止式确认新调",
+            "无平行五度和平行八度"
+          ],
+          "commonErrorsZh": ["把 III 弹成小三和弦（iii）", "把 vi 当作大三和弦"],
+          "difficulty": ["length", "key-accidentals", "chromatic", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "reinterpreting-augmented-sixth-chords.ger-v7-pivot",
+          "titleZh": "把属七和弦重新解释为德国增六和弦",
+          "knowledge": [
+            "reinterpreting-augmented-sixth-chords.ger-v7-equivalence",
+            "reinterpreting-augmented-sixth-chords.half-step-modulation"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["bII", "V7/bII", "bII", "Ger+6", "V64", "V7", "i"],
+              ["bII", "Ger+6", "V64", "V", "i"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "用新调 {key} 的罗马数字弹奏 {progression}：bII 是转调前的旧主和弦（比新主音高半音），旧调的 V7（即 V7/bII）与 Ger+6 是同一组琴键。",
+          "checksZh": [
+            "V7/bII 与 Ger+6 按的是同样的琴键",
+            "作为 V7/bII 时七音级进下行；作为 Ger+6 时增六度向外解决到 sol",
+            "Ger+6 之后经过终止四六和弦，没有平行五度"
+          ],
+          "commonErrorsZh": ["把 Ger+6 当作 V7 解决，七音下行", "Ger+6 直接进行到 V，产生平行五度"],
+          "difficulty": ["length", "key-accidentals", "chromatic", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "reinterpreting-augmented-sixth-chords.dim7-four-ways",
+          "titleZh": "一个减七和弦的四种解决",
+          "knowledge": ["reinterpreting-augmented-sixth-chords.dim7-reinterpretation"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 3,
+            "progressions": [
+              ["viio7", "I"],
+              ["viio7/bIII", "bIII"],
+              ["viio7/bV", "bV"],
+              ["viio7/vi", "vi"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}。四道题的减七和弦是同一组琴键，各自把不同的音当作导音来解决。",
+          "checksZh": [
+            "减七和弦的音高集合与前几道相同",
+            "被当作导音的音上行半音到新主音",
+            "其余声部级进进入解决和弦"
+          ],
+          "commonErrorsZh": ["换了一个不同的减七和弦", "把错误的音当作导音"],
+          "difficulty": ["chromatic", "key-accidentals", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "reinterpreting-augmented-sixth-chords.analyze-modulation",
+          "titleZh": "分析半音化转调",
+          "knowledge": [
+            "reinterpreting-augmented-sixth-chords.mixture-pivot",
+            "reinterpreting-augmented-sixth-chords.common-tone-modulation",
+            "reinterpreting-augmented-sixth-chords.half-step-modulation",
+            "reinterpreting-augmented-sixth-chords.dim7-reinterpretation"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "指出这段转调用的手法（混合共同和弦、共同音、属七/增六等音、减七等音），并标出共同和弦在两个调中的罗马数字。",
+          "checksZh": ["转调手法判断正确", "共同和弦（或共同音）在旧调与新调中的标记都正确"],
+          "commonErrorsZh": [
+            "只标新调，漏掉共同和弦在旧调中的意义",
+            "把等音重新解释误认为普通的副属和弦"
+          ],
+          "difficulty": ["enharmonic-respelling", "distant-key"],
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "augmented-options",
+      "title": "Augmented Options",
+      "titleZh": "增三和弦的用法",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/augmented-options/",
+      "summaryZh": "增三和弦比其他三种三和弦少见得多，结构对称，因而具有灵活性和歧义。它最常以两种形式出现：和声小调中唯一不需变音的 III+，以及大调中 V 到 I 之间的半音经过和弦 V+。本章还讨论增三和弦很少处于焦点位置的说法、反例，以及李斯特晚期作品中增三和弦与主和弦争夺中心地位的情况。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "augmented-options.symmetry-and-rarity",
+          "title": "The augmented triad among the four triad types",
+          "titleZh": "增三和弦的结构与稀少",
+          "type": "concept",
+          "statementZh": "只用大、小三度可以叠出四种三和弦：减（小三度+小三度）、小（小三度+大三度）、大（大三度+小三度）、增（大三度+大三度）。增三和弦在共性写作时期远比其他三种少见；它的结构对称，和减七和弦一样具有灵活性和歧义。",
+          "terms": ["augmented triad", "symmetrical chord"],
+          "requires": ["triads"],
+          "data": {
+            "stacks": {
+              "diminished": ["m3", "m3"],
+              "minor": ["m3", "M3"],
+              "major": ["M3", "m3"],
+              "augmented": ["M3", "M3"]
+            }
+          }
+        },
+        {
+          "id": "augmented-options.iii-plus",
+          "title": "III+ in harmonic minor",
+          "titleZh": "和声小调中的 III+",
+          "type": "rule",
+          "statementZh": "在大小调体系中，增三和弦只有一种不需变音的形式：和声小调的 III+。它与 V 共有 5 级和导音，只差 3 级与 2 级之间的半音；与 i 共有 3、5 级，只差主音与导音之间的半音。作者认为 III+ 的音响和用法通常暗示属功能。",
+          "requires": ["augmented-options.symmetry-and-rarity", "minor-scales"],
+          "data": {
+            "numeral": "III+",
+            "key": "C minor",
+            "degrees": ["3", "5", "#7"],
+            "notes": ["Eb", "G", "B"],
+            "relations": [
+              {
+                "numeral": "V",
+                "commonDegrees": ["5", "#7"],
+                "move": ["3", "2"]
+              },
+              {
+                "numeral": "i",
+                "commonDegrees": ["3", "5"],
+                "move": ["#7", "1"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "augmented-options.rarely-focal",
+          "title": "Rarely focal",
+          "titleZh": "很少处于焦点位置",
+          "type": "concept",
+          "statementZh": "所谓增三和弦“稀少”，通常是指它很少处于焦点位置：科恩（Cohn）认为1830年以前的增三和弦一般藏在乐句中间，一带而过，不在重拍上。但也有显著的反例，如巴赫《圣母颂歌》“Fecit potentiam”中，增三和弦在全体休止后以近乎全部力量突出地出现。",
+          "requires": ["augmented-options.symmetry-and-rarity"]
+        },
+        {
+          "id": "augmented-options.chromatic-passing-v-plus",
+          "title": "The augmented triad as a chromatic passing chord",
+          "titleZh": "V+ 作为半音经过和弦",
+          "type": "pattern",
+          "statementZh": "大调中常把增三和弦用作 V 到 I 的半音经过和弦：V 的五音 2 级经升高的 2 级半音上行到 3 级，填满这个全音，形成 V–V+–I。2 级上也可以先放别的和弦（如 ii–V+–I），也可以带七音（如 ii7–V+7–I）；此时增三和弦起属功能，关键音是升高的上主音。",
+          "terms": ["chromatic passing chord", "raised supertonic"],
+          "requires": ["augmented-options.symmetry-and-rarity", "embellishing-tones"],
+          "data": {
+            "mode": "major",
+            "numeral": "V+",
+            "degrees": ["5", "7", "#2"],
+            "lines": [["2", "#2", "3"]],
+            "progressions": [
+              ["V", "V+", "I"],
+              ["ii", "V+", "I"],
+              ["ii7", "V+7", "I"],
+              ["V6/V", "V+", "I"]
+            ]
+          }
+        },
+        {
+          "id": "augmented-options.surrogate-tonic",
+          "title": "The augmented triad as figure or ground",
+          "titleZh": "增三和弦争夺主和弦地位",
+          "type": "concept",
+          "statementZh": "在李斯特晚期的《R. W.——威尼斯》中，升C增三和弦（C#–F–A）被大量突出使用，足以挑战降b小调主音的中心地位；它以半音化的最简声部进行连接到降b小调。不协和和弦可以借“最先、最后、最响、最长”这类修辞手段获得替代主和弦的地位。",
+          "terms": ["parsimonious voice leading", "first, last, loudest, longest"],
+          "requires": ["augmented-options.symmetry-and-rarity"],
+          "data": {
+            "voicings": [
+              ["C#", "F", "A"],
+              ["Bb", "Db", "F"]
+            ],
+            "moves": [
+              {
+                "from": "A",
+                "to": "Bb"
+              }
+            ],
+            "commonPitchClasses": [1, 5]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "augmented-options.iii-plus-neighbor",
+          "titleZh": "i 与 III+ 的交替",
+          "knowledge": ["augmented-options.iii-plus"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["minor"],
+            "maxAccidentals": 4,
+            "progressions": [["i", "III+", "i"]],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}，保持 3、5 级不动，只让主音移到导音再回来。",
+          "checksZh": [
+            "III+ 由 3 级、5 级和升高的导音构成",
+            "3 级与 5 级作为共同音保持",
+            "主音下行半音到导音再回到主音"
+          ],
+          "commonErrorsZh": ["III+ 用了自然小调的 7 级，弹成大三和弦 III", "移动了不该移动的声部"],
+          "difficulty": ["chromatic", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "augmented-options.v-plus-passing",
+          "titleZh": "V+ 半音经过和弦",
+          "knowledge": ["augmented-options.chromatic-passing-v-plus"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["V", "V+", "I"],
+              ["ii", "V+", "I"],
+              ["ii7", "V+7", "I"],
+              ["V6/V", "V+", "I"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用键盘织体弹奏 {progression}。",
+          "checksZh": [
+            "V+ 的五音是升高的 2 级",
+            "该声部由 2 级半音上行，再上行到主和弦的三音",
+            "V+ 解决到大三和弦的主和弦"
+          ],
+          "commonErrorsZh": ["V+ 的五音没有升高，仍弹成 V", "升高的 2 级没有继续上行到 3 级"],
+          "difficulty": ["length", "chromatic", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "augmented-options.analyze-augmented",
+          "titleZh": "分析乐曲中的增三和弦",
+          "knowledge": [
+            "augmented-options.iii-plus",
+            "augmented-options.chromatic-passing-v-plus",
+            "augmented-options.rarely-focal"
+          ],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "为含增三和弦的小节及其前后一两个小节做罗马数字分析；如果不同意把它读作增三和弦，再给出另一种分析。",
+          "checksZh": ["增三和弦的罗马数字与调性正确", "说明它是 III+、V+ 经过和弦还是其他用法"],
+          "commonErrorsZh": ["只看单个和弦，不看前后的进行"],
+          "difficulty": ["context-length", "ambiguous-root"],
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "equal-divisions-of-the-octave",
+      "title": "Equal Divisions of the Octave",
+      "titleZh": "八度的等分",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/equal-divisions-of-the-octave/",
+      "summaryZh": "19世纪作曲家用根音等分八度的和弦进行制造调性模糊：自然音进行不等分八度并被拉向主音，而等分八度的根音进行很快离开自然音阶，也没有属到主的进行。八度只有五种等分方式：小二度、大二度、小三度、大三度和三全音。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "equal-divisions-of-the-octave.tonal-ambiguity",
+          "title": "Equal divisions and tonal ambiguity",
+          "titleZh": "等分八度与调性模糊",
+          "type": "concept",
+          "statementZh": "自然音的和弦进行不等分八度（如下行五度模进中的三全音、上行级进模进中的半音），大小调音阶的不对称把和弦拉向主音。根音等分八度的进行则很快离开自然音阶，也不含属到主的进行，例如根音按大三度进行 C–E–G#/Ab–C 时，Ab 和弦已不属于 C 大调，Ab 到 C 也不是属到主。",
+          "terms": ["equal division of the octave", "tonal ambiguity"],
+          "requires": ["diatonic-sequences", "intervals"],
+          "data": {
+            "example": {
+              "roots": ["C", "E", "G#", "C"],
+              "rootInterval": "M3"
+            }
+          }
+        },
+        {
+          "id": "equal-divisions-of-the-octave.five-divisions",
+          "title": "Ways to divide the octave equally",
+          "titleZh": "五种等分方式",
+          "type": "rule",
+          "statementZh": "一个八度只有五种等分方式，根音分别按小二度、大二度、小三度、大三度或三全音进行。它们分别勾勒出半音阶、全音阶、减七和弦、增三和弦和三全音。",
+          "requires": ["equal-divisions-of-the-octave.tonal-ambiguity"],
+          "data": {
+            "divisions": [
+              {
+                "interval": "m2",
+                "semitones": 1,
+                "parts": 12,
+                "scale": "chromatic"
+              },
+              {
+                "interval": "M2",
+                "semitones": 2,
+                "parts": 6,
+                "scale": "whole-tone"
+              },
+              {
+                "interval": "m3",
+                "semitones": 3,
+                "parts": 4,
+                "chordQuality": "diminished-7"
+              },
+              {
+                "interval": "M3",
+                "semitones": 4,
+                "parts": 3,
+                "chordQuality": "augmented"
+              },
+              {
+                "interval": "A4",
+                "semitones": 6,
+                "parts": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "equal-divisions-of-the-octave.minor-third-roots",
+          "title": "Roots by minor third",
+          "titleZh": "根音按小三度进行",
+          "type": "pattern",
+          "statementZh": "根音按小三度进行时勾勒出减七和弦。这类进行多数情况下每个根音都被离调或被插入的和弦隔开，较少直接相连；它们与包含交叠减七和弦的八声音阶密切相关。",
+          "terms": ["octatonic scale"],
+          "requires": ["equal-divisions-of-the-octave.five-divisions"],
+          "data": {
+            "rootInterval": "m3",
+            "rootPitchClasses": [0, 3, 6, 9],
+            "relatedScales": ["octatonic-hw", "octatonic-wh"]
+          }
+        },
+        {
+          "id": "equal-divisions-of-the-octave.major-third-roots",
+          "title": "Roots by major third",
+          "titleZh": "根音按大三度进行",
+          "type": "pattern",
+          "statementZh": "根音按大三度进行时勾勒出增三和弦。这类和弦既可以直接相连，也可以插入其他和弦；它们与由两个交叠增三和弦构成的六声音阶（hexatonic）密切相关。",
+          "terms": ["hexatonic scale"],
+          "requires": ["equal-divisions-of-the-octave.five-divisions"],
+          "data": {
+            "rootInterval": "M3",
+            "rootPitchClasses": [0, 4, 8],
+            "relatedScales": ["hexatonic"]
+          }
+        },
+        {
+          "id": "equal-divisions-of-the-octave.other-intervals",
+          "title": "Other equal divisions and fifth cycles",
+          "titleZh": "其他等分与五度循环",
+          "type": "rule",
+          "statementZh": "根音按小二度进行的和弦进行确实存在；用全音阶写的音乐很多，但三和弦根音勾勒全音阶的例子只有少数；按三全音等分只得到两个和弦，意义不大。根音持续按纯四度或纯五度进行也会造成调性模糊，但不会在一个八度之内回到起点。",
+          "requires": ["equal-divisions-of-the-octave.five-divisions"],
+          "data": {
+            "notEqualDivisions": ["P4", "P5"]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "equal-divisions-of-the-octave.play-third-cycles",
+          "titleZh": "弹奏三度等分的根音进行",
+          "knowledge": [
+            "equal-divisions-of-the-octave.major-third-roots",
+            "equal-divisions-of-the-octave.minor-third-roots"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 2,
+            "progressions": [
+              ["I", "III", "bVI", "I"],
+              ["I", "bVI", "III", "I"],
+              ["I", "bIII", "bV", "VI", "I"],
+              ["I", "VI", "bV", "bIII", "I"]
+            ],
+            "voicing": "keyboard"
+          },
+          "promptZh": "在 {key} 中弹奏大三和弦进行 {progression}，根音等分八度后回到主和弦。",
+          "checksZh": ["每个和弦都是大三和弦", "根音按大三度或小三度等分八度，最后回到起点"],
+          "commonErrorsZh": ["按调内自然音弹成小三和弦（如 iii、vi）", "根音进行的音程不一致"],
+          "difficulty": ["length", "chromatic", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "equal-divisions-of-the-octave.identify-division",
+          "titleZh": "听辨根音的等分方式",
+          "knowledge": ["equal-divisions-of-the-octave.five-divisions"],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "III", "bVI", "I"],
+              ["I", "bIII", "bV", "VI", "I"],
+              ["I", "bV", "I"]
+            ],
+            "labels": ["大三度", "小三度", "三全音"]
+          },
+          "promptZh": "听这段从 {key} 主和弦开始的进行：根音按什么音程等分八度？",
+          "checksZh": ["等分音程（大三度、小三度或三全音）判断正确"],
+          "difficulty": ["length", "chromatic"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "chromatic-sequences",
+      "title": "Chromatic Sequences",
+      "titleZh": "半音化模进",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chromatic-sequences/",
+      "summaryZh": "自然音模进只保持移位音程的度数以留在一个调内，半音化模进则同时保持度数与性质，并源自八度的等分。本章区分“含半音的自然音模进”与真正的半音化模进，讲连锁属七和弦与省略解决，上行与下行 5–6 模进、平行六三和弦的半音化形式，以及用减七和弦、减五度属七和弦和增六和弦改写下行五度模进的变体。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "chromatic-sequences.diatonic-vs-chromatic",
+          "title": "Diatonic vs. chromatic sequences",
+          "titleZh": "自然音模进与半音化模进",
+          "type": "rule",
+          "statementZh": "自然音模进只保持移位音程的度数、不保持性质，以便留在一个调内；半音化模进同时保持移位音程的度数和性质。此外，半音化模进的模型和每次模仿的起始和弦都含变化音级，各次模仿与模型的和弦性质、类型相同，并且这类模进源自八度的等分。",
+          "terms": ["chromatic sequence", "diatonic sequence", "model", "copy"],
+          "requires": ["diatonic-sequences", "equal-divisions-of-the-octave"],
+          "data": {
+            "diatonic": {
+              "keepsIntervalSize": true,
+              "keepsIntervalQuality": false
+            },
+            "chromatic": {
+              "keepsIntervalSize": true,
+              "keepsIntervalQuality": true
+            }
+          }
+        },
+        {
+          "id": "chromatic-sequences.chromaticized-diatonic",
+          "title": "Chromaticized diatonic sequences",
+          "titleZh": "含半音的自然音模进",
+          "type": "rule",
+          "statementZh": "含有半音和弦的模进不一定是半音化模进：如果整体走向仍沿着一个调的音阶级进行，它只是半音化的自然音模进。例如在 G 大调下行五度模进中交替插入副属七和弦，强拍和弦的根音仍是 G–F#–E–D。",
+          "requires": ["chromatic-sequences.diatonic-vs-chromatic", "tonicization"],
+          "data": {
+            "key": "G major",
+            "strongBeatRoots": ["G", "F#", "E", "D"],
+            "diatonicProgression": ["I", "IV", "viio", "iii", "vi", "ii", "V", "I"],
+            "chromaticizedProgression": ["I", "IV", "V7/iii", "iii", "V7/ii", "ii", "V7", "I"]
+          }
+        },
+        {
+          "id": "chromatic-sequences.descending-fifths",
+          "title": "Chromatic descending-fifths sequence",
+          "titleZh": "半音化下行五度模进",
+          "type": "pattern",
+          "statementZh": "若根音始终按纯五度下行，下行五度模进就会很快离开原调，成为半音化模进。简便做法是把模型的第二个和弦改成属七和弦，作为下一组第一个和弦的 V7，而那个和弦本身也是属七和弦；强拍根音于是按大二度等分八度。此时罗马数字分析很勉强，常同时使用和弦标记（lead-sheet symbols）。",
+          "terms": ["chromatic descending-fifths sequence", "lead-sheet symbols"],
+          "requires": ["chromatic-sequences.diatonic-vs-chromatic"],
+          "data": {
+            "chordQuality": "dominant-7",
+            "rootMotion": {
+              "interval": "P5",
+              "direction": "down"
+            },
+            "strongBeatRootMotion": {
+              "interval": "M2",
+              "direction": "down"
+            },
+            "rootsByFifths": ["G", "C", "F", "Bb", "Eb", "Ab", "Db"]
+          }
+        },
+        {
+          "id": "chromatic-sequences.elided-resolution",
+          "title": "Elided resolution of interlocking dominant sevenths",
+          "titleZh": "连锁属七和弦的省略解决",
+          "type": "rule",
+          "statementZh": "根音相距五度的属七和弦相连时，导音和七音无法都正常解决，需要省略解决：预期的三和弦被同根音的属七和弦取代，例如 G7 之后是 C7 而不是 C。前一和弦的导音下行半音成为新的七音（B→Bb），七音下行半音成为新的导音（F→E），这种导音与七音的互换是连锁七和弦正确声部进行的关键。",
+          "terms": ["elided resolution", "interlocking seventh chords"],
+          "requires": ["chromatic-sequences.descending-fifths", "harmonic-elision.leading-tone-v7"],
+          "data": {
+            "voicings": [
+              ["G", "B", "D", "F"],
+              ["C", "E", "G", "Bb"]
+            ],
+            "moves": [
+              {
+                "from": "B",
+                "to": "Bb",
+                "roles": ["third", "seventh"]
+              },
+              {
+                "from": "F",
+                "to": "E",
+                "roles": ["seventh", "third"]
+              }
+            ]
+          }
+        },
+        {
+          "id": "chromatic-sequences.ascending-5-6",
+          "title": "Chromatic ascending 5–6 sequence",
+          "titleZh": "半音化上行 5–6 模进",
+          "type": "pattern",
+          "statementZh": "上行 5–6 模进的根音模式是下行小三度接上行纯四度；自然音版本中有一处变成下行大三度（D 到 Bb），要改成半音化模进，就把 Bb7 改为 B7、其后的 Eb 改为 E，并把每组第一个和弦都改成大三和弦。结果是强拍上都是根音相距大二度的大三和弦；书中例子到 E 大三和弦即把它当作属和弦，转到比起始调低半音的 A 大调。",
+          "terms": ["ascending 5–6 sequence", "ascending step sequence"],
+          "requires": ["chromatic-sequences.diatonic-vs-chromatic"],
+          "data": {
+            "rootMotions": [
+              {
+                "interval": "m3",
+                "direction": "down"
+              },
+              {
+                "interval": "P4",
+                "direction": "up"
+              }
+            ],
+            "corrections": [
+              ["Bb7", "B7"],
+              ["Eb", "E"]
+            ],
+            "strongBeat": {
+              "chordQuality": "major",
+              "rootMotion": {
+                "interval": "M2",
+                "direction": "up"
+              }
+            },
+            "modulation": {
+              "newTonicSemitones": -1,
+              "newKey": "A major"
+            }
+          }
+        },
+        {
+          "id": "chromatic-sequences.descending-5-6",
+          "title": "Chromatic descending 5–6 sequence",
+          "titleZh": "半音化下行 5–6 模进",
+          "type": "pattern",
+          "statementZh": "自然音的“帕赫贝尔”（下行三度）模进让根音交替下行纯四度和上行大/小二度；完全半音化的版本把上行二度换成上行小三度，强拍根音按大二度下行，勾勒全音阶，到结尾时连名义上的主和弦也几乎听不出主和弦感。若每个弱拍和弦用转位，低音会沿半音阶下行；舒伯特曾用这种模进来延长主和弦。",
+          "terms": ["descending 5–6 sequence", "Pachelbel sequence", "descending thirds sequence"],
+          "requires": ["chromatic-sequences.diatonic-vs-chromatic"],
+          "data": {
+            "chromaticRootMotions": [
+              {
+                "interval": "P4",
+                "direction": "down"
+              },
+              {
+                "interval": "m3",
+                "direction": "up"
+              }
+            ],
+            "strongBeatRootMotion": {
+              "interval": "M2",
+              "direction": "down"
+            },
+            "example": {
+              "roots": ["D", "A", "C", "G", "Bb", "F"],
+              "bassWithInvertedWeakBeats": ["D", "C#", "C", "B", "Bb", "A"]
+            }
+          }
+        },
+        {
+          "id": "chromatic-sequences.parallel-63",
+          "title": "Parallel 6/3 chords",
+          "titleZh": "平行六三和弦",
+          "type": "pattern",
+          "statementZh": "平行六三和弦模进由一串第一转位三和弦构成，是唯一不用两和弦模型的模进；四声部写作时需要让一个声部来回跳动以避免平行八度，常与 7–6 延留音链结合。保持相同的移位音程和和弦性质即可把它半音化，稳定性降低，但仍能把主和弦延长到前属和弦；肖邦《降A大调即兴曲》中，各大三和弦依次下移半音，直到 ii 再引向半终止。",
+          "terms": ["parallel 6/3 chords", "7–6 suspension chain"],
+          "requires": ["chromatic-sequences.diatonic-vs-chromatic", "fourth-species-counterpoint"],
+          "data": {
+            "inversion": 1,
+            "suspensions": "7-6",
+            "chopinExample": {
+              "chordQuality": "major",
+              "transposition": {
+                "interval": "m2",
+                "direction": "down"
+              },
+              "endsOn": "ii"
+            }
+          }
+        },
+        {
+          "id": "chromatic-sequences.diminished-seventh-variant",
+          "title": "Diminished-seventh variants of the descending-fifths sequence",
+          "titleZh": "用减七和弦改写下行五度模进",
+          "type": "pattern",
+          "statementZh": "让 V43 与 V7 交替可使半音化下行五度模进的低音更平滑；再把属七和弦换成功能相同、导音相同的减七和弦，就得到一串减七和弦。减七和弦对称，听起来像一串下行的减七和弦；巴赫在 f 小调中交替使用应用 viio42 与 viio65，其中任何一个都可当作转到 g 小调的共同和弦。",
+          "requires": [
+            "chromatic-sequences.descending-fifths",
+            "reinterpreting-augmented-sixth-chords.dim7-reinterpretation"
+          ],
+          "data": {
+            "alternation": ["V43", "V7"],
+            "diminishedAlternation": ["viio42", "viio65"]
+          }
+        },
+        {
+          "id": "chromatic-sequences.flat-fifth-variant",
+          "title": "Dominant sevenths with flattened fifths and augmented sixths",
+          "titleZh": "减五度属七和弦与增六和弦的变体",
+          "type": "pattern",
+          "statementZh": "把模进中每个属七和弦的五音降低半音，并把模型的第一个和弦转位，低音同样会按半音下行；贝尔格的歌曲“Schlafend trägt man mich”用原位的减五度属七和弦构成类似的进行。由于减五度属七和弦与法国增六和弦等音，每对和弦也可听作某调的 Fr+6–V7，例如 F 调的 Vo43 就是 Bb 调的 Fr+6。再把 Fr+6 换成 Ger+6，就相当于一串按半音下行的属七和弦，和弦之间出现平行五度，肖邦在《升c小调玛祖卡》Op. 30 No. 4 中并不介意。",
+          "requires": [
+            "chromatic-sequences.descending-fifths",
+            "augmented-sixth-chords.types",
+            "reinterpreting-augmented-sixth-chords.ger-v7-equivalence"
+          ],
+          "data": {
+            "pairs": [
+              ["Fr+6", "V7"],
+              ["Ger+6", "V7"]
+            ],
+            "equivalence": {
+              "notes": ["Gb", "Bb", "C", "E"],
+              "readings": [
+                {
+                  "key": "F major",
+                  "numeral": "Vo43"
+                },
+                {
+                  "key": "Bb major",
+                  "numeral": "Fr+6"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "chromatic-sequences.interlocking-dominants",
+          "titleZh": "弹奏连锁属七和弦模进",
+          "knowledge": [
+            "chromatic-sequences.descending-fifths",
+            "chromatic-sequences.elided-resolution",
+            "chromatic-sequences.diminished-seventh-variant"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 3,
+            "progressions": [
+              ["I", "V7/vi", "V7/ii", "V7/V", "V7", "I"],
+              ["I", "V43/vi", "V7/ii", "V43/V", "V7", "I"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用键盘织体弹奏 {progression}，每个属七和弦都用省略解决接到下一个属七和弦。",
+          "checksZh": [
+            "主和弦之间的各和弦都是属七和弦，根音按纯五度下行",
+            "前一和弦的导音下行半音，成为下一和弦的七音",
+            "前一和弦的七音下行半音，成为下一和弦的导音",
+            "各次模仿的声部进行一致"
+          ],
+          "commonErrorsZh": [
+            "导音照常上行，导致下一个和弦缺少七音",
+            "七音向上进行",
+            "低音交替转位时弄错和弦位置"
+          ],
+          "difficulty": ["length", "chromatic", "inversion", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "chromatic-sequences.classify-sequence",
+          "titleZh": "区分自然音模进与半音化模进",
+          "knowledge": [
+            "chromatic-sequences.diatonic-vs-chromatic",
+            "chromatic-sequences.chromaticized-diatonic"
+          ],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "IV", "viio", "iii", "vi", "ii", "V", "I"],
+              ["I", "IV", "V7/iii", "iii", "V7/ii", "ii", "V7", "I"],
+              ["I", "V7/vi", "V7/ii", "V7/V", "V7", "I"]
+            ],
+            "labels": ["自然音模进", "含副属和弦的自然音模进", "半音化模进"]
+          },
+          "promptZh": "这段 {key} 的下行五度模进是自然音模进、含副属和弦的自然音模进，还是真正的半音化模进？",
+          "checksZh": ["根据移位音程的性质与强拍根音的走向作出判断"],
+          "commonErrorsZh": ["一看到变化音就判断为半音化模进"],
+          "difficulty": ["length", "chromatic"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "the-omnibus-progression",
+      "title": "The Omnibus Progression",
+      "titleZh": "全能进行（Omnibus）",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/the-omnibus-progression/",
+      "summaryZh": "全能进行（omnibus）是一种特殊的半音化模进：低音与另一个声部按半音反向进行，形成声部交换，其余声部保持不动。它主要用来延长属和弦，也可用来转到远关系调。本章讲收拢式（导音与低音相向）和展开式（七音与低音相背）两种写法、以减七和弦替换第二个和弦的变体，以及在新的原位属七和弦处“重新开始”的方法。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "the-omnibus-progression.definition",
+          "title": "The omnibus progression",
+          "titleZh": "全能进行的定义",
+          "type": "concept",
+          "statementZh": "全能进行是一种特殊的半音化模进：低音与另一个声部按半音反向进行，形成声部交换，其余声部作为共同音保持不动。它最常用于延长属和弦，也可用来转到远关系调；有收拢式和展开式两种写法。",
+          "terms": [
+            "omnibus progression",
+            "voice exchange",
+            "converging omnibus",
+            "diverging omnibus"
+          ],
+          "requires": ["chromatic-sequences.diatonic-vs-chromatic"]
+        },
+        {
+          "id": "the-omnibus-progression.converging",
+          "title": "The converging omnibus progression",
+          "titleZh": "收拢式全能进行",
+          "type": "pattern",
+          "statementZh": "收拢式从原位属七和弦开始：低音（根音）每次上行半音，含导音的声部每次下行半音，两者形成半音声部交换，其余声部保持不动。移动三个半音后到达另一个原位属七和弦（与德国增六和弦等音）；移动四个半音后回到起始的属七和弦，但成为第一转位，整个模式共五个和弦。",
+          "requires": ["the-omnibus-progression.definition", "augmented-sixth-chords.types"],
+          "data": {
+            "key": "C major",
+            "bass": ["5", "#5", "6", "b7", "7"],
+            "upper": ["7", "b7", "6", "#5", "5"],
+            "heldDegrees": ["2", "4"],
+            "numerals": ["V7", "V42/bIII", "ii64", "Ger+6/ii", "V65"],
+            "voicings": [
+              ["G", "D", "F", "B"],
+              ["G#", "D", "F", "Bb"],
+              ["A", "D", "F", "A"],
+              ["Bb", "D", "F", "G#"],
+              ["B", "D", "F", "G"]
+            ]
+          }
+        },
+        {
+          "id": "the-omnibus-progression.diminished-variant",
+          "title": "Diminished-seventh variant",
+          "titleZh": "第二个和弦用减七和弦的变体",
+          "type": "pattern",
+          "statementZh": "有些作曲家把模式中的第二个和弦由属七和弦改为减七和弦，这样第一、二个和弦之间保持三个共同音，只有低音移动。",
+          "requires": ["the-omnibus-progression.converging"],
+          "data": {
+            "key": "C major",
+            "secondChord": {
+              "numeral": "viio7/vi",
+              "notes": ["G#", "B", "D", "F"]
+            },
+            "numerals": ["V7", "viio7/vi", "ii64", "Ger+6/ii", "V65"]
+          }
+        },
+        {
+          "id": "the-omnibus-progression.reset",
+          "title": "Resetting the pattern",
+          "titleZh": "重新开始以转向远关系调",
+          "type": "procedure",
+          "statementZh": "到达第四个和弦（新的原位属七和弦）时，可以把它重新解释为新的 V7，找出它的导音，再与低音做半音声部交换，如此反复可走遍整个八度，但实际作品很少走完。勃拉姆斯先用它延长 B 大调的属和弦，后来又延长由内部和弦所暗示的升C调的属和弦；肖邦《降D大调夜曲》Op. 27 No. 2 连用两轮（第二个和弦用减七变体）。",
+          "requires": ["the-omnibus-progression.converging"],
+          "data": {
+            "resetAtChord": 4,
+            "rootStepPerCycleSemitones": 3
+          }
+        },
+        {
+          "id": "the-omnibus-progression.diverging",
+          "title": "The diverging omnibus progression",
+          "titleZh": "展开式全能进行",
+          "type": "pattern",
+          "statementZh": "展开式的做法几乎相同，只是与低音反向的是七音而不是导音：低音从根音下行半音，七音上行半音，例如从 G7 开始，低音 G–F#–F–E、七音 F–F#–G–G#，到达 E7 后再用新的七音重复。也可以把它看成从收拢式的第四个和弦开始；若在前面加上第五个和弦，就是收拢式的完整倒转（如舒伯特钢琴奏鸣曲从第一转位属七和弦开始的例子）。",
+          "requires": ["the-omnibus-progression.converging"],
+          "data": {
+            "key": "C major",
+            "bass": ["5", "#4", "4", "3"],
+            "upper": ["4", "#4", "5", "#5"],
+            "heldDegrees": ["7", "2"],
+            "numerals": ["V7", "vii64", "V42", "V7/vi"],
+            "voicings": [
+              ["G", "B", "D", "F"],
+              ["F#", "B", "D", "F#"],
+              ["F", "B", "D", "G"],
+              ["E", "B", "D", "G#"]
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "the-omnibus-progression.play-converging",
+          "titleZh": "弹奏收拢式全能进行",
+          "knowledge": [
+            "the-omnibus-progression.converging",
+            "the-omnibus-progression.diminished-variant"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 3,
+            "progressions": [
+              ["V7", "V42/bIII", "ii64", "Ger+6/ii", "V65", "I"],
+              ["V7", "viio7/vi", "ii64", "Ger+6/ii", "V65", "I"]
+            ],
+            "voicing": "keyboard"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}：低音从属音半音上行，导音所在声部半音下行，其余声部不动。",
+          "checksZh": [
+            "低音 5–#5–6–b7–7 半音上行",
+            "导音所在声部 7–b7–6–#5–5 半音下行，与低音形成声部交换",
+            "2 级和 4 级作为共同音保持",
+            "最后的 V65 解决到 I"
+          ],
+          "commonErrorsZh": [
+            "移动了应当保持的共同音",
+            "把第四个和弦当作增六和弦向外解决",
+            "变体中第二个和弦让导音也移动了"
+          ],
+          "difficulty": ["length", "chromatic", "inversion", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "the-omnibus-progression.play-diverging",
+          "titleZh": "弹奏展开式全能进行",
+          "knowledge": ["the-omnibus-progression.diverging"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 3,
+            "progressions": [["V7", "vii64", "V42", "V7/vi", "vi"]],
+            "voicing": "keyboard"
+          },
+          "promptZh": "在 {key} 中弹奏 {progression}：低音从属音半音下行，七音所在声部半音上行，其余声部不动。",
+          "checksZh": [
+            "低音 5–#4–4–3 半音下行",
+            "七音所在声部 4–#4–5–#5 半音上行",
+            "7 级和 2 级保持不动",
+            "到达新的原位属七和弦后解决到 vi"
+          ],
+          "commonErrorsZh": [
+            "让导音而不是七音与低音反向进行",
+            "第二个和弦的低音与上方声部没有构成八度"
+          ],
+          "difficulty": ["length", "chromatic", "inversion", "voice-leading"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "altered-and-extended-dominant-chords",
+      "title": "Altered and Extended Chords",
+      "titleZh": "变化和弦与延伸和弦",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/altered-and-extended-dominant-chords/",
+      "summaryZh": "变化和弦是把大三度和弦的纯五度升高或降低：增五度通常上行到下一和弦的三音，减五度通常下行到下一和弦的根音；减五度属七和弦与法国增六和弦等音。延伸和弦在七和弦之上继续叠加九音、十一音、十三音，几乎只用原位，每个延伸音取代一个和弦音并有固定的解决方式；只有持续到换和弦才解决的延伸音才算“真”延伸音。",
+      "keyboardRelevance": "core",
+      "knowledge": [
+        {
+          "id": "altered-and-extended-dominant-chords.altered-fifth-labels",
+          "title": "Altered chords and their labels",
+          "titleZh": "变化和弦及其标记",
+          "type": "term",
+          "statementZh": "把大三度和弦的纯五度升高或降低半音，就得到五音为增五度或减五度的“变化和弦”。分析中没有统一记法，本书在罗马数字旁用“+”表示增五度、用“o”表示减五度，如 V+、V+7、Vo7、Vo43；这里的 o 指大三度和弦降低了五音，不是减三和弦。",
+          "terms": ["altered chord", "augmented fifth", "diminished fifth"],
+          "requires": ["seventh-chords", "roman-numerals"],
+          "data": {
+            "symbols": {
+              "augmentedFifth": "+",
+              "diminishedFifth": "o"
+            },
+            "numerals": ["V+", "V+7", "Vo7", "Vo43"]
+          }
+        },
+        {
+          "id": "altered-and-extended-dominant-chords.augmented-dominant",
+          "title": "The dominant with an augmented fifth",
+          "titleZh": "增五度属和弦",
+          "type": "rule",
+          "statementZh": "升高大三和弦的五音得到增三和弦；升高的五音通常级进上行到目标和弦的三音，这是最常见的解决方式。因此增五度属和弦主要解决到大三和弦，难以解决到小三和弦；它可以带七音、用作应用和弦，也可以用转位。",
+          "requires": ["altered-and-extended-dominant-chords.altered-fifth-labels"],
+          "data": {
+            "mode": "major",
+            "numeral": "V+",
+            "degrees": ["5", "7", "#2"],
+            "lines": [["#2", "3"]],
+            "targetQuality": "major",
+            "numerals": ["V+", "V+7", "V+/IV"]
+          }
+        },
+        {
+          "id": "altered-and-extended-dominant-chords.augmented-enharmonic",
+          "title": "Enharmonic respellings of augmented dominant triads",
+          "titleZh": "增三和弦的等音解释",
+          "type": "rule",
+          "statementZh": "增三和弦是对称和弦，没有上下文就难以确定根音，其中任何一个音都可以被当作根音。一个增三和弦因而有三种等音解释和三种解决，和减七和弦一样可以通往远关系调：例如 C+ 可解释为 F、A、Db 大调的 V+。",
+          "requires": [
+            "altered-and-extended-dominant-chords.augmented-dominant",
+            "augmented-options.symmetry-and-rarity"
+          ],
+          "data": {
+            "pitchClasses": [0, 4, 8],
+            "readings": [
+              {
+                "notes": ["C", "E", "G#"],
+                "key": "F major",
+                "numeral": "V+"
+              },
+              {
+                "notes": ["E", "G#", "B#"],
+                "key": "A major",
+                "numeral": "V+"
+              },
+              {
+                "notes": ["Ab", "C", "E"],
+                "key": "Db major",
+                "numeral": "V+"
+              }
+            ]
+          }
+        },
+        {
+          "id": "altered-and-extended-dominant-chords.diminished-fifth-dominant",
+          "title": "The dominant with a diminished fifth",
+          "titleZh": "减五度属和弦",
+          "type": "rule",
+          "statementZh": "降低大三和弦的五音，在根音上方形成减五度；这个音倾向于级进下行到目标和弦的根音。减五度属三和弦可以使用，但更常见的是带七音的 Vo7；后期浪漫派作曲家（如施特劳斯）有时不解决这个降低的五音。",
+          "requires": ["altered-and-extended-dominant-chords.altered-fifth-labels"],
+          "data": {
+            "mode": "major",
+            "numeral": "Vo7",
+            "degrees": ["5", "7", "b2", "4"],
+            "lines": [["b2", "1"]]
+          }
+        },
+        {
+          "id": "altered-and-extended-dominant-chords.flat-five-french-sixth",
+          "title": "Vo7 and the French augmented sixth",
+          "titleZh": "减五度属七和弦与法国增六和弦",
+          "type": "rule",
+          "statementZh": "减五度属七和弦是对称和弦，与法国增六和弦等音。用第二转位 Vo43 并让降低的五音在低音级进下行时最明显：C 大调的 Vo43 就是 F 大调的 Fr+6，C 大调的 Vo43/V 就是 C 大调的 Fr+6；原位的 Vo7 也等同于法国增六和弦，只是需要等音改写。",
+          "requires": [
+            "altered-and-extended-dominant-chords.diminished-fifth-dominant",
+            "augmented-sixth-chords.types"
+          ],
+          "data": {
+            "equivalences": [
+              {
+                "key": "C major",
+                "numeral": "Vo43",
+                "notes": ["Db", "F", "G", "B"],
+                "equals": {
+                  "key": "F major",
+                  "numeral": "Fr+6"
+                }
+              },
+              {
+                "key": "C major",
+                "numeral": "Vo43/V",
+                "notes": ["Ab", "C", "D", "F#"],
+                "equals": {
+                  "key": "C major",
+                  "numeral": "Fr+6"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "altered-and-extended-dominant-chords.extensions",
+          "title": "Extended chords",
+          "titleZh": "延伸和弦",
+          "type": "concept",
+          "statementZh": "在七音之上继续叠三度可得到九音、十一音、十三音（借用爵士术语称为延伸音），再往上就回到根音。延伸音的意义取决于排列，因此延伸和弦几乎只用原位。四声部写作时必须保留根音和七音，每个延伸音取代一个和弦音：九音取代重复的根音，十一音取代三音，十三音取代五音。",
+          "terms": ["extension", "ninth", "eleventh", "thirteenth"],
+          "requires": ["seventh-chords", "chords-in-satb-style"],
+          "data": {
+            "aboveRoot": {
+              "ninth": "M9",
+              "eleventh": "P11",
+              "thirteenth": "M13"
+            },
+            "keepMembers": ["root", "seventh"],
+            "replaces": {
+              "ninth": "root",
+              "eleventh": "third",
+              "thirteenth": "fifth"
+            },
+            "position": "root"
+          }
+        },
+        {
+          "id": "altered-and-extended-dominant-chords.resolving-extensions",
+          "title": "Resolving extensions of the dominant",
+          "titleZh": "属和弦延伸音的解决",
+          "type": "rule",
+          "statementZh": "九音要在根音上方九度（不是二度）发声，并级进下行解决；十一音与三音（导音）不同时出现，它像导音一样“解决”到主音，即作为共同音保持；十三音与五音通常不同时出现，可下跳三度到主音，也可保持为主和弦的三音。",
+          "requires": ["altered-and-extended-dominant-chords.extensions"],
+          "data": {
+            "mode": "major",
+            "extensionLines": {
+              "ninth": [["6", "5"]],
+              "eleventh": [["1", "1"]],
+              "thirteenth": [
+                ["3", "1"],
+                ["3", "3"]
+              ]
+            }
+          }
+        },
+        {
+          "id": "altered-and-extended-dominant-chords.real-vs-fake",
+          "title": "“Fake” extensions vs. “real” extensions",
+          "titleZh": "“假”延伸音与“真”延伸音",
+          "type": "rule",
+          "statementZh": "如果延伸音在和弦改变之前就解决到普通和弦音，它是重拍不协和音（如倚音），是“假”延伸音；只有持续整个和弦、随换和弦才解决的延伸音才算“真”延伸音。例如舒曼《林中对话》开头的九音以跳进进入、到换和弦才解决，是真九音。",
+          "terms": ["real extension", "accented dissonance", "appoggiatura"],
+          "requires": ["altered-and-extended-dominant-chords.extensions", "embellishing-tones"]
+        },
+        {
+          "id": "altered-and-extended-dominant-chords.elevenths",
+          "title": "The case for elevenths",
+          "titleZh": "十一和弦",
+          "type": "concept",
+          "statementZh": "十一音取代决定和弦性质与功能的三音，因此在西方艺术音乐中比九音、十三音少见；福雷的属和弦用四度（十一音）代替三音，属到主的功能感很弱。延伸音也可用于非属和弦，如门德尔松用带七、九、十一音的 ii；流行音乐中常见的“IV over V”（如 G 低音上的 F 大三和弦）就是真正的属十一和弦。",
+          "terms": ["IV over V"],
+          "requires": ["altered-and-extended-dominant-chords.extensions"],
+          "data": {
+            "key": "C major",
+            "ivOverV": {
+              "notes": ["G", "F", "A", "C"]
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "altered-and-extended-dominant-chords.resolve-augmented-dominant",
+          "titleZh": "增五度属和弦的解决",
+          "knowledge": ["altered-and-extended-dominant-chords.augmented-dominant"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["I", "V+", "I"],
+              ["I", "V+7", "I"],
+              ["IV", "V+7", "I"],
+              ["I", "V+/IV", "IV"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用键盘织体弹奏 {progression}。",
+          "checksZh": [
+            "增五度和弦的五音升高半音",
+            "升高的五音级进上行到目标大三和弦的三音",
+            "带七音时七音级进下行"
+          ],
+          "commonErrorsZh": ["升高的五音向下进行", "把增五度和弦解决到小三和弦"],
+          "difficulty": ["chromatic", "key-accidentals", "voice-leading"],
+          "level": 4
+        },
+        {
+          "id": "altered-and-extended-dominant-chords.extended-dominant",
+          "titleZh": "属九和弦与属十三和弦",
+          "knowledge": [
+            "altered-and-extended-dominant-chords.extensions",
+            "altered-and-extended-dominant-chords.resolving-extensions"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "progressions": [
+              ["V9", "I"],
+              ["ii6", "V9", "I"],
+              ["IV", "V13", "I"]
+            ],
+            "voicing": "keyboard",
+            "checkVoiceLeading": true
+          },
+          "promptZh": "在 {key} 中用四个声部弹奏 {progression}，延伸和弦用原位。",
+          "checksZh": [
+            "延伸和弦为原位，并含根音与七音",
+            "九音在根音上方九度并级进下行解决",
+            "十三音取代五音，下跳三度到主音或保持为主和弦三音"
+          ],
+          "commonErrorsZh": ["把九音放在根音上方二度", "十三音与五音同时出现", "延伸和弦用了转位"],
+          "difficulty": ["chromatic", "voice-leading", "inversion"],
+          "level": 4
+        },
+        {
+          "id": "altered-and-extended-dominant-chords.real-or-fake",
+          "titleZh": "判断真假延伸音",
+          "knowledge": ["altered-and-extended-dominant-chords.real-vs-fake"],
+          "task": "identify",
+          "stimulus": ["notation", "audio"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "这个属和弦上的九音（或十三音）是真正的和弦延伸音，还是在换和弦前就解决的重拍不协和音？",
+          "checksZh": ["依据延伸音是否持续到换和弦才解决作出判断"],
+          "commonErrorsZh": ["把倚音式的九音当作和弦音"],
+          "difficulty": ["resolution-timing", "texture"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "neo-riemannian-triadic-progressions",
+      "title": "Neo-Riemannian Triadic Progressions",
+      "titleZh": "新黎曼三和弦进行",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/neo-riemannian-triadic-progressions/",
+      "summaryZh": "新黎曼理论不依赖调性，而是用共同音和最简声部进行来解释19世纪后期难以用罗马数字分析的三和弦进行。每种变换都在一个大三和弦与一个小三和弦之间切换：基本的 P、R、L 保留两个共同音，S、N 保留一个，H 不保留共同音。本章介绍 Tonnetz、PL/RP/RL/PLR 循环，以及借助增三和弦构成的魏茨曼区域和“立方舞”图。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "neo-riemannian-triadic-progressions.motivation",
+          "title": "Neo-Riemannian theory",
+          "titleZh": "新黎曼理论的出发点",
+          "type": "concept",
+          "statementZh": "19世纪后期的许多三和弦进行（如勃拉姆斯《小提琴与大提琴二重协奏曲》中两个 Ab 大三和弦之间的和弦）不属于任何调，也不符合功能和声，但听起来有其逻辑。新黎曼理论（以理论家胡戈·里曼命名）不依赖调性，而用共同音来连接大三和弦与小三和弦，每种变换都在一个大三和弦和一个小三和弦之间切换。",
+          "terms": ["Neo-Riemannian theory", "transformation"],
+          "requires": ["triads"]
+        },
+        {
+          "id": "neo-riemannian-triadic-progressions.plr",
+          "title": "Parallel, Relative, and Leading-Tone Exchange",
+          "titleZh": "P、R、L 三种基本变换",
+          "type": "rule",
+          "statementZh": "三种基本变换都保留两个共同音，并在大、小三和弦之间转换：P（平行）保留纯五度，第三个音移动半音（C↔c）；R（关系）保留大三度，第三个音移动全音（C↔a，大三和弦与低小三度的小三和弦）；L（导音交换）保留小三度，第三个音移动半音（C↔e，大三和弦与高大三度的小三和弦）。",
+          "terms": ["Parallel (P)", "Relative (R)", "Leading-Tone Exchange (L)"],
+          "requires": ["neo-riemannian-triadic-progressions.motivation"],
+          "data": {
+            "transformations": {
+              "P": {
+                "rootShiftFromMajor": 0,
+                "rootShiftFromMinor": 0,
+                "preserves": "P5",
+                "commonTones": 2,
+                "semitonesMoved": 1,
+                "fromCMajor": "C minor"
+              },
+              "R": {
+                "rootShiftFromMajor": 9,
+                "rootShiftFromMinor": 3,
+                "preserves": "M3",
+                "commonTones": 2,
+                "semitonesMoved": 2,
+                "fromCMajor": "A minor"
+              },
+              "L": {
+                "rootShiftFromMajor": 4,
+                "rootShiftFromMinor": 8,
+                "preserves": "m3",
+                "commonTones": 2,
+                "semitonesMoved": 1,
+                "fromCMajor": "E minor"
+              }
+            },
+            "togglesQuality": true
+          }
+        },
+        {
+          "id": "neo-riemannian-triadic-progressions.toggle",
+          "title": "Transformations as toggles",
+          "titleZh": "变换是来回切换",
+          "type": "rule",
+          "statementZh": "每种变换都是两个和弦之间的切换，像键盘上的大写锁定键：对 C 大三和弦做 L 得到 e 小三和弦，对 e 小三和弦再做 L 又回到 C。连续重复同一种变换只会在两个和弦之间交替，如劳丽·安德森的“O Superman”通篇连续使用 L。",
+          "requires": ["neo-riemannian-triadic-progressions.plr"],
+          "data": {
+            "involution": true,
+            "example": {
+              "transformation": "L",
+              "chain": ["C major", "E minor", "C major", "E minor"]
+            }
+          }
+        },
+        {
+          "id": "neo-riemannian-triadic-progressions.tonnetz",
+          "title": "The Tonnetz",
+          "titleZh": "Tonnetz（音网）",
+          "type": "concept",
+          "statementZh": "Tonnetz 把音高排成网格：从左到右是纯五度，从左上到右下是大三度，从左下到右上是小三度，每个三角形都是一个大三或小三和弦。变换相当于沿某条边翻转三角形：P 沿纯五度边，R 沿大三度边，L 沿小三度边；同一调内的三和弦在网上彼此靠近，远关系调则相距较远。",
+          "terms": ["Tonnetz"],
+          "requires": ["neo-riemannian-triadic-progressions.plr"],
+          "data": {
+            "axes": {
+              "leftToRight": "P5",
+              "topLeftToBottomRight": "M3",
+              "bottomLeftToTopRight": "m3"
+            },
+            "flipEdge": {
+              "P": "P5",
+              "R": "M3",
+              "L": "m3"
+            },
+            "withEnharmonicEquivalence": "torus"
+          }
+        },
+        {
+          "id": "neo-riemannian-triadic-progressions.cycles",
+          "title": "Chains and cycles of transformations",
+          "titleZh": "变换链与循环",
+          "type": "pattern",
+          "statementZh": "交替使用两种变换可形成回到起点的循环：PL 循环6个和弦，构成六声音阶（半音与小三度交替）；RP 循环8个和弦，构成八声音阶（半音与全音交替）；RL 循环经过全部24个大小三和弦。PLR 循环要走两轮才回到起点，其中所有和弦都含有同一个音；勃拉姆斯二重协奏曲的那段进行就是一个 PL 循环。",
+          "terms": [
+            "PL cycle",
+            "RP cycle",
+            "RL cycle",
+            "PLR cycle",
+            "hexatonic scale",
+            "octatonic scale"
+          ],
+          "requires": [
+            "neo-riemannian-triadic-progressions.toggle",
+            "equal-divisions-of-the-octave"
+          ],
+          "data": {
+            "PL": {
+              "length": 6,
+              "triads": ["C major", "C minor", "Ab major", "Ab minor", "E major", "E minor"],
+              "pitchClasses": [0, 3, 4, 7, 8, 11]
+            },
+            "RP": {
+              "length": 8,
+              "triads": [
+                "C major",
+                "A minor",
+                "A major",
+                "F# minor",
+                "F# major",
+                "D# minor",
+                "Eb major",
+                "C minor"
+              ],
+              "pitchClasses": [0, 1, 3, 4, 6, 7, 9, 10]
+            },
+            "RL": {
+              "length": 24,
+              "start": ["C major", "A minor", "F major", "D minor", "Bb major", "G minor"]
+            },
+            "PLR": {
+              "length": 6,
+              "triads": ["C major", "C minor", "Ab major", "F minor", "F major", "A minor"],
+              "commonPitchClass": 0
+            }
+          }
+        },
+        {
+          "id": "neo-riemannian-triadic-progressions.s-n-h",
+          "title": "Slide, Nebenverwandt, and Hexpole",
+          "titleZh": "S、N、H 变换",
+          "type": "rule",
+          "statementZh": "S（Slide）保留三音，根音和五音各移动半音（C↔c#）；N（Nebenverwandt，“邻近关系”）让小三度的两个音各移动半音（C↔f）；这两种都保留一个共同音。H（Hexpole）没有共同音，三个音各移动半音，连接六声音阶循环中的两极（C↔ab），可写作 PLP；任意两个大小三和弦之间最多五步变换即可连接。",
+          "terms": ["Slide (S)", "Nebenverwandt (N)", "Hexpole (H)", "parsimonious voice leading"],
+          "requires": ["neo-riemannian-triadic-progressions.plr"],
+          "data": {
+            "transformations": {
+              "S": {
+                "rootShiftFromMajor": 1,
+                "rootShiftFromMinor": 11,
+                "commonTones": 1,
+                "semitonesMoved": 2,
+                "fromCMajor": "C# minor",
+                "composition": "LPR"
+              },
+              "N": {
+                "rootShiftFromMajor": 5,
+                "rootShiftFromMinor": 7,
+                "commonTones": 1,
+                "semitonesMoved": 2,
+                "fromCMajor": "F minor",
+                "composition": "RLP"
+              },
+              "H": {
+                "rootShiftFromMajor": 8,
+                "rootShiftFromMinor": 4,
+                "commonTones": 0,
+                "semitonesMoved": 3,
+                "fromCMajor": "Ab minor",
+                "composition": "PLP"
+              }
+            },
+            "togglesQuality": true,
+            "compositionOrder": "left-to-right",
+            "maxSteps": 5
+          }
+        },
+        {
+          "id": "neo-riemannian-triadic-progressions.weitzmann-regions",
+          "title": "Augmented triads and Weitzmann regions",
+          "titleZh": "增三和弦与魏茨曼区域",
+          "type": "concept",
+          "statementZh": "R 变换的非保留音要移动全音，在两个 R 相关的三和弦之间填入半音，就出现增三和弦（C–C+–a）。增三和弦对称，只移动一个音半音即可连接三个小三和弦和三个大三和弦；四个增三和弦及其各自的六个三和弦称为四个魏茨曼区域，R、S、N 都可在区域内经过增三和弦实现。",
+          "terms": ["Weitzmann region", "augmented triad"],
+          "requires": [
+            "neo-riemannian-triadic-progressions.s-n-h",
+            "augmented-options.symmetry-and-rarity"
+          ],
+          "data": {
+            "augmentedTriads": [
+              [0, 4, 8],
+              [1, 5, 9],
+              [2, 6, 10],
+              [3, 7, 11]
+            ],
+            "regionRule": {
+              "majorRootsOffset": [0, 4, 8],
+              "minorRootsOffset": [1, 5, 9]
+            },
+            "example": {
+              "augmented": ["C", "E", "G#"],
+              "major": ["C major", "E major", "Ab major"],
+              "minor": ["C# minor", "F minor", "A minor"]
+            }
+          }
+        },
+        {
+          "id": "neo-riemannian-triadic-progressions.cube-dance",
+          "title": "The Cube Dance",
+          "titleZh": "立方舞（Cube Dance）",
+          "type": "concept",
+          "statementZh": "在 PL 循环中加入两个增三和弦，6个和弦变成8个，可画成立方体；同一个增三和弦属于两个立方体，借它就能从一个 PL 循环“转调”到相邻循环。道西特与斯坦巴赫的“立方舞”图把所有只差一个半音移动的大小三和弦连成一张图，例如从 C 到 D 需要经过 C+ 和 Db+，或 Eb+ 和 D+。",
+          "terms": ["Cube Dance"],
+          "requires": [
+            "neo-riemannian-triadic-progressions.weitzmann-regions",
+            "neo-riemannian-triadic-progressions.cycles"
+          ],
+          "data": {
+            "cubeSize": 8,
+            "example": {
+              "from": "C major",
+              "to": "D major",
+              "paths": [
+                ["C+", "Db+"],
+                ["Eb+", "D+"]
+              ]
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "neo-riemannian-triadic-progressions.apply-transformation",
+          "titleZh": "对三和弦做变换",
+          "knowledge": [
+            "neo-riemannian-triadic-progressions.plr",
+            "neo-riemannian-triadic-progressions.s-n-h"
+          ],
+          "task": "play",
+          "stimulus": ["text", "keyboard"],
+          "response": "keyboard-chord",
+          "engine": null,
+          "promptZh": "对给出的三和弦做 P、R、L、S、N 或 H 变换，弹出得到的三和弦。",
+          "checksZh": ["得到的和弦根音与性质正确", "调式（大小）发生了改变", "共同音按变换保留"],
+          "commonErrorsZh": ["把 R 与 L 的方向弄反", "从小三和弦出发时仍按大三和弦的方向移动"],
+          "difficulty": ["transformation-type", "minor-start"],
+          "level": 4
+        },
+        {
+          "id": "neo-riemannian-triadic-progressions.play-cycles",
+          "titleZh": "弹奏 PL、PLR、RP 循环",
+          "knowledge": [
+            "neo-riemannian-triadic-progressions.cycles",
+            "neo-riemannian-triadic-progressions.plr"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-progression",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 2,
+            "progressions": [
+              ["I", "i", "bVI", "bvi", "III", "iii", "I"],
+              ["I", "i", "bVI", "iv", "IV", "vi", "I"],
+              ["I", "vi", "VI", "#iv", "#IV", "biii", "bIII", "i", "I"]
+            ],
+            "voicing": "keyboard"
+          },
+          "promptZh": "从 {key} 的主和弦开始弹奏 {progression}，每一步只移动一个声部。",
+          "checksZh": [
+            "每个和弦的根音与性质正确",
+            "P、L 只有一个声部移动半音，R 只有一个声部移动全音，其余保持共同音",
+            "最后回到起始和弦"
+          ],
+          "commonErrorsZh": ["换和弦时整只手跳动，没有保持共同音", "把 bvi 弹成大三和弦"],
+          "difficulty": ["length", "chromatic", "key-accidentals"],
+          "level": 4
+        },
+        {
+          "id": "neo-riemannian-triadic-progressions.identify-transformation",
+          "titleZh": "听辨变换类型",
+          "knowledge": [
+            "neo-riemannian-triadic-progressions.plr",
+            "neo-riemannian-triadic-progressions.s-n-h"
+          ],
+          "task": "identify",
+          "stimulus": ["audio"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "i"],
+              ["I", "vi"],
+              ["I", "iii"],
+              ["I", "#i"],
+              ["I", "iv"],
+              ["I", "bvi"]
+            ],
+            "labels": ["P", "R", "L", "S", "N", "H"]
+          },
+          "promptZh": "从 {key} 的主和弦到下一个三和弦是哪种变换：P、R、L、S、N 还是 H？",
+          "checksZh": [
+            "变换名称正确（I–i 为 P，I–vi 为 R，I–iii 为 L，I–#i 为 S，I–iv 为 N，I–bvi 为 H）"
+          ],
+          "commonErrorsZh": ["混淆 R 与 L", "把 S 听成 P"],
+          "difficulty": ["chromatic"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "mediants",
+      "title": "Mediants",
+      "titleZh": "中音关系",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/mediants/",
+      "summaryZh": "广义的“中音关系”指根音相距三度的两个和弦。按共同音数目和性质是否改变，中音关系分为三类：自然音中音（一级，两个共同音）、半音化中音（二级，一个共同音、性质不变）和双重半音化中音（三级，没有共同音）。本章总结 C 大三和弦的八种中音关系，并对照德国功能理论术语与新黎曼变换。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "mediants.definition",
+          "title": "The mediant relationship",
+          "titleZh": "中音关系的定义",
+          "type": "concept",
+          "statementZh": "狭义上，“中音”指 3 级及其三和弦（iii/III），“下中音”指 6 级及其三和弦（vi/VI）；广义上，任何两个根音相距大三度或小三度的和弦都构成中音关系。中音关系不一定是自然音的，可分为自然音、半音化、双重半音化三类。",
+          "terms": ["mediant", "submediant", "mediant relationship"],
+          "requires": ["the-mediant", "triads"],
+          "data": {
+            "rootIntervals": ["M3", "m3"],
+            "categories": ["diatonic", "chromatic", "doubly-chromatic"]
+          }
+        },
+        {
+          "id": "mediants.diatonic",
+          "title": "Diatonic mediants (Grade 1)",
+          "titleZh": "自然音中音（一级）",
+          "type": "rule",
+          "statementZh": "自然音中音有两个共同音，和弦性质在大、小之间改变，两个和弦能同属一个自然音调，如 C 与 a、C 与 e。用新黎曼术语说，它们是 L 或 R 关系。",
+          "requires": ["mediants.definition", "neo-riemannian-triadic-progressions.plr"],
+          "data": {
+            "grade": 1,
+            "commonTones": 2,
+            "qualityChanges": true,
+            "triadsFromCMajor": ["A minor", "E minor"],
+            "transformationNames": ["R", "L"]
+          }
+        },
+        {
+          "id": "mediants.chromatic",
+          "title": "Chromatic mediants (Grade 2)",
+          "titleZh": "半音化中音（二级）",
+          "type": "rule",
+          "statementZh": "半音化中音更远一步：只有一个共同音，两个和弦性质相同（同为大三或同为小三），不能同属一个自然音调。对 C 大三和弦而言是 E、Eb、A、Ab 四个大三和弦，需要两次新黎曼变换（L 或 R 与 P 组合）；有些英文文献按根音在上方或下方、降低或升高，称之为 upper/lower flat/sharp mediant。",
+          "terms": [
+            "chromatic mediant",
+            "upper sharp mediant",
+            "upper flat mediant",
+            "lower sharp mediant",
+            "lower flat mediant"
+          ],
+          "requires": ["mediants.diatonic"],
+          "data": {
+            "grade": 2,
+            "commonTones": 1,
+            "qualityChanges": false,
+            "triadsFromCMajor": ["E major", "Eb major", "A major", "Ab major"],
+            "englishLabels": {
+              "E major": "upper sharp",
+              "Eb major": "upper flat",
+              "A major": "lower sharp",
+              "Ab major": "lower flat"
+            }
+          }
+        },
+        {
+          "id": "mediants.doubly-chromatic",
+          "title": "Doubly-chromatic mediants (Grade 3)",
+          "titleZh": "双重半音化中音（三级）",
+          "type": "rule",
+          "statementZh": "双重半音化（不连接的）中音没有共同音，和弦性质也改变，听起来格外疏远。从 C 大三和弦出发，它们是 eb 小三和弦和 ab 小三和弦。",
+          "terms": ["doubly-chromatic mediant", "disjunct mediant"],
+          "requires": ["mediants.chromatic"],
+          "data": {
+            "grade": 3,
+            "commonTones": 0,
+            "qualityChanges": true,
+            "triadsFromCMajor": ["Eb minor", "Ab minor"]
+          }
+        },
+        {
+          "id": "mediants.summary",
+          "title": "The eight mediants",
+          "titleZh": "八种中音关系",
+          "type": "rule",
+          "statementZh": "中音关系共涉及四个根音（上下大三度、上下小三度），每个根音上可建大三或小三和弦，共八种中音和弦。以 C 大三和弦为例：E、Eb、A、Ab 大三和弦都是半音化中音，e、a 是自然音中音，eb、ab 是双重半音化中音。",
+          "requires": ["mediants.diatonic", "mediants.chromatic", "mediants.doubly-chromatic"],
+          "data": {
+            "from": "C major",
+            "grades": {
+              "E": {
+                "major": 2,
+                "minor": 1
+              },
+              "Eb": {
+                "major": 2,
+                "minor": 3
+              },
+              "A": {
+                "major": 2,
+                "minor": 1
+              },
+              "Ab": {
+                "major": 2,
+                "minor": 3
+              }
+            }
+          }
+        },
+        {
+          "id": "mediants.function-and-transformations",
+          "title": "Function labels and transformations",
+          "titleZh": "功能术语与新黎曼变换对照",
+          "type": "concept",
+          "statementZh": "“parallel”一词在英语传统中指同主音的大小调关系（C 与 c），在德国传统中却指英语所说的关系调（C 与 a），阅读历史或多语种文献时要当心。以 C 为主和弦，德国功能理论把 c 称为 Varianttonart（t）、a 称为 Paralleltonart（Tp）、e 称为 Gegenklang（Tg），对应的新黎曼变换是 P、R、L；E、Eb、A、Ab 大三和弦对应 LP、PR、RP、PL，eb、ab 小三和弦对应 PRP、PLP。",
+          "terms": ["Funktionstheorie", "Variante", "Parallele", "Gegenklang"],
+          "requires": ["mediants.summary", "neo-riemannian-triadic-progressions.plr"],
+          "data": {
+            "from": "C major",
+            "table": [
+              {
+                "triad": "C minor",
+                "type": null,
+                "german": "Varianttonart (t)",
+                "transformationChain": "P"
+              },
+              {
+                "triad": "A minor",
+                "type": "diatonic",
+                "german": "Paralleltonart (Tp)",
+                "transformationChain": "R"
+              },
+              {
+                "triad": "E minor",
+                "type": "diatonic",
+                "german": "Gegenklang / Gegenparallel (Tg, Tl)",
+                "transformationChain": "L"
+              },
+              {
+                "triad": "E major",
+                "type": "chromatic",
+                "german": "Tonikagegenparallel-Variante",
+                "transformationChain": "LP"
+              },
+              {
+                "triad": "Eb major",
+                "type": "chromatic",
+                "german": "Tonikavariant-Parallele (tP)",
+                "transformationChain": "PR"
+              },
+              {
+                "triad": "A major",
+                "type": "chromatic",
+                "german": "Tonikaparallel-Variante",
+                "transformationChain": "RP"
+              },
+              {
+                "triad": "Ab major",
+                "type": "chromatic",
+                "german": "Tonikavariant-Gegenparallele (tG)",
+                "transformationChain": "PL"
+              },
+              {
+                "triad": "Eb minor",
+                "type": "doubly-chromatic",
+                "german": null,
+                "transformationChain": "PRP"
+              },
+              {
+                "triad": "Ab minor",
+                "type": "doubly-chromatic",
+                "german": null,
+                "transformationChain": "PLP"
+              }
+            ],
+            "transformationOrder": "left-to-right"
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "mediants.play-mediant",
+          "titleZh": "弹奏主和弦的中音关系和弦",
+          "knowledge": ["mediants.summary", "mediants.chromatic", "mediants.doubly-chromatic"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "roman",
+          "params": {
+            "modes": ["major"],
+            "maxAccidentals": 4,
+            "numerals": ["iii", "vi", "III", "bIII", "VI", "bVI", "biii", "bvi"]
+          },
+          "promptZh": "在 {key} 中弹出中音关系和弦 {numeral}。",
+          "checksZh": ["根音与主音相距大三度或小三度", "和弦性质（大或小）与罗马数字一致"],
+          "commonErrorsZh": ["III 或 VI 按调内自然音弹成小三和弦", "bvi 弹成大三和弦 bVI"],
+          "difficulty": ["key-accidentals", "chromatic"],
+          "level": 4
+        },
+        {
+          "id": "mediants.classify-mediant",
+          "titleZh": "判断中音关系的类型",
+          "knowledge": [
+            "mediants.diatonic",
+            "mediants.chromatic",
+            "mediants.doubly-chromatic",
+            "mediants.function-and-transformations"
+          ],
+          "task": "identify",
+          "stimulus": ["audio", "notation"],
+          "response": "choice",
+          "engine": "progression",
+          "params": {
+            "modes": ["major"],
+            "progressions": [
+              ["I", "iii"],
+              ["I", "vi"],
+              ["I", "III"],
+              ["I", "bIII"],
+              ["I", "VI"],
+              ["I", "bVI"],
+              ["I", "biii"],
+              ["I", "bvi"]
+            ],
+            "labels": [
+              "一级（自然音）",
+              "一级（自然音）",
+              "二级（半音化）",
+              "二级（半音化）",
+              "二级（半音化）",
+              "二级（半音化）",
+              "三级（双重半音化）",
+              "三级（双重半音化）"
+            ]
+          },
+          "promptZh": "从 {key} 的主和弦到下一个和弦是哪类中音关系（一级、二级还是三级）？",
+          "checksZh": [
+            "类型判断正确：两个共同音为一级，一个共同音且性质相同为二级，没有共同音为三级",
+            "可选：说出对应的新黎曼变换"
+          ],
+          "commonErrorsZh": ["只看根音距离，忽略和弦性质", "把 bvi 当作半音化中音"],
+          "difficulty": ["chromatic"],
+          "level": 4
+        },
+        {
+          "id": "mediants.analyze-repertoire",
+          "titleZh": "分析作品中的中音关系",
+          "knowledge": ["mediants.summary", "mediants.function-and-transformations"],
+          "task": "analyze",
+          "stimulus": ["notation", "audio"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "用罗马数字或功能术语分析乐曲开头，指出作曲家反复使用的中音关系类型，再用另一套术语重新标记一遍。",
+          "checksZh": ["中音关系类型（名称或级别）正确", "两套术语的标记一致"],
+          "commonErrorsZh": ["把德国术语的 Parallel 当作英语的 parallel"],
+          "difficulty": ["terminology", "context-length"],
+          "level": 5
+        }
+      ]
+    }
+  ]
+}

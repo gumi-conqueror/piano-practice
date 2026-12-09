@@ -21,7 +21,7 @@ From the user's original brief:
 | Simultaneous notes (chords) as an option | Later |
 | Left/right hand as a difficulty parameter | Later |
 | Combined "follow and repeat" mode with optional score and timeline | Later |
-| Generate by target difficulty, judge difficulty | Later; may conflict with hard limits |
+| Generate by target difficulty, judge difficulty | Engines and grading done for the curriculum ([Exercises](EXERCISES.md)); not yet in the practice screen |
 
 ## Practice rules
 
@@ -62,8 +62,11 @@ The app makes no network requests. `index.html` carries one Content-Security-Pol
 | `src/App.vue` | Page layout and wiring between input, sound and practice |
 | `src-tauri/src/midi.rs` | Native MIDI port listing and one streaming connection |
 | `src-tauri/src/lib.rs` | Desktop setup, opener plugin and navigation guard |
+| `curriculum/` | Knowledge points and exercise blueprints derived from Open Music Theory ([schema](../curriculum/README.md)) |
+| `src/theory/` | Spelled pitches, intervals, scales and keys, chords and Roman numerals, pitch-class sets and rows |
+| `src/exercises/` | Exercise engines, grading and difficulty for the curriculum ([algorithms](EXERCISES.md)) |
 
-`src/practice/` has no Vue, DOM or Tauri imports (enforced by ESLint), so Node tests run it directly.
+`src/practice/`, `src/theory/` and `src/exercises/` have no Vue, DOM or Tauri imports (enforced by ESLint), so Node tests run them directly.
 
 ## Validation
 
@@ -76,5 +79,5 @@ The app makes no network requests. `index.html` carries one Content-Security-Pol
 
 - Follow and repeat: play along in real time, or listen first and then repeat? The two are different skills and need different timing anchors.
 - Hands: hint only, or a real constraint? Plain MIDI does not reveal which hand played.
-- Should chords be graded as a set within a time window?
+- Chords in curriculum exercises are graded as notes pressed within 150 ms; is that right for slow players?
 - Does long-term history matter enough to store it?

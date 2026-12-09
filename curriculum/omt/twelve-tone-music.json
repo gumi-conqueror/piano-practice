@@ -1,0 +1,1099 @@
+{
+  "id": "twelve-tone-music",
+  "title": "Twelve-Tone Music",
+  "titleZh": "十二音音乐",
+  "url": "https://viva.pressbooks.pub/openmusictheory/part/twelve-tone-music/",
+  "chapters": [
+    {
+      "id": "basics-of-twelve-tone-theory",
+      "title": "Basics of Twelve-Tone Theory",
+      "titleZh": "十二音理论基础",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/basics-of-twelve-tone-theory/",
+      "summaryZh": "介绍十二音音乐的基本概念：按固定顺序包含全部十二个音级的音列，移位、倒影、逆行、逆行倒影四种操作，48 个行形式的标记方法与矩阵，以及作曲实践中严格与自由的不同做法。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "basics-of-twelve-tone-theory.serialism-vs-twelve-tone",
+          "title": "Serialism and twelve-tone composition",
+          "titleZh": "序列主义与十二音作曲",
+          "type": "concept",
+          "statementZh": "序列主义泛指把音乐要素（音高、时值、力度等）按某种次序排列，十二音作曲专指以十二个音级的排列为基础的音乐，所以序列作品不一定使用十二音音列。十二音音乐大致平均地使用全部十二个音级，通常不宜在其中寻找调、调式或主音；这种写法常与勋伯格、韦伯恩、贝尔格（“第二维也纳乐派”）相联系，但至今仍有作曲家使用。",
+          "terms": ["serialism", "twelve-tone composition", "Second Viennese School"]
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.row",
+          "title": "Row",
+          "titleZh": "音列",
+          "type": "concept",
+          "statementZh": "十二音音乐以音列（row，又称 series）为基础，音列按特定顺序包含全部十二个音级，各曲的顺序各不相同。可能的音列共有 12! = 479,001,600 种，其中一些因性质特殊而被多位作曲家使用，大多数从未被用过。",
+          "terms": ["row", "series", "tone row"],
+          "requires": ["pitch-and-pitch-class"],
+          "data": {
+            "count": 479001600,
+            "formula": "12!"
+          }
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.operations",
+          "title": "Row operations",
+          "titleZh": "音列的四种操作",
+          "type": "rule",
+          "statementZh": "四种操作都按半音精确计算，不用自然音级：移位 T 把所有音上移或下移同样的半音数；倒影 I 把每个音程的方向反过来而保持半音数（上行 3 个半音变为下行 3 个半音，即模 12 上行 9 个）；逆行 R 把音的次序完全倒过来；逆行倒影 RI 结合逆行与倒影两种操作。",
+          "terms": [
+            "operation",
+            "transposition",
+            "inversion",
+            "retrograde",
+            "retrograde inversion"
+          ],
+          "requires": ["pc-sets-normal-order-and-transformations", "intervals-in-integer-notation"],
+          "data": {
+            "T": "add n to every pc (mod 12)",
+            "I": "negate every ordered pc interval",
+            "R": "reverse the order",
+            "RI": "reverse the order of an inversion form"
+          }
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.row-class",
+          "title": "Row class",
+          "titleZh": "音列类与 48 个行形式",
+          "type": "rule",
+          "statementZh": "能由移位、倒影、逆行相互得到的音列都是同一音列的行形式。除非音列在某种操作下能映射到自身，一个音列共有 48 个行形式：原型 P、倒影 I、逆行 R、逆行倒影 RI 四类，各自从十二个音级开始；这 48 个形式合称音列类。",
+          "terms": ["row form", "row class", "prime", "P", "I", "R", "RI"],
+          "requires": [
+            "basics-of-twelve-tone-theory.operations",
+            "basics-of-twelve-tone-theory.row"
+          ],
+          "data": {
+            "forms": 48,
+            "types": ["P", "I", "R", "RI"],
+            "transpositionsPerType": 12
+          }
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.choosing-prime",
+          "title": "Choosing the prime form",
+          "titleZh": "确定原型",
+          "type": "rule",
+          "statementZh": "原型 P 是其他行形式参照的主要形式：若某个形式在作品中明显占主导就取它，否则取作品开头最突出的行形式，几个同样突出时任选其一。此后凡是它的严格移位、或有序音级音程序列与它相同的音列，都是原型形式。",
+          "requires": ["basics-of-twelve-tone-theory.row-class"]
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.labeling-convention",
+          "title": "Labeling row forms",
+          "titleZh": "行形式的编号",
+          "type": "rule",
+          "statementZh": "本书按音级给行形式编号：P 与 I 的下标是该形式的第一个音级，如起于 G 的原型为 P7，起于 E♭ 的倒影为 I3。R 与 RI 的下标是该形式的最后一个音级，因此互为逆行的两个形式下标相同：Rn 就是 Pn 的逆行，RIn 就是 In 的逆行，如结束于 F♯ 的逆行形式为 R6。",
+          "terms": ["subscript", "label"],
+          "requires": ["basics-of-twelve-tone-theory.row-class"],
+          "data": {
+            "P": "first pc",
+            "I": "first pc",
+            "R": "last pc (Rn is the retrograde of Pn)",
+            "RI": "last pc (RIn is the retrograde of In)",
+            "P0": "starts on C",
+            "engineLabeling": "fixed",
+            "formulas": {
+              "P": "Pn[i] = (p[i] - p[0] + n) mod 12",
+              "I": "In[i] = (n - (p[i] - p[0])) mod 12",
+              "R": "Rn = reverse(Pn)",
+              "RI": "RIn = reverse(In)",
+              "p": "the prime row at any transposition"
+            },
+            "examples": {
+              "P7": "starts on G",
+              "P11": "starts on B",
+              "I3": "starts on Eb",
+              "R6": "ends on F#"
+            }
+          }
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.label-vs-operation",
+          "title": "Row-form label vs. inversion operation",
+          "titleZh": "行形式标签与倒影操作",
+          "type": "rule",
+          "statementZh": "倒影形式的标签不一定等于产生它的倒影操作的下标：只有从 P0 出发时两者相同，否则不同，要注意区分。例如对起于 m 的 Pm 施行 In（x 变为 n − x），得到起于 n − m 的倒影形式，应标为 I(n − m)。",
+          "requires": [
+            "basics-of-twelve-tone-theory.labeling-convention",
+            "pc-sets-normal-order-and-transformations"
+          ],
+          "data": {
+            "rule": "operation In applied to Pm gives the form I(n - m)",
+            "example": {
+              "operation": "I8",
+              "from": "P3",
+              "result": "I5"
+            }
+          }
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.matrix",
+          "title": "Row matrix",
+          "titleZh": "十二音矩阵",
+          "type": "procedure",
+          "statementZh": "矩阵把一个音列类的 48 个行形式排进 12×12 方格：首行从左到右是 P0，从右往左读就是 R0；首列从上到下是 I0，从下往上读就是 RI0。其余各行是从该行首音开始的 P 形式（倒读为相应的 R），各列是从该列首音开始的 I 形式（倒读为相应的 RI）；P0 从 0 开始时，首列各数等于 12 减首行对应的数（模 12）。",
+          "terms": ["matrix", "matrices"],
+          "requires": ["basics-of-twelve-tone-theory.labeling-convention"],
+          "data": {
+            "rowsLeftToRight": "P",
+            "rowsRightToLeft": "R",
+            "columnsTopToBottom": "I",
+            "columnsBottomToTop": "RI",
+            "firstColumn": "(12 - x) mod 12 for each pc x of P0, when P0 starts on 0",
+            "example": {
+              "work": "Elisabeth Lutyens, Motet (Excerpta Tractati Logico-Philosophici), Op. 27",
+              "P0": [0, 11, 3, 7, 8, 4, 2, 6, 5, 1, 9, 10],
+              "matrix": [
+                [0, 11, 3, 7, 8, 4, 2, 6, 5, 1, 9, 10],
+                [1, 0, 4, 8, 9, 5, 3, 7, 6, 2, 10, 11],
+                [9, 8, 0, 4, 5, 1, 11, 3, 2, 10, 6, 7],
+                [5, 4, 8, 0, 1, 9, 7, 11, 10, 6, 2, 3],
+                [4, 3, 7, 11, 0, 8, 6, 10, 9, 5, 1, 2],
+                [8, 7, 11, 3, 4, 0, 10, 2, 1, 9, 5, 6],
+                [10, 9, 1, 5, 6, 2, 0, 4, 3, 11, 7, 8],
+                [6, 5, 9, 1, 2, 10, 8, 0, 11, 7, 3, 4],
+                [7, 6, 10, 2, 3, 11, 9, 1, 0, 8, 4, 5],
+                [11, 10, 2, 6, 7, 3, 1, 5, 4, 0, 8, 9],
+                [3, 2, 6, 10, 11, 7, 5, 9, 8, 4, 0, 1],
+                [2, 1, 5, 9, 10, 6, 4, 8, 7, 3, 11, 0]
+              ]
+            }
+          }
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.basic-rules",
+          "title": "Basic rules",
+          "titleZh": "十二音写作的基本“规则”",
+          "type": "rule",
+          "statementZh": "所有十二音作曲家至少都知道两条基本“规则”：按音列规定的顺序奏出音级；一个音级奏出后，到下一个音列之前不再重复。实际做法差别很大，如达拉皮科拉的《Piccola Musica Notturna》（1954）从一开始就自由地重复音和动机，音列只是逐步、不教条地展开。",
+          "terms": ["Dallapiccola"],
+          "requires": ["basics-of-twelve-tone-theory.row"]
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.serial-not-twelve-tone",
+          "title": "Serial but not twelve-tone",
+          "titleZh": "序列化但非十二音",
+          "type": "concept",
+          "statementZh": "也有并非十二音、却用严格序列技法写成的音乐，如塔文纳《羔羊》：女高音唱 G–B–A–F♯–G，女低音同时唱它的倒影 G–E♭–F–A♭–G；较长的旋律 G–B–A–F♯–E♭–F–A♭ 之后紧接它的严格逆行。不过这段音乐有清晰的调式结束音 G。",
+          "terms": ["John Tavener"],
+          "requires": ["basics-of-twelve-tone-theory.operations", "diatonic-modes"],
+          "data": {
+            "prime": [7, 11, 9, 6, 7],
+            "inversion": [7, 3, 5, 8, 7],
+            "longPrime": [7, 11, 9, 6, 3, 5, 8],
+            "longRetrograde": [8, 5, 3, 6, 9, 11, 7],
+            "longInversion": [7, 3, 5, 8, 11, 9, 6],
+            "longRetrogradeInversion": [6, 9, 11, 8, 5, 3, 7]
+          }
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.row-uses",
+          "title": "What rows build",
+          "titleZh": "音列的用途",
+          "type": "concept",
+          "statementZh": "十二音音列至少被用来构成：主题（序列主题未必恰好十二个音，也未必是完整的音列陈述）；动机（尤其当音列由一个小细胞的多次出现组成时）；和弦（不受调性限制，和弦结构取决于音列的性质）。",
+          "requires": ["basics-of-twelve-tone-theory.row"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "basics-of-twelve-tone-theory.play-row-form",
+          "titleZh": "弹奏指定行形式",
+          "knowledge": [
+            "basics-of-twelve-tone-theory.operations",
+            "basics-of-twelve-tone-theory.labeling-convention"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "twelve-tone",
+          "params": {
+            "forms": ["P", "I", "R", "RI"],
+            "ask": "play-form",
+            "labeling": "fixed",
+            "rows": "random"
+          },
+          "promptZh": "已知 P0 = {row}（P0 起于 C），按顺序弹出 {form}。",
+          "checksZh": [
+            "十二个音级及其次序与 {form} 一致，八度不限",
+            "P、I 以首音编号，R、RI 以末音编号"
+          ],
+          "commonErrorsZh": ["把 Rn 当成从 n 开始的逆行", "倒影时没有保持半音数"],
+          "difficulty": ["row-form", "transposition"],
+          "level": 4
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.identify-row-form",
+          "titleZh": "辨认行形式",
+          "knowledge": [
+            "basics-of-twelve-tone-theory.labeling-convention",
+            "basics-of-twelve-tone-theory.row-class"
+          ],
+          "task": "identify",
+          "stimulus": ["text", "notation"],
+          "response": "label",
+          "engine": "twelve-tone",
+          "params": {
+            "forms": ["P", "I", "R", "RI"],
+            "ask": "identify-form",
+            "labeling": "fixed",
+            "rows": "random"
+          },
+          "promptZh": "已知 P0 = {row}，音列 {ordered} 是哪个行形式？",
+          "checksZh": ["类型（P、I、R、RI）与下标都正确", "P、I 看首音，R、RI 看末音"],
+          "difficulty": ["row-form", "transposition"],
+          "level": 4
+        },
+        {
+          "id": "basics-of-twelve-tone-theory.build-matrix",
+          "titleZh": "填写十二音矩阵",
+          "knowledge": ["basics-of-twelve-tone-theory.matrix"],
+          "task": "complete",
+          "stimulus": ["text"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "以 P0 = {row} 填写 12×12 矩阵，并在四边标出各行的 P、R 与各列的 I、RI。",
+          "checksZh": [
+            "首行为 P0，首列为 I0（12 − x）",
+            "每一行都是从该行首音开始的 P 形式",
+            "R、RI 按末音标注下标"
+          ],
+          "commonErrorsZh": ["首列用 P0 的音而不是 I0 的音", "把 R 的标签按首音标注"],
+          "difficulty": ["mod-12-arithmetic"],
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "naming-conventions-for-rows",
+      "title": "Naming Conventions for Rows",
+      "titleZh": "音列的命名约定",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/naming-conventions-for-rows/",
+      "summaryZh": "比较十二音分析中标记音高、行形式和矩阵的不同约定：P0 固定从 C 开始（固定零），或由分析者选定（可动零），以及三种矩阵排法。阅读文献时要辨认所用约定，自己分析时选定一种并始终如一。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "naming-conventions-for-rows.pc-vs-spelling",
+          "title": "Pitch-class integers vs. spellings",
+          "titleZh": "音级整数与音名拼写",
+          "type": "concept",
+          "statementZh": "十二音分析常用音级整数（C 为 0 到 B 为 11）代替音名，便于运算，也回避了 C♯ 还是 D♭ 之类的拼写问题。十二音作品的拼写往往仍有某种逻辑，但通常不像调性音乐中音阶的拼写那样反映层级或调性。",
+          "terms": ["pitch-class notation"],
+          "requires": ["pitch-and-pitch-class"]
+        },
+        {
+          "id": "naming-conventions-for-rows.fixed-zero",
+          "title": "P0 starts on C (fixed zero)",
+          "titleZh": "固定零：P0 从 C 开始",
+          "type": "rule",
+          "statementZh": "固定零约定：不论选哪个形式作原型，它从 C 开始的移位就是 P0，这大概是当今最常见的约定。于是 P0 与 I0 都从 C 开始，R0 与 RI0 分别从 P0、I0 的最后一个音开始（并结束于 C），这样 P0 与 R0、I0 与 RI0 恰好互为逆行。",
+          "terms": ["fixed zero", "zero-centered"],
+          "requires": ["basics-of-twelve-tone-theory"],
+          "data": {
+            "P0": "starts on 0",
+            "I0": "starts on 0",
+            "R0": "retrograde of P0, ends on 0",
+            "RI0": "retrograde of I0, ends on 0",
+            "engineLabeling": "fixed",
+            "example": {
+              "work": "Lutyens, Motet",
+              "P0": [0, 11, 3, 7, 8, 4, 2, 6, 5, 1, 9, 10]
+            }
+          }
+        },
+        {
+          "id": "naming-conventions-for-rows.moveable-zero",
+          "title": "P0 starts anywhere (moveable zero)",
+          "titleZh": "可动零：P0 由分析者选定",
+          "type": "rule",
+          "statementZh": "可动零约定：把第一个出现的形式或分析者认为最有意义的形式定为 P0，不论它从哪个音开始，其余形式都相对它计算；I0 仍与 P0 同起音，R0、RI0 仍从 P0、I0 的末音开始。例如把卢滕斯《经文歌》中女低音从 D4 开始唱的形式作 P0，则 P0 = 2–1–5–9–10–6–4–8–7–3–11–0。若可动零的 P0 起于音级 z，可动零下标 n 对应固定零下标 n + z（模 12），四类形式都一样。",
+          "terms": ["moveable zero", "original-centered"],
+          "requires": ["naming-conventions-for-rows.fixed-zero"],
+          "data": {
+            "engineLabeling": "first-pc",
+            "example": {
+              "work": "Lutyens, Motet",
+              "P0": [2, 1, 5, 9, 10, 6, 4, 8, 7, 3, 11, 0]
+            },
+            "formulas": {
+              "P": "Pn[i] = (p[i] + n) mod 12",
+              "I": "In[i] = (2 * p[0] - p[i] + n) mod 12",
+              "R": "Rn = reverse(Pn)",
+              "RI": "RIn = reverse(In)",
+              "p": "the row chosen as P0"
+            },
+            "conversion": "fixed subscript = moveable subscript + z (mod 12), z = first pc of the moveable P0; same for P, I, R, RI"
+          }
+        },
+        {
+          "id": "naming-conventions-for-rows.conventions-compared",
+          "title": "Comparing the conventions",
+          "titleZh": "两种约定的比较",
+          "type": "concept",
+          "statementZh": "无论哪种约定，移位等操作的做法完全相同，区别只在以哪个形式为参照。可动零便于按音乐意义指定 P0，但往往需要为 P0 的音高给出理由；固定零清楚一致，因而在近年研究中更常见，但不一定更好。很多时候连哪个方向算 P、哪个算 I（或 R）都不清楚，目前也没有公认的判定方法。",
+          "requires": [
+            "naming-conventions-for-rows.fixed-zero",
+            "naming-conventions-for-rows.moveable-zero"
+          ]
+        },
+        {
+          "id": "naming-conventions-for-rows.matrix-types",
+          "title": "Three matrix layouts",
+          "titleZh": "三种矩阵排法",
+          "type": "rule",
+          "statementZh": "类型 1：首行是从 C 开始的 P0，最常见。类型 2：首行是从选定的音（如 D）开始的形式，仍标作 P0，各形式的标签不变而数字改变。类型 3：首行同样从 D 开始，但按固定零标为 P2，数字不变而标签改变。",
+          "terms": ["matrix"],
+          "requires": [
+            "basics-of-twelve-tone-theory",
+            "naming-conventions-for-rows.fixed-zero",
+            "naming-conventions-for-rows.moveable-zero"
+          ],
+          "data": {
+            "types": [
+              {
+                "type": 1,
+                "topRow": "P0 starting on 0",
+                "labels": "fixed zero"
+              },
+              {
+                "type": 2,
+                "topRow": "P0 starting on the chosen pc n",
+                "labels": "moveable zero"
+              },
+              {
+                "type": 3,
+                "topRow": "Pn starting on the chosen pc n",
+                "labels": "fixed zero"
+              }
+            ]
+          }
+        },
+        {
+          "id": "naming-conventions-for-rows.be-consistent",
+          "title": "Choose one convention and keep it",
+          "titleZh": "选定一种约定并保持一致",
+          "type": "rule",
+          "statementZh": "阅读他人的十二音分析时要预备遇到上述任何一种约定，矩阵没有标出行名时尤其要先确认用的是哪一种；自己分析时选定一种用着顺手的约定，并始终如一地使用。",
+          "requires": ["naming-conventions-for-rows.matrix-types"]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "naming-conventions-for-rows.play-row-form-moveable",
+          "titleZh": "按可动零弹奏行形式",
+          "knowledge": ["naming-conventions-for-rows.moveable-zero"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "twelve-tone",
+          "params": {
+            "forms": ["P", "I", "R", "RI"],
+            "ask": "play-form",
+            "labeling": "first-pc",
+            "rows": "random"
+          },
+          "promptZh": "以给出的音列 {row} 为 P0（可动零），弹出 {form}。",
+          "checksZh": ["十二个音级及其次序与 {form} 一致", "下标按相对 P0 首音的半音数计算"],
+          "commonErrorsZh": ["仍按固定零理解下标"],
+          "difficulty": ["row-form", "transposition"],
+          "level": 4
+        },
+        {
+          "id": "naming-conventions-for-rows.identify-row-form-moveable",
+          "titleZh": "按可动零辨认行形式",
+          "knowledge": ["naming-conventions-for-rows.moveable-zero"],
+          "task": "identify",
+          "stimulus": ["text"],
+          "response": "label",
+          "engine": "twelve-tone",
+          "params": {
+            "forms": ["P", "I", "R", "RI"],
+            "ask": "identify-form",
+            "labeling": "first-pc",
+            "rows": "random"
+          },
+          "promptZh": "以 {row} 为 P0（可动零），音列 {ordered} 是哪个行形式？",
+          "checksZh": ["类型与下标都正确，下标相对 P0 的首音计算"],
+          "difficulty": ["row-form", "transposition"],
+          "level": 4
+        },
+        {
+          "id": "naming-conventions-for-rows.convert-labels",
+          "titleZh": "在两种约定之间换算标签",
+          "knowledge": [
+            "naming-conventions-for-rows.fixed-zero",
+            "naming-conventions-for-rows.moveable-zero"
+          ],
+          "task": "identify",
+          "stimulus": ["text"],
+          "response": "label",
+          "engine": "twelve-tone",
+          "promptZh": "可动零约定下 P0 起于音级 {z}。把可动零标签 {label} 换成固定零标签。",
+          "checksZh": ["固定零下标 = 可动零下标 + {z}（模 12）", "P、I、R、RI 四类的换算方法相同"],
+          "difficulty": ["row-form"],
+          "level": 4,
+          "params": {
+            "forms": ["P", "I", "R", "RI"],
+            "ask": "convert-label",
+            "labeling": "first-pc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "row-properties",
+      "title": "Row Properties",
+      "titleZh": "音列的性质",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/row-properties/",
+      "summaryZh": "介绍作曲家偏爱的音列性质：重叠片段与全音程音列，离散片段与派生音列，片段不变性，六音组组合性与“魔术六音组”，部分有序集合，以及其他特殊音列。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "row-properties.overlapping-vs-discrete",
+          "title": "Overlapping and discrete segments",
+          "titleZh": "重叠片段与离散片段",
+          "type": "concept",
+          "statementZh": "考察音列的内部片段有两种方式：重叠片段从每个音依次开始，如二音组取第 1–2、2–3、3–4 个音，相邻两组共用一个音，可用来考察音列的音程内容；离散片段互不重叠，十二音音列可以分成六个二音组、四个三音组、三个四音组或两个六音组。",
+          "terms": [
+            "overlapping segments",
+            "discrete segments",
+            "dyad",
+            "trichord",
+            "tetrachord",
+            "hexachord"
+          ],
+          "requires": ["basics-of-twelve-tone-theory"],
+          "data": {
+            "discrete": {
+              "dyads": 6,
+              "trichords": 4,
+              "tetrachords": 3,
+              "hexachords": 2
+            }
+          }
+        },
+        {
+          "id": "row-properties.all-interval-row",
+          "title": "All-interval row",
+          "titleZh": "全音程音列",
+          "type": "rule",
+          "statementZh": "全音程音列的十一个相邻有序音级音程互不相同，1 到 11 各出现一次；书中给出的这类音列数目是 1,928。全音程音列的首音与末音必定相距三全音（音程 6）。",
+          "terms": ["all-interval row"],
+          "requires": ["row-properties.overlapping-vs-discrete", "intervals-in-integer-notation"],
+          "data": {
+            "adjacentIntervals": "each of 1..11 exactly once",
+            "bookCount": 1928,
+            "firstToLast": 6
+          }
+        },
+        {
+          "id": "row-properties.nono-wedge",
+          "title": "Nono’s all-interval row as a wedge",
+          "titleZh": "Nono 全音程音列的楔形结构",
+          "type": "pattern",
+          "statementZh": "Nono《Il Canto Sospeso》的全音程音列 A–B♭–A♭–B–G–C–F♯–C♯–F–D–E–E♭ 是所谓“祖母和弦”的线性排列：先上行半音（1），再下行全音（10），此后奇数音程逐个增大、偶数音程逐个减小地交替出现。结果是两条交织的半音阶构成的楔形，并且第 1 与 12、2 与 11……6 与 7 个音之间都相距三全音。",
+          "terms": ["Grandmother chord", "wedge"],
+          "requires": ["row-properties.all-interval-row"],
+          "data": {
+            "row": [9, 10, 8, 11, 7, 0, 6, 1, 5, 2, 4, 3],
+            "intervals": [1, 10, 3, 8, 5, 6, 7, 4, 9, 2, 11],
+            "oddPositions": [9, 8, 7, 6, 5, 4],
+            "evenPositions": [10, 11, 0, 1, 2, 3],
+            "tritonePairs": [
+              [1, 12],
+              [2, 11],
+              [3, 10],
+              [4, 9],
+              [5, 8],
+              [6, 7]
+            ]
+          }
+        },
+        {
+          "id": "row-properties.derived-row",
+          "title": "Derived row",
+          "titleZh": "派生音列",
+          "type": "concept",
+          "statementZh": "派生音列的各个离散片段都属于同一个集合类，整个音列可看作由这个音级集合“派生”出来，如韦伯恩《弦乐四重奏》Op. 28 的音列分成三个 (0123) 四音组，六个二音组也都是半音。由于集合类在移位、倒影等操作下不变，派生音列保证这些集合类在全曲中不断出现；这个词也特指由某个音列中的片段直接派生出的新音列。",
+          "terms": ["derived row"],
+          "requires": ["row-properties.overlapping-vs-discrete", "set-class-and-prime-form"],
+          "data": {
+            "example": {
+              "work": "Webern, String Quartet Op. 28",
+              "row": [10, 9, 0, 11, 3, 4, 1, 2, 6, 5, 8, 7],
+              "tetrachordPrimeForm": [0, 1, 2, 3],
+              "dyadIntervalClass": 1
+            }
+          }
+        },
+        {
+          "id": "row-properties.invariance",
+          "title": "Invariance",
+          "titleZh": "不变性",
+          "type": "rule",
+          "statementZh": "不变性指某一属性在变换中保持不变。音程不变性很常见：移位不改变音列的有序音程序列，逆行倒影则使音程序列以逆序出现。片段不变性较少见：音列变换后，某个音级片段的内容仍聚在一起出现，称该片段“保持不变”。",
+          "terms": ["invariance", "intervallic invariance", "segmental invariance"],
+          "requires": ["basics-of-twelve-tone-theory"]
+        },
+        {
+          "id": "row-properties.segmental-invariance",
+          "title": "Finding invariant segments",
+          "titleZh": "寻找不变片段",
+          "type": "procedure",
+          "statementZh": "判断片段能否保持不变：①在音列别处找出同一集合类的片段（二音组、三音组、四音组等）；②确定二者之间的移位或倒影关系；③用同一关系变换整个音列，该片段就会保持不变。如 Op. 28 的三个四音组以 T4 循环相关（第一个上移 4 个半音成为第二个，第二个成为第三个，第三个又成为第一个），所以 P0 与 P4 由相同的三个四音组组成，只是位置轮换：P0 的第 1–4、5–8、9–12 个音分别是 P4 的第 9–12、1–4、5–8 个音。",
+          "requires": ["row-properties.invariance", "row-properties.derived-row"],
+          "data": {
+            "example": {
+              "P0": [0, 11, 2, 1, 5, 6, 3, 4, 8, 7, 10, 9],
+              "P4": [4, 3, 6, 5, 9, 10, 7, 8, 0, 11, 2, 1],
+              "mapping": {
+                "P0 1-4": "P4 9-12",
+                "P0 5-8": "P4 1-4",
+                "P0 9-12": "P4 5-8"
+              }
+            }
+          }
+        },
+        {
+          "id": "row-properties.hexachordal-combinatoriality",
+          "title": "Hexachordal combinatoriality",
+          "titleZh": "六音组组合性",
+          "type": "rule",
+          "statementZh": "任何音列 P0 的前后两个六音组互补，合起来构成十二音全集，所以 P0 与 R0 的前六音组也互补，所有 P–R、I–RI 对（如 I4 与 RI4）都自动如此。只有当这种互补出现在 P–P（移位）、P–I（倒影）或 P–RI（逆行倒影）之间时，组合性才有意义。按巴比特的术语，只对其中一种变换成立的是半组合，对每一种变换都成立的是全组合。",
+          "terms": [
+            "hexachordal combinatoriality",
+            "semi-combinatorial",
+            "all-combinatorial",
+            "aggregate",
+            "Milton Babbitt"
+          ],
+          "requires": ["row-properties.overlapping-vs-discrete", "basics-of-twelve-tone-theory"],
+          "data": {
+            "test": "the first hexachords of the two forms together contain all 12 pcs",
+            "automaticPairs": ["P-R", "I-RI"],
+            "meaningfulPairs": ["P-P", "P-I", "P-RI"]
+          }
+        },
+        {
+          "id": "row-properties.all-combinatorial-hexachords",
+          "title": "All-combinatorial hexachords",
+          "titleZh": "全组合的六音组",
+          "type": "rule",
+          "statementZh": "书中指出满足全组合性的情形只有六种，例子有韦伯恩《交响曲》Op. 21 的音列（两个六音组都是 (012345)）、“魔术六音组” (014589) 和全音六音组 (02468T)。按六音组集合类计，这六种是 (012345)、(023457)、(024579)、(012678)、(014589)、(02468T)。",
+          "requires": ["row-properties.hexachordal-combinatoriality"],
+          "data": {
+            "count": 6,
+            "hexachords": [
+              [0, 1, 2, 3, 4, 5],
+              [0, 2, 3, 4, 5, 7],
+              [0, 2, 4, 5, 7, 9],
+              [0, 1, 2, 6, 7, 8],
+              [0, 1, 4, 5, 8, 9],
+              [0, 2, 4, 6, 8, 10]
+            ],
+            "namedInBook": [
+              [0, 1, 2, 3, 4, 5],
+              [0, 1, 4, 5, 8, 9],
+              [0, 2, 4, 6, 8, 10]
+            ]
+          }
+        },
+        {
+          "id": "row-properties.magic-hexachord",
+          "title": "The “magic hexachord” (014589)",
+          "titleZh": "“魔术六音组” (014589)",
+          "type": "rule",
+          "statementZh": "集合类 (014589) 又称六声音集、Ode-to-Napoleon 六音组，特别容易构成全组合音列：它在移位 2、6、10 个半音时与自身互补，只有全音六音组 (02468T) 更多（任何奇数移位都互补）。它只有一种五音子集 (01458)，也只有一种七音超集 (0124589)，即该子集的补集；与 1:3 距离模式相关，含多个三和弦。韦伯恩《协奏曲》Op. 24、勋伯格《拿破仑颂》以及马代尔纳、诺诺的作品都用到它。",
+          "terms": ["magic hexachord", "hexatonic collection", "Ode-to-Napoleon hexachord"],
+          "requires": ["row-properties.all-combinatorial-hexachords", "collections"],
+          "data": {
+            "primeForm": [0, 1, 4, 5, 8, 9],
+            "complementaryTranspositions": [2, 6, 10],
+            "wholeToneComplementaryTranspositions": [1, 3, 5, 7, 9, 11],
+            "onlyPentachordSubset": [0, 1, 4, 5, 8],
+            "onlySeptachordSuperset": [0, 1, 2, 4, 5, 8, 9]
+          }
+        },
+        {
+          "id": "row-properties.partial-ordering",
+          "title": "Partially ordered sets",
+          "titleZh": "部分有序集合",
+          "type": "concept",
+          "statementZh": "部分有序集合只规定片段的内容而不固定片段内部的次序，比十二个音完全固定的顺序更宽松，如把 Op. 28 音列中每对音互换，二音组和四音组内容不变，却得到另一个音列；这一概念由巴比特引入。即使在严格序列音乐中，和弦也迫使人以部分有序的方式思考，两者共同之处是不断轮转十二音全集。固定片段内容后的排列数为：任意顺序 12! = 479,001,600，固定六音组 518,400，固定四音组 13,824，固定三音组 1,296，固定二音组 64。",
+          "terms": ["partially ordered set", "aggregate"],
+          "requires": ["row-properties.derived-row"],
+          "data": {
+            "orderings": {
+              "any": 479001600,
+              "hexachordsFixed": 518400,
+              "tetrachordsFixed": 13824,
+              "trichordsFixed": 1296,
+              "dyadsFixed": 64
+            }
+          }
+        },
+        {
+          "id": "row-properties.other-row-types",
+          "title": "Other special row types",
+          "titleZh": "其他特殊音列",
+          "type": "concept",
+          "statementZh": "其他特殊音列包括：音程序列对称的音列（音高不能重复，但音程可以对称）；佩尔的“循环音列”，即相隔一个音的音对都构成同一音程（第 1 与 3 个音之间的音程等于第 2 与 4 个音之间的音程，依此类推）；以及多于或少于十二个音的音列，如克劳福德·西格《弦乐四重奏》的 10 音音列 2–4–5–3–6–9–8–7–1–0。",
+          "terms": ["cyclic series", "George Perle", "symmetrical interval progression"],
+          "requires": ["row-properties.overlapping-vs-discrete"],
+          "data": {
+            "cyclicSeries": "interval(p[i], p[i+2]) is the same for every i",
+            "otherLengths": [
+              {
+                "work": "Ruth Crawford Seeger, String Quartet",
+                "row": [2, 4, 5, 3, 6, 9, 8, 7, 1, 0]
+              },
+              {
+                "work": "Elisabeth Lutyens, Requiescat In Memoriam Igor Stravinsky",
+                "row": [6, 8, 4, 2, 11, 0, 3, 1, 5, 7, 10]
+              },
+              {
+                "work": "Elisabeth Lutyens, Chamber Concerto Op. 8 No. 1, mvt. I",
+                "row": [3, 2, 5, 6, 11, 0, 7, 1, 9, 10, 2, 6, 8, 5, 4]
+              }
+            ]
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "row-properties.analyze-row-segments",
+          "titleZh": "分析音列的片段",
+          "knowledge": [
+            "row-properties.all-interval-row",
+            "row-properties.derived-row",
+            "row-properties.overlapping-vs-discrete"
+          ],
+          "task": "analyze",
+          "stimulus": ["text"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "写出 {row} 的十一个相邻有序音级音程，以及各离散三音组、四音组的原型；判断它是否全音程音列、是否派生音列。",
+          "checksZh": [
+            "相邻有序音级音程计算正确，1–11 各出现一次即为全音程音列",
+            "离散片段原型正确，同属一个集合类即为派生音列"
+          ],
+          "difficulty": ["segment-size"],
+          "level": 5
+        },
+        {
+          "id": "row-properties.play-complement-hexachord",
+          "titleZh": "弹出互补六音组",
+          "knowledge": ["row-properties.hexachordal-combinatoriality"],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-chord",
+          "engine": "pc-set",
+          "promptZh": "音列的前六个音级是 {hexachord}，弹出其余六个音级（次序与八度不限）。",
+          "checksZh": ["所弹音级恰为 {hexachord} 的补集，不多不少"],
+          "difficulty": ["symmetry"],
+          "level": 4,
+          "params": {
+            "cardinalities": [6],
+            "ask": "complement"
+          }
+        },
+        {
+          "id": "row-properties.find-combinatorial-forms",
+          "titleZh": "寻找组合形式",
+          "knowledge": [
+            "row-properties.hexachordal-combinatoriality",
+            "row-properties.all-combinatorial-hexachords"
+          ],
+          "task": "identify",
+          "stimulus": ["text"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "找出与 P0 = {row} 构成六音组组合的倒影形式（其前六个音级与 P0 的前六个音级互补）。",
+          "checksZh": [
+            "所给倒影形式的前六个音级与 P0 的前六个音级合为十二个音级",
+            "标签按本书约定：I 的下标是首音"
+          ],
+          "commonErrorsZh": [
+            "给出 P–R 或 I–RI 这类自动成立的配对",
+            "把倒影操作的下标当成行形式标签"
+          ],
+          "difficulty": ["hexachord-type"],
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "twelve-tone-analysis-examples-webern-op-21-and-24",
+      "title": "Analysis Examples - Webern Op. 21 and 24",
+      "titleZh": "分析实例：韦伯恩 Op. 21 与 Op. 24",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/twelve-tone-analysis-examples-webern-op-21-and-24/",
+      "summaryZh": "以韦伯恩《交响曲》Op. 21 和《协奏曲》Op. 24 为例，既分析对称音列的构造与序列卡农的技术细节，也讨论在这种语境中“交响曲”“协奏曲”这类标题的意义；强调列出行形式只是分析的起点。",
+      "keyboardRelevance": "partial",
+      "knowledge": [
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.beyond-row-lists",
+          "title": "Row lists are not an analysis",
+          "titleZh": "列出行形式不等于分析",
+          "type": "rule",
+          "statementZh": "列出一部十二音作品用到的行形式，就像列出一部调性作品经过的调：有用，但单靠它还算不上分析，还要关注更大的图景。",
+          "requires": ["basics-of-twelve-tone-theory"]
+        },
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.op21-row",
+          "title": "The row of Op. 21",
+          "titleZh": "Op. 21 的音列",
+          "type": "pattern",
+          "statementZh": "《交响曲》Op. 21 的音列 A–F♯–G–A♭–E–F–B–B♭–D–C♯–C–E♭ 分成两个等价的六音组，都是集合类 6-1，即半个半音阶，各自填满十二音空间的一半。四个三音组依次为 (013)、(014)、(014)、(013)，它们都由一个三度（大或小）和一个半音构成。",
+          "terms": ["Symphonie Op. 21"],
+          "requires": ["row-properties", "set-class-and-prime-form"],
+          "data": {
+            "row": [9, 6, 7, 8, 4, 5, 11, 10, 2, 1, 0, 3],
+            "hexachordPrimeForm": [0, 1, 2, 3, 4, 5],
+            "hexachordForte": "6-1",
+            "trichords": [
+              [0, 1, 3],
+              [0, 1, 4],
+              [0, 1, 4],
+              [0, 1, 3]
+            ]
+          }
+        },
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.op21-retrograde-symmetry",
+          "title": "Op. 21 is retrograde-equivalent",
+          "titleZh": "Op. 21 音列的逆行等价",
+          "type": "rule",
+          "statementZh": "Op. 21 的音列是逆行等价的：倒过来演奏得到的是原音列的一个移位。书中矩阵以起于 A 的原音列为 P0，其中 P0 = R6；一般地 Pn 与 R(n+6)、In 与 RI(n+6) 是同一个音列，所以 48 个行形式两两相同，只有 24 个不同的形式。韦伯恩让前一个音列的结尾与下一个音列的开头重叠，以突出这种对称。",
+          "terms": ["retrograde equivalent"],
+          "requires": [
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op21-row",
+            "naming-conventions-for-rows"
+          ],
+          "data": {
+            "labeling": "first-pc (P0 starts on A)",
+            "equalForms": ["Pn = R(n+6)", "In = RI(n+6)"],
+            "distinctForms": 24
+          }
+        },
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.op21-movement-1",
+          "title": "Op. 21, first movement",
+          "titleZh": "Op. 21 第一乐章",
+          "type": "concept",
+          "statementZh": "韦伯恩称第一乐章为“反向进行的双重卡农”，反向即倒影；开头的两对卡农分别是 P0 与 I0、I8 与 P4（按书中矩阵标记）。曲式可看作 ‖:A:‖:B A′:‖，B 段以第 35 小节为中心呈回文，A′ 是只再现音列、不再现节奏动机的“音列再现”；反复记号与材料分布让人联想到奏鸣曲式或再现二部曲式，而大量的卡农与对称又与之不合。旋律在乐器之间依次传递，形成音色旋律（Klangfarbenmelodie）。",
+          "terms": ["double canon in contrary motion", "Klangfarbenmelodie", "palindrome"],
+          "requires": ["twelve-tone-analysis-examples-webern-op-21-and-24.op21-row"],
+          "data": {
+            "labeling": "first-pc (P0 starts on A)",
+            "canons": [
+              ["P0", "I0"],
+              ["I8", "P4"]
+            ],
+            "midpointOfB": 35
+          }
+        },
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.op21-movement-2",
+          "title": "Op. 21, second movement",
+          "titleZh": "Op. 21 第二乐章",
+          "type": "pattern",
+          "statementZh": "第二乐章是主题、七个变奏和尾声，整体对称：主题与尾声对应，变奏 1 与 7、2 与 6、3 与 5 两两对应，韦伯恩称变奏 4 是全乐章的中点。各段内部也多以中点对称划分，如主题与尾声都是 5.5 + 5.5 小节。主题中单簧管奏 I8、其他声部奏 I2，用到六音组组合性；变奏 1 是双重卡农，小提琴 1（I3）与小提琴 2（I9）、中提琴（P7）与大提琴（P1）各为逆行关系。",
+          "terms": ["variations", "double canon"],
+          "requires": [
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op21-row",
+            "row-properties"
+          ],
+          "data": {
+            "labeling": "first-pc (P0 starts on A)",
+            "pairs": [
+              ["theme", "coda"],
+              ["variation 1", "variation 7"],
+              ["variation 2", "variation 6"],
+              ["variation 3", "variation 5"]
+            ],
+            "midpoint": "variation 4",
+            "variation1": {
+              "violin 1": "I3",
+              "violin 2": "I9",
+              "viola": "P7",
+              "cello": "P1"
+            }
+          }
+        },
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.op24-row",
+          "title": "The row of Op. 24",
+          "titleZh": "Op. 24 的音列",
+          "type": "pattern",
+          "statementZh": "《协奏曲》Op. 24 的音列 B–B♭–D–E♭–G–F♯–A♭–E–F–C–C♯–A 由两个 (014589) 六音组构成，四个三音组都属于 (014)；开头几小节由不同乐器以不同的时值和音区分别呈示这四个三音组，随后全体休止。以 P0 为准，四个有序三音组的音高音程依次是 <−1, +4>、<+4, −1>、<−4, +1>、<+1, −4>，都由音程级 1 和 4 反向构成，分别是第一个三音组的 P、RI、R、I 形式。",
+          "terms": ["Konzert Op. 24", "cell"],
+          "requires": ["row-properties", "set-class-and-prime-form"],
+          "data": {
+            "row": [11, 10, 2, 3, 7, 6, 8, 4, 5, 0, 1, 9],
+            "hexachordPrimeForm": [0, 1, 4, 5, 8, 9],
+            "trichordPrimeForm": [0, 1, 4],
+            "cellPitchIntervals": [
+              [-1, 4],
+              [4, -1],
+              [-4, 1],
+              [1, -4]
+            ],
+            "cellForms": ["P", "RI", "R", "I"],
+            "cellRelations": [
+              ["-", "RI", "R", "I"],
+              ["RI", "-", "I", "R"],
+              ["R", "I", "-", "RI"],
+              ["I", "R", "RI", "-"]
+            ]
+          }
+        },
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.op24-equivalent-forms",
+          "title": "Op. 24: four equivalent forms",
+          "titleZh": "Op. 24 的等价行形式",
+          "type": "rule",
+          "statementZh": "由于四个三音组互为 P、RI、R、I 关系，调换三音组的次序就能得到其他行形式。按书中矩阵的标记（P0 起于 B），保持组内次序、把三音组排成 2143、3412、4321，分别得到 R6、RI7、I1，其中 RI7 就是 P0 从第七个音开始的轮转。于是每四个行形式由同样四个有序三音组组成，书中据此说只有 12 种不同的行形式（严格按音序比较仍是 48 个）。",
+          "requires": ["twelve-tone-analysis-examples-webern-op-21-and-24.op24-row"],
+          "data": {
+            "labeling": "first-pc (P0 starts on B)",
+            "cellOrders": {
+              "1234": "P0",
+              "2143": "R6",
+              "3412": "RI7",
+              "4321": "I1"
+            },
+            "cellOrdersWithEachCellReversed": {
+              "4321": "R0",
+              "2143": "I7",
+              "3412": "P6"
+            },
+            "distinctFormsUpToCellOrder": 12,
+            "distinctOrderedForms": 48
+          }
+        },
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.op24-concerto",
+          "title": "Op. 24 as a concerto",
+          "titleZh": "作为“协奏曲”的 Op. 24",
+          "type": "concept",
+          "statementZh": "行形式在全曲中的分配支持“钢琴协奏曲”的解读：音列先由钢琴以外的乐器呈示，全体休止后再由钢琴单独呈示，可类比协奏曲第一乐章的双呈示部。此后钢琴与乐队在行形式上保持分开却同时发声，二者关系的变化常与结构分界重合（如第 50 小节分开、第 63 小节重合）；也可以把它读作各乐器平等的“乐队协奏曲”。",
+          "terms": ["double exposition"],
+          "requires": ["twelve-tone-analysis-examples-webern-op-21-and-24.op24-row"]
+        },
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.symmetry-and-titles",
+          "title": "Symmetry and traditional titles",
+          "titleZh": "对称与传统标题",
+          "type": "concept",
+          "statementZh": "韦伯恩把音列内部的对称扩展到整个乐章的组织，这既显得彻底现代，也引出问题：线性对称（倒着听）无法像看画那样直接被听出，但库克认为这部交响曲的一切都是为了让音列可闻。“交响曲”“协奏曲”这样的标题与斯特拉文斯基的各种“交响曲”一样，可视为这些作曲家对所继承传统的认同。",
+          "requires": [
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op21-movement-2",
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op24-concerto"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.play-webern-row-forms",
+          "titleZh": "弹奏韦伯恩音列的行形式",
+          "knowledge": [
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op21-row",
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op24-row"
+          ],
+          "task": "play",
+          "stimulus": ["text"],
+          "response": "keyboard-sequence",
+          "engine": "twelve-tone",
+          "params": {
+            "forms": ["P", "I", "R", "RI"],
+            "ask": "play-form",
+            "labeling": "first-pc",
+            "rows": [
+              [9, 6, 7, 8, 4, 5, 11, 10, 2, 1, 0, 3],
+              [11, 10, 2, 3, 7, 6, 8, 4, 5, 0, 1, 9]
+            ]
+          },
+          "promptZh": "以韦伯恩的音列 {row} 为 P0（书中矩阵的标记），弹出 {form}。",
+          "checksZh": [
+            "十二个音级及其次序正确",
+            "P0 是原音列，Pn、In 相对其首音计算，Rn、RIn 分别是 Pn、In 的逆行"
+          ],
+          "difficulty": ["row-form", "transposition"],
+          "level": 4
+        },
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.identify-webern-row-forms",
+          "titleZh": "辨认韦伯恩音列的行形式",
+          "knowledge": [
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op21-retrograde-symmetry",
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op24-equivalent-forms"
+          ],
+          "task": "identify",
+          "stimulus": ["text", "notation"],
+          "response": "label",
+          "engine": "twelve-tone",
+          "params": {
+            "forms": ["P", "I", "R", "RI"],
+            "ask": "identify-form",
+            "labeling": "first-pc",
+            "rows": [
+              [9, 6, 7, 8, 4, 5, 11, 10, 2, 1, 0, 3],
+              [11, 10, 2, 3, 7, 6, 8, 4, 5, 0, 1, 9]
+            ]
+          },
+          "promptZh": "以韦伯恩的音列 {row} 为 P0，音列 {ordered} 是哪个行形式？",
+          "checksZh": [
+            "类型与下标正确",
+            "Op. 21 中 Pn 与 R(n+6)、In 与 RI(n+6) 是同一音列，两种标签都算对"
+          ],
+          "difficulty": ["row-form", "transposition"],
+          "level": 5
+        },
+        {
+          "id": "twelve-tone-analysis-examples-webern-op-21-and-24.analyze-webern-row",
+          "titleZh": "分析韦伯恩音列的结构",
+          "knowledge": [
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op21-row",
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op21-retrograde-symmetry",
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op24-row",
+            "twelve-tone-analysis-examples-webern-op-21-and-24.op24-equivalent-forms"
+          ],
+          "task": "analyze",
+          "stimulus": ["text", "notation"],
+          "response": "label",
+          "engine": null,
+          "promptZh": "分析音列 {row}：写出两个六音组和四个三音组的原型，说明三音组之间的关系，以及哪些行形式彼此等价、共有多少种不同的行形式。",
+          "checksZh": [
+            "六音组与三音组的原型正确",
+            "Op. 21：逆行等价，24 种不同形式",
+            "Op. 24：三音组互为 P、RI、R、I，按三音组次序计只有 12 种"
+          ],
+          "difficulty": ["row-symmetry"],
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "composing-with-twelve-tones",
+      "title": "Composing with Twelve Tones",
+      "titleZh": "用十二音作曲",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/composing-with-twelve-tones/",
+      "summaryZh": "该章网页标注为版权所有（All Rights Reserved），不在 CC BY-SA 4.0 的许可范围内，这里只保留标题和链接。",
+      "keyboardRelevance": "partial",
+      "knowledge": [],
+      "exercises": []
+    },
+    {
+      "id": "history-and-context-of-serialism",
+      "title": "History and Context of Serialism",
+      "titleZh": "序列主义的历史与语境",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/history-and-context-of-serialism/",
+      "summaryZh": "梳理十二音技法的来源（勋伯格之外还有豪尔和艾默特）、它作为“新秩序”的含义之争、调性音乐中的先例与“调性音列”，以及把序列技法扩展到其他参数的整体序列主义。",
+      "keyboardRelevance": "none",
+      "knowledge": [
+        {
+          "id": "history-and-context-of-serialism.why-serialism",
+          "title": "Why serialism?",
+          "titleZh": "为何走向序列主义",
+          "type": "concept",
+          "statementZh": "一种宏大叙事把无调性看作半音化日益增强的逻辑结果，把序列主义看作在全部半音之上建立全新结构的方式；勋伯格称之为“用仅彼此相关的十二个音作曲的方法”，与等级化的调性体系相对，它出现在两次大战之间的欧洲或许并非偶然。它常被理解为“音的平等”，却也有排他的一面：勋伯格据称说过它将保证德国音乐的霸权，布列兹则称置身序列实验之外的作曲家都“无用”。",
+          "terms": ["method of composing with twelve tones", "Schoenberg", "Boulez"]
+        },
+        {
+          "id": "history-and-context-of-serialism.hauer-and-eimert",
+          "title": "Hauer and Eimert",
+          "titleZh": "豪尔与艾默特",
+          "type": "concept",
+          "statementZh": "勋伯格与十二音技法关系最密切，也乐于称之为“他的”发现，但豪尔（Josef Matthias Hauer）和艾默特（Herbert Eimert）几乎同时独立得出类似想法，而且勋伯格关于序列的论述晚于他们。豪尔在《十二音技法：特罗普学说》（1926）中较早将这一技法形式化，并按无序六音组之间的对称关系把所有音列归为四组共 44 种“特罗普”（前缀分别为 Poly-、Mono-、Endo-、Exo-）。",
+          "terms": ["trope", "Josef Matthias Hauer", "Herbert Eimert"],
+          "data": {
+            "hauerTropes": 44,
+            "tropeGroups": ["Poly-", "Mono-", "Endo-", "Exo-"],
+            "hauerTreatiseYear": 1926
+          }
+        },
+        {
+          "id": "history-and-context-of-serialism.precedents",
+          "title": "Precedents",
+          "titleZh": "序列思维的先例",
+          "type": "concept",
+          "statementZh": "序列式思维早有先例：从简单的旋律倒影到复杂的蟹行卡农，巴赫《赋格的艺术》中的镜像写法尤其典型。这类“水平镜像”对应十二音的 I 形式；而“垂直镜像”式的逆行对称（R 形式）主要是二十世纪的关注点，如巴托克的许多作品、亨德米特《调性游戏》的前奏曲与后奏曲、布里顿《学院康塔塔》第二乐章（Alla rovescio），更早的例子如海顿第 47 交响曲的“逆行小步舞曲”极少见。至于莫扎特第 40 交响曲终乐章展开部的调布局被说成轮转全部十二个音，这类例子同样罕见且可疑。",
+          "terms": ["crab canon", "cancrizans", "mirror writing"],
+          "data": {
+            "horizontalMirror": "I form",
+            "verticalMirror": "R form"
+          }
+        },
+        {
+          "id": "history-and-context-of-serialism.tonal-tone-rows",
+          "title": "Tonal tone rows",
+          "titleZh": "调性音列",
+          "type": "concept",
+          "statementZh": "也有作曲家以序列方式组织音高，却拥抱扩展调性的音响：贝尔格《小提琴协奏曲》的音列以三和弦和五度为中心；黑尔·史密斯《Evocation》突出集合 [0, 2, 7]，被学者与比波普、后比波普的四度和声及即兴风格相联系；布里顿《螺丝在拧紧》的音列同样以四度为结构，主题和各幕的调中心都按序列组织。调性的痕迹不限于音高：勋伯格早期序列作品仍沿用调性的曲式、节奏和圆舞曲等体裁，常因此受到批评。",
+          "terms": ["tonal serialism"],
+          "data": {
+            "haleSmithSet": [0, 2, 7]
+          }
+        },
+        {
+          "id": "history-and-context-of-serialism.integral-serialism",
+          "title": "Integral (total) serialism",
+          "titleZh": "整体序列主义",
+          "type": "rule",
+          "statementZh": "整体（全面）序列主义把序列技法用于音高以外的参数，尤其是节奏、力度和奏法。克劳福德·西格约 1930 年已经这样写作；最常被引用的例子集中在 1950 年前后：巴比特《钢琴曲三首》（1947）、梅西安《时值与力度的模式》（1949–50）、施托克豪森《交叉游戏》（1951）、布列兹《结构 I》（1952）。早期“经典”作品中已见端倪：韦伯恩 Op. 21 第一乐章呈示部把各音级固定在特定音区，Op. 27《钢琴变奏曲》中音高、时值与力度相互对应（如 B 与 G♯ 总是八分音符、连奏、f）。",
+          "terms": ["integral serialism", "total serialism"],
+          "data": {
+            "works": [
+              {
+                "composer": "Milton Babbitt",
+                "work": "Three Compositions for Piano",
+                "year": "1947"
+              },
+              {
+                "composer": "Olivier Messiaen",
+                "work": "Mode de valeurs et d’intensités",
+                "year": "1949–50"
+              },
+              {
+                "composer": "Karlheinz Stockhausen",
+                "work": "Kreuzspiel",
+                "year": "1951"
+              },
+              {
+                "composer": "Pierre Boulez",
+                "work": "Structures 1",
+                "year": "1952"
+              }
+            ],
+            "earlier": {
+              "composer": "Ruth Crawford Seeger",
+              "year": "c. 1930"
+            }
+          }
+        }
+      ],
+      "exercises": [
+        {
+          "id": "history-and-context-of-serialism.history-quiz",
+          "titleZh": "序列主义史小测",
+          "knowledge": [
+            "history-and-context-of-serialism.hauer-and-eimert",
+            "history-and-context-of-serialism.precedents",
+            "history-and-context-of-serialism.tonal-tone-rows",
+            "history-and-context-of-serialism.integral-serialism"
+          ],
+          "task": "identify",
+          "stimulus": ["text"],
+          "response": "choice",
+          "engine": null,
+          "promptZh": "下列作品或人物与哪种做法对应？（十二音技法的独立提出者、逆行对称的先例、调性音列、整体序列主义）",
+          "checksZh": ["答案与书中所举的人物和作品一致"],
+          "difficulty": ["work-recall"],
+          "level": 4
+        }
+      ]
+    }
+  ]
+}
